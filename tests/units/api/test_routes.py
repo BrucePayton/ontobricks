@@ -29,11 +29,20 @@ class TestHealthRoutes:
         assert data["status"] in ("ok", "warning", "error")
         assert data["service"] == "OntoBricks"
 
-    def test_readiness_route_returns_checks(self, client):
+    def test_readiness_route_returns_checks(self, client, mocker):
         # The test env resolves the caller as admin (local mode).
+        # Route contracts must not call the developer's live cloud resources.
+        report = {
+            "status": "ok",
+            "checks": [{"name": "runtime", "label": "Runtime", "status": "ok",
+                        "detail": "Ready", "duration_ms": 0}],
+        }
+        probe = mocker.patch("shared.fastapi.health.run_readiness_checks", return_value=report)
         response = client.get("/settings/diagnostics/readiness")
         assert response.status_code == 200
         data = response.json()
+        assert data == report
+        probe.assert_called_once()
         assert data["status"] in ("ok", "warning", "error")
         assert isinstance(data["checks"], list) and data["checks"]
         for c in data["checks"]:
@@ -61,9 +70,15 @@ class TestMainRoutes:
         response = client.get("/validate/ontology")
         assert response.status_code == 200
 
-    def test_validate_detailed(self, client):
+    def test_validate_detailed(self, client, mocker):
+        validation = mocker.patch(
+            "api.routers.internal.home.home_service.get_detailed_validation",
+            return_value={"success": True},
+        )
         response = client.get("/validate/detailed")
         assert response.status_code == 200
+        assert response.json() == {"success": True}
+        validation.assert_awaited_once()
 
 
 class TestSettingsRoutes:

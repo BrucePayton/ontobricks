@@ -12,7 +12,7 @@
         <p class="text-muted mb-0 small">Mirror every domain (OWL, R2RML, layouts, options) into this instance's GitHub repository</p>
     </div>
     <button type="button" class="btn btn-sm btn-primary text-nowrap" id="btnSaveGithub" disabled>
-        <i class="bi bi-check-circle me-1"></i> Save
+        <i class="bi bi-check-circle me-1"></i> {{ _("Save") }}
     </button>
 </div>
 
@@ -46,7 +46,7 @@
         </div>
 
         <div class="col-md-4">
-            <label for="githubOwner" class="form-label small fw-semibold mb-1">Owner <span class="text-danger">*</span></label>
+            <label for="githubOwner" class="form-label small fw-semibold mb-1">{{ _("Owner") }} <span class="text-danger">*</span></label>
             <input type="text" class="form-control form-control-sm" id="githubOwner" placeholder="my-org" maxlength="100">
         </div>
         <div class="col-md-4">
@@ -54,7 +54,7 @@
             <input type="text" class="form-control form-control-sm" id="githubRepo" placeholder="ontobricks-ontologies" maxlength="100">
         </div>
         <div class="col-md-4">
-            <label for="githubBranch" class="form-label small fw-semibold mb-1">Branch</label>
+            <label for="githubBranch" class="form-label small fw-semibold mb-1">{{ _("Branch") }}</label>
             <input type="text" class="form-control form-control-sm" id="githubBranch" placeholder="main">
         </div>
         <div class="col-md-12">
@@ -68,12 +68,12 @@
                 Token secret scope
                 <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle ms-1"
                       title="The token is resolved live from this Databricks secret using the app's own identity — never stored in clear.">
-                    <i class="bi bi-shield-check me-1"></i>Databricks secret
+                    <i class="bi bi-shield-check me-1"></i>{{ _("Databricks secret") }}
                 </span>
             </label>
             <div class="input-group input-group-sm">
                 <select class="form-select form-select-sm" id="githubSecretScope">
-                    <option value="">— Select a scope —</option>
+                    <option value="">{{ _("— Select a scope —") }}</option>
                 </select>
                 <button type="button" class="btn btn-outline-secondary" id="btnRefreshGithubScopes" title="Refresh scope list">
                     <i class="bi bi-arrow-clockwise"></i>
@@ -107,7 +107,7 @@
 
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
     <button type="button" class="btn btn-sm btn-outline-primary" id="btnTestGithub">
-        <i class="bi bi-plug me-1"></i> Test connection
+        <i class="bi bi-plug me-1"></i> {{ _("Test connection") }}
     </button>
     <div class="form-check mb-0 small">
         <input class="form-check-input" type="checkbox" id="githubTakeOver">

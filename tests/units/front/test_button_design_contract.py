@@ -249,7 +249,7 @@ def test_lakehouse_save_is_on_the_section_title_row():
     assert "Lakehouse" in header_html
     assert 'id="btnApplyDeltaWarehouse"' in header_html
     assert re.search(
-        r'<i class="bi bi-check-circle me-1"></i>\s*Save', header_html
+        r'<i class="bi bi-check-circle me-1"></i>\s*\{\{ _\("Save"\) \}\}', header_html
     )
     assert "> Apply" not in header_html
     controls = re.search(

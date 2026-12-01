@@ -1,0 +1,8 @@
+{
+  "default": "en",
+  "cookie": "ob_locale",
+  "languages": {
+    "en": {"label": "English", "prompt_name": "English", "aliases": ["en", "en-*"]},
+    "zh-CN": {"label": "简体中文", "prompt_name": "Simplified Chinese", "aliases": ["zh", "zh-cn", "zh-sg", "zh-hans", "zh-hans-cn", "zh-hans-sg"]}
+  }
+}

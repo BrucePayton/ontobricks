@@ -15,7 +15,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title"><i class="bi bi-sliders me-2"></i>Configure outputs</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body">
                 <div class="form-check mb-3">
@@ -43,11 +43,11 @@
                 <div id="cohortUCConfig" class="cohort-uc-config border rounded p-3 mt-2 d-none">
                     <div class="row g-2">
                         <div class="col-md-4">
-                            <label class="form-label small mb-1">Catalog</label>
+                            <label class="form-label small mb-1">{{ _("Catalog") }}</label>
                             <input type="text" class="form-control form-control-sm" id="cohortUCCatalog">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label small mb-1">Schema</label>
+                            <label class="form-label small mb-1">{{ _("Schema") }}</label>
                             <input type="text" class="form-control form-control-sm" id="cohortUCSchema">
                         </div>
                         <div class="col-md-4">
@@ -69,7 +69,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button class="btn btn-sm btn-primary" onclick="CohortModule.saveOutputs()">
                     <i class="bi bi-check2 me-1"></i>Save outputs
                 </button>
@@ -84,11 +84,11 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title"><i class="bi bi-cloud-upload me-2"></i>Materialise cohorts</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body" id="cohortMaterializeBody"></div>
             <div class="modal-footer">
-                <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button class="btn btn-sm btn-success" onclick="CohortModule.materialize()">
                     <i class="bi bi-cloud-upload me-1"></i>Materialise now
                 </button>
@@ -106,7 +106,7 @@
                     <i class="bi bi-list-ul me-2"></i>Pick a value
                 </h5>
                 <button type="button" class="btn-close"
-                        data-bs-dismiss="modal" aria-label="Close"></button>
+                        data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body">
                 <div class="cohort-sample-meta small text-muted mb-2"
@@ -133,10 +133,10 @@
             </div>
             <div class="modal-footer">
                 <button class="btn btn-sm btn-outline-secondary"
-                        data-bs-dismiss="modal">Cancel</button>
+                        data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button class="btn btn-sm btn-primary"
                         id="cohortSampleValuesApplyBtn">
-                    <i class="bi bi-check2 me-1"></i>Apply
+                    <i class="bi bi-check2 me-1"></i>{{ _("Apply") }}
                 </button>
             </div>
         </div>

@@ -33,11 +33,11 @@
 
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-speedometer2 me-2"></i>Cockpit</h4>
+            <h4 class="mb-1"><i class="bi bi-speedometer2 me-2"></i>{{ _("Cockpit") }}</h4>
             <p class="text-muted mb-0 small">Overall health and readiness of your domain</p>
         </div>
         <button class="btn btn-sm btn-outline-secondary" id="validationRefreshBtn">
-            <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+            <i class="bi bi-arrow-clockwise me-1"></i> {{ _("Refresh") }}
         </button>
     </div>
 
@@ -53,8 +53,8 @@
                     <i class="bi bi-database"></i>
                 </div>
                 <div class="validation-tile-body">
-                    <div class="validation-tile-label">Data Assets</div>
-                    <div class="validation-tile-status" id="metadataTileStatus">Checking...</div>
+                    <div class="validation-tile-label">{{ _("Data Assets") }}</div>
+                    <div class="validation-tile-status" id="metadataTileStatus">{{ _("Checking...") }}</div>
                 </div>
             </div>
         </div>
@@ -65,8 +65,8 @@
                     <i class="bi bi-file-earmark-text"></i>
                 </div>
                 <div class="validation-tile-body">
-                    <div class="validation-tile-label">Documents</div>
-                    <div class="validation-tile-status" id="documentsTileStatus">Checking...</div>
+                    <div class="validation-tile-label">{{ _("Documents") }}</div>
+                    <div class="validation-tile-status" id="documentsTileStatus">{{ _("Checking...") }}</div>
                 </div>
             </div>
         </div>
@@ -77,8 +77,8 @@
                     <i class="bi bi-clock-history"></i>
                 </div>
                 <div class="validation-tile-body">
-                    <div class="validation-tile-label">Versions</div>
-                    <div class="validation-tile-status" id="versionsTileStatus">Checking...</div>
+                    <div class="validation-tile-label">{{ _("Versions") }}</div>
+                    <div class="validation-tile-status" id="versionsTileStatus">{{ _("Checking...") }}</div>
                 </div>
             </div>
         </div>
@@ -90,7 +90,7 @@
                 </div>
                 <div class="validation-tile-body">
                     <div class="validation-tile-label">Current Version</div>
-                    <div class="validation-tile-status" id="currentVersionTileStatus">Checking...</div>
+                    <div class="validation-tile-status" id="currentVersionTileStatus">{{ _("Checking...") }}</div>
                 </div>
             </div>
         </div>
@@ -102,7 +102,7 @@
                 </div>
                 <div class="validation-tile-body">
                     <div class="validation-tile-label">Active Version</div>
-                    <div class="validation-tile-status" id="activeVersionTileStatus">Checking...</div>
+                    <div class="validation-tile-status" id="activeVersionTileStatus">{{ _("Checking...") }}</div>
                 </div>
             </div>
         </div>
@@ -115,12 +115,12 @@
             <div class="card validation-detail-card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center py-2">
                     <span><i class="bi bi-diagram-3 me-1"></i> Ontology — Entities</span>
-                    <span id="ontologyValidationBadge" class="badge bg-secondary">Checking...</span>
+                    <span id="ontologyValidationBadge" class="badge bg-secondary">{{ _("Checking...") }}</span>
                 </div>
                 <div class="card-body py-2 px-3 d-flex flex-column justify-content-center">
                     <div class="text-center" id="ontologyStats">
                         <div class="cockpit-ontology-value" id="ontologyClassCount">-</div>
-                        <div class="validation-metric-label">Entities</div>
+                        <div class="validation-metric-label">{{ _("Entities") }}</div>
                     </div>
                     <div id="ontologyIssues" class="mb-1"></div>
                     <div id="ontologyWarnings"></div>
@@ -131,12 +131,12 @@
             <div class="card validation-detail-card h-100" id="ontologyRelCard">
                 <div class="card-header d-flex justify-content-between align-items-center py-2">
                     <span><i class="bi bi-diagram-3 me-1"></i> Ontology — Relationships</span>
-                    <span id="ontologyRelValidationBadge" class="badge bg-secondary">Checking...</span>
+                    <span id="ontologyRelValidationBadge" class="badge bg-secondary">{{ _("Checking...") }}</span>
                 </div>
                 <div class="card-body py-2 px-3 d-flex flex-column justify-content-center">
                     <div class="text-center">
                         <div class="cockpit-ontology-value" id="ontologyPropertyCount">-</div>
-                        <div class="validation-metric-label">Relationships</div>
+                        <div class="validation-metric-label">{{ _("Relationships") }}</div>
                     </div>
                 </div>
             </div>
@@ -147,7 +147,7 @@
             <div class="card validation-detail-card h-100">
                 <div class="card-header d-flex justify-content-between align-items-center py-2">
                     <span><i class="bi bi-link-45deg me-1"></i> Mapping — Entities</span>
-                    <span id="mappingValidationBadge" class="badge bg-secondary">Checking...</span>
+                    <span id="mappingValidationBadge" class="badge bg-secondary">{{ _("Checking...") }}</span>
                 </div>
                 <div class="card-body py-2 px-3">
                     <div class="text-center">
@@ -164,7 +164,7 @@
             <div class="card validation-detail-card h-100" id="mappingRelCard">
                 <div class="card-header d-flex justify-content-between align-items-center py-2">
                     <span><i class="bi bi-link-45deg me-1"></i> Mapping — Rel.</span>
-                    <span id="mappingRelValidationBadge" class="badge bg-secondary">Checking...</span>
+                    <span id="mappingRelValidationBadge" class="badge bg-secondary">{{ _("Checking...") }}</span>
                 </div>
                 <div class="card-body py-2 px-3">
                     <div class="text-center">
@@ -205,7 +205,7 @@
                     </div>
                     <div class="small text-muted mt-2" id="domainPrecisionHint">
                         <i class="bi bi-info-circle me-1"></i>Last score from the
-                        <strong>Pitfalls</strong> analysis. Run an analysis to refresh.
+                        <strong>{{ _("Pitfalls") }}</strong> analysis. Run an analysis to refresh.
                     </div>
                 </div>
             </div>
@@ -217,11 +217,11 @@
     <div class="col-12">
     <div class="card validation-detail-card h-100" id="dtwinValidationCard">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <span><i class="bi bi-radar me-1"></i> Knowledge Graph</span>
+            <span><i class="bi bi-radar me-1"></i> {{ _("Knowledge Graph") }}</span>
             <div class="d-flex align-items-center gap-2">
-                <span id="dtwinValidationBadge" class="badge bg-secondary">Checking...</span>
+                <span id="dtwinValidationBadge" class="badge bg-secondary">{{ _("Checking...") }}</span>
                 <a href="/dtwin/" class="btn btn-outline-primary btn-sm py-0 px-2 validation-dtwin-link">
-                    <i class="bi bi-box-arrow-up-right me-1"></i>Open
+                    <i class="bi bi-box-arrow-up-right me-1"></i>{{ _("Open") }}
                 </a>
             </div>
         </div>
@@ -230,7 +230,7 @@
             <div id="psDtRebuildWarning" class="alert alert-warning d-none align-items-start gap-2 mb-3 py-2 small">
                 <i class="bi bi-exclamation-triangle-fill flex-shrink-0 mt-1"></i>
                 <div>
-                    <strong>Ontology or assignments have changed</strong> since the last build.
+                    <strong>{{ _("Ontology or assignments have changed") }}</strong> since the last build.
                     <span class="d-block text-muted">Open Knowledge Graph to rebuild.</span>
                 </div>
             </div>
@@ -239,12 +239,12 @@
             <div class="small mb-3">
                 <div class="d-flex align-items-center gap-1 mb-1">
                     <i class="bi bi-clock-history text-muted"></i>
-                    <strong class="text-muted">Last Built</strong>
+                    <strong class="text-muted">{{ _("Last Built") }}</strong>
                     <span id="psDtLastBuilt" class="ms-1 text-muted">&mdash;</span>
                 </div>
                 <div class="d-flex align-items-center gap-1">
                     <i class="bi bi-pencil-square text-muted"></i>
-                    <strong class="text-muted">Last Updated</strong>
+                    <strong class="text-muted">{{ _("Last Updated") }}</strong>
                     <span id="psDtLastUpdate" class="ms-1 text-muted">&mdash;</span>
                 </div>
             </div>
@@ -256,7 +256,7 @@
                 <div class="dt-arch-node" id="psDtZeroCopyCard">
                     <div class="dt-arch-header">
                         <i class="bi bi-database fs-4 dt-arch-icon-triplestore flex-shrink-0"></i>
-                        <span class="dt-arch-title">Triple-Store Gateway</span>
+                        <span class="dt-arch-title">{{ _("Triple-Store Gateway") }}</span>
                         <span class="dt-arch-badge" id="psDtExistView"></span>
                     </div>
                     <code class="dt-arch-name" id="psDtViewName">N/A</code>
@@ -277,7 +277,7 @@
                     <div class="dt-arch-node" id="psDtLakebaseSyncedUcRow">
                         <div class="dt-arch-header">
                             <i class="bi bi-arrow-repeat fs-4 dt-arch-icon-sync-lg flex-shrink-0"></i>
-                            <span class="dt-arch-title">Sync</span>
+                            <span class="dt-arch-title">{{ _("Sync") }}</span>
                             <span class="dt-arch-badge" id="psDtLakebaseSyncedUcExists"></span>
                         </div>
                         <code class="dt-arch-name" id="psDtLakebaseSyncedUc">—</code>
@@ -342,19 +342,19 @@
         <div class="card-body">
             <div id="graphStructureSpinner" class="text-center py-3">
                 <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
-                <span class="small text-muted ms-2">Loading…</span>
+                <span class="small text-muted ms-2">{{ _("Loading…") }}</span>
             </div>
             <div id="graphStructureContent" class="d-none">
                 <div class="row row-cols-2 row-cols-md-3 g-2 mb-3">
                     <div class="col">
                         <div class="p-2 border rounded text-center">
-                            <div class="small text-muted">Nodes</div>
+                            <div class="small text-muted">{{ _("Nodes") }}</div>
                             <div class="fw-bold" id="gsNodeCount">—</div>
                         </div>
                     </div>
                     <div class="col">
                         <div class="p-2 border rounded text-center">
-                            <div class="small text-muted">Edges</div>
+                            <div class="small text-muted">{{ _("Edges") }}</div>
                             <div class="fw-bold" id="gsEdgeCount">—</div>
                         </div>
                     </div>
@@ -401,13 +401,13 @@
                 <div class="col-md-6">
                     <h6 class="text-muted mb-2"><i class="bi bi-box me-1"></i> Unassigned Entities</h6>
                     <ul id="unmappedEntitiesList" class="list-group list-group-flush small">
-                        <li class="list-group-item text-muted">Loading...</li>
+                        <li class="list-group-item text-muted">{{ _("Loading...") }}</li>
                     </ul>
                 </div>
                 <div class="col-md-6">
                     <h6 class="text-muted mb-2"><i class="bi bi-arrow-left-right me-1"></i> Unassigned Relationships</h6>
                     <ul id="unmappedRelationshipsList" class="list-group list-group-flush small">
-                        <li class="list-group-item text-muted">Loading...</li>
+                        <li class="list-group-item text-muted">{{ _("Loading...") }}</li>
                     </ul>
                 </div>
             </div>

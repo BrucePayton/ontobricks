@@ -41,7 +41,7 @@
         <i class="bi bi-arrow-counterclockwise me-1"></i> Unmap all
     </button>
     <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-            title="Open the mappings discussion" onclick="openMappingDiscussion()">
+            title="{{ _("Open the mappings discussion") }}" onclick="openMappingDiscussion()">
         <i class="bi bi-chat-dots"></i>
     </button>
 </div>
@@ -52,10 +52,10 @@
         <div>
             <span id="metadataCheckIcon"><i class="bi bi-database me-2"></i></span>
             <strong>Data Assets:</strong>
-            <span id="metadataCheckStatus">Checking...</span>
+            <span id="metadataCheckStatus">{{ _("Checking...") }}</span>
         </div>
         <a href="/domain/?section=metadata" class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-database"></i> Data Assets
+            <i class="bi bi-database"></i> {{ _("Data Assets") }}
         </a>
     </div>
 </div>
@@ -66,7 +66,7 @@
         <div>
             <span id="ontologyCheckIcon"><i class="bi bi-diagram-3 me-2"></i></span>
             <strong>Ontology:</strong>
-            <span id="ontologyCheckStatus">Checking...</span>
+            <span id="ontologyCheckStatus">{{ _("Checking...") }}</span>
         </div>
         <a href="/ontology/" class="btn btn-sm btn-outline-secondary">
             <i class="bi bi-diagram-3"></i> Ontology Page
@@ -81,7 +81,7 @@
             <div class="ob-kpi-tile-icon"><i class="bi bi-box"></i></div>
             <canvas id="gaugeMapEntities" width="130" height="72"></canvas>
             <div class="small text-muted mt-1"><span id="entityMappingCount">0 / 0</span></div>
-            <div class="ob-kpi-tile-label">Entities Mapped</div>
+            <div class="ob-kpi-tile-label">{{ _("Entities Mapped") }}</div>
         </div>
     </div>
     <div class="col">
@@ -89,7 +89,7 @@
             <div class="ob-kpi-tile-icon"><i class="bi bi-tags"></i></div>
             <canvas id="gaugeMapAttributes" width="130" height="72"></canvas>
             <div class="small text-muted mt-1"><span id="attributeMappingCount">0 / 0</span></div>
-            <div class="ob-kpi-tile-label">Attributes Mapped</div>
+            <div class="ob-kpi-tile-label">{{ _("Attributes Mapped") }}</div>
         </div>
     </div>
     <div class="col">
@@ -97,7 +97,7 @@
             <div class="ob-kpi-tile-icon"><i class="bi bi-arrow-left-right"></i></div>
             <canvas id="gaugeMapRelationships" width="130" height="72"></canvas>
             <div class="small text-muted mt-1"><span id="relationshipMappingCount">0 / 0</span></div>
-            <div class="ob-kpi-tile-label">Relationships Mapped</div>
+            <div class="ob-kpi-tile-label">{{ _("Relationships Mapped") }}</div>
         </div>
     </div>
 </div>
@@ -115,13 +115,13 @@
     <div class="card-body">
         <div class="row" id="summaryDetailGrid">
             <div class="col-md-6">
-                <h6 class="text-muted mb-2"><i class="bi bi-box"></i> Entities</h6>
+                <h6 class="text-muted mb-2"><i class="bi bi-box"></i> {{ _("Entities") }}</h6>
                 <div class="summary-detail-list" id="entityDetailList">
                     <div class="text-muted small fst-italic">No ontology loaded</div>
                 </div>
             </div>
             <div class="col-md-6">
-                <h6 class="text-muted mb-2"><i class="bi bi-arrow-left-right"></i> Relationships</h6>
+                <h6 class="text-muted mb-2"><i class="bi bi-arrow-left-right"></i> {{ _("Relationships") }}</h6>
                 <div class="summary-detail-list" id="relationshipDetailList">
                     <div class="text-muted small fst-italic">No ontology loaded</div>
                 </div>

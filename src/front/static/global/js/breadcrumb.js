@@ -59,7 +59,7 @@ const Breadcrumb = {
 
         // Only the current main menu — no Registry/Domain ancestor crumbs.
         // The active sub menu (sidebar section) is appended by _updateSection.
-        return [{ label: matched.label, icon: matched.icon, href: path }];
+        return [{ label: this._escapeHtml(window.OB.i18n.t(matched.label)), icon: matched.icon, href: path }];
     },
 
     _updateChromeHeight() {

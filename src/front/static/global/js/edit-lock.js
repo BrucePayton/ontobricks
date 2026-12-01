@@ -227,6 +227,7 @@
     // from the project.
 
     var renewTimer = null;
+    var renewInFlight = false;
     var idleTimer = null;
     // Lease TTL (seconds), the local time (ms) of the last confirmed renew
     // (drives the countdown), the last user-activity time, the renew cadence,
@@ -293,6 +294,8 @@
     }
 
     async function doRenew() {
+        if (renewInFlight) return;
+        renewInFlight = true;
         try {
             var res = await fetch('/domain/edit-lock/renew', {
                 method: 'POST',
@@ -312,6 +315,8 @@
             }
         } catch (e) {
             // Network hiccup — keep the timer; the next tick retries.
+        } finally {
+            renewInFlight = false;
         }
     }
 

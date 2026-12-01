@@ -54,7 +54,7 @@
             <i class="bi bi-chat-dots"></i>
         </button>
         <button type="button" class="btn btn-sm btn-outline-secondary" id="mapDownloadOwl" title="Export the generated OWL (Turtle)" aria-label="Export OWL">
-            <i class="bi bi-download me-1"></i> Export
+            <i class="bi bi-download me-1"></i> {{ _("Export") }}
         </button>
     </div>
 </div>
@@ -96,7 +96,7 @@
         <div id="mapSearchPopup" class="map-search-popup map-search-popup--hidden">
             <div class="map-search-popup-header">
                 <span><i class="bi bi-search me-1"></i>Find Entity</span>
-                <button type="button" class="btn-close btn-close-sm" id="mapSearchClose" title="Close"></button>
+                <button type="button" class="btn-close btn-close-sm" id="mapSearchClose" title="{{ _("Close") }}"></button>
             </div>
             <div class="map-search-popup-body">
                 <select id="mapSearchSelect" class="form-select form-select-sm">
@@ -112,7 +112,7 @@
         <div id="assistantPopup" class="assistant-popup">
             <div class="assistant-popup-header">
                 <span class="assistant-popup-title"><i class="bi bi-chat-dots me-1"></i>AI Assistant</span>
-                <button type="button" class="btn btn-sm btn-outline-secondary assistant-popup-close" id="assistantPopupClose" title="Close">
+                <button type="button" class="btn btn-sm btn-outline-secondary assistant-popup-close" id="assistantPopupClose" title="{{ _("Close") }}">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>

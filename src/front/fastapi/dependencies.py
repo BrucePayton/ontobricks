@@ -8,11 +8,14 @@ from fastapi import Request
 from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
 import os
+import json
+from pathlib import Path
 import random
 import time as _time
 
 from back.core.logging import get_logger
 from shared.config.constants import APP_VERSION
+from shared import LanguageContext
 from shared.fastapi.ui_branding import (
     brand_page_title as _brand_page_title,
     get_request_ui_branding,
@@ -33,7 +36,35 @@ _template_dir = os.path.join(_src_dir, "front", "templates")
 if not os.path.isdir(_template_dir):
     _template_dir = os.path.join(_src_dir, "app", "frontend", "home", "templates")
 
-templates = Jinja2Templates(directory=_template_dir)
+_ui_messages = json.loads(
+    (Path(_src_dir) / "front/static/global/locales/zh-CN.json").read_text(encoding="utf-8")
+)
+
+
+def _ui_locale(request: Request | None) -> str:
+    """Negotiate a supported UI locale without changing shared server state."""
+    if request is None:
+        return LanguageContext.default
+    return LanguageContext.resolve(
+        request.cookies.get(LanguageContext.cookie_name),
+        request.headers.get("accept-language", ""),
+    )
+
+
+def _localization_context(request: Request) -> dict:
+    """Expose explicit translations and a safe JSON catalog for this request."""
+    locale = _ui_locale(request)
+    messages = _ui_messages if locale == "zh-CN" else {}
+    return {
+        "ui_locale": locale,
+        "ui_messages": messages,
+        "ui_languages": LanguageContext.choices(),
+        "ui_language_cookie": LanguageContext.cookie_name,
+        "_": lambda message: messages.get(message, message),
+    }
+
+
+templates = Jinja2Templates(directory=_template_dir, context_processors=[_localization_context])
 
 _partials_dir = os.path.join(_template_dir, "partials")
 if (
@@ -138,7 +169,8 @@ def ui_branding_for(context: dict) -> dict:
 def brand_page_title(context: dict, page_label: str = "") -> str:
     """Compose browser title using configured app title."""
     request: Request = context.get("request")
-    return _brand_page_title(get_request_ui_branding(request), page_label)
+    label = _ui_messages.get(page_label, page_label) if _ui_locale(request) == "zh-CN" else page_label
+    return _brand_page_title(get_request_ui_branding(request), label)
 
 
 @pass_context

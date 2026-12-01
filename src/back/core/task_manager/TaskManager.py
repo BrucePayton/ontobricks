@@ -5,6 +5,7 @@ import threading
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+from shared import LanguageContext
 from back.core.logging import get_logger
 from back.core.task_manager.Task import Task, TaskLogEntry, TaskStep
 from back.core.task_manager.TaskStatus import TaskStatus
@@ -386,7 +387,7 @@ class TaskManager:
         """Create a tracked task, run *target* in a daemon thread, return the task."""
         task = self.create_task(name, task_type, steps=steps)
         thread = threading.Thread(
-            target=target, args=(task, *args), kwargs=kwargs, daemon=True
+            target=LanguageContext.bind(target), args=(task, *args), kwargs=kwargs, daemon=True
         )
         thread.start()
         return task

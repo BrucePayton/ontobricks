@@ -7,7 +7,7 @@
         </div>
         <div class="d-flex align-items-center gap-2">
             <button class="btn btn-sm btn-outline-primary" onclick="ReasoningModule.runReasoning()" id="runReasoningBtn">
-                <i class="bi bi-play-fill me-1"></i> Run
+                <i class="bi bi-play-fill me-1"></i> {{ _("Run") }}
             </button>
             {% include "partials/dtwin/_purge_inferences_button.html" %}
             <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
@@ -92,7 +92,7 @@
                 <div class="tab-pane fade show active p-3" id="pane-options" role="tabpanel" aria-labelledby="tab-options">
                     <div class="d-flex justify-content-end gap-2 mb-2">
                         <a href="#" class="small text-decoration-none" onclick="ReasoningModule.toggleAllOptions(true);return false;">
-                            <i class="bi bi-check-all me-1"></i>Select all
+                            <i class="bi bi-check-all me-1"></i>{{ _("Select all") }}
                         </a>
                         <span class="text-muted small">|</span>
                         <a href="#" class="small text-decoration-none" onclick="ReasoningModule.toggleAllOptions(false);return false;">
@@ -236,15 +236,15 @@
                             <thead>
                                 <tr class="text-muted">
                                     <th class="reasoning-report-th-phase">Phase</th>
-                                    <th class="reasoning-report-th-status">Status</th>
+                                    <th class="reasoning-report-th-status">{{ _("Status") }}</th>
                                     <th class="reasoning-report-th-duration">Duration</th>
-                                    <th>Details</th>
+                                    <th>{{ _("Details") }}</th>
                                 </tr>
                             </thead>
                             <tbody id="reasoningReportBody"></tbody>
                             <tfoot>
                                 <tr class="border-top">
-                                    <td class="fw-bold">Total</td>
+                                    <td class="fw-bold">{{ _("Total") }}</td>
                                     <td id="reportTotalStatus"></td>
                                     <td id="reportTotalDuration" class="fw-bold"></td>
                                     <td id="reportTotalDetails" class="text-muted"></td>

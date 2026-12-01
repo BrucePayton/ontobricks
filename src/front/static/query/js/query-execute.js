@@ -88,7 +88,7 @@ LIMIT ${limit}`,
         const status = el("sparqlStatus");
         if (!status) return;
         status.className = `alert alert-${kind}`;
-        status.textContent = message;
+        status.textContent = window.OB.i18n.t(message);
         status.classList.remove("d-none");
     }
 
@@ -167,7 +167,7 @@ LIMIT ${limit}`,
         const button = el("sparqlRunBtn");
         if (button) {
             button.disabled = true;
-            button.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Running...';
+            button.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span>" + escapeHtml(window.OB.i18n.t("Running...")));
         }
         setStatus("info", "Translating SPARQL and running the generated SQL...");
 
@@ -190,7 +190,7 @@ LIMIT ${limit}`,
 
             const count = Array.isArray(data.results) ? data.results.length : 0;
             const resultCount = el("sparqlResultCount");
-            if (resultCount) resultCount.textContent = String(count);
+            if (resultCount) resultCount.textContent = window.OB.i18n.number(count);
             updateActionState(data.columns || [], count);
         } catch (error) {
             currentResult = null;
@@ -201,7 +201,7 @@ LIMIT ${limit}`,
         } finally {
             if (button) {
                 button.disabled = false;
-                button.innerHTML = '<i class="bi bi-play-fill me-1"></i>Run';
+                button.innerHTML = ("<i class=\"bi bi-play-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Run")));
             }
         }
     }
@@ -224,7 +224,7 @@ LIMIT ${limit}`,
             container.innerHTML = [
                 '<div class="results-empty-state">',
                 '  <i class="bi bi-search"></i>',
-                '  <p class="mb-0">No results found.</p>',
+                '  <p class="mb-0">' + escapeHtml(window.OB.i18n.t('No results found.')) + '</p>',
                 "</div>",
             ].join("");
             return;
@@ -289,7 +289,7 @@ LIMIT ${limit}`,
     function displayGeneratedSql(sql) {
         const target = el("sparqlGeneratedSql");
         if (!target) return;
-        target.textContent = sql || "No SQL generated.";
+        target.textContent = sql || window.OB.i18n.t("No SQL generated.");
     }
 
     function displayError(message) {

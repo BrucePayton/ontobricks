@@ -22,7 +22,7 @@
                 <button class="nav-link" id="htab-diagnostics" data-bs-toggle="tab"
                         data-bs-target="#hpane-diagnostics" type="button" role="tab"
                         aria-controls="hpane-diagnostics" aria-selected="false">
-                    <i class="bi bi-stethoscope me-1"></i> Diagnostics
+                    <i class="bi bi-stethoscope me-1"></i> {{ _("Diagnostics") }}
                 </button>
             </li>
         </ul>
@@ -50,11 +50,11 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h6 class="mb-0">
                         <i class="bi bi-heart-pulse me-1"></i> Application readiness
-                        <span id="healthOverallBadge" class="badge bg-secondary ms-2">Pending</span>
+                        <span id="healthOverallBadge" class="badge bg-secondary ms-2">{{ _("Pending") }}</span>
                     </h6>
                     <button type="button" class="btn btn-sm btn-outline-secondary"
                             id="btnRefreshHealth" title="Re-run all readiness probes">
-                        <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                        <i class="bi bi-arrow-clockwise me-1"></i> {{ _("Refresh") }}
                     </button>
                 </div>
 
@@ -92,7 +92,7 @@
                 <div id="healthChecksContainer">
                     <div class="text-center text-muted small py-4">
                         <i class="bi bi-arrow-clockwise me-1"></i>
-                        Click <strong>Refresh</strong> to run readiness probes.
+                        {{ _("Click") }} <strong>{{ _("Refresh") }}</strong> to run readiness probes.
                     </div>
                 </div>
 
@@ -126,11 +126,11 @@
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h6 class="mb-0">
                         <i class="bi bi-stethoscope me-1"></i> Subsystem diagnostics
-                        <span id="diagOverallBadge" class="badge bg-secondary ms-2">Pending</span>
+                        <span id="diagOverallBadge" class="badge bg-secondary ms-2">{{ _("Pending") }}</span>
                     </h6>
                     <button type="button" class="btn btn-sm btn-outline-secondary"
                             id="btnRefreshDiagnostics" title="Re-run all diagnostic checks">
-                        <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                        <i class="bi bi-arrow-clockwise me-1"></i> {{ _("Refresh") }}
                     </button>
                 </div>
 
@@ -168,7 +168,7 @@
                 <div id="diagChecksContainer">
                     <div class="text-center text-muted small py-4">
                         <i class="bi bi-arrow-clockwise me-1"></i>
-                        Click <strong>Refresh</strong> to run diagnostic checks.
+                        {{ _("Click") }} <strong>{{ _("Refresh") }}</strong> to run diagnostic checks.
                     </div>
                 </div>
             </div><!-- /#hpane-diagnostics -->

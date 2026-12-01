@@ -1785,7 +1785,9 @@ All logging goes through `back/core/logging/LogManager`.
 
 **Backend:**
 
-- **Asynchronous Operations**: Use `async/await` for Databricks SDK calls and I/O-bound operations.
+- **Asynchronous Operations**: An `async def` route still blocks the event loop when it calls a synchronous SDK or database method directly. Use `await asyncio.to_thread(...)` at these boundaries; it copies request identity and language context into the worker. This is used for shared navigation/branding, identity/permission lookups, domain and lease operations, the home review worklist, settings bootstrap reads, graph connection setup and synchronous GraphQL execution. Existing permission and lease checks still run before protected actions.
+- **Registry connection nesting**: A registry store reuses the current thread's borrowed connection for nested helpers such as `_registry()`. The outer scope releases or discards it, and other threads borrow separate connections. This prevents all pool slots being occupied by readers waiting for a second slot. The existing autocommit behavior is retained.
+- **Lakebase control plane**: Registry and graph-branch SDK clients use a 10-second HTTP timeout and a 20-second retry window for endpoint discovery/token requests. These are SDK network budgets, not a hard deadline for a whole request, SQL query, build or serverless cold start.
 - **Logging**: Use %-style formatting (not f-strings) in logging calls for both security and performance.
 - **Session Data**: Minimize the number of session variables. Prefer computed values over stored ones when the cost is low.
 - **Caching**: Use TTL caches for frequently accessed, rarely changing data (e.g., version status in `version_status.py`).
@@ -1797,6 +1799,18 @@ All logging goes through `back/core/logging/LogManager`.
 - **Template Reuse**: Use base templates and partials to keep the UI modular and DRY.
 - **Static Assets**: Minimise inline scripts/styles. Reference external CSS/JS files for cacheability.
 - **Lazy Loading**: Load heavy visualisation libraries (OntoViz) only when needed.
+- **Edit-lock renewal**: Keep at most one renewal in flight per tab, including focus-triggered renewals. Clear the guard after either success or failure; do not queue duplicate heartbeats while the backend is slow.
+
+**Troubleshooting pages that freeze together:**
+
+Compare `/health` and a simple page request while a graph query runs. In local
+mode, health/static requests skip cloud identity lookup, and health also skips
+branding resolution. If these probes stall together, inspect the server stack
+for blocking SDK/database work on the event loop. If HTML arrives promptly but
+the page becomes interactive late, inspect browser resource timings and console
+errors; CDN downloads are independent of database latency. The responsiveness
+tests in `tests/units/core/test_request_responsiveness.py` hold cloud calls open
+and verify that an unrelated event-loop probe runs before they complete.
 
 ---
 

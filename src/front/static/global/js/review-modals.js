@@ -56,19 +56,19 @@
             '<div class="modal-dialog"><div class="modal-content">' +
             '<div class="modal-header">' +
             '<h5 class="modal-title"><i class="bi bi-chat-left-text me-2" data-rm-titleicon></i>' +
-            '<span data-rm-title>Add a comment</span></h5>' +
-            '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+            ("<span data-rm-title>" + escapeHtml(window.OB.i18n.t("Add a comment")) + "</span></h5>") +
+            ("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"" + escapeHtml(window.OB.i18n.t("Close")) + "\"></button>") +
             '</div>' +
             '<div class="modal-body">' +
             '<p class="text-muted small" data-rm-message></p>' +
             '<div class="mb-1">' +
-            '<label class="form-label small fw-medium" data-rm-label>Comment <span class="text-muted">(optional)</span></label>' +
-            '<textarea class="form-control" data-rm-comment rows="3" placeholder="Add a note for the audit trail..."></textarea>' +
-            '<div class="invalid-feedback" data-rm-required>A comment is required.</div>' +
+            ("<label class=\"form-label small fw-medium\" data-rm-label>" + escapeHtml(window.OB.i18n.t("Comment")) + " <span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("(optional)")) + "</span></label>") +
+            ("<textarea class=\"form-control\" data-rm-comment rows=\"3\" placeholder=\"" + escapeHtml(window.OB.i18n.t("Add a note for the audit trail...")) + "\"></textarea>") +
+            ("<div class=\"invalid-feedback\" data-rm-required>" + escapeHtml(window.OB.i18n.t("A comment is required.")) + "</div>") +
             '</div></div>' +
             '<div class="modal-footer">' +
-            '<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>' +
-            '<button type="button" class="btn btn-primary" data-rm-confirm>Confirm</button>' +
+            ("<button type=\"button\" class=\"btn btn-outline-secondary\" data-bs-dismiss=\"modal\">" + escapeHtml(window.OB.i18n.t("Cancel")) + "</button>") +
+            ("<button type=\"button\" class=\"btn btn-primary\" data-rm-confirm>" + escapeHtml(window.OB.i18n.t("Confirm")) + "</button>") +
             '</div></div></div>';
         document.body.appendChild(promptEl);
 
@@ -98,20 +98,20 @@
     function promptComment(opts) {
         opts = opts || {};
         buildPrompt();
-        promptEl.querySelector('[data-rm-title]').textContent = opts.title || 'Add a comment';
+        promptEl.querySelector('[data-rm-title]').textContent = window.OB.i18n.t(opts.title || 'Add a comment');
         const ticon = promptEl.querySelector('[data-rm-titleicon]');
         ticon.className = 'bi bi-' + (opts.icon || 'chat-left-text') + ' me-2';
         promptEl.querySelector('[data-rm-message]').innerHTML = opts.message || '';
         promptEl.querySelector('[data-rm-label]').innerHTML = opts.commentLabel ||
-            ('Comment <span class="text-muted">(' +
-                (opts.requireComment ? 'required' : 'optional') + ')</span>');
+            (esc(window.OB.i18n.t('Comment')) + ' <span class="text-muted">(' +
+                esc(window.OB.i18n.t(opts.requireComment ? 'required' : 'optional')) + ')</span>');
         const ta = promptEl.querySelector('[data-rm-comment]');
         ta.value = '';
         ta.classList.remove('is-invalid');
-        ta.placeholder = opts.placeholder || 'Add a note for the audit trail...';
+        ta.placeholder = window.OB.i18n.t(opts.placeholder || 'Add a note for the audit trail...');
         const confirmBtn = promptEl.querySelector('[data-rm-confirm]');
         confirmBtn.className = 'btn ' + (opts.confirmClass || 'btn-primary');
-        confirmBtn.textContent = opts.confirmText || 'Confirm';
+        confirmBtn.textContent = window.OB.i18n.t(opts.confirmText || 'Confirm');
         promptEl._requireComment = !!opts.requireComment;
 
         if (window.bootstrap) {
@@ -135,12 +135,12 @@
             '<div class="modal-dialog modal-dialog-scrollable"><div class="modal-content">' +
             '<div class="modal-header">' +
             '<h5 class="modal-title"><i class="bi bi-chat-dots me-2"></i>' +
-            '<span data-rm-ctitle>Comments</span></h5>' +
-            '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+            ("<span data-rm-ctitle>" + escapeHtml(window.OB.i18n.t("Comments")) + "</span></h5>") +
+            ("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"" + escapeHtml(window.OB.i18n.t("Close")) + "\"></button>") +
             '</div>' +
             '<div class="modal-body review-chat" data-rm-cbody></div>' +
             '<div class="modal-footer">' +
-            '<button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>' +
+            ("<button type=\"button\" class=\"btn btn-outline-secondary\" data-bs-dismiss=\"modal\">" + escapeHtml(window.OB.i18n.t("Close")) + "</button>") +
             '</div></div></div>';
         document.body.appendChild(commentsEl);
     }
@@ -153,7 +153,7 @@
         const body = commentsEl.querySelector('[data-rm-cbody]');
         body.innerHTML =
             '<div class="text-center text-muted small py-4">' +
-            '<span class="spinner-border spinner-border-sm me-1"></span> Loading comments...</div>';
+            ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading comments...")) + "</div>");
 
         if (window.bootstrap) {
             commentsModal = bootstrap.Modal.getOrCreateInstance(commentsEl);
@@ -173,7 +173,7 @@
             }
             renderChat(body, data.events || []);
         } catch (err) {
-            body.innerHTML = '<div class="alert alert-danger small mb-0">Network error: ' +
+            body.innerHTML = ("<div class=\"alert alert-danger small mb-0\">" + escapeHtml(window.OB.i18n.t("Network error:")) + " ") +
                 esc(String(err)) + '</div>';
         }
     }

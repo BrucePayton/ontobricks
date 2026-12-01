@@ -34,9 +34,9 @@ async function loadDomainGateway() {
         if (!domains.length) {
             container.innerHTML =
                 '<div class="ob-domain-grid-empty text-muted">' +
-                '<div><i class="bi bi-box fs-3 d-block mb-2"></i>No domains yet.</div>' +
+                ("<div><i class=\"bi bi-box fs-3 d-block mb-2\"></i>" + escapeHtml(window.OB.i18n.t("No domains yet.")) + "</div>") +
                 '<button type="button" class="ob-domain-empty-cta" data-requires-app="admin" data-action="newDomain">' +
-                '<i class="bi bi-file-earmark-plus"></i> Create your first domain</button>' +
+                ("<i class=\"bi bi-file-earmark-plus\"></i> " + escapeHtml(window.OB.i18n.t("Create your first domain")) + "</button>") +
                 '</div>';
             return;
         }
@@ -66,7 +66,7 @@ async function loadDomainGateway() {
         console.error('Error loading domain gateway:', err);
         container.innerHTML =
             '<div class="ob-domain-grid-empty text-muted">' +
-            '<i class="bi bi-exclamation-triangle"></i> Could not load domains.</div>';
+            ("<i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Could not load domains.")) + "</div>");
     }
 }
 
@@ -76,15 +76,15 @@ function domainCard(name, isCurrent) {
         '<div class="ob-domain-card-top">' +
         '<span class="ob-domain-card-icon"><i class="bi bi-diagram-3"></i></span>' +
         '<span class="ob-domain-card-name">' + escapeHtml(name) + '</span>' +
-        (isCurrent ? '<span class="ob-domain-card-current-badge">Current</span>' : '') +
+        (isCurrent ? ("<span class=\"ob-domain-card-current-badge\">" + escapeHtml(window.OB.i18n.t("Current")) + "</span>") : '') +
         '</div>' +
         '<div class="ob-domain-card-footer">' +
         '<select class="ob-domain-version form-select form-select-sm" ' +
-        'aria-label="Version for ' + escapeAttr(name) + '">' +
-        '<option value="">Latest</option>' +
+        'aria-label="' + escapeAttr(window.OB.i18n.t('Version for {name}', {name})) + '">' +
+        ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Latest")) + "</option>") +
         '</select>' +
-        '<button type="button" class="ob-domain-card-open" title="Open this domain">' +
-        'Open <i class="bi bi-arrow-right"></i></button>' +
+        ("<button type=\"button\" class=\"ob-domain-card-open\" title=\"" + escapeHtml(window.OB.i18n.t("Open this domain")) + "\">") +
+        escapeHtml(window.OB.i18n.t('Open')) + ' <i class="bi bi-arrow-right"></i></button>' +
         '</div>' +
         '</div>';
 }
@@ -93,7 +93,7 @@ async function loadVersionsInto(select, domain) {
     if (!select || select.dataset.loaded === '1' || select.dataset.loading === '1') return;
     select.dataset.loading = '1';
     const fallback = select.innerHTML;
-    select.innerHTML = '<option value="">Loading…</option>';
+    select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading…")) + "</option>");
     try {
         const resp = await fetch(
             '/domain/list-versions?domain_name=' + encodeURIComponent(domain),
@@ -125,9 +125,9 @@ async function loadVersionsInto(select, domain) {
 
 function versionStatusLabel(status) {
     switch ((status || 'DRAFT').toUpperCase()) {
-        case 'PUBLISHED': return 'Published';
-        case 'IN-REVIEW': return 'In Review';
-        default: return 'Draft';
+        case 'PUBLISHED': return window.OB.i18n.t('Published');
+        case 'IN-REVIEW': return window.OB.i18n.t('In Review');
+        default: return window.OB.i18n.t('Draft');
     }
 }
 
@@ -135,7 +135,7 @@ async function openDomain(name, version) {
     if (!name) return;
     try {
         const verLabel = version ? ' v' + version : '';
-        showNotification('Opening ' + name + verLabel + '…', 'info', 4000);
+        showNotification(escapeHtml(window.OB.i18n.t('Opening {name}…', {name: name + verLabel})), 'info', 4000);
         const body = { domain: name };
         if (version) body.version = version;
         const resp = await fetch('/domain/load-from-uc', {
@@ -146,7 +146,7 @@ async function openDomain(name, version) {
         });
         const data = await resp.json();
         if (!data.success) {
-            showNotification('Error: ' + (data.message || 'Failed to open domain'), 'error');
+            showNotification(escapeHtml(window.OB.i18n.t('Could not open {name}: {error}', {name, error: data.message || window.OB.i18n.t('Failed to open domain')})), 'error');
             return;
         }
         if (typeof invalidateDomainCaches === 'function') invalidateDomainCaches();
@@ -157,7 +157,7 @@ async function openDomain(name, version) {
             window.location.href = '/domain/?section=information';
         }
     } catch (err) {
-        showNotification('Error opening domain: ' + err.message, 'error');
+        showNotification(escapeHtml(window.OB.i18n.t('Could not open {name}: {error}', {name, error: err.message})), 'error');
     }
 }
 

@@ -1846,6 +1846,61 @@ See the [MCP tab](#mcp-tab) for the full description of each control, and the
 
 ## Settings Reference
 
+### Interface language
+
+Open **Settings → Configuration → Internationalization** (`/settings?section=language`).
+Select **English** or **简体中文**, then **Apply language**. In Chinese, the path is
+**设置 → 配置 → 国际化 → 界面语言 → 应用语言**. Save unfinished edits first: applying
+the preference reloads the current page.
+
+The preference belongs to the current browser, including its other tabs after
+navigation or reload. It is stored in the `ob_locale` cookie for one year and
+does not change global settings or require administrator access. Without a
+saved preference, supported `Accept-Language` choices are considered in priority
+order; unsupported languages fall back to English. Clearing site cookies resets
+the preference. If cookies are blocked, the form reports that it cannot save.
+
+Simplified Chinese covers navigation, settings and connection controls, homepage
+cards and version statuses, review dialogs, and primary ontology, mapping and
+Knowledge Graph controls. Shared date, number and parameterized-message helpers
+also follow the selected locale. Untranslated help articles, some advanced text,
+backend diagnostics and third-party query-editor controls retain English fallback.
+
+The same preference now supplies a bounded system instruction at the central LLM
+request builder. It asks for **new natural-language explanations and descriptions**
+in the selected language, while preserving existing entity names and canonical
+labels, identifiers, IRIs, JSON keys and required enum values, SQL/SPARQL, numbers,
+units and source quotations. Existing saved content is not rewritten. Required
+JSON/tool schemas still apply; audit records, logs and trace descriptions remain
+English. This is a model instruction, not a guarantee of business correctness:
+generated ontologies and mappings still require their usual validation and review.
+
+Each web request has its own language context. Background tasks and parallel
+mapping workers capture the language when submitted, so changing the browser
+preference affects future tasks without changing jobs already running. The
+capture is in memory, not a persisted task preference. Calls outside a web request
+or an explicit `LanguageContext.use(...)` scope, including standalone MCP and
+scheduled callers, retain their existing prompt behavior.
+
+Supported languages, aliases, the fallback and cookie name have one source:
+`src/shared/config/languages.json`. `LanguageContext` resolves this metadata for
+both the UI and LLM gateway. Only allowlisted language names enter prompts; raw
+cookie/header values are never interpolated. LLM traces record `output_language`
+and `language_policy_version` for verification.
+
+Translation entries live in `src/front/static/global/locales/zh-CN.json`, with
+English message text as keys. Templates opt in using `{{ _('message') }}`;
+browser code uses `window.OB.i18n.t('message', {name: value})` after the shared
+scripts load. The helper returns plain text: escape the result before placing it
+in HTML, or use `textContent`. Use `number(value, options)` and
+`dateTime(value, options)` for presentation; numeric identifier strings are not
+parsed. Keep business values and API enums unchanged. Unknown keys fall back to
+English. The browser receives the same catalog through safely encoded JSON.
+Unit checks cover explicit template/JavaScript translation keys and matching
+placeholders. `tests/eval/run_language_context.py` compares live baseline and
+candidate model responses using the ten-case language-context dataset, with
+MLflow outputs and language, identity-preservation and schema scores.
+
 ### Lakebase domain objects
 
 **Settings → Lakebase → Objects** groups each domain/version's reader view,

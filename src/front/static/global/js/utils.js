@@ -95,13 +95,13 @@ const NotificationCenter = {
 
     _timeAgo(date) {
         const secs = Math.floor((Date.now() - date.getTime()) / 1000);
-        if (secs < 5) return 'just now';
-        if (secs < 60) return secs + 's ago';
+        if (secs < 5) return window.OB.i18n.t('just now');
+        if (secs < 60) return window.OB.i18n.t('{count}s ago', {count: window.OB.i18n.number(secs)});
         const mins = Math.floor(secs / 60);
-        if (mins < 60) return mins + 'm ago';
+        if (mins < 60) return window.OB.i18n.t('{count}m ago', {count: window.OB.i18n.number(mins)});
         const hrs = Math.floor(mins / 60);
-        if (hrs < 24) return hrs + 'h ago';
-        return date.toLocaleDateString();
+        if (hrs < 24) return window.OB.i18n.t('{count}h ago', {count: window.OB.i18n.number(hrs)});
+        return window.OB.i18n.dateTime(date, {dateStyle: 'medium'});
     },
 
     _renderList() {
@@ -112,7 +112,7 @@ const NotificationCenter = {
             list.innerHTML =
                 '<div class="text-center text-muted py-4">' +
                 '<i class="bi bi-bell-slash fs-3 d-block mb-2"></i>' +
-                '<small>No notifications</small></div>';
+                '<small>' + escapeHtml(window.OB.i18n.t('No notifications')) + '</small></div>';
             return;
         }
 
@@ -134,7 +134,7 @@ const NotificationCenter = {
  * @param {number} duration - For errors: toast display time in ms (default 6000)
  */
 function showNotification(message, type = 'info', duration) {
-    var isProgress = typeof message === 'string' && /\.\.\.\s*$/.test(message);
+    var isProgress = typeof message === 'string' && /(?:\.\.\.|…)\s*$/.test(message);
     if (!isProgress) {
         NotificationCenter.add(message, type);
     }
@@ -467,7 +467,7 @@ function showConfirmDialog(options = {}) {
                     <div class="modal-content">
                         <div class="modal-header ${headerClass}">
                             <h5 class="modal-title">
-                                <i class="bi bi-${icon} me-2"></i>${title}
+                                <i class="bi bi-${icon} me-2"></i>${window.OB.i18n.t(title)}
                             </h5>
                             <button type="button" class="btn-close ${closeClass}" data-bs-dismiss="modal"></button>
                         </div>
@@ -478,10 +478,10 @@ function showConfirmDialog(options = {}) {
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="${modalId}_cancel">
-                                ${cancelText}
+                                ${window.OB.i18n.t(cancelText)}
                             </button>
                             <button type="button" class="btn ${confirmClass}" id="${modalId}_confirm">
-                                ${confirmText}
+                                ${window.OB.i18n.t(confirmText)}
                             </button>
                         </div>
                     </div>
@@ -539,7 +539,7 @@ function showInfoDialog(options = {}) {
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">
-                                <i class="bi bi-${icon} me-2"></i>${title}
+                                <i class="bi bi-${icon} me-2"></i>${window.OB.i18n.t(title)}
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
@@ -548,7 +548,7 @@ function showInfoDialog(options = {}) {
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn ${okClass}" id="${modalId}_ok">
-                                ${okText}
+                                ${window.OB.i18n.t(okText)}
                             </button>
                         </div>
                     </div>

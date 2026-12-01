@@ -96,15 +96,15 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="runDetailsModalLabel">
-                    <i class="bi bi-info-circle me-2"></i>Build Run Details
+                    <i class="bi bi-info-circle me-2"></i>{{ _("Build Run Details") }}
                 </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body" id="runDetailsBody">
                 <!-- Populated by JS -->
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Close") }}</button>
             </div>
         </div>
     </div>
@@ -141,5 +141,6 @@
 <script src="{{ url_for('static', filename='domain/js/domain-r2rml.js') }}?v={{ asset_version }}"></script>
 <!-- Build section (sync): parse injected JSON before query-sync -->
 <script src="{{ url_for('static', filename='domain/js/domain_init.js') }}?v={{ asset_version }}"></script>
+<script src="{{ url_for('static', filename='query/js/timed-task-log.js') }}?v={{ asset_version }}"></script>
 <script src="{{ url_for('static', filename='query/js/query-sync.js') }}?v={{ asset_version }}"></script>
 {% endblock %}

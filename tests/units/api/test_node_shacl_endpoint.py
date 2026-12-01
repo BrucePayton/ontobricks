@@ -171,7 +171,16 @@ class TestInternalEndpoint:
         monkeypatch.setattr(
             "back.core.task_manager.get_task_manager", lambda: _Tm()
         )
-        monkeypatch.setattr(threading, "Thread", _FakeThread)
+        real_thread = threading.Thread
+
+        def task_thread(*args, **kwargs):
+            # Inline only the SHACL job, preserving asyncio executor workers.
+            target = kwargs.get("target")
+            if getattr(target, "__name__", "") == "run_check":
+                return _FakeThread(*args, **kwargs)
+            return real_thread(*args, **kwargs)
+
+        monkeypatch.setattr(threading, "Thread", task_thread)
 
         resp = client.post("/dtwin/nodes/shacl/start", json={"entity_uri": ENTITY})
 

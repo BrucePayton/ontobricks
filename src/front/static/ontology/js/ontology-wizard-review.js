@@ -146,7 +146,7 @@
                 return;
             }
             reset();
-            showNotification('Draft discarded', 'info');
+            showNotification(window.OB.i18n.t("Draft discarded"), 'info');
             if (window.WizardCore && typeof window.WizardCore.onDraftDiscarded === 'function') {
                 window.WizardCore.onDraftDiscarded();
             }
@@ -212,9 +212,9 @@
             '<div class="wizard-entity-row wizard-entity-locked" data-entity-id="' +
             escAttr(anchor.id) + '" data-locked="true">' +
             '<div class="d-flex align-items-center">' +
-            '<i class="bi bi-lock-fill wizard-lock-icon" title="Locked \u2014 existing ontology entity" aria-hidden="true"></i>' +
+            '<i class="bi bi-lock-fill wizard-lock-icon" title="' + escAttr(window.OB.i18n.t('Locked \u2014 existing ontology entity')) + '" aria-hidden="true"></i>' +
             '<span class="wizard-entity-label">' + escHtml(anchor.canonical_label) + '</span>' +
-            '<span class="badge text-bg-secondary ms-auto">Entity</span>' +
+            '<span class="badge text-bg-secondary ms-auto">' + escHtml(window.OB.i18n.t('Entity')) + '</span>' +
             '</div>' +
             (altChips ? '<div class="wizard-chip-list">' + altChips + '</div>' : '') +
             '</div>'
@@ -245,12 +245,12 @@
             return (
                 '<div class="wizard-evidence-row" data-idx="' + idx + '">' +
                 '<input type="text" class="form-control form-control-sm wizard-evidence-source" ' +
-                'placeholder="Source" value="' + escAttr(e.source || '') + '">' +
+                'placeholder="' + escAttr(window.OB.i18n.t('Source')) + '" value="' + escAttr(e.source || '') + '">' +
                 '<input type="text" class="form-control form-control-sm wizard-evidence-excerpt" ' +
-                'placeholder="Excerpt" value="' + escAttr(e.excerpt || '') + '">' +
+                'placeholder="' + escAttr(window.OB.i18n.t('Excerpt')) + '" value="' + escAttr(e.excerpt || '') + '">' +
                 '<button type="button" class="btn btn-sm btn-outline-danger" ' +
                 'data-action="wizard-review-remove-evidence" data-entity-id="' + id + '" ' +
-                'data-idx="' + idx + '" title="Remove evidence"><i class="bi bi-x"></i></button>' +
+                'data-idx="' + idx + '" title="' + escAttr(window.OB.i18n.t('Remove evidence')) + '"><i class="bi bi-x"></i></button>' +
                 '</div>'
             );
         }).join('');
@@ -270,33 +270,33 @@
             '<div class="d-flex align-items-start gap-2">' +
             '<input type="checkbox" class="form-check-input wizard-candidate-include mt-1" ' +
             'data-entity-id="' + id + '" ' + (included ? 'checked' : '') +
-            ' title="Include in ontology" aria-label="Include ' + escAttr(candidate.canonical_label) + '">' +
+            ' title="' + escAttr(window.OB.i18n.t('Include in ontology')) + '" aria-label="Include ' + escAttr(candidate.canonical_label) + '">' +
             '<div class="flex-grow-1">' +
             '<input type="text" class="form-control form-control-sm wizard-field-input mb-1" ' +
             'data-entity-id="' + id + '" data-field="canonical_label" ' +
-            'value="' + escAttr(candidate.canonical_label) + '" aria-label="Canonical label">' +
+            'value="' + escAttr(candidate.canonical_label) + '" aria-label="' + escAttr(window.OB.i18n.t('Canonical label')) + '">' +
             '<textarea class="form-control form-control-sm wizard-field-input mb-1" ' +
             'data-entity-id="' + id + '" data-field="description" rows="2" ' +
-            'placeholder="Description" aria-label="Description">' + escHtml(candidate.description || '') +
+            'placeholder="' + escAttr(window.OB.i18n.t('Description')) + '" aria-label="' + escAttr(window.OB.i18n.t('Description')) + '">' + escHtml(candidate.description || '') +
             '</textarea>' +
             '<div class="wizard-chip-list" data-entity-id="' + id + '">' +
             altChips +
             '<input type="text" class="wizard-chip-input" data-entity-id="' + id + '" ' +
-            'placeholder="Add alternate label\u2026" aria-label="Add alternate label">' +
+            'placeholder="' + escAttr(window.OB.i18n.t('Add alternate label\u2026')) + '" aria-label="' + escAttr(window.OB.i18n.t('Add alternate label')) + '">' +
             '</div>' +
             '<details class="wizard-evidence-details mt-1">' +
-            '<summary class="small text-muted">Evidence (' + evidence.length + ')</summary>' +
+            '<summary class="small text-muted">' + escHtml(window.OB.i18n.t('Evidence')) + ' (' + evidence.length + ')</summary>' +
             '<div class="wizard-evidence-list mt-1" data-entity-id="' + id + '">' +
             evidenceRows +
             '<button type="button" class="btn btn-sm btn-outline-secondary mt-1" ' +
             'data-action="wizard-review-add-evidence" data-entity-id="' + id + '">' +
-            '<i class="bi bi-plus-lg me-1"></i>Add evidence</button>' +
+            '<i class="bi bi-plus-lg me-1"></i>' + escHtml(window.OB.i18n.t('Add evidence')) + '</button>' +
             '</div>' +
             '</details>' +
             '<span class="badge text-bg-light border mt-1">' + escHtml(candidate.origin || 'detected') + '</span>' +
             '</div>' +
             '<button type="button" class="btn btn-sm btn-outline-danger wizard-candidate-remove" ' +
-            'data-action="wizard-review-remove-candidate" data-entity-id="' + id + '" title="Remove candidate">' +
+            'data-action="wizard-review-remove-candidate" data-entity-id="' + id + '" title="' + escAttr(window.OB.i18n.t('Remove candidate')) + '">' +
             '<i class="bi bi-x-lg"></i></button>' +
             '</div>' +
             '</div>'
@@ -355,7 +355,7 @@
         const descriptionEl = document.getElementById('wizardNewCandidateDescription');
         const label = (labelEl && labelEl.value || '').trim();
         if (!label) {
-            showNotification('A canonical label is required to add an entity', 'warning');
+            showNotification(window.OB.i18n.t("A canonical label is required to add an entity"), 'warning');
             return;
         }
         const result = await postDraftUpdate({

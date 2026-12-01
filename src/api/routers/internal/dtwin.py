@@ -4,6 +4,7 @@ Internal API -- Knowledge Graph / query JSON endpoints.
 Moved from app/frontend/digitaltwin/routes.py during the front/back split.
 """
 
+from asyncio import to_thread
 import os
 import secrets
 import time
@@ -966,7 +967,7 @@ async def filter_triplestore(
         include_inferred = data.get("include_inferred", True)
 
         domain = get_domain(session_mgr)
-        store = _require_graph_store(domain, settings)
+        store = await to_thread(_require_graph_store, domain, settings)
         from back.core.graphdb.search_cache import (
             apply_search_cache_to_store,
             parse_cache_param,
@@ -975,8 +976,8 @@ async def filter_triplestore(
         apply_search_cache_to_store(
             store, domain, parse_cache_param(data.get("cache"))
         )
-        query_table = _graph_query_table(
-            domain, settings, store, include_inferred=include_inferred
+        query_table = await to_thread(
+            _graph_query_table, domain, settings, store, include_inferred=include_inferred
         )
 
         if phase == "preview":
@@ -1302,8 +1303,8 @@ async def triplestore_stats(
     """Return content statistics about the triple store."""
     try:
         domain = get_domain(session_mgr)
-        store = _require_graph_store(domain, settings)
-        graph_name = _graph_query_table(domain, settings, store)
+        store = await to_thread(_require_graph_store, domain, settings)
+        graph_name = await to_thread(_graph_query_table, domain, settings, store)
 
         if not graph_name:
             raise ValidationError("Graph name is not configured")
@@ -1316,7 +1317,7 @@ async def triplestore_stats(
             if cached:
                 logger.debug("Stale stats cache; refreshing")
 
-        store = _require_graph_store(domain, settings)
+        store = await to_thread(_require_graph_store, domain, settings)
 
         # These are four independent blocking SQL round-trips to the graph
         # warehouse. Run them concurrently in the sized thread pool (rather than
@@ -2498,11 +2499,11 @@ async def dtwin_graphql_execute(
         )
     schema, _metadata = result
 
-    store = _require_graph_store(domain, settings)
+    store = await to_thread(_require_graph_store, domain, settings)
 
     context = {
         "triplestore": store,
-        "table_name": _graph_query_table(domain, settings, store),
+        "table_name": await to_thread(_graph_query_table, domain, settings, store),
         "base_uri": base_uri,
     }
     if depth is not None:
@@ -2511,8 +2512,8 @@ async def dtwin_graphql_execute(
         except (TypeError, ValueError):
             context["depth"] = DEFAULT_DEPTH
 
-    exec_result = schema.execute_sync(
-        query,
+    exec_result = await to_thread(
+        schema.execute_sync, query,
         variable_values=variables,
         operation_name=operation_name,
         context_value=context,
@@ -2559,7 +2560,7 @@ async def dtwin_triples_find(
     offset = max(0, int(offset or 0))
 
     domain = get_domain(session_mgr)
-    store = _require_graph_store(domain, settings)
+    store = await to_thread(_require_graph_store, domain, settings)
     from back.core.graphdb.search_cache import (
         apply_search_cache_to_store,
         parse_cache_param,
@@ -2567,7 +2568,7 @@ async def dtwin_triples_find(
     )
 
     apply_search_cache_to_store(store, domain, parse_cache_param(cache))
-    table = _graph_query_table(domain, settings, store)
+    table = await to_thread(_graph_query_table, domain, settings, store)
     if not table:
         raise ValidationError("Graph name not configured")
 
@@ -2642,11 +2643,11 @@ async def dtwin_neighbors(
     limit = max(1, min(int(limit or 2000), 20000))
 
     domain = get_domain(session_mgr)
-    store = _require_graph_store(domain, settings)
+    store = await to_thread(_require_graph_store, domain, settings)
     from back.core.graphdb.search_cache import apply_search_cache_to_store
 
     apply_search_cache_to_store(store, domain, None)
-    table = _graph_query_table(domain, settings, store)
+    table = await to_thread(_graph_query_table, domain, settings, store)
     if not table:
         raise ValidationError("Graph name not configured")
 

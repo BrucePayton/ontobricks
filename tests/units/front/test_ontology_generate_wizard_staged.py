@@ -60,7 +60,7 @@ def test_documents_tab_copy_reads_knowledge_store():
     assert "Domain Documents" not in html
     # The deep link into the domain page keeps its section id.
     assert 'href="/domain/?section=documents"' in html
-    assert "Domain &gt; Knowledge Store" in html
+    assert '{{ _("Domain > Knowledge Store") }}' in html
 
 
 def test_docs_preview_pane_revealed_with_explicit_block():
@@ -92,7 +92,7 @@ def test_detection_note_aligns_with_the_padded_tab_content():
     note = re.search(
         r'<div class="([^"]+)">\s*'
         r'<i class="bi bi-info-circle me-1"></i>\s*'
-        r"Detection only identifies entities\.",
+        r'\{\{ _\("Detection only identifies entities\.',
         html,
     )
     assert note is not None

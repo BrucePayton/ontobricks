@@ -18,10 +18,10 @@
             <div class="modal-header">
                 <h5 class="modal-title" id="workspaceMapTitle">
                     <i class="bi bi-box me-2"></i>
-                    <span id="workspaceMapDomainLabel">Domain</span>
+                    <span id="workspaceMapDomainLabel">{{ _("Domain") }}</span>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"
-                        aria-label="Close"></button>
+                        aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body p-0">
                 <div class="ob-workspace-map-grid">
@@ -31,7 +31,7 @@
                              data-workspace-map-col="{{ menu.id }}">
                         <h6 class="ob-workspace-map-col-head">
                             <i class="bi {{ menu.icon }}"></i>
-                            <span>{{ menu.label }}</span>
+                            <span>{{ _(menu.label) }}</span>
                         </h6>
                         {% for group in menu.groups %}
                         {% if not group.sidebar_only|default(false)
@@ -39,7 +39,7 @@
                         {% if group.title %}
                         <div class="ob-workspace-map-group">
                             <i class="bi {{ group.icon }}"></i>
-                            <span>{{ group.title }}</span>
+                            <span>{{ _(group.title) }}</span>
                         </div>
                         {% endif %}
                         {% for item in group['items'] %}
@@ -48,7 +48,7 @@
                            {% if item.default|default(false) %}data-workspace-map-default="true"{% endif %}
                            href="{{ item.route if item.route else menu.route ~ '?section=' ~ item.id }}">
                             <i class="bi {{ item.icon }}"></i>
-                            <span>{{ item.label }}</span>
+                            <span>{{ _(item.label) }}</span>
                         </a>
                         {% endfor %}
                         {% endif %}

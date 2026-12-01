@@ -142,15 +142,15 @@ window.ManualModule = {
         
         // Assigned root node
         const assignedTotal = assignedEntities.length + assignedRelationships.length;
-        html += this.renderRootNode('assigned', '✅ Mapped', assignedTotal, assignedEntities, assignedRelationships);
+        html += this.renderRootNode('assigned', '✅ ' + window.OB.i18n.t('Mapped'), assignedTotal, assignedEntities, assignedRelationships);
         
         // Not Assigned root node
         const notAssignedTotal = notAssignedEntities.length + notAssignedRelationships.length;
-        html += this.renderRootNode('not-assigned', '❌ Not Mapped', notAssignedTotal, notAssignedEntities, notAssignedRelationships);
+        html += this.renderRootNode('not-assigned', '❌ ' + window.OB.i18n.t('Not Mapped'), notAssignedTotal, notAssignedEntities, notAssignedRelationships);
 
         // Excluded root node
         const excludedTotal = excludedEntities.length + excludedRelationships.length;
-        html += this.renderRootNode('excluded', '🚫 Excluded', excludedTotal, excludedEntities, excludedRelationships);
+        html += this.renderRootNode('excluded', '🚫 ' + window.OB.i18n.t('Excluded'), excludedTotal, excludedEntities, excludedRelationships);
         
         html += '</ul>';
         
@@ -171,7 +171,7 @@ window.ManualModule = {
                         <i class="bi bi-chevron-down"></i>
                     </button>
                     <span class="manual-tree-label">
-                        <span class="item-name">${label}</span>
+                        <span class="item-name">${escapeHtml(label)}</span>
                         <span class="manual-count-badge">${totalCount}</span>
                     </span>
                 </div>
@@ -180,10 +180,10 @@ window.ManualModule = {
         `;
         
         // Entities category
-        html += this.renderCategoryNode('entities', 'Entities', entities.length, entities, status);
+        html += this.renderCategoryNode('entities', window.OB.i18n.t('Entities'), entities.length, entities, status);
         
         // Relationships category
-        html += this.renderCategoryNode('relationships', 'Relationships', relationships.length, relationships, status);
+        html += this.renderCategoryNode('relationships', window.OB.i18n.t('Relationships'), relationships.length, relationships, status);
         
         html += `
                     </ul>
@@ -208,7 +208,7 @@ window.ManualModule = {
                     </button>
                     <span class="manual-tree-label">
                         <i class="bi ${icon}"></i>
-                        <span class="item-name">${label}</span>
+                        <span class="item-name">${escapeHtml(label)}</span>
                         <span class="manual-count-badge">${count}</span>
                     </span>
                 </div>
@@ -217,7 +217,7 @@ window.ManualModule = {
         `;
         
         if (items.length === 0) {
-            html += `<li class="manual-tree-node"><div class="manual-tree-node-content text-muted small ps-4">No items</div></li>`;
+            html += `<li class="manual-tree-node"><div class="manual-tree-node-content text-muted small ps-4">${escapeHtml(window.OB.i18n.t('No items'))}</div></li>`;
         } else {
             items.forEach(item => {
                 html += this.renderItemNode(item, category, parentStatus);
@@ -242,11 +242,11 @@ window.ManualModule = {
         const emoji = item.emoji || '';
         let statusBadge;
         if (parentStatus === 'excluded') {
-            statusBadge = '<span class="manual-status-badge excluded">Excluded</span>';
+            statusBadge = ("<span class=\"manual-status-badge excluded\">" + escapeHtml(window.OB.i18n.t("Excluded")) + "</span>");
         } else if (parentStatus === 'assigned') {
-            statusBadge = '<span class="manual-status-badge assigned">Mapped</span>';
+            statusBadge = ("<span class=\"manual-status-badge assigned\">" + escapeHtml(window.OB.i18n.t("Mapped")) + "</span>");
         } else {
-            statusBadge = '<span class="manual-status-badge not-assigned">Not Mapped</span>';
+            statusBadge = ("<span class=\"manual-status-badge not-assigned\">" + escapeHtml(window.OB.i18n.t("Not Mapped")) + "</span>");
         }
         
         let displayName = item.name;
@@ -395,7 +395,7 @@ window.ManualModule = {
                 // Re-initialize Bootstrap tabs after content is loaded
                 this.initBootstrapTabs(panelBody);
             } else {
-                panelBody.innerHTML = '<div class="alert alert-warning">Entity not found in ontology</div>';
+                panelBody.innerHTML = ("<div class=\"alert alert-warning\">" + escapeHtml(window.OB.i18n.t("Entity not found in ontology")) + "</div>");
             }
         } else {
             // Find the property in ontology
@@ -406,7 +406,7 @@ window.ManualModule = {
                 // Re-initialize Bootstrap tabs after content is loaded
                 this.initBootstrapTabs(panelBody);
             } else {
-                panelBody.innerHTML = '<div class="alert alert-warning">Relationship not found in ontology</div>';
+                panelBody.innerHTML = ("<div class=\"alert alert-warning\">" + escapeHtml(window.OB.i18n.t("Relationship not found in ontology")) + "</div>");
             }
         }
         
@@ -475,12 +475,12 @@ window.ManualModule = {
         if (panelBody) {
             panelBody.innerHTML = `
                 <div class="text-muted small text-center py-4">
-                    <i class="bi bi-hand-index"></i> Click on an entity or relationship above to configure its mapping
+                    <i class="bi bi-hand-index"></i> ${escapeHtml(window.OB.i18n.t("Click on an entity or relationship above to configure its mapping"))}
                 </div>
             `;
         }
         const titleSpan = document.getElementById('manualPanelItemName');
-        if (titleSpan) titleSpan.textContent = 'Select an item above';
+        if (titleSpan) titleSpan.textContent = window.OB.i18n.t('Select an item above');
     },
     
     /**
@@ -524,7 +524,7 @@ window.ManualModule = {
      */
     autoMap: async function() {
         if (!this.currentItem) {
-            showNotification('Please select an item first', 'warning');
+            showNotification(window.OB.i18n.t('Please select an item first'), 'warning');
             return;
         }
 
@@ -533,7 +533,7 @@ window.ManualModule = {
         const item = (targetType === 'entity')
             ? _buildAgentEntityItem(targetUri)
             : _buildAgentRelItem(targetUri);
-        if (!item) { showNotification('Item not found in ontology', 'warning'); return; }
+        if (!item) { showNotification(window.OB.i18n.t('Item not found in ontology'), 'warning'); return; }
 
         const btn = document.getElementById('manualAutoMapBtn');
         const spinner = btn?.querySelector('.spinner-border');
@@ -571,13 +571,13 @@ window.ManualModule = {
                 const sqlQuery = document.getElementById('epSqlQuery')?.value?.trim();
                 
                 if (!sqlQuery) {
-                    showNotification('Please enter a SQL query first', 'warning');
+                    showNotification(window.OB.i18n.t('Please enter a SQL query first'), 'warning');
                     saveBtn.innerHTML = originalHtml;
                     saveBtn.disabled = false;
                     return;
                 }
                 if (!EntityPanelState.idColumn) {
-                    showNotification('Please assign an ID column first', 'warning');
+                    showNotification(window.OB.i18n.t('Please assign an ID column first'), 'warning');
                     saveBtn.innerHTML = originalHtml;
                     saveBtn.disabled = false;
                     return;
@@ -626,13 +626,13 @@ window.ManualModule = {
                 const sqlQuery = document.getElementById('rpSqlQuery')?.value?.trim();
                 
                 if (!sqlQuery) {
-                    showNotification('Please enter a SQL query first', 'warning');
+                    showNotification(window.OB.i18n.t('Please enter a SQL query first'), 'warning');
                     saveBtn.innerHTML = originalHtml;
                     saveBtn.disabled = false;
                     return;
                 }
                 if (!RelPanelState.sourceIdColumn || !RelPanelState.targetIdColumn) {
-                    showNotification('Please assign source and target ID columns first', 'warning');
+                    showNotification(window.OB.i18n.t('Please assign source and target ID columns first'), 'warning');
                     saveBtn.innerHTML = originalHtml;
                     saveBtn.disabled = false;
                     return;
@@ -686,7 +686,7 @@ window.ManualModule = {
             // Refresh the tree to reflect changes
             this.refresh();
             
-            showNotification('Mapping applied', 'success', 2000);
+            showNotification(window.OB.i18n.t('Mapping applied'), 'success', 2000);
         } catch (error) {
             showNotification('Error: ' + error.message, 'error');
         } finally {

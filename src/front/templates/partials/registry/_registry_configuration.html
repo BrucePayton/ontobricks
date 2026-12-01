@@ -1,8 +1,8 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-archive me-2"></i>Registry Location</h4>
-            <p class="text-muted mb-0 small">Registry data (domains, versions, permissions, schedules, global config) and the <strong>Knowledge Store</strong> live in <strong>Lakebase</strong> (Postgres). A Unity Catalog Volume is optional and only for ad-hoc OBX export bundles.</p>
+            <h4 class="mb-1"><i class="bi bi-archive me-2"></i>{{ _("Registry Location") }}</h4>
+            <p class="text-muted mb-0 small">Registry data (domains, versions, permissions, schedules, global config) and the <strong>{{ _("Knowledge Store") }}</strong> live in <strong>Lakebase</strong> (Postgres). A Unity Catalog Volume is optional and only for ad-hoc OBX export bundles.</p>
         </div>
     </div>
 
@@ -23,7 +23,7 @@
                         <div class="flex-grow-1">
                             <div class="d-flex align-items-center gap-2">
                                 <div class="fw-semibold" id="registrySchemaLabel">
-                                    <span class="text-muted"><i class="bi bi-hourglass-split me-1"></i>Loading…</span>
+                                    <span class="text-muted"><i class="bi bi-hourglass-split me-1"></i>{{ _("Loading…") }}</span>
                                 </div>
                                 <span id="registrySchemaCheckBadge"></span>
                             </div>
@@ -82,12 +82,12 @@
                             title="Re-apply the Lakebase grants the app & MCP service principals need (CAN_USE on the project, USAGE/DML on the registry schema, UC catalog privileges). In-app equivalent of scripts/bootstrap-lakebase-perms.sh — safe to re-run.">
                         <i class="bi bi-key me-1"></i>Repair permissions
                     </button>
-                    <span id="lakebaseStatusBadge" class="badge bg-secondary">unknown</span>
+                    <span id="lakebaseStatusBadge" class="badge bg-secondary">{{ _("unknown") }}</span>
                 </div>
             </div>
 
             <div class="text-uppercase text-muted small fw-semibold mb-1">
-                <i class="bi bi-plug me-1"></i> Connection
+                <i class="bi bi-plug me-1"></i> {{ _("Connection") }}
             </div>
             <div class="row g-2 small">
                 <div class="col-md-4">
@@ -96,7 +96,7 @@
                     <div class="small text-muted" id="lbRegistryProjectHint" style="display:none;"></div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small text-muted mb-0">Branch</label>
+                    <label class="form-label small text-muted mb-0">{{ _("Branch") }}</label>
                     <div class="font-monospace" id="lbRegistryBranch">—</div>
                     <div class="small text-muted" id="lbRegistryBranchHint" style="display:none;"></div>
                 </div>
@@ -106,7 +106,7 @@
                     <div class="small text-muted" id="lbRegistryDatabaseHint" style="display:none;"></div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small text-muted mb-0">Schema</label>
+                    <label class="form-label small text-muted mb-0">{{ _("Schema") }}</label>
                     <div class="font-monospace" id="lbRegistrySchema">ontobricks_registry</div>
                     <div class="small text-muted" id="lbRegistrySchemaHint" style="display:none;"></div>
                 </div>

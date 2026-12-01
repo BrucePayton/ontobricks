@@ -9,6 +9,7 @@ from typing import Any, Callable, Dict, Tuple
 import back.core.databricks as _databricks
 from back.core.databricks.request_identity import get_request_identity
 from back.core.errors import AuthorizationError, ValidationError
+from shared import LanguageContext
 from back.core.logging import get_logger
 from shared.config.constants import DEFAULT_BASE_URI
 from shared.llm_target import normalize_llm_endpoint_kind
@@ -121,7 +122,7 @@ class DatabricksHelpers:
             if _inflight_blocking > _peak_inflight_blocking:
                 _peak_inflight_blocking = _inflight_blocking
         try:
-            return await loop.run_in_executor(_BLOCKING_POOL, call)
+            return await loop.run_in_executor(_BLOCKING_POOL, LanguageContext.bind(call))
         finally:
             with _inflight_lock:
                 _inflight_blocking -= 1

@@ -3,11 +3,11 @@
 <div class="content-section">
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h4 class="mb-1"><i class="bi bi-diagram-2 me-2"></i>Expressions & Axioms</h4>
-        <p class="text-muted mb-0 small">Build entity definitions with set operations, and assert logical relationships between entities and properties</p>
+        <h4 class="mb-1"><i class="bi bi-diagram-2 me-2"></i>{{ _("Expressions & Axioms") }}</h4>
+        <p class="text-muted mb-0 small">{{ _("Build entity definitions with set operations, and assert logical relationships between entities and properties") }}</p>
     </div>
     <button class="btn btn-sm btn-outline-primary ontology-edit-btn" onclick="AxiomsModule.addForActiveTab()">
-        <i class="bi bi-plus-lg me-1"></i> Add
+        <i class="bi bi-plus-lg me-1"></i> {{ _("Add") }}
     </button>
 </div>
 
@@ -17,14 +17,14 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="expressions-tab" data-bs-toggle="tab"
                         data-bs-target="#expressionsPane" type="button" role="tab">
-                    <i class="bi bi-collection me-1"></i>Expressions
+                    <i class="bi bi-collection me-1"></i>{{ _("Expressions") }}
                     <span class="badge bg-primary bg-opacity-75 ms-1 ob-axiom-count-badge" id="expressionsCount"></span>
                 </button>
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="axioms-tab" data-bs-toggle="tab"
                         data-bs-target="#axiomsPane" type="button" role="tab">
-                    <i class="bi bi-signpost-split me-1"></i>Axioms
+                    <i class="bi bi-signpost-split me-1"></i>{{ _("Axioms") }}
                     <span class="badge bg-success bg-opacity-75 ms-1 ob-axiom-count-badge" id="axiomsCount"></span>
                 </button>
             </li>
@@ -35,13 +35,13 @@
             <div class="tab-pane fade show active" id="expressionsPane" role="tabpanel">
                 <p class="text-muted small mb-3">
                     <i class="bi bi-info-circle"></i>
-                    Define how an entity is <em>composed</em> from other entities — union, intersection, complement, or enumeration.
+                    {{ _("Define how an entity is") }} <em>{{ _("composed") }}</em> {{ _("from other entities — union, intersection, complement, or enumeration.") }}
                 </p>
                 <div id="expressionsList">
                     <div class="text-center py-4 text-muted" id="noExpressionsMessage">
                         <i class="bi bi-collection fs-4"></i>
-                        <p class="mt-2 mb-0 small">No expressions defined</p>
-                        <small>Click <strong>+ Expression</strong> to compose entities with set operations (union, intersection, ...)</small>
+                        <p class="mt-2 mb-0 small">{{ _("No expressions defined") }}</p>
+                        <small>{{ _("Click") }} <strong>{{ _("+ Expression") }}</strong> {{ _("to compose entities with set operations (union, intersection, ...)") }}</small>
                     </div>
                 </div>
             </div>
@@ -49,13 +49,13 @@
             <div class="tab-pane fade" id="axiomsPane" role="tabpanel">
                 <p class="text-muted small mb-3">
                     <i class="bi bi-info-circle"></i>
-                    Assert logical <em>facts</em> — equivalence, disjointness, inverse, or property chains between existing entities and properties.
+                    {{ _("Assert logical") }} <em>{{ _("facts") }}</em> {{ _("— equivalence, disjointness, inverse, or property chains between existing entities and properties.") }}
                 </p>
                 <div id="axiomsList">
                     <div class="text-center py-4 text-muted" id="noAxiomsMessage">
                         <i class="bi bi-signpost-split fs-4"></i>
-                        <p class="mt-2 mb-0 small">No axioms defined</p>
-                        <small>Click <strong>+ Axiom</strong> to declare relationships like equivalence, disjointness, or inverse</small>
+                        <p class="mt-2 mb-0 small">{{ _("No axioms defined") }}</p>
+                        <small>{{ _("Click") }} <strong>{{ _("+ Axiom") }}</strong> {{ _("to declare relationships like equivalence, disjointness, or inverse") }}</small>
                     </div>
                 </div>
             </div>
@@ -69,7 +69,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="axiomModalTitle">Add Axiom</h5>
+                <h5 class="modal-title" id="axiomModalTitle">{{ _("Add Axiom") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -77,82 +77,82 @@
                 <div class="alert alert-light border small py-2 mb-3" id="axiomModalHint"></div>
 
                 <div class="mb-3">
-                    <label class="form-label">Type</label>
+                    <label class="form-label">{{ _("Type") }}</label>
                     <select class="form-select" id="axiomType" onchange="AxiomsModule.onTypeChange()">
-                        <option value="">Select type...</option>
+                        <option value="">{{ _("Select type...") }}</option>
                         <optgroup label="Expressions — compose an entity from other entities">
-                            <option value="unionOf">Union Of (⊔)</option>
-                            <option value="intersectionOf">Intersection Of (⊓)</option>
-                            <option value="complementOf">Complement Of (¬)</option>
-                            <option value="oneOf">One Of (Enumeration)</option>
+                            <option value="unionOf">{{ _("Union Of (⊔)") }}</option>
+                            <option value="intersectionOf">{{ _("Intersection Of (⊓)") }}</option>
+                            <option value="complementOf">{{ _("Complement Of (¬)") }}</option>
+                            <option value="oneOf">{{ _("One Of (Enumeration)") }}</option>
                         </optgroup>
                         <optgroup label="Axioms — entity relationships">
-                            <option value="equivalentClass">Equivalent Entities (≡)</option>
-                            <option value="disjointWith">Disjoint With</option>
-                            <option value="disjointUnion">Disjoint Union</option>
+                            <option value="equivalentClass">{{ _("Equivalent Entities (≡)") }}</option>
+                            <option value="disjointWith">{{ _("Disjoint With") }}</option>
+                            <option value="disjointUnion">{{ _("Disjoint Union") }}</option>
                         </optgroup>
                         <optgroup label="Axioms — property relationships">
-                            <option value="equivalentProperty">Equivalent Properties</option>
-                            <option value="inverseOf">Inverse Of</option>
-                            <option value="propertyChain">Property Chain</option>
-                            <option value="disjointProperties">Disjoint Properties</option>
+                            <option value="equivalentProperty">{{ _("Equivalent Properties") }}</option>
+                            <option value="inverseOf">{{ _("Inverse Of") }}</option>
+                            <option value="propertyChain">{{ _("Property Chain") }}</option>
+                            <option value="disjointProperties">{{ _("Disjoint Properties") }}</option>
                         </optgroup>
                     </select>
                 </div>
                 
                 <!-- Subject Entity/Property -->
                 <div class="mb-3" id="subjectGroup">
-                    <label class="form-label" id="subjectLabel">Subject Entity</label>
+                    <label class="form-label" id="subjectLabel">{{ _("Subject Entity") }}</label>
                     <select class="form-select" id="axiomSubject">
-                        <option value="">Select...</option>
+                        <option value="">{{ _("Select...") }}</option>
                     </select>
                 </div>
                 
                 <!-- Object Entity(ies)/Property(ies) -->
                 <div class="mb-3" id="objectGroup">
-                    <label class="form-label" id="objectLabel">Object Entity(ies)</label>
+                    <label class="form-label" id="objectLabel">{{ _("Object Entity(ies)") }}</label>
                     <div id="objectSelectContainer">
                         <select class="form-select mb-2" id="axiomObject">
-                            <option value="">Select...</option>
+                            <option value="">{{ _("Select...") }}</option>
                         </select>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-secondary ob-hidden" id="addObjectBtn" onclick="AxiomsModule.addObjectSelect()">
-                        <i class="bi bi-plus"></i> Add Another
+                        <i class="bi bi-plus"></i> {{ _("Add Another") }}
                     </button>
                 </div>
                 
                 <!-- Individuals for OneOf -->
                 <div class="mb-3 ob-hidden" id="individualsGroup">
-                    <label class="form-label">Individuals (comma-separated)</label>
+                    <label class="form-label">{{ _("Individuals (comma-separated)") }}</label>
                     <input type="text" class="form-control" id="axiomIndividuals" placeholder="e.g., Red, Green, Blue">
-                    <small class="text-muted">List the individual names that make up this enumeration</small>
+                    <small class="text-muted">{{ _("List the individual names that make up this enumeration") }}</small>
                 </div>
                 
                 <!-- Property Chain -->
                 <div class="mb-3 ob-hidden" id="chainGroup">
-                    <label class="form-label">Property Chain</label>
+                    <label class="form-label">{{ _("Property Chain") }}</label>
                     <div id="chainSelectContainer">
                         <div class="input-group mb-2">
                             <select class="form-select chain-select">
-                                <option value="">Select property...</option>
+                                <option value="">{{ _("Select property...") }}</option>
                             </select>
                             <span class="input-group-text">∘</span>
                         </div>
                     </div>
                     <button type="button" class="btn btn-sm btn-outline-secondary" onclick="AxiomsModule.addChainSelect()">
-                        <i class="bi bi-plus"></i> Add Property
+                        <i class="bi bi-plus"></i> {{ _("Add Property") }}
                     </button>
                 </div>
                 
                 <div class="mb-3">
-                    <label class="form-label">Description (optional)</label>
+                    <label class="form-label">{{ _("Description (optional)") }}</label>
                     <input type="text" class="form-control" id="axiomDescription" placeholder="Optional description">
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" id="axiomSaveBtn" onclick="AxiomsModule.saveAxiom()">
-                    <i class="bi bi-check-lg"></i> Save
+                    <i class="bi bi-check-lg"></i> {{ _("Save") }}
                 </button>
             </div>
         </div>

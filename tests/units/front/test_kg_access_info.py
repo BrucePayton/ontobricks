@@ -32,7 +32,7 @@ def _access_block() -> str:
 
 
 def _render_block(**domain) -> str:
-    return Environment(autoescape=True).from_string(_access_block()).render(domain=domain)
+    return Environment(autoescape=True).from_string(_access_block()).render(domain=domain, _=lambda label: label)
 
 
 class TestTheAccessInfoBlockExists:

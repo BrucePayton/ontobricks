@@ -31,7 +31,7 @@ def test_managed_sync_is_first_and_selected() -> None:
 def test_bulk_loading_copy_recommends_managed_sync() -> None:
     html = SETTINGS_TEMPLATE.read_text(encoding="utf-8")
     pane = html.split('id="lkpane-bulk"', 1)[1].split('id="lkpane-', 1)[0]
-    assert "Managed sync</strong> is the recommended path" in pane
+    assert '{{ _("Managed sync") }}</strong> is the recommended path' in pane
     assert "Most workspaces start with" not in pane
     assert "(default)" not in pane
 

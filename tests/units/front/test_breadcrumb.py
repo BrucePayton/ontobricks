@@ -32,7 +32,7 @@ def test_hierarchy_constant_and_domain_name_helper_removed():
 
 def test_build_crumbs_returns_single_matched_route_crumb():
     js = BREADCRUMB_JS.read_text(encoding="utf-8")
-    assert "return [{ label: matched.label, icon: matched.icon, href: path }];" in js
+    assert "return [{ label: this._escapeHtml(window.OB.i18n.t(matched.label)), icon: matched.icon, href: path }];" in js
 
 
 def test_init_only_hides_breadcrumb_when_route_unmatched():

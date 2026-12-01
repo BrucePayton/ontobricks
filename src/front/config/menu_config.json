@@ -414,6 +414,11 @@
                             "icon": "bi-palette",
                             "default": false,
                             "requires": null
+                        },
+                        {
+                            "id": "language",
+                            "label": "Internationalization",
+                            "icon": "bi-translate"
                         }
                     ]
                 },

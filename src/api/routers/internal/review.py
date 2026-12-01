@@ -12,6 +12,8 @@ worklist) via :meth:`SettingsService.resolve_domain_role`. The workflow
 role rules and quorum gate are enforced in :class:`ReviewService`.
 """
 
+import asyncio
+
 from fastapi import APIRouter, Request, Depends
 
 from shared.config.settings import get_settings, Settings
@@ -36,7 +38,7 @@ async def my_tasks(
     settings: Settings = Depends(get_settings),
 ):
     """Cross-domain worklist of versions with a pending action for the caller."""
-    return ReviewService.my_tasks(request, session_mgr, settings)
+    return await asyncio.to_thread(ReviewService.my_tasks, request, session_mgr, settings)
 
 
 @router.get("/{folder}/{version}")

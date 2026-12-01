@@ -137,7 +137,7 @@ function notifyTaskTransition(task) {
     let body;
     const runUrl = task.result && task.result.run_page_url;
     const runLink = runUrl
-        ? ` <a href="${escapeHtml(runUrl)}" target="_blank" rel="noopener">Open run</a>`
+        ? ` <a href="${escapeHtml(runUrl)}" target="_blank" rel="noopener">${escapeHtml(window.OB.i18n.t("Open run"))}</a>`
         : '';
     if (task.status === 'completed') {
         type = 'success';
@@ -272,7 +272,7 @@ function updateTaskDropdown() {
     }
 
     let html = '<div class="task-section">';
-    html += '<div class="px-3 py-1 bg-light border-bottom"><small class="text-muted fw-semibold">Active</small></div>';
+    html += ("<div class=\"px-3 py-1 bg-light border-bottom\"><small class=\"text-muted fw-semibold\">" + escapeHtml(window.OB.i18n.t("Active")) + "</small></div>");
     trackedTasks.forEach(task => {
         html += renderTaskItem(task);
     });
@@ -307,11 +307,11 @@ function renderTaskItem(task) {
     const runUrl = task.result && /^https?:\/\//i.test(task.result.run_page_url || '')
         ? task.result.run_page_url : '';
     const runLinkHtml = runUrl
-        ? `<a class="small d-inline-block mt-1" href="${escapeAttr(runUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i class="bi bi-box-arrow-up-right me-1"></i>Open run in Databricks</a>`
+        ? `<a class="small d-inline-block mt-1" href="${escapeAttr(runUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><i class="bi bi-box-arrow-up-right me-1"></i>${escapeHtml(window.OB.i18n.t("Open run in Databricks"))}</a>`
         : '';
 
     const actionsHtml = task.status === 'running'
-        ? `<button class="btn btn-link btn-sm p-0 text-danger" onclick="event.stopPropagation(); cancelTask('${task.id}')" title="Cancel">
+        ? `<button class="btn btn-link btn-sm p-0 text-danger" onclick="event.stopPropagation(); cancelTask('${task.id}')" title="${escapeHtml(window.OB.i18n.t("Cancel"))}">
             <i class="bi bi-x-circle"></i>
         </button>`
         : '';
@@ -322,7 +322,7 @@ function renderTaskItem(task) {
     let rightLabel;
     if (task.status === 'running') {
         const elapsedSrc = task.started_at || task.created_at;
-        rightLabel = `<small class="text-muted" data-task-elapsed="${elapsedSrc || ''}" title="Running for">${escapeHtml(computeTaskDuration(task) || '0s')}</small>`;
+        rightLabel = `<small class="text-muted" data-task-elapsed="${elapsedSrc || ''}" title="${escapeHtml(window.OB.i18n.t("Running for"))}">${escapeHtml(computeTaskDuration(task) || '0s')}</small>`;
     } else {
         rightLabel = `<small class="text-muted">${getTimeAgo(task.created_at)}</small>`;
     }

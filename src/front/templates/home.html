@@ -15,14 +15,14 @@
         <img data-brand-icon src="{{ ui_branding_for().logo_url }}" alt="{{ ui_branding_for().app_title }}" width="56" height="56" class="me-2 align-middle">
         <span data-brand-title>{{ ui_branding_for().app_title }}</span> <span class="ob-home-brand-version">v{{ app_version }}</span>
     </h1>
-    <p class="tagline">Explore and govern your organization's knowledge &mdash; one trusted, connected view of your business data.</p>
+    <p class="tagline">{{ _("Explore and govern your organization's knowledge — one trusted, connected view of your business data.") }}</p>
 </div>
 
 <div id="domainStatus" class="domain-status hidden-initial"></div>
 
 <!-- My Tasks (review worklist) -->
 <div class="workflow-section" id="homeTasksSection" style="display:none;">
-    <h5><i class="bi bi-inbox"></i> My Tasks</h5>
+    <h5><i class="bi bi-inbox"></i> {{ _("My Tasks") }}</h5>
     <div class="domain-panel">
         <div id="homeTasksContainer"></div>
     </div>
@@ -31,15 +31,15 @@
 <!-- All Domains - the open door -->
 <div class="workflow-section">
     <div class="d-flex align-items-center justify-content-between mb-2">
-        <h5 class="mb-0"><i class="bi bi-grid-3x3-gap"></i> All Domains</h5>
+        <h5 class="mb-0"><i class="bi bi-grid-3x3-gap"></i> {{ _("All Domains") }}</h5>
         <button type="button" class="btn btn-sm btn-primary" data-requires-app="admin" onclick="domainNew()">
-            <i class="bi bi-file-earmark-plus me-1"></i>New Domain
+            <i class="bi bi-file-earmark-plus me-1"></i>{{ _("New Domain") }}
         </button>
     </div>
     <div id="domainGateway" class="ob-domain-grid">
         <div class="ob-domain-grid-loading text-muted">
             <div class="spinner-border" role="status" aria-hidden="true"></div>
-            <span>Loading domains...</span>
+            <span>{{ _("Loading domains...") }}</span>
         </div>
     </div>
 </div>

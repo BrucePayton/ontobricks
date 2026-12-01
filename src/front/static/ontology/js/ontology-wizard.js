@@ -205,8 +205,8 @@ function showWizardTaskProgress(task, kind) {
     const titleEl = document.getElementById(WIZARD_PROGRESS_CFG.titleId);
     if (titleEl) {
         titleEl.textContent = kind === 'complete'
-            ? 'Completing ontology Generate...'
-            : 'Detecting entities...';
+            ? window.OB.i18n.t('Completing ontology Generate...')
+            : window.OB.i18n.t('Detecting entities...');
     }
     TaskProgressUI.updateFromTask(WIZARD_PROGRESS_CFG, task);
 
@@ -216,7 +216,7 @@ function showWizardTaskProgress(task, kind) {
         if (messageEl) {
             messageEl.textContent = detected.length
                 ? `${detected.length} ${detected.length === 1 ? 'entity' : 'entities'} detected`
-                : 'Scanning selected sources for entities...';
+                : window.OB.i18n.t('Scanning selected sources for entities...');
         }
     } else if (kind === 'complete') {
         renderCompleteChecklistFromTaskSteps(task);
@@ -302,7 +302,7 @@ async function monitorWizardTask(taskId, kind) {
             sessionStorage.removeItem(storageKey);
             wizardCurrentTaskId = null;
             disableWizardForm(false);
-            showNotification('Error monitoring task', 'error');
+            showNotification(window.OB.i18n.t("Error monitoring task"), 'error');
             await resumeDraftFromServer();
             break;
         }
@@ -756,7 +756,7 @@ async function runGenerateDetection() {
             refreshTasks();
         }
 
-        showNotification('Detecting candidate entities. You can navigate away and come back.', 'info');
+        showNotification(window.OB.i18n.t("Detecting candidate entities. You can navigate away and come back."), 'info');
 
         monitorWizardTask(taskId, 'detect');
 
@@ -889,7 +889,7 @@ async function startGenerateCompletion() {
             refreshTasks();
         }
 
-        showNotification('Completing ontology Generate. You can navigate away and come back.', 'info');
+        showNotification(window.OB.i18n.t("Completing ontology Generate. You can navigate away and come back."), 'info');
 
         monitorWizardTask(taskId, 'complete');
     } catch (error) {
@@ -966,7 +966,7 @@ async function discardDraftAndStartOver() {
             showNotification(data.message || 'Discarding the draft failed', 'error');
             return;
         }
-        showNotification('Draft discarded', 'info');
+        showNotification(window.OB.i18n.t("Draft discarded"), 'info');
         if (window.WizardReview && typeof window.WizardReview.reset === 'function') {
             window.WizardReview.reset();
         }

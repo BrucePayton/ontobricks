@@ -481,13 +481,13 @@ class HomeService:
         from back.objects.session import global_config_service
 
         logger.debug("Building navbar state")
-        domain_data = Domain(domain, settings).get_domain_info()
+        domain_data = await asyncio.to_thread(Domain(domain, settings).get_domain_info)
 
         branding_payload = {}
         try:
-            host, token, registry_cfg = resolve_app_registry_context(settings)
-            branding_payload = global_config_service.get_ui_branding(
-                host, token, registry_cfg
+            host, token, registry_cfg = await asyncio.to_thread(resolve_app_registry_context, settings)
+            branding_payload = await asyncio.to_thread(
+                global_config_service.get_ui_branding, host, token, registry_cfg
             )
         except Exception as e:
             # Branding is non-critical — never fail navbar rendering for it.

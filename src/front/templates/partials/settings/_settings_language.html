@@ -1,0 +1,27 @@
+<div id="language-section" class="sidebar-section{% if request.query_params.get('section') == 'language' %} active{% endif %}">
+    <div class="content-section">
+        <form id="languagePreferenceForm">
+            <div class="section-header d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="mb-1"><i class="bi bi-translate me-2" aria-hidden="true"></i>{{ _('Internationalization') }}</h4>
+                    <p class="text-muted mb-0 small">{{ _('Choose the language used in this browser.') }}</p>
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary">
+                    <i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ _('Apply language') }}
+                </button>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold" for="interfaceLocale">{{ _('Interface language') }}</label>
+                <select id="interfaceLocale" name="locale" class="form-select" aria-describedby="interfaceLocaleHelp">
+                    {% for code, label in ui_languages.items() %}
+                    <option value="{{ code }}" lang="{{ code }}"{% if ui_locale == code %} selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <div class="form-text" id="interfaceLocaleHelp">{{ _('Applies to this browser only. The page reloads after applying. Save any unfinished edits first.') }}</div>
+            </div>
+            <p class="text-muted small">{{ _('Business data, entity names, IRIs, SQL and existing AI content keep their original language. Untranslated interface text falls back to English.') }}</p>
+            <p class="text-muted small">{{ _('New AI explanations and descriptions use this language preference. Background tasks keep the language selected when they start. Identifiers, output schemas and source quotations remain unchanged.') }}</p>
+            <p id="languagePreferenceStatus" class="text-danger small mb-0" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</div>

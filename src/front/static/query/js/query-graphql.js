@@ -147,9 +147,9 @@ const GraphQLPlayground = (() => {
                 if (msg) {
                     const stats = schemaData.stats || {};
                     msg.innerHTML =
-                        '<strong>GraphQL not ready</strong> — ' +
+                        ("<strong>" + escapeHtml(window.OB.i18n.t("GraphQL not ready")) + "</strong> — ") +
                         (schemaData.message || 'ontology missing entities or properties.') +
-                        '<br><small class="text-muted">Ontology has ' +
+                        ("<br><small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Ontology has")) + " ") +
                         (stats.classes || 0) + ' entity(ies), ' +
                         (stats.properties || 0) + ' propert(ies). ' +
                         'Reason: <code>' + (schemaData.reason || 'unknown') + '</code></small>';

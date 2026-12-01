@@ -12,6 +12,7 @@ import functools
 from typing import Any, Optional
 
 from back.core.logging import get_logger
+from shared import LanguageContext
 
 logger = get_logger(__name__)
 
@@ -121,6 +122,10 @@ def trace_llm(name: Optional[str] = None):
             with mlflow.start_span(
                 name=name or fn.__name__, span_type=SpanType.LLM
             ) as span:
+                span.set_attributes({
+                    "output_language": LanguageContext.current() or "unscoped",
+                    "language_policy_version": LanguageContext.policy_version,
+                })
                 span.set_inputs(
                     {
                         "endpoint": kwargs.get("endpoint_name")

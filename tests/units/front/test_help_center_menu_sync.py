@@ -95,13 +95,13 @@ def test_kg_viewer_buttons_use_menu_icons():
     explorer_html = _EXPLORER.read_text(encoding="utf-8")
     assert (
         'data-sg-action="openOntologyViewer"' in explorer_html
-        and f'<i class="bi {ontology_icon}"></i> Ontology' in explorer_html
+        and (f'<i class="bi {ontology_icon}"></i> ' + '{{ _("Ontology") }}') in explorer_html
     )
 
     query_shell_html = _QUERY_SHELL.read_text(encoding="utf-8")
     assert (
         'data-query-action="ontology"' in query_shell_html
-        and f'<i class="bi {ontology_icon}"></i> Ontology' in query_shell_html
+        and (f'<i class="bi {ontology_icon}"></i> ' + '{{ _("Ontology") }}') in query_shell_html
     )
 
     graphql_html = _GRAPHQL.read_text(encoding="utf-8")
@@ -120,7 +120,7 @@ def test_build_uses_fast_forward_icon_consistently():
     for template_path in (_BUILD_LAKEBASE, _BUILD_LAKEHOUSE):
         template = template_path.read_text(encoding="utf-8")
         assert '<i class="bi bi-fast-forward me-2"></i>' in template
-        assert '<i class="bi bi-fast-forward me-1"></i>Build' in template
+        assert '<i class="bi bi-fast-forward me-1"></i>{{ _("Build") }}' in template
     assert '<i class="bi bi-fast-forward me-1"></i>Go to Build' in _SYNC_JS.read_text(
         encoding="utf-8"
     )
@@ -179,7 +179,7 @@ def test_ontology_entities_uses_list_nested_icon():
     assert entities["label"] == "Entities"
     assert entities["icon"] == "bi-list-nested"
     assert (
-        '<i class="bi bi-list-nested me-2"></i>Entities (Hierarchy)'
+        '<i class="bi bi-list-nested me-2"></i>{{ _("Entities (Hierarchy)") }}'
         in _ONTOLOGY_ENTITIES.read_text(encoding="utf-8")
     )
 

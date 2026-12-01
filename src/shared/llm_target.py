@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+from shared import LanguageContext
 
 AI_GATEWAY = "ai_gateway"
 SERVING = "serving"
@@ -33,8 +34,9 @@ def build_llm_request(
 
     ``response_format`` is an opt-in OpenAI/Databricks-style structured-output
     directive (e.g. ``{"type": "json_schema", "json_schema": {...}}``) — it is
-    only added to the payload when a caller explicitly passes it, so every
-    other caller's payload is byte-identical to before. The endpoint contract
+    only added to the payload when a caller explicitly passes it. A scoped
+    language preference adds a system instruction without changing caller-owned
+    history; unscoped callers retain their existing messages. The endpoint contract
     this supports rejects combining ``tools`` and ``response_format`` in the
     same request ("Cannot specify both response_format and tools"), so that
     combination is rejected client-side, fail-fast, before ever reaching the
@@ -49,7 +51,7 @@ def build_llm_request(
         )
     name = str(endpoint_name or "").strip()
     kind = normalize_llm_endpoint_kind(name, endpoint_kind)
-    payload: dict[str, Any] = {"messages": messages, "max_tokens": max_tokens}
+    payload: dict[str, Any] = {"messages": LanguageContext.messages(messages), "max_tokens": max_tokens}
     if temperature is not None:
         payload["temperature"] = temperature
     if tools:

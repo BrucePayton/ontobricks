@@ -26,7 +26,7 @@ def _render(**domain) -> str:
     html = _read(INFO_HTML)
     start = html.rindex("<div", 0, html.index('id="identityScopeSection"'))
     end = html.index("</select>", start) + len("</select>")
-    return Environment(autoescape=True).from_string(html[start:end]).render(domain=domain)
+    return Environment(autoescape=True).from_string(html[start:end]).render(domain=domain, _=lambda label: label)
 
 
 def test_select_offers_both_scopes():

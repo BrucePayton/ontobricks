@@ -183,9 +183,9 @@
             <div class="text-center task-progress-panel" style="max-width: 560px; width: 100%;">
                 <div class="ob-loading-spinner">
                     ${SPINNER_SVG}
-                    <span class="ob-spinner-label" id="${c.titleId || ''}">${escHtml(c.title || 'Working…')}</span>
+                    <span class="ob-spinner-label" id="${c.titleId || ''}">${escHtml(window.OB.i18n.t(c.title || 'Working…'))}</span>
                 </div>
-                <p id="${c.messageId || ''}" class="text-muted mt-2 mb-2 small">${escHtml(c.subtitle || '')}</p>
+                <p id="${c.messageId || ''}" class="text-muted mt-2 mb-2 small">${escHtml(window.OB.i18n.t(c.subtitle || ''))}</p>
                 ${c.detectedListId ? `
                 <div id="${c.detectedListId}" class="wizard-detect-live-list mb-3"
                      aria-live="polite" aria-label="Detected entities"></div>` : ''}

@@ -55,7 +55,7 @@ async def get_current_config(
     settings: Settings = Depends(get_settings),
 ):
     """Get current Databricks configuration."""
-    return config_service.build_current_config(session_mgr, settings)
+    return await asyncio.to_thread(config_service.build_current_config, session_mgr, settings)
 
 
 @router.post("/save")
@@ -370,13 +370,13 @@ async def list_registry_domains(
 
     Non-admin users only see domains they have a role on; admins see all.
     """
-    result = config_service.list_registry_domains_result(
-        session_mgr,
+    result = await asyncio.to_thread(
+        config_service.list_registry_domains_result, session_mgr,
         settings,
         user_role=getattr(request.state, "user_role", "") or "",
     )
-    result["domains"] = filter_visible_domains(
-        request, session_mgr, settings, result.get("domains", [])
+    result["domains"] = await asyncio.to_thread(
+        filter_visible_domains, request, session_mgr, settings, result.get("domains", [])
     )
     return result
 
@@ -649,7 +649,7 @@ async def get_default_emoji(
 ):
     """Get default emoji setting (instance-global)."""
     domain = get_domain(session_mgr)
-    return {"success": True, "emoji": resolve_default_emoji(domain, settings)}
+    return {"success": True, "emoji": await asyncio.to_thread(resolve_default_emoji, domain, settings)}
 
 
 @router.post("/set-default-emoji")
@@ -676,7 +676,7 @@ async def get_base_uri(
 ):
     """Get default base URI domain (instance-global)."""
     domain = get_domain(session_mgr)
-    return {"success": True, "base_uri": resolve_default_base_uri(domain, settings)}
+    return {"success": True, "base_uri": await asyncio.to_thread(resolve_default_base_uri, domain, settings)}
 
 
 @router.post("/save-base-uri")
@@ -814,7 +814,7 @@ async def get_registry_cache_ttl(
     settings: Settings = Depends(get_settings),
 ):
     """Get registry cache TTL in seconds (instance-global)."""
-    return config_service.get_registry_cache_ttl_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_registry_cache_ttl_result, session_mgr, settings)
 
 
 @router.post("/save-registry-cache-ttl")
@@ -840,7 +840,7 @@ async def get_graph_limits(
     settings: Settings = Depends(get_settings),
 ):
     """Get effective graph-read bounds (statement timeout + chat result cap)."""
-    return config_service.get_graph_limits_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_graph_limits_result, session_mgr, settings)
 
 
 @router.post("/save-graph-limits")
@@ -879,7 +879,7 @@ async def get_data_assets_import_limit(
     settings: Settings = Depends(get_settings),
 ):
     """Get the max number of Unity Catalog data assets a domain may import."""
-    return config_service.get_data_assets_import_limit_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_data_assets_import_limit_result, session_mgr, settings)
 
 
 @router.post("/save-data-assets-import-limit")
@@ -908,7 +908,7 @@ async def get_edit_lock_ttl(
     settings: Settings = Depends(get_settings),
 ):
     """Get the effective DRAFT edit-lock lease TTL in seconds (0 = disabled)."""
-    return config_service.get_edit_lock_ttl_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_edit_lock_ttl_result, session_mgr, settings)
 
 
 @router.post("/save-edit-lock-ttl")
@@ -934,7 +934,7 @@ async def get_analytics_job_enabled(
     settings: Settings = Depends(get_settings),
 ):
     """Get whether oversized graphs may use the serverless analytics job."""
-    return config_service.get_analytics_job_enabled_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_analytics_job_enabled_result, session_mgr, settings)
 
 
 @router.post("/save-analytics-job-enabled")
@@ -1172,7 +1172,7 @@ async def get_delta_warehouse(
     settings: Settings = Depends(get_settings),
 ):
     """Return the Delta SQL-warehouse selection + registry location."""
-    return config_service.get_delta_warehouse_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_delta_warehouse_result, session_mgr, settings)
 
 
 @router.get("/triple-store/databricks-health")
@@ -1205,7 +1205,7 @@ async def get_graph_engine_config(
     settings: Settings = Depends(get_settings),
 ):
     """Return the engine-specific JSON configuration."""
-    return config_service.get_graph_engine_config_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.get_graph_engine_config_result, session_mgr, settings)
 
 
 @router.get("/graph-engine/lakebase-health")
@@ -1586,7 +1586,7 @@ async def list_schedules(
     settings: Settings = Depends(get_settings),
 ):
     """Return every schedule, of every task type, plus the type catalogue."""
-    return config_service.list_schedules_result(session_mgr, settings)
+    return await asyncio.to_thread(config_service.list_schedules_result, session_mgr, settings)
 
 
 @router.post("/schedules")

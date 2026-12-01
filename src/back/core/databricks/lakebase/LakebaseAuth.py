@@ -52,6 +52,10 @@ from back.core.databricks.lakebase.LakebaseProjectService import (
     LakebaseProjectService,
 )
 from back.core.errors import ValidationError
+from back.core.databricks.lakebase.constants import (
+    CONTROL_PLANE_HTTP_TIMEOUT_S,
+    CONTROL_PLANE_RETRY_TIMEOUT_S,
+)
 from back.core.logging import get_logger
 
 logger = get_logger(__name__)
@@ -370,8 +374,12 @@ class LakebaseAuth:
             return
         try:
             from databricks.sdk import WorkspaceClient
+            from databricks.sdk.config import Config
 
-            self._w = WorkspaceClient()
+            self._w = WorkspaceClient(config=Config(
+                http_timeout_seconds=CONTROL_PLANE_HTTP_TIMEOUT_S,
+                retry_timeout_seconds=CONTROL_PLANE_RETRY_TIMEOUT_S,
+            ))
         except Exception as exc:  # noqa: BLE001
             raise ValidationError(
                 f"Cannot initialise Databricks WorkspaceClient for Lakebase "

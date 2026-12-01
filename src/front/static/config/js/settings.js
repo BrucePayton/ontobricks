@@ -157,24 +157,24 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (data.auth_mode === 'oauth') {
                 tokenBadge.className = 'badge bg-success';
-                tokenBadge.innerHTML = '<i class="bi bi-shield-check"></i> OAuth configured';
+                tokenBadge.innerHTML = ("<i class=\"bi bi-shield-check\"></i> " + escapeHtml(window.OB.i18n.t("OAuth configured")));
                 authModeDisplay.textContent = data.token || '';
                 document.getElementById('tokenHelp').textContent = 'Using OAuth Service Principal (Databricks Apps mode)';
             } else if ((data.auth_mode === 'token' || data.auth_mode === 'pat') && data.token) {
                 tokenBadge.className = 'badge bg-success';
-                tokenBadge.innerHTML = '<i class="bi bi-check-circle"></i> Token configured';
+                tokenBadge.innerHTML = ("<i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("Token configured")));
                 authModeDisplay.textContent = '';
                 document.getElementById('tokenHelp').textContent = data.from_env ? 'From environment variable' : 'From session';
             } else if (data.auth_mode === 'app') {
                 tokenBadge.className = 'badge bg-success';
-                tokenBadge.innerHTML = '<i class="bi bi-cloud-check"></i> Databricks App';
+                tokenBadge.innerHTML = ("<i class=\"bi bi-cloud-check\"></i> " + escapeHtml(window.OB.i18n.t("Databricks App")));
                 authModeDisplay.textContent = '';
                 document.getElementById('tokenHelp').textContent = 'Using Databricks Apps authentication';
             } else {
                 tokenBadge.className = 'badge bg-danger';
-                tokenBadge.innerHTML = '<i class="bi bi-x-circle"></i> Not configured';
+                tokenBadge.innerHTML = ("<i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Not configured")));
                 authModeDisplay.textContent = '';
-                document.getElementById('tokenHelp').innerHTML = '<i class="bi bi-exclamation-triangle text-warning"></i> Set DATABRICKS_TOKEN or use Databricks Apps';
+                document.getElementById('tokenHelp').innerHTML = ("<i class=\"bi bi-exclamation-triangle text-warning\"></i> " + escapeHtml(window.OB.i18n.t("Set DATABRICKS_TOKEN or use Databricks Apps")));
             }
 
             currentWarehouseId = data.warehouse_id;
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const btnRefresh = document.getElementById('btnRefreshWarehouses');
                 if (btnRefresh) btnRefresh.disabled = true;
                 const whHelp = document.getElementById('warehouseHelp');
-                if (whHelp) whHelp.innerHTML = '<i class="bi bi-lock-fill text-muted me-1"></i> Configured via Databricks App resource';
+                if (whHelp) whHelp.innerHTML = ("<i class=\"bi bi-lock-fill text-muted me-1\"></i> " + escapeHtml(window.OB.i18n.t("Configured via Databricks App resource")));
             } else {
                 await loadWarehouseSelect(data.warehouse_id);
             }
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (data.host) {
                 hostDisplay.innerHTML = '<i class="bi bi-cloud text-success"></i> ' + escapeHtmlSettings(data.host);
             } else {
-                hostDisplay.innerHTML = '<i class="bi bi-exclamation-circle text-warning"></i> Not configured';
+                hostDisplay.innerHTML = ("<i class=\"bi bi-exclamation-circle text-warning\"></i> " + escapeHtml(window.OB.i18n.t("Not configured")));
             }
 
             if (data.from_env) {
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const response = await fetch('/settings/warehouses', { credentials: 'same-origin' });
             const data = await response.json();
 
-            select.innerHTML = '<option value="">-- Select a SQL Warehouse --</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("-- Select a SQL Warehouse --")) + "</option>");
 
             if (data.warehouses && data.warehouses.length > 0) {
                 data.warehouses.forEach(wh => {
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     select.appendChild(opt);
                 });
             } else if (data.error) {
-                select.innerHTML = '<option value="">Error: ' + escapeHtmlSettings(data.error) + '</option>';
+                select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error:")) + " ") + escapeHtmlSettings(data.error) + '</option>';
             } else {
                 select.innerHTML = '<option value="">No warehouses available</option>';
             }
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         } catch (error) {
             console.error('Error loading warehouses:', error);
-            select.innerHTML = '<option value="">Error loading warehouses</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading warehouses")) + "</option>");
         }
     }
 
@@ -400,7 +400,7 @@ document.addEventListener('DOMContentLoaded', function () {
             deltaWarehouseHydrated = true;
         } catch (error) {
             console.error('Error loading Delta warehouses:', error);
-            select.innerHTML = '<option value="">Error loading warehouses</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading warehouses")) + "</option>");
         } finally {
             setDeltaWarehouseLoading(false);
         }
@@ -550,7 +550,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         resultDiv.style.display = 'block';
-        resultDiv.innerHTML = '<div class="alert alert-info"><i class="bi bi-hourglass-split"></i> Testing connection...</div>';
+        resultDiv.innerHTML = ("<div class=\"alert alert-info\"><i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Testing connection...")) + "</div>");
 
         try {
             const response = await fetch('/settings/test-connection', {
@@ -640,8 +640,8 @@ document.addEventListener('DOMContentLoaded', function () {
             // deployment default, and a bare checkbox would imply someone chose it.
             if (note) {
                 note.innerHTML = result.source === 'admin'
-                    ? '<i class="bi bi-person-check me-1"></i>Set by an admin.'
-                    : '<i class="bi bi-gear me-1"></i>Not configured — following the deployment '
+                    ? ("<i class=\"bi bi-person-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Set by an admin.")))
+                    : ("<i class=\"bi bi-gear me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not configured — following the deployment")) + " ")
                       + 'default (<code>ONTOBRICKS_ANALYTICS_JOB_ENABLED</code> = '
                       + (result.env_default ? 'true' : 'false') + '). Saving here overrides it.';
             }
@@ -1368,7 +1368,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const saveBtn = document.getElementById('uiBrandingSaveBtn');
         const original = saveBtn ? saveBtn.innerHTML : '';
         if (saveBtn) {
-            saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving...';
+            saveBtn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Saving...")));
         }
         try {
             const formData = new FormData();
@@ -1573,7 +1573,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (help) help.textContent = data.message || 'Could not list projects.';
                 return;
             }
-            projSel.innerHTML = '<option value="">(select a project)</option>';
+            projSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("(select a project)")) + "</option>");
             let matched = false;
             for (const p of data.projects) {
                 const opt = document.createElement('option');
@@ -1616,7 +1616,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (help) help.textContent = data.message || 'No branches.';
                 return;
             }
-            branchSel.innerHTML = '<option value="">(select a branch)</option>';
+            branchSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("(select a branch)")) + "</option>");
             let matched = false;
             for (const b of data.branches) {
                 const opt = document.createElement('option');
@@ -1666,7 +1666,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (help) help.textContent = data.message || 'No databases on this branch.';
                 return;
             }
-            dbSel.innerHTML = '<option value="">(default — bound database)</option>';
+            dbSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("(default — bound database)")) + "</option>");
             let matched = false;
             for (const name of data.databases) {
                 const opt = document.createElement('option');
@@ -1707,7 +1707,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (help) help.textContent = 'No schemas found. Use the pencil to type one manually.';
                 return;
             }
-            schSel.innerHTML = '<option value="">(default — ontobricks_graph)</option>';
+            schSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("(default — ontobricks_graph)")) + "</option>");
             let matched = false;
             for (const name of data.schemas) {
                 const opt = document.createElement('option');
@@ -1936,7 +1936,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const resp = await fetch('/settings/graph-engine/uc-catalogs', { credentials: 'same-origin' });
             const data = resp.ok ? await resp.json() : {};
             if (data.success && Array.isArray(data.catalogs)) {
-                catSel.innerHTML = '<option value="">(none — use Registry catalog)</option>';
+                catSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("(none — use Registry catalog)")) + "</option>");
                 let matched = false;
                 for (const name of data.catalogs) {
                     const opt = document.createElement('option');
@@ -2199,7 +2199,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const empty = document.createElement('div');
             empty.className = 'list-group-item text-muted small';
             empty.id = 'neo4jConnectionEmpty';
-            empty.textContent = 'No Neo4j connections yet — click Add.';
+            empty.textContent = window.OB.i18n.t('No Neo4j connections yet — click Add.');
             list.appendChild(empty);
             updateNeo4jSelectionHints();
             return;
@@ -2342,7 +2342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         dl.innerHTML = '';
         msgEl.style.display = '';
         msgEl.className = 'small mb-2 text-muted';
-        msgEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Checking Lakebase…';
+        msgEl.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Checking Lakebase…")));
 
         function row(label, value) {
             return '<dt class="col-sm-4 text-muted">' + escapeHtmlSettings(label) + '</dt>'
@@ -2371,10 +2371,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 + row('Graph schema', escapeHtmlSettings(String(data.graph_schema || '')))
                 + row('Schema exists', data.schema_exists ? 'yes' : 'no')
                 + row('Tables in schema', escapeHtmlSettings(String(data.tables_in_schema != null ? data.tables_in_schema : '')))
-                + '<dt class="col-sm-4 text-muted text-warning small mt-2">Registry database</dt>'
+                + ("<dt class=\"col-sm-4 text-muted text-warning small mt-2\">" + escapeHtml(window.OB.i18n.t("Registry database")) + "</dt>")
                 + '<dd class="col-sm-8 font-monospace text-break small mt-2 text-muted">'
                 + escapeHtmlSettings(String(data.registry_database || ''))
-                + ' <span class="text-muted">(PGDATABASE — registry only, separate from graph)</span></dd>'
+                + (" <span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("(PGDATABASE — registry only, separate from graph)")) + "</span></dd>")
             );
         } catch (e) {
             msgEl.className = 'small mb-2 text-danger';
@@ -2532,7 +2532,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!out && !regLoc) return;
         if (btn && healthPanel) btn.disabled = true;
         if (healthPanel && out) {
-            out.innerHTML = '<span class="text-muted"><span class="spinner-border spinner-border-sm me-1"></span>Checking…</span>';
+            out.innerHTML = ("<span class=\"text-muted\"><span class=\"spinner-border spinner-border-sm me-1\"></span>" + escapeHtml(window.OB.i18n.t("Checking…")) + "</span>");
         }
         try {
             const resp = await fetch('/settings/triple-store/databricks-health', { credentials: 'same-origin' });
@@ -2551,7 +2551,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 out.innerHTML =
                     '<div class="alert alert-warning mb-0 py-2">' +
                     '<i class="bi bi-exclamation-triangle me-1"></i>' +
-                    'Registry catalog/schema is not configured. Go to <strong>Settings → Registry</strong> first.' +
+                    ("Registry catalog/schema is not configured. Go to <strong>" + escapeHtml(window.OB.i18n.t("Settings → Registry")) + "</strong> first.") +
                     '</div>';
                 return;
             }
@@ -2587,19 +2587,19 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             let html = '<dl class="row small mb-3">';
-            html += '<dt class="col-sm-3">Registry</dt><dd class="col-sm-9 font-monospace">'
+            html += ("<dt class=\"col-sm-3\">" + escapeHtml(window.OB.i18n.t("Registry")) + "</dt><dd class=\"col-sm-9 font-monospace\">")
                 + registryCatalog + '.' + registrySchema + '</dd>';
-            html += '<dt class="col-sm-3">Principal</dt><dd class="col-sm-9 font-monospace">'
+            html += ("<dt class=\"col-sm-3\">" + escapeHtml(window.OB.i18n.t("Principal")) + "</dt><dd class=\"col-sm-9 font-monospace\">")
                 + principal + '</dd>';
-            html += '<dt class="col-sm-3">Permission probe</dt><dd class="col-sm-9">'
+            html += ("<dt class=\"col-sm-3\">" + escapeHtml(window.OB.i18n.t("Permission probe")) + "</dt><dd class=\"col-sm-9\">")
                 + '<span><i class="bi ' + probeIcon + ' me-1"></i>' + probeLabel + '</span></dd>';
             html += '</dl>';
 
-            html += '<div class="small fw-semibold mb-2">Required permissions</div>';
+            html += ("<div class=\"small fw-semibold mb-2\">" + escapeHtml(window.OB.i18n.t("Required permissions")) + "</div>");
             if (details.length) {
                 html += '<div class="table-responsive"><table class="table table-sm table-hover mb-2">'
                     + '<thead class="table-light"><tr>'
-                    + '<th>Permission</th><th>Status</th><th>Inherited from</th>'
+                    + ("<th>" + escapeHtml(window.OB.i18n.t("Permission")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Status")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Inherited from")) + "</th>")
                     + '</tr></thead><tbody>'
                     + details.join('')
                     + '</tbody></table></div>';
@@ -2653,7 +2653,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (btn) {
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Loading…';
+            btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading…")));
         }
         result.innerHTML = '';
 
@@ -2735,7 +2735,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 let h = '<div class="lk-sync-section border-top">';
                 h += '<div class="lk-sync-header px-3 py-1 d-flex align-items-center gap-2">'
                     + '<span class="small text-muted fw-semibold" style="letter-spacing:.04em;font-size:.72rem;text-transform:uppercase">'
-                    + '<i class="bi bi-graph-up me-1"></i>Analytics</span>';
+                    + ("<i class=\"bi bi-graph-up me-1\"></i>" + escapeHtml(window.OB.i18n.t("Analytics")) + "</span>");
                 if (analyticsLocation) {
                     h += '<span class="badge bg-light border text-muted font-monospace" style="font-size:.68rem">'
                         + escapeHtmlSettings(analyticsLocation) + '</span>';
@@ -2779,13 +2779,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 html += '<button type="button"'
                     + ' class="btn btn-sm btn-outline-danger lk-domain-delete-btn dt-drop-domain-btn"'
                     + ' data-dt-domain="' + escapeHtmlSettings(key) + '"'
-                    + ' title="Delete all objects for this domain">'
-                    + '<i class="bi bi-trash3 me-1"></i>Delete</button>';
+                    + (" title=\"" + escapeHtml(window.OB.i18n.t("Delete all objects for this domain")) + "\">")
+                    + ("<i class=\"bi bi-trash3 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Delete")) + "</button>");
                 html += '</div>';
                 html += '<div id="' + collapseId + '" class="collapse lk-domain-body">';
                 html += '<table class="table table-sm mb-0"><thead class="table-light"><tr>'
-                    + '<th style="width:90px">Type</th><th>Name</th>'
-                    + '<th class="text-end" style="width:90px">Action</th>'
+                    + ("<th style=\"width:90px\">" + escapeHtml(window.OB.i18n.t("Type")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Name")) + "</th>")
+                    + ("<th class=\"text-end\" style=\"width:90px\">" + escapeHtml(window.OB.i18n.t("Action")) + "</th>")
                     + '</tr></thead><tbody>';
                 (grp.items || []).forEach(function (o) {
                     html += mkObjectRow(o.kind, o.name, o.full_name);
@@ -2813,8 +2813,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 html += '<button type="button"'
                     + ' class="btn btn-sm btn-outline-danger lk-domain-delete-btn dt-drop-orphan-btn"'
                     + ' data-dt-orphan="' + escapeHtmlSettings(grp.key) + '"'
-                    + ' title="Delete these analytics tables">'
-                    + '<i class="bi bi-trash3 me-1"></i>Delete</button>';
+                    + (" title=\"" + escapeHtml(window.OB.i18n.t("Delete these analytics tables")) + "\">")
+                    + ("<i class=\"bi bi-trash3 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Delete")) + "</button>");
                 html += '</div>';
                 html += '<div id="' + collapseId + '" class="collapse lk-domain-body">';
                 html += '<p class="small text-muted px-3 pt-2 mb-0">Analytics tables with no matching '
@@ -2853,7 +2853,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } finally {
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i> Load objects';
+                btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise me-1\"></i> " + escapeHtml(window.OB.i18n.t("Load objects")));
             }
         }
     }
@@ -3067,7 +3067,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const database   = dbSel?.value   || '';
         if (btn) {
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Loading…';
+            btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading…")));
         }
         result.innerHTML = '';
 
@@ -3194,15 +3194,15 @@ document.addEventListener('DOMContentLoaded', function () {
                     html += '<button type="button"'
                         + ' class="btn btn-sm btn-outline-danger lk-domain-delete-btn lk-drop-domain-btn"'
                         + ' data-lk-domain="' + escapeHtmlSettings(key) + '"'
-                        + ' title="Delete all objects for this domain">'
-                        + '<i class="bi bi-trash3 me-1"></i>Delete</button>';
+                        + (" title=\"" + escapeHtml(window.OB.i18n.t("Delete all objects for this domain")) + "\">")
+                        + ("<i class=\"bi bi-trash3 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Delete")) + "</button>");
                     html += '</div>';
 
                     // ── body ──────────────────────────────────────────────
                     html += '<div id="' + collapseId + '" class="collapse lk-domain-body">';
                     html += '<table class="table table-sm mb-0"><thead class="table-light"><tr>'
-                        + '<th style="width:90px">Type</th><th>Name</th>'
-                        + '<th class="text-end" style="width:90px">Action</th>'
+                        + ("<th style=\"width:90px\">" + escapeHtml(window.OB.i18n.t("Type")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Name")) + "</th>")
+                        + ("<th class=\"text-end\" style=\"width:90px\">" + escapeHtml(window.OB.i18n.t("Action")) + "</th>")
                         + '</tr></thead><tbody>';
                     sorted.forEach(o => {
                         html += mkObjectRow(o.kind, o.schemaName, o.name);
@@ -3257,7 +3257,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } finally {
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i> Load objects';
+                btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise me-1\"></i> " + escapeHtml(window.OB.i18n.t("Load objects")));
             }
         }
     }
@@ -3302,7 +3302,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function dropLakebaseObject(kind, schema, name, database, branchPath) {
         const label = kind === 'schema' ? '"' + name + '"' : '"' + schema + '"."' + name + '"';
-        const cascade = kind === 'schema' ? '<br><small class="text-muted">This will also drop all tables and views inside it (CASCADE).</small>' : '';
+        const cascade = kind === 'schema' ? ("<br><small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("This will also drop all tables and views inside it (CASCADE).")) + "</small>") : '';
         const modalEl = document.getElementById('lkDropConfirmModal');
         const bodyEl  = document.getElementById('lkDropConfirmModalBody');
         const confirmBtn = document.getElementById('lkDropConfirmBtn');

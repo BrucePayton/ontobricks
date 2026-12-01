@@ -4,6 +4,8 @@ Internal API -- Home / session / validation JSON endpoints.
 Moved from app/frontend/home/routes.py during the front/back split.
 """
 
+import asyncio
+
 from fastapi import APIRouter, Request, Depends
 from back.core.errors import ValidationError, InfrastructureError
 from back.objects.session import SessionManager, get_session_manager
@@ -33,7 +35,7 @@ async def navbar_state(
     client avoids issuing four or five separate requests on every page load.
     """
     domain = get_domain(session_mgr)
-    warehouse_id = resolve_warehouse_id(domain, settings)
+    warehouse_id = await asyncio.to_thread(resolve_warehouse_id, domain, settings)
     return await home_service.get_navbar_state(
         domain, settings, warehouse_id=warehouse_id
     )
@@ -84,7 +86,7 @@ async def validate_detailed(
 ):
     """Get detailed validation status including Knowledge Graph and warehouse."""
     domain = get_domain(session_mgr)
-    warehouse_id = resolve_warehouse_id(domain, settings)
+    warehouse_id = await asyncio.to_thread(resolve_warehouse_id, domain, settings)
     return await home_service.get_detailed_validation(
         domain, settings, warehouse_id=warehouse_id
     )

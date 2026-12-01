@@ -3,7 +3,7 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div class="me-auto">
-            <h4 class="mb-1"><i class="bi bi-box-arrow-in-down me-2"></i>Import</h4>
+            <h4 class="mb-1"><i class="bi bi-box-arrow-in-down me-2"></i>{{ _("Import") }}</h4>
             <p class="text-muted mb-0 small">Import ontologies from local files or load industry-standard ontologies.</p>
         </div>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
@@ -203,7 +203,7 @@
             <div id="fiboImportProgress" class="d-none mt-3">
                 <div class="d-flex align-items-center gap-2 mb-1">
                     <div class="spinner-border spinner-border-sm text-warning" role="status">
-                        <span class="visually-hidden">Loading...</span>
+                        <span class="visually-hidden">{{ _("Loading...") }}</span>
                     </div>
                     <small class="text-muted" id="fiboImportStatus">Fetching FIBO modules from spec.edmcouncil.org...</small>
                 </div>
@@ -292,7 +292,7 @@
             <div id="cdiscImportProgress" class="d-none mt-3">
                 <div class="d-flex align-items-center gap-2 mb-1">
                     <div class="spinner-border spinner-border-sm text-danger" role="status">
-                        <span class="visually-hidden">Loading...</span>
+                        <span class="visually-hidden">{{ _("Loading...") }}</span>
                     </div>
                     <small class="text-muted" id="cdiscImportStatus">Fetching CDISC modules from GitHub...</small>
                 </div>
@@ -366,7 +366,7 @@
             <div id="iofImportProgress" class="d-none mt-3">
                 <div class="d-flex align-items-center gap-2 mb-1">
                     <div class="spinner-border spinner-border-sm text-primary" role="status">
-                        <span class="visually-hidden">Loading...</span>
+                        <span class="visually-hidden">{{ _("Loading...") }}</span>
                     </div>
                     <small class="text-muted" id="iofImportStatus">Fetching IOF modules from GitHub...</small>
                 </div>
@@ -433,7 +433,7 @@
                     <div class="form-check">
                         <input class="form-check-input fhir-domain-cb" type="checkbox" id="fhirDomainDIAGNOSTICS" value="DIAGNOSTICS">
                         <label class="form-check-label" for="fhirDomainDIAGNOSTICS">
-                            <i class="bi bi-activity text-info"></i> <strong>Diagnostics</strong>
+                            <i class="bi bi-activity text-info"></i> <strong>{{ _("Diagnostics") }}</strong>
                             <small class="text-muted d-block">DiagnosticReport, ImagingStudy, Specimen, Observation, MolecularSequence</small>
                         </label>
                     </div>
@@ -476,7 +476,7 @@
             <div id="fhirImportProgress" class="d-none mt-3">
                 <div class="d-flex align-items-center gap-2 mb-1">
                     <div class="spinner-border spinner-border-sm text-danger" role="status">
-                        <span class="visually-hidden">Loading...</span>
+                        <span class="visually-hidden">{{ _("Loading...") }}</span>
                     </div>
                     <small class="text-muted" id="fhirImportStatus">Fetching FHIR ontology from hl7.org... This may take 20-40 seconds.</small>
                 </div>
@@ -503,7 +503,7 @@
         <div class="d-flex justify-content-between align-items-center mb-2">
             <h6 class="mb-0"><i class="bi bi-activity me-2"></i>Import Status</h6>
             <button type="button" class="btn-close btn-close-sm" id="importStatusDismiss"
-                    title="Dismiss" aria-label="Close"></button>
+                    title="Dismiss" aria-label="{{ _("Close") }}"></button>
         </div>
 
         <!-- Step timeline -->
@@ -532,8 +532,8 @@
                     <table class="table table-sm table-bordered small mb-2" id="importConflictTable">
                         <thead class="table-dark sticky-top">
                             <tr>
-                                <th>Type</th>
-                                <th>Name</th>
+                                <th>{{ _("Type") }}</th>
+                                <th>{{ _("Name") }}</th>
                                 <th>Conflict</th>
                                 <th>Existing definition</th>
                                 <th style="min-width:180px">Resolution</th>
@@ -550,7 +550,7 @@
                     <i class="bi bi-plus-circle me-1"></i>Confirm &amp; Append
                 </button>
                 <button type="button" class="btn btn-outline-secondary btn-sm" id="importMergeCancelBtn">
-                    Cancel
+                    {{ _("Cancel") }}
                 </button>
             </div>
         </div>

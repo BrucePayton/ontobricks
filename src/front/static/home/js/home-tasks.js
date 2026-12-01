@@ -56,8 +56,8 @@
             ? '<div class="table-responsive">' +
               '<table class="table table-sm align-middle my-tasks-table mb-0">' +
               '<thead><tr>' +
-              '<th>Domain</th><th>Version</th><th>Status</th>' +
-              '<th>Approvals</th><th class="text-end">Review</th>' +
+              ("<th>" + escapeHtml(window.OB.i18n.t("Domain")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Version")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Status")) + "</th>") +
+              ("<th>" + escapeHtml(window.OB.i18n.t("Approvals")) + "</th><th class=\"text-end\">" + escapeHtml(window.OB.i18n.t("Review")) + "</th>") +
               '</tr></thead><tbody>' + rows + '</tbody></table></div>'
             : '';
 
@@ -90,14 +90,14 @@
             'data-folder="' + escapeAttr(t.folder) + '" ' +
             'data-version="' + escapeAttr(t.version) + '" ' +
             'data-task-id="' + escapeAttr(t.id) + '">' +
-            '<i class="bi bi-check2 me-1"></i>Done</button></td></tr>'
+            ("<i class=\"bi bi-check2 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Done")) + "</button></td></tr>")
         ).join('');
         return '<div class="mt-3 mb-2 fw-medium small text-uppercase text-muted">' +
-            '<i class="bi bi-person-check me-1"></i>Assigned to me</div>' +
+            ("<i class=\"bi bi-person-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Assigned to me")) + "</div>") +
             '<div class="table-responsive">' +
             '<table class="table table-sm align-middle my-tasks-table mb-0">' +
-            '<thead><tr><th>Task</th><th>Domain</th><th>Status</th>' +
-            '<th class="text-end">Action</th></tr></thead>' +
+            ("<thead><tr><th>" + escapeHtml(window.OB.i18n.t("Task")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Domain")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Status")) + "</th>") +
+            ("<th class=\"text-end\">" + escapeHtml(window.OB.i18n.t("Action")) + "</th></tr></thead>") +
             '<tbody>' + rows + '</tbody></table></div>';
     }
 
@@ -120,7 +120,7 @@
                 showNotification(data.message || 'Failed to update task', 'error');
                 return;
             }
-            showNotification('Task completed.', 'success');
+            showNotification(window.OB.i18n.t('Task completed.'), 'success');
             loadTasks();
         } catch (err) {
             showNotification('Error: ' + err.message, 'error');
@@ -132,7 +132,7 @@
             'data-comments="1" ' +
             'data-domain="' + escapeAttr(task.domain) + '" ' +
             'data-version="' + escapeAttr(task.version) + '" ' +
-            'title="View all comments">' +
+            ("title=\"" + escapeHtml(window.OB.i18n.t("View all comments")) + "\">") +
             '<i class="bi bi-chat-dots"></i></button>';
     }
 
@@ -144,8 +144,8 @@
             'data-validate="1" ' +
             'data-domain="' + escapeAttr(task.domain) + '" ' +
             'data-version="' + escapeAttr(task.version) + '" ' +
-            'title="Open this version in the Validation workspace">' +
-            '<i class="bi bi-ui-checks me-1"></i>Validate</button>';
+            ("title=\"" + escapeHtml(window.OB.i18n.t("Open this version in the Validation workspace")) + "\">") +
+            ("<i class=\"bi bi-ui-checks me-1\"></i>" + escapeHtml(window.OB.i18n.t("Validate")) + "</button>");
     }
 
     async function loadDomainAndReview(domain, version) {
@@ -179,7 +179,7 @@
             : ((status || 'DRAFT').charAt(0) +
                (status || 'DRAFT').slice(1).toLowerCase());
         return '<span class="badge border ' + cls + '">' +
-            escapeHtml(label) + '</span>';
+            escapeHtml(window.OB.i18n.t(label)) + '</span>';
     }
 
     function escapeAttr(text) {

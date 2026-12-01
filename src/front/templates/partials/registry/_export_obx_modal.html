@@ -3,7 +3,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title"><i class="bi bi-box-arrow-up me-2"></i>Export domains to .obx</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
       </div>
       <div class="modal-body">
         <p class="small text-muted mb-3">
@@ -18,15 +18,15 @@
                 <th class="registry-th-export-check text-center">
                   <input type="checkbox" class="form-check-input" id="exportObxSelectAll" checked>
                 </th>
-                <th>Domain</th>
-                <th class="registry-th-export-versions text-center">Versions</th>
-                <th class="registry-th-export-mode">Mode</th>
+                <th>{{ _("Domain") }}</th>
+                <th class="registry-th-export-versions text-center">{{ _("Versions") }}</th>
+                <th class="registry-th-export-mode">{{ _("Mode") }}</th>
                 <th>Pick versions</th>
               </tr>
             </thead>
             <tbody id="exportObxTableBody">
               <tr><td colspan="5" class="text-center text-muted small py-3">
-                <span class="spinner-border spinner-border-sm me-1"></span> Loading…
+                <span class="spinner-border spinner-border-sm me-1"></span> {{ _("Loading…") }}
               </td></tr>
             </tbody>
           </table>
@@ -38,9 +38,9 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
         <button type="button" class="btn btn-primary" id="btnExportObxConfirm">
-          <i class="bi bi-download me-1"></i> Export
+          <i class="bi bi-download me-1"></i> {{ _("Export") }}
         </button>
       </div>
     </div>

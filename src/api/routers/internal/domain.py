@@ -4,6 +4,7 @@ Internal API -- Domain management JSON endpoints.
 Moved from app/frontend/project/routes.py during the front/back split.
 """
 
+import asyncio
 import json
 import os
 from typing import Any, Dict, List, Optional, Tuple
@@ -54,7 +55,7 @@ router = APIRouter(prefix="/domain", tags=["Domain"])
 @router.get("/info")
 async def get_domain_info(session_mgr: SessionManager = Depends(get_session_manager)):
     """Get current domain information."""
-    return Domain(get_domain(session_mgr)).get_domain_info()
+    return await asyncio.to_thread(Domain(get_domain(session_mgr)).get_domain_info)
 
 
 @router.post("/info")
@@ -93,10 +94,10 @@ async def get_current_user(
             return {"success": True, "email": name or email}
 
     domain = get_domain(session_mgr)
-    client = get_databricks_client(domain, settings)
+    client = await asyncio.to_thread(get_databricks_client, domain, settings)
     if not client:
         return {"success": True, "email": ""}
-    email = client.get_current_user_email()
+    email = await asyncio.to_thread(client.get_current_user_email)
     return {"success": True, "email": email}
 
 
@@ -115,7 +116,7 @@ async def check_domain_name(
     folder = sanitize_domain_folder(name)
     domain = get_domain(session_mgr)
     try:
-        svc = Domain(domain, settings).build_registry_service()
+        svc = await asyncio.to_thread(Domain(domain, settings).build_registry_service)
         if not svc.cfg.is_configured:
             return {"success": True, "available": True}
         already_ours = domain.domain_folder == folder
@@ -243,7 +244,7 @@ async def close_domain(
     """
     from back.objects.registry.collab import EditLockService
 
-    EditLockService.release_for_session(request, session_mgr, settings)
+    await asyncio.to_thread(EditLockService.release_for_session, request, session_mgr, settings)
     domain = get_domain(session_mgr)
     domain.reset()
     domain.clear_uc_metadata()
@@ -443,10 +444,10 @@ async def list_domains(
     (viewer / editor / builder). Admins see everything.
     """
     domain = get_domain(session_mgr)
-    svc = Domain(domain, settings).build_registry_service()
-    result = Domain.list_domains_result(svc)
-    result["domains"] = filter_visible_domains(
-        request, session_mgr, settings, result.get("domains", [])
+    svc = await asyncio.to_thread(Domain(domain, settings).build_registry_service)
+    result = await asyncio.to_thread(Domain.list_domains_result, svc)
+    result["domains"] = await asyncio.to_thread(
+        filter_visible_domains, request, session_mgr, settings, result.get("domains", [])
     )
     return result
 
@@ -459,8 +460,8 @@ async def list_domain_versions(
 ):
     """List available versions for a domain inside the registry."""
     domain = get_domain(session_mgr)
-    svc = Domain(domain, settings).build_registry_service()
-    return Domain.list_domain_versions_result(svc, domain_name)
+    svc = await asyncio.to_thread(Domain(domain, settings).build_registry_service)
+    return await asyncio.to_thread(Domain.list_domain_versions_result, svc, domain_name)
 
 
 @router.post("/save-to-uc")
@@ -476,9 +477,8 @@ async def save_domain_to_uc(
     actor_email = getattr(request.state, "user_email", "") or request.headers.get(
         "x-forwarded-email", ""
     )
-    return p.save_domain_to_uc(
-        p.build_registry_service(), actor_email=actor_email
-    )
+    service = await asyncio.to_thread(p.build_registry_service)
+    return await asyncio.to_thread(p.save_domain_to_uc, service, actor_email=actor_email)
 
 
 @router.post("/load-from-uc")
@@ -513,8 +513,8 @@ async def load_domain_from_uc(
     # Opening a different domain closes the currently-open one first (releases
     # its edit-lock before the new load). Same-domain version switches defer to
     # on_domain_loaded below.
-    switching = EditLockService.release_prev_on_switch(
-        request,
+    switching = await asyncio.to_thread(
+        EditLockService.release_prev_on_switch, request,
         session_mgr,
         settings,
         prev_folder=prev_folder,
@@ -524,21 +524,20 @@ async def load_domain_from_uc(
 
     p = Domain(domain, settings)
     try:
-        result = p.load_domain_from_uc(
-            p.build_registry_service(), domain_name, version
-        )
+        service = await asyncio.to_thread(p.build_registry_service)
+        result = await asyncio.to_thread(p.load_domain_from_uc, service, domain_name, version)
     except Exception:
         # Load raised after we freed the previous lock — restore it so a failed
         # switch does not orphan the user's lock on the domain they came from.
         if switching:
-            EditLockService.reacquire(
-                request, session_mgr, settings, prev_folder, prev_version
+            await asyncio.to_thread(
+                EditLockService.reacquire, request, session_mgr, settings, prev_folder, prev_version
             )
         raise
 
     if isinstance(result, dict) and result.get("success"):
-        result["lock"] = EditLockService.on_domain_loaded(
-            request,
+        result["lock"] = await asyncio.to_thread(
+            EditLockService.on_domain_loaded, request,
             session_mgr,
             settings,
             # Already released above when switching domains; only hand the
@@ -548,8 +547,8 @@ async def load_domain_from_uc(
         )
     elif switching:
         # Load returned a failure envelope — restore the previous lock too.
-        EditLockService.reacquire(
-            request, session_mgr, settings, prev_folder, prev_version
+        await asyncio.to_thread(
+            EditLockService.reacquire, request, session_mgr, settings, prev_folder, prev_version
         )
     return result
 
@@ -576,7 +575,7 @@ async def get_version_status(
     Results are cached server-side for a short TTL.
     Pass ``?refresh=true`` to force a fresh UC lookup.
     """
-    return Domain(get_domain(session_mgr), settings).get_version_status(refresh=refresh)
+    return await asyncio.to_thread(Domain(get_domain(session_mgr), settings).get_version_status, refresh=refresh)
 
 
 @router.get("/versions-list")
@@ -723,7 +722,7 @@ async def get_edit_lock(
     """
     from back.objects.registry.collab import EditLockService
 
-    return EditLockService.status(request, session_mgr, settings)
+    return await asyncio.to_thread(EditLockService.status, request, session_mgr, settings)
 
 
 @router.post("/edit-lock/acquire")
@@ -740,8 +739,8 @@ async def acquire_edit_lock(
     except Exception:  # noqa: BLE001
         data = {}
     force = bool(data.get("force"))
-    return EditLockService.acquire(
-        request, session_mgr, settings, force=force
+    return await asyncio.to_thread(
+        EditLockService.acquire, request, session_mgr, settings, force=force
     )
 
 
@@ -754,7 +753,7 @@ async def release_edit_lock(
     """Release the current user's lock (the "Close" button)."""
     from back.objects.registry.collab import EditLockService
 
-    return EditLockService.release(request, session_mgr, settings)
+    return await asyncio.to_thread(EditLockService.release, request, session_mgr, settings)
 
 
 @router.post("/edit-lock/renew")
@@ -770,7 +769,7 @@ async def renew_edit_lock(
     """
     from back.objects.registry.collab import EditLockService
 
-    return EditLockService.renew(request, session_mgr, settings)
+    return await asyncio.to_thread(EditLockService.renew, request, session_mgr, settings)
 
 
 # ===========================================
@@ -1040,8 +1039,8 @@ async def list_documents(
         if not folder:
             raise ValidationError("Domain not saved to the registry")
 
-        parse_service = _make_document_parse_service(domain, settings)
-        rows = parse_service.list_documents(folder, version)
+        parse_service = await asyncio.to_thread(_make_document_parse_service, domain, settings)
+        rows = await asyncio.to_thread(parse_service.list_documents, folder, version)
         # Backward-compatible aliases (``name``/``size``) for the current UI.
         files = [
             {**row, "name": row.get("filename"), "size": row.get("size_bytes", 0)}

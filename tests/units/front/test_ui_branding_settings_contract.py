@@ -66,7 +66,7 @@ def test_template_contains_ui_section_with_branding_and_theme_cards():
     assert 'id="uiBrandingDiscardBtn"' in html
     assert 'id="uiBrandingResetDefaultsBtn"' in html
     assert re.search(
-        r'id="uiBrandingResetDefaultsBtn"[^>]*>\s*<i[^>]+></i>\s*Default\s*</button>',
+        r'id="uiBrandingResetDefaultsBtn"[^>]*>\s*<i[^>]+></i>\s*\{\{ _\(\"Default\"\) \}\}\s*</button>',
         html,
         flags=re.DOTALL,
     )
@@ -85,7 +85,7 @@ def test_theme_card_exposes_an_aurora_color_picker_mirroring_primary():
     assert 'role="img"' in html
 
     # Aurora field must sit in the same Theme card as Primary, after it.
-    theme_card = html[html.index('<h5 class="card-title mb-3">Theme</h5>') :]
+    theme_card = html[html.index('<h5 class="card-title mb-3">{{ _("Theme") }}</h5>') :]
     assert theme_card.index("uiBrandingPrimaryHex") < theme_card.index("uiBrandingAuroraColor")
 
 

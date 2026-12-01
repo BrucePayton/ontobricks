@@ -66,13 +66,13 @@
             <div class="ob-kpi-tile">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-circle-fill"></i></div>
                 <div class="ob-kpi-tile-value" id="aStatNodes">—</div>
-                <div class="ob-kpi-tile-label">Nodes</div>
+                <div class="ob-kpi-tile-label">{{ _("Nodes") }}</div>
                 <div class="ob-kpi-tile-label analytics-kpi-sublabel" id="aStatGraphNodes"></div>
             </div>
             <div class="ob-kpi-tile">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-share"></i></div>
                 <div class="ob-kpi-tile-value" id="aStatEdges">—</div>
-                <div class="ob-kpi-tile-label">Edges</div>
+                <div class="ob-kpi-tile-label">{{ _("Edges") }}</div>
             </div>
             <div class="ob-kpi-tile tile-success">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-diagram-2"></i></div>
@@ -180,7 +180,7 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th class="ps-3">Entity Type</th>
-                                        <th class="text-end">Count</th>
+                                        <th class="text-end">{{ _("Count") }}</th>
                                         <th class="text-end">Avg Degree</th>
                                         <th class="text-end" title="Distinct relationship predicates (entity-to-entity). 0 = fully isolated.">Rel. Predicates <i class="bi bi-info-circle text-muted" style="font-size:0.75rem"></i></th>
                                         <th>Flags</th>
@@ -212,7 +212,7 @@
                     <div id="analyticsInsightsBody">
                         <div class="text-center text-muted small py-5">
                             <i class="bi bi-stars fs-3 d-block mb-2 text-warning-emphasis"></i>
-                            Click <strong>Interpret</strong> in the toolbar to generate AI insights.
+                            {{ _("Click") }} <strong>Interpret</strong> in the toolbar to generate AI insights.
                         </div>
                     </div>
                     <div id="analyticsInsightsSpinner" class="text-center py-3 d-none">
@@ -238,7 +238,7 @@
                 <h5 class="modal-title fw-semibold" id="analyticsScopeModalLabel">
                     <i class="bi bi-funnel me-2"></i>Analysis scope
                 </h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body">
                 <label class="form-label small fw-semibold" for="analyticsTypeSelect">Entity Type</label>
@@ -252,7 +252,7 @@
                 </p>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary btn-sm" id="analyticsScopeRunBtn" onclick="analyticsCompute()">
                     <i class="bi bi-arrow-clockwise me-1"></i>Run Analysis
                 </button>
@@ -271,7 +271,7 @@
             </div>
             <div class="modal-body" id="analyticsMetricModalBody"></div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Close") }}</button>
             </div>
         </div>
     </div>

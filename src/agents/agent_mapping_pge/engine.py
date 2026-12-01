@@ -42,6 +42,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from back.core.logging import get_logger
+from shared import LanguageContext
 from agents.agent_mapping_pge.contracts import EvalReport, SourceModel
 from agents.agent_mapping_pge.coverage import (
     build_abstract_union_mapping,
@@ -833,7 +834,7 @@ def _run_items_concurrently(items: List[Any], runner: Callable[[Any], _Outcome])
             yield item, runner(item)
         return
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-        future_to_item = {pool.submit(runner, item): item for item in items}
+        future_to_item = {pool.submit(LanguageContext.bind(runner), item): item for item in items}
         results: Dict[int, _Outcome] = {}
         index = {id(item): i for i, item in enumerate(items)}
         for fut in concurrent.futures.as_completed(future_to_item):

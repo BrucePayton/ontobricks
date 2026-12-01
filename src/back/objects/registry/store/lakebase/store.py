@@ -54,6 +54,7 @@ import os
 import re
 import threading
 import time
+from contextlib import contextmanager
 from typing import Any, Dict, Optional, Tuple
 
 from back.core.databricks import get_lakebase_auth
@@ -307,6 +308,7 @@ class LakebaseRegistryStore(
         self._schema = schema
         self._database = database or ""
         self._auth = get_lakebase_auth()
+        self._connection_state = threading.local()
         self._registry_id: Optional[str] = None  # cached after initialize()
         # Guards the lazy ``CREATE TABLE IF NOT EXISTS build_runs`` used to
         # self-heal deployments created before the build-run trace existed
@@ -469,21 +471,24 @@ class LakebaseRegistryStore(
     # Connection plumbing
     # ------------------------------------------------------------------
 
+    @contextmanager
     def _connect(self):
-        """Acquire a Lakebase connection from the shared process-wide pool.
+        """Reuse this thread's connection for nested registry helpers.
 
-        Returns a context manager: callers keep the existing
-        ``with self._connect() as conn`` idiom unchanged. On clean
-        exit the connection goes back to the pool; on exception it
-        is discarded so that broken sessions are never reused.
-
-        The pool itself owns cold-start retry and OAuth token
-        rotation — see
-        :class:`back.core.databricks.lakebase.LakebaseConnectionPool`.
+        Queries can call ``_registry()`` inside their cursor scope. Borrowing
+        another connection there can exhaust the pool with concurrent readers.
+        The outer scope owns release/discard; other threads borrow independently.
         """
-        return _get_pool(
-            self._auth, self._schema, self._database
-        ).connection()
+        active = getattr(self._connection_state, "connection", None)
+        if active is not None:
+            yield active
+            return
+        with _get_pool(self._auth, self._schema, self._database).connection() as conn:
+            self._connection_state.connection = conn
+            try:
+                yield conn
+            finally:
+                self._connection_state.connection = None
 
     def _registry(self) -> str:
         if self._registry_id is None:

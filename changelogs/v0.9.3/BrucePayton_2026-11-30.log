@@ -1,0 +1,498 @@
+## Add English and Simplified Chinese interface preferences
+
+Context: The local accounting end-to-end exercise required a Chinese interface for the next review cycle.
+Add a browser-scoped language setting and translate navigation and primary ontology, mapping and graph controls.
+Locale changes do not alter source evidence, entity identity, SQL, AI prompts, audit history or business semantics.
+
+Changes:
+
+1. README.md
+   Document browser language selection, translation scope, and fallback behavior.
+2. changelogs/v0.9.3/BrucePayton_2026-11-30.log
+   Record the localization change and verification evidence.
+3. docs/user-guide.md
+   Document browser language selection, translation scope, and fallback behavior.
+4. src/front/config/menu_config.json
+   Add an Internationalization item available to every role.
+5. src/front/fastapi/dependencies.py
+   Resolve each request locale and share the catalog with Jinja and browser code.
+6. src/front/static/global/js/breadcrumb.js
+   Translate interface controls and progress copy without changing business payloads.
+7. src/front/static/global/js/i18n.js
+   Translate explicit interface messages and persist a validated browser preference.
+8. src/front/static/global/js/sidebar-nav.js
+   Translate interface controls and progress copy without changing business payloads.
+9. src/front/static/global/js/task-progress-ui.js
+   Translate interface controls and progress copy without changing business payloads.
+10. src/front/static/global/js/utils.js
+   Translate interface controls and progress copy without changing business payloads.
+11. src/front/static/global/locales/zh-CN.json
+   Provide 418 Simplified Chinese messages with English keys.
+12. src/front/static/mapping/js/mapping-autoassign.js
+   Translate interface controls and progress copy without changing business payloads.
+13. src/front/static/ontology/js/ontology-wizard-review.js
+   Translate interface controls and progress copy without changing business payloads.
+14. src/front/static/ontology/js/ontology-wizard.js
+   Translate interface controls and progress copy without changing business payloads.
+15. src/front/templates/about.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+16. src/front/templates/base.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+17. src/front/templates/domain.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+18. src/front/templates/dtwin.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+19. src/front/templates/home.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+20. src/front/templates/partials/_cohort_modals.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+21. src/front/templates/partials/domain/_domain_audit.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+22. src/front/templates/partials/domain/_domain_discussions.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+23. src/front/templates/partials/domain/_domain_documents.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+24. src/front/templates/partials/domain/_domain_information.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+25. src/front/templates/partials/domain/_domain_metadata.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+26. src/front/templates/partials/domain/_domain_mytasks.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+27. src/front/templates/partials/domain/_domain_owl_content.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+28. src/front/templates/partials/domain/_domain_r2rml.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+29. src/front/templates/partials/domain/_domain_review.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+30. src/front/templates/partials/domain/_domain_runs.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+31. src/front/templates/partials/domain/_domain_validation.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+32. src/front/templates/partials/domain/_domain_versions.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+33. src/front/templates/partials/dtwin/_query_analytics.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+34. src/front/templates/partials/dtwin/_query_api.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+35. src/front/templates/partials/dtwin/_query_chat.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+36. src/front/templates/partials/dtwin/_query_databricks_build.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+37. src/front/templates/partials/dtwin/_query_dataquality.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+38. src/front/templates/partials/dtwin/_query_insights.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+39. src/front/templates/partials/dtwin/_query_query.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+40. src/front/templates/partials/dtwin/_query_reasoning.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+41. src/front/templates/partials/dtwin/_query_shacl_facets_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+42. src/front/templates/partials/dtwin/_query_sigmagraph.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+43. src/front/templates/partials/dtwin/_query_sparql.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+44. src/front/templates/partials/dtwin/_query_sync.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+45. src/front/templates/partials/layout/_sidebar_nav.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+46. src/front/templates/partials/layout/_workspace_map_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+47. src/front/templates/partials/layout/llm_endpoint_picker_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+48. src/front/templates/partials/layout/registry_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+49. src/front/templates/partials/layout/uc_file_browser_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+50. src/front/templates/partials/mapping/_mapping_autoassign.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+51. src/front/templates/partials/mapping/_mapping_design.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+52. src/front/templates/partials/mapping/_mapping_diagnostics.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+53. src/front/templates/partials/mapping/_mapping_import.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+54. src/front/templates/partials/mapping/_mapping_information.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+55. src/front/templates/partials/mapping/_mapping_manual.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+56. src/front/templates/partials/mapping/_mapping_r2rml.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+57. src/front/templates/partials/mapping/_mapping_sparksql.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+58. src/front/templates/partials/ontology/_ontology_axioms.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+59. src/front/templates/partials/ontology/_ontology_business_rules.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+60. src/front/templates/partials/ontology/_ontology_cohorts.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+61. src/front/templates/partials/ontology/_ontology_dataquality.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+62. src/front/templates/partials/ontology/_ontology_entities.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+63. src/front/templates/partials/ontology/_ontology_entity_import_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+64. src/front/templates/partials/ontology/_ontology_groups.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+65. src/front/templates/partials/ontology/_ontology_import.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+66. src/front/templates/partials/ontology/_ontology_information.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+67. src/front/templates/partials/ontology/_ontology_map.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+68. src/front/templates/partials/ontology/_ontology_owl_content.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+69. src/front/templates/partials/ontology/_ontology_relationships.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+70. src/front/templates/partials/ontology/_ontology_shared_panels.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+71. src/front/templates/partials/ontology/_ontology_wizard.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+72. src/front/templates/partials/ontology/_pitfalls.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+73. src/front/templates/partials/registry/_export_obx_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+74. src/front/templates/partials/registry/_import_obx_modal.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+75. src/front/templates/partials/registry/_registry_bridges.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+76. src/front/templates/partials/registry/_registry_configuration.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+77. src/front/templates/partials/registry/_registry_domains.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+78. src/front/templates/partials/settings/_settings_github.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+79. src/front/templates/partials/settings/_settings_health.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+80. src/front/templates/partials/settings/_settings_language.html
+   Provide the accessible language preference form and reload guidance.
+81. src/front/templates/partials/settings/_settings_locks.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+82. src/front/templates/partials/settings/_settings_logs.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+83. src/front/templates/partials/settings/_settings_runs.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+84. src/front/templates/partials/settings/_settings_schedule.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+85. src/front/templates/partials/settings/_settings_teams.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+86. src/front/templates/settings.html
+   Translate explicit interface labels while preserving identifiers and domain values.
+87. tests/e2e/test_localization.py
+   Verify locale behavior and data preservation.
+88. tests/units/api/test_routes.py
+   Mock cloud probes in route-contract tests instead of probing a developer workspace.
+89. tests/units/front/test_breadcrumb.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+90. tests/units/front/test_button_design_contract.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+91. tests/units/front/test_explorer_highlight_search_value.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+92. tests/units/front/test_help_center_menu_sync.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+93. tests/units/front/test_knowledge_graph_icon.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+94. tests/units/front/test_localization.py
+   Verify locale behavior and data preservation.
+95. tests/units/front/test_no_backend_ui.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+96. tests/units/front/test_ontology_generate_wizard_staged.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+97. tests/units/front/test_sparql_playground_contract.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+98. tests/units/front/test_ui_branding_settings_contract.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+99. tests/units/front/test_workspace_map_modal.py
+   Update existing contracts to recognize translated message keys and supply the English translator.
+
+Modified files:
+- README.md
+- changelogs/v0.9.3/BrucePayton_2026-11-30.log
+- docs/user-guide.md
+- src/front/config/menu_config.json
+- src/front/fastapi/dependencies.py
+- src/front/static/global/js/breadcrumb.js
+- src/front/static/global/js/i18n.js
+- src/front/static/global/js/sidebar-nav.js
+- src/front/static/global/js/task-progress-ui.js
+- src/front/static/global/js/utils.js
+- src/front/static/global/locales/zh-CN.json
+- src/front/static/mapping/js/mapping-autoassign.js
+- src/front/static/ontology/js/ontology-wizard-review.js
+- src/front/static/ontology/js/ontology-wizard.js
+- src/front/templates/about.html
+- src/front/templates/base.html
+- src/front/templates/domain.html
+- src/front/templates/dtwin.html
+- src/front/templates/home.html
+- src/front/templates/partials/_cohort_modals.html
+- src/front/templates/partials/domain/_domain_audit.html
+- src/front/templates/partials/domain/_domain_discussions.html
+- src/front/templates/partials/domain/_domain_documents.html
+- src/front/templates/partials/domain/_domain_information.html
+- src/front/templates/partials/domain/_domain_metadata.html
+- src/front/templates/partials/domain/_domain_mytasks.html
+- src/front/templates/partials/domain/_domain_owl_content.html
+- src/front/templates/partials/domain/_domain_r2rml.html
+- src/front/templates/partials/domain/_domain_review.html
+- src/front/templates/partials/domain/_domain_runs.html
+- src/front/templates/partials/domain/_domain_validation.html
+- src/front/templates/partials/domain/_domain_versions.html
+- src/front/templates/partials/dtwin/_query_analytics.html
+- src/front/templates/partials/dtwin/_query_api.html
+- src/front/templates/partials/dtwin/_query_chat.html
+- src/front/templates/partials/dtwin/_query_databricks_build.html
+- src/front/templates/partials/dtwin/_query_dataquality.html
+- src/front/templates/partials/dtwin/_query_insights.html
+- src/front/templates/partials/dtwin/_query_query.html
+- src/front/templates/partials/dtwin/_query_reasoning.html
+- src/front/templates/partials/dtwin/_query_shacl_facets_modal.html
+- src/front/templates/partials/dtwin/_query_sigmagraph.html
+- src/front/templates/partials/dtwin/_query_sparql.html
+- src/front/templates/partials/dtwin/_query_sync.html
+- src/front/templates/partials/layout/_sidebar_nav.html
+- src/front/templates/partials/layout/_workspace_map_modal.html
+- src/front/templates/partials/layout/llm_endpoint_picker_modal.html
+- src/front/templates/partials/layout/registry_modal.html
+- src/front/templates/partials/layout/uc_file_browser_modal.html
+- src/front/templates/partials/mapping/_mapping_autoassign.html
+- src/front/templates/partials/mapping/_mapping_design.html
+- src/front/templates/partials/mapping/_mapping_diagnostics.html
+- src/front/templates/partials/mapping/_mapping_import.html
+- src/front/templates/partials/mapping/_mapping_information.html
+- src/front/templates/partials/mapping/_mapping_manual.html
+- src/front/templates/partials/mapping/_mapping_r2rml.html
+- src/front/templates/partials/mapping/_mapping_sparksql.html
+- src/front/templates/partials/ontology/_ontology_axioms.html
+- src/front/templates/partials/ontology/_ontology_business_rules.html
+- src/front/templates/partials/ontology/_ontology_cohorts.html
+- src/front/templates/partials/ontology/_ontology_dataquality.html
+- src/front/templates/partials/ontology/_ontology_entities.html
+- src/front/templates/partials/ontology/_ontology_entity_import_modal.html
+- src/front/templates/partials/ontology/_ontology_groups.html
+- src/front/templates/partials/ontology/_ontology_import.html
+- src/front/templates/partials/ontology/_ontology_information.html
+- src/front/templates/partials/ontology/_ontology_map.html
+- src/front/templates/partials/ontology/_ontology_owl_content.html
+- src/front/templates/partials/ontology/_ontology_relationships.html
+- src/front/templates/partials/ontology/_ontology_shared_panels.html
+- src/front/templates/partials/ontology/_ontology_wizard.html
+- src/front/templates/partials/ontology/_pitfalls.html
+- src/front/templates/partials/registry/_export_obx_modal.html
+- src/front/templates/partials/registry/_import_obx_modal.html
+- src/front/templates/partials/registry/_registry_bridges.html
+- src/front/templates/partials/registry/_registry_configuration.html
+- src/front/templates/partials/registry/_registry_domains.html
+- src/front/templates/partials/settings/_settings_github.html
+- src/front/templates/partials/settings/_settings_health.html
+- src/front/templates/partials/settings/_settings_language.html
+- src/front/templates/partials/settings/_settings_locks.html
+- src/front/templates/partials/settings/_settings_logs.html
+- src/front/templates/partials/settings/_settings_runs.html
+- src/front/templates/partials/settings/_settings_schedule.html
+- src/front/templates/partials/settings/_settings_teams.html
+- src/front/templates/settings.html
+- tests/e2e/test_localization.py
+- tests/units/api/test_routes.py
+- tests/units/front/test_breadcrumb.py
+- tests/units/front/test_button_design_contract.py
+- tests/units/front/test_explorer_highlight_search_value.py
+- tests/units/front/test_help_center_menu_sync.py
+- tests/units/front/test_knowledge_graph_icon.py
+- tests/units/front/test_localization.py
+- tests/units/front/test_no_backend_ui.py
+- tests/units/front/test_ontology_generate_wizard_staged.py
+- tests/units/front/test_sparql_playground_contract.py
+- tests/units/front/test_ui_branding_settings_contract.py
+- tests/units/front/test_workspace_map_modal.py
+
+Tests:
+- uv run --frozen pytest -q -m "not scenario" → 9725 passed, 339 skipped, 8 deselected in 38.67s
+- Opt-in tests/e2e/test_localization.py against the running local app with installed Chrome → 2 passed in 51.93s
+- Browser verification: desktop 1440 × 1000 and mobile 390 × 844; keyboard selection, browser persistence, viewer/read-only controls, Chinese workflow pages, escaped candidate labels/evidence and unchanged ontology/mapping API payloads. No JavaScript errors or failed script/stylesheet requests in the language-setting flow.
+- git diff --check → clean.
+
+Validation notes: The initial localization contract failed before implementation. Existing source-level tests now recognize explicit translation calls. Readiness and detailed-validation route tests previously waited on real cloud probes; their service boundaries are now mocked and response forwarding is asserted.
+Scope: Help articles, some advanced descriptions and backend diagnostics retain English fallback. No new Python public API, dependencies, uv.lock changes, or cloud deployment.
+
+
+## Unify UI language and LLM context; extend Chinese coverage
+
+Context: Extend the initial UI-only preference into a shared prompt-language policy, as requested by the user. This section supersedes the earlier section's AI-prompt scope: future scoped model calls now receive a language hint; existing business content remains unchanged.
+
+Changes:
+
+1. src/shared/config/languages.json; src/shared/LanguageContext.py; src/shared/fastapi/LanguageMiddleware.py; src/shared/llm_target.py
+   Share allowlisted language metadata across the UI and LLM gateway. Resolve cookies/headers per request, restore context on exit, and add a bounded instruction without mutating caller history, schemas or tools. Preserve unscoped behavior.
+2. src/back/core/helpers/DatabricksHelpers.py; src/back/core/task_manager/TaskManager.py; src/api/routers/internal/ontology.py; src/api/routers/internal/mapping.py; src/agents/agent_mapping_pge/engine.py
+   Capture submission language across blocking pools, background tasks and parallel mapping workers. No persistent task/domain language fields are introduced.
+3. src/agents/tracing.py
+   Record output_language and language_policy_version on existing LLM spans.
+4. src/front/fastapi/dependencies.py; src/front/templates/base.html; src/front/templates/partials/settings/_settings_language.html; src/front/static/global/js/i18n.js
+   Populate settings and browser bootstrap from shared metadata; support named placeholders and locale-aware display formatting with escaping retained at HTML sinks.
+5. src/front/static/global/locales/zh-CN.json; changed frontend scripts and templates listed below
+   Expand the Chinese catalog to 797 entries, covering dynamic homepage/version controls, review dialogs, connection forms, mapping categories, empty states and query messages. Keep audit events and business identifiers unchanged.
+6. tests/units/front/test_localization.py; tests/units/shared/test_language_context.py; tests/e2e/test_localization.py; affected source-contract tests listed below
+   Check catalog/placeholder completeness, escaping, request isolation, worker propagation, schema/history preservation, browser persistence and responsive controls. Retain the underlying permission and structural assertions in updated template fixtures.
+7. tests/eval/datasets/language_context/baseline.jsonl; tests/eval/run_language_context.py
+   Add ten curated live-model cases and an MLflow-backed baseline/candidate harness with deterministic language, exact-identity and JSON-schema checks.
+8. README.md; docs/user-guide.md
+   Explain the shared preference, task capture, remaining fallback and model-instruction limits. Local ignored SPEC/PLAN and Sphinx API reference were also updated.
+
+Modified/new files for this enhancement (relative to the recorded start-of-work hashes):
+
+- README.md
+- changelogs/v0.9.3/BrucePayton_2026-11-30.log
+- docs/user-guide.md
+- src/agents/agent_mapping_pge/engine.py
+- src/agents/tracing.py
+- src/api/routers/internal/mapping.py
+- src/api/routers/internal/ontology.py
+- src/back/core/helpers/DatabricksHelpers.py
+- src/back/core/task_manager/TaskManager.py
+- src/front/fastapi/dependencies.py
+- src/front/static/config/js/settings.js
+- src/front/static/domain/js/domain-review.js
+- src/front/static/global/js/i18n.js
+- src/front/static/global/js/review-modals.js
+- src/front/static/global/js/task-tracker.js
+- src/front/static/global/js/utils.js
+- src/front/static/global/locales/zh-CN.json
+- src/front/static/home/js/home-tasks.js
+- src/front/static/home/js/home.js
+- src/front/static/mapping/js/mapping-manual.js
+- src/front/static/query/js/query-execute.js
+- src/front/static/query/js/query-graphql.js
+- src/front/templates/about.html
+- src/front/templates/base.html
+- src/front/templates/domain.html
+- src/front/templates/dtwin.html
+- src/front/templates/partials/domain/_domain_documents.html
+- src/front/templates/partials/domain/_domain_information.html
+- src/front/templates/partials/domain/_domain_metadata.html
+- src/front/templates/partials/domain/_domain_runs.html
+- src/front/templates/partials/domain/_domain_validation.html
+- src/front/templates/partials/dtwin/_query_analytics.html
+- src/front/templates/partials/dtwin/_query_api.html
+- src/front/templates/partials/dtwin/_query_chat.html
+- src/front/templates/partials/dtwin/_query_graphql.html
+- src/front/templates/partials/dtwin/_query_query.html
+- src/front/templates/partials/dtwin/_query_sigmagraph.html
+- src/front/templates/partials/layout/registry_modal.html
+- src/front/templates/partials/mapping/_mapping_design.html
+- src/front/templates/partials/mapping/_mapping_diagnostics.html
+- src/front/templates/partials/ontology/_ontology_axioms.html
+- src/front/templates/partials/ontology/_ontology_business_rules.html
+- src/front/templates/partials/ontology/_ontology_cohorts.html
+- src/front/templates/partials/ontology/_ontology_dataquality.html
+- src/front/templates/partials/ontology/_ontology_information.html
+- src/front/templates/partials/registry/_export_obx_modal.html
+- src/front/templates/partials/registry/_import_obx_modal.html
+- src/front/templates/partials/registry/_registry_bridges.html
+- src/front/templates/partials/registry/_registry_configuration.html
+- src/front/templates/partials/settings/_settings_github.html
+- src/front/templates/partials/settings/_settings_health.html
+- src/front/templates/partials/settings/_settings_language.html
+- src/front/templates/partials/settings/_settings_runs.html
+- src/front/templates/partials/settings/_settings_schedule.html
+- src/front/templates/partials/settings/_settings_teams.html
+- src/front/templates/settings.html
+- src/shared/LanguageContext.py
+- src/shared/__init__.py
+- src/shared/config/languages.json
+- src/shared/fastapi/LanguageMiddleware.py
+- src/shared/fastapi/__init__.py
+- src/shared/fastapi/main.py
+- src/shared/llm_target.py
+- tests/e2e/test_localization.py
+- tests/eval/datasets/language_context/baseline.jsonl
+- tests/eval/run_language_context.py
+- tests/units/front/test_identity_scope_ui.py
+- tests/units/front/test_kg_access_info.py
+- tests/units/front/test_lakehouse_materialization_ui.py
+- tests/units/front/test_localization.py
+- tests/units/front/test_search_cache_ui.py
+- tests/units/front/test_settings_lakebase_sync_defaults.py
+- tests/units/front/test_sparql_playground_contract.py
+- tests/units/front/test_ui_branding_settings_contract.py
+- tests/units/shared/test_language_context.py
+
+Tests:
+- uv run --frozen pytest -q -m "not scenario" -> 9739 passed, 341 skipped, 8 deselected in 37.08s. Architecture guardrails are included.
+- Opt-in tests/e2e/test_localization.py against the running app with installed Chrome -> 4 passed in 49.93s; desktop/mobile, keyboard, persistence, viewer controls, dynamic fixtures and unchanged business API payloads.
+- Focused localization/context suite -> 27 passed; included in the complete regression.
+- Live model: databricks-qwen3-next-80b-a3b-instruct, ten cases. Baseline runs:/580896a829d743db864073801a3b5118: language 0.50, identity 1.00, schema 1.00, aggregate 0.80. Candidate runs:/73b45f8bec724434931c73674bf91a74: all metrics 1.00, aggregate delta +0.20 (required +0.10). Ten final LLM spans verified (five en, five zh-CN, policy 1).
+- MLflow tracking store: sqlite:////Users/aiassistant/Projects/OpenSourceProjects/OntoBricks/ontobricks/artifacts/i18n-enhancement-20261130/eval/mlflow.db.
+- Manual mapping runtime smoke: translated root/category labels and empty states passed after the final copy fix.
+- LC_ALL=C LANG=C bash ci/build_docs.sh -> successful, no warnings.
+- JavaScript syntax and git diff --check -> passed.
+
+Review summary:
+- Architecture guardrails: green. Package imports use exported classes.
+- New rule violations remaining: 0 within changed code reviewed.
+- Duplication: removed separate language negotiation/choice metadata; no new duplicate language policy.
+- Dead code candidates introduced: 0.
+- Session fields removed: 0; locale is request context plus browser cookie, not domain/session payload. Existing ontology, assignment, layout, source metadata and revision state remain owned by DomainSession.
+- Docs updated: yes (README, user guide, local Sphinx API reference).
+
+Limits: A prompt hint is not a formal guarantee of semantic correctness. This ten-case language/identity evaluation does not resolve the accounting ontology/mapping defects found earlier. Existing saved content is not rewritten. Task language capture is in memory. Unscoped MCP/scheduled calls retain their previous behavior. Some help/advanced/third-party UI remains English. No dependency or lockfile changes, Git commit, PR or cloud deployment.
+
+
+## Keep page navigation responsive during cloud I/O
+
+Context: Multiple pages froze together and switching pages was slow. Logs showed a 72.8-second graph request, 247-second lease renewal and 77.6-second task poll. Process samples and Python stacks confirmed synchronous network/pool waits on the ASGI event loop. Concurrent registry reads also nested connection acquisitions until all four slots were occupied.
+
+Changes:
+
+1. src/shared/fastapi/main.py, ui_branding.py
+   Offload identity, role, lock-holder and branding lookups. Keep local liveness/static requests independent of cloud identity, and skip branding for health.
+2. src/api/routers/internal/domain.py, home.py, review.py, settings.py; src/back/objects/domain/HomeService.py, settings/WarehouseSettings.py
+   Offload cloud work on domain load/save/list/lease and page bootstrap paths, including document/version reads, the home worklist, settings defaults, registry listing and schedule reads. Preserve permission checks and request context.
+3. src/api/routers/internal/dtwin.py
+   Offload graph connection/table resolution and synchronous GraphQL execution with context propagation. A regression verifies caller identity remains available in GraphQL resolvers.
+4. src/back/objects/registry/store/lakebase/store.py
+   Reuse a registry store's borrowed connection for nested helpers on the same thread. The outer scope owns release/discard; concurrent threads keep separate connections. This removes pool starvation caused by nested registry identity lookups.
+5. src/back/core/databricks/lakebase/constants.py, LakebaseAuth.py, BranchLakebaseAuth.py
+   Configure SDK Config HTTP/retry budgets of 10/20 seconds for control-plane requests. These do not change SQL/build timeouts or provide a whole-operation deadline.
+6. src/front/static/global/js/edit-lock.js; src/front/templates/domain.html
+   Allow one in-flight lease heartbeat per tab and recover after success/failure. Load the timed build-log renderer before the domain page's sync module.
+7. tests/units/core/test_request_responsiveness.py; tests/units/front/test_edit_lock_renewal.py, test_domain_build_log_dependency.py; tests/units/registry/test_lakebase_nested_connections.py
+   Add 43 cases covering responsiveness, context, SDK configuration, heartbeat behavior, script dependencies, saturated nested acquisition and failure cleanup. Update the SHACL endpoint test's thread stub to inline only its own job, leaving executor threads real.
+8. README.md; docs/development.md
+   Document responsiveness behavior, nested registry connections, timeout scope and troubleshooting.
+
+Modified files:
+- README.md
+- docs/development.md
+- src/api/routers/internal/domain.py
+- src/api/routers/internal/dtwin.py
+- src/api/routers/internal/home.py
+- src/api/routers/internal/review.py
+- src/api/routers/internal/settings.py
+- src/back/core/databricks/lakebase/BranchLakebaseAuth.py
+- src/back/core/databricks/lakebase/LakebaseAuth.py
+- src/back/core/databricks/lakebase/constants.py
+- src/back/objects/domain/HomeService.py
+- src/back/objects/domain/settings/WarehouseSettings.py
+- src/back/objects/registry/store/lakebase/store.py
+- src/front/static/global/js/edit-lock.js
+- src/front/templates/domain.html
+- src/shared/fastapi/main.py
+- src/shared/fastapi/ui_branding.py
+- tests/units/api/test_node_shacl_endpoint.py
+- tests/units/core/test_request_responsiveness.py
+- tests/units/front/test_domain_build_log_dependency.py
+- tests/units/front/test_edit_lock_renewal.py
+- tests/units/registry/test_lakebase_nested_connections.py
+- changelogs/v0.9.3/BrucePayton_2026-11-30.log
+
+Tests:
+- uv run --frozen pytest -q -m 'not scenario' -> 9782 passed, 341 skipped, 8 deselected in 33.74s. Architecture guardrails included; baseline unchanged.
+- Focused registry and architecture checks after nested connection fix -> 741 passed in 2.00s.
+- Live installed-Chrome desktop/mobile navigation, heartbeat single-flight/recovery, console and overflow checks -> passed. Separate keyboard Tab checks covered both widths.
+- Continuous liveness during navigation -> 30/30 HTTP 200, maximum 12 ms.
+- Live accounting GraphQL query -> success, five inventory instances, 10.189 seconds; concurrent domain/mapping responses 48/42 ms, health 2-18 ms.
+- SDK endpoint resolution with configured clients -> passed.
+- JavaScript syntax and git diff --check -> passed.
+
+Review: No new public production Python symbols; no Sphinx symbol additions required. No dependency/lockfile changes or architecture baseline relaxation. Existing language changes and user files retained. Local service restarted with fixes; no Git commit, PR or cloud deployment. Remaining cold-start/CDN/query latency and unrelated Graph Chat answer-quality defects are outside these verified fixes. Evidence and Chinese report: artifacts/responsiveness-20261130/.

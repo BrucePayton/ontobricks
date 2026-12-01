@@ -34,7 +34,7 @@ def _render(**domain) -> str:
     from jinja2 import Environment
 
     return Environment(autoescape=True).from_string(_section_markup()).render(
-        domain=domain
+        domain=domain, _=lambda label: label
     )
 
 

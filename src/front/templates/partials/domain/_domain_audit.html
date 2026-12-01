@@ -3,7 +3,7 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-journal-text me-2"></i>Audit trail</h4>
+            <h4 class="mb-1"><i class="bi bi-journal-text me-2"></i>{{ _("Audit trail") }}</h4>
             <p class="text-muted mb-0 small">
                 Ontology and mapping edits recorded for this domain, newest first.
             </p>
@@ -15,7 +15,7 @@
             </select>
             <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReloadAudit"
                     title="Reload audit trail from the registry">
-                <i class="bi bi-arrow-counterclockwise me-1"></i> Refresh
+                <i class="bi bi-arrow-counterclockwise me-1"></i> {{ _("Refresh") }}
             </button>
         </div>
     </div>
@@ -36,7 +36,7 @@
                             data-bs-toggle="tab" data-bs-target="#audit-pane-ontology"
                             type="button" role="tab"
                             aria-controls="audit-pane-ontology" aria-selected="true">
-                        <i class="bi bi-bezier2 me-1"></i>Ontology
+                        <i class="bi bi-bezier2 me-1"></i>{{ _("Ontology") }}
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -44,7 +44,7 @@
                             data-bs-toggle="tab" data-bs-target="#audit-pane-mapping"
                             type="button" role="tab"
                             aria-controls="audit-pane-mapping" aria-selected="false">
-                        <i class="bi bi-shuffle me-1"></i>Mapping
+                        <i class="bi bi-shuffle me-1"></i>{{ _("Mapping") }}
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -52,7 +52,7 @@
                             data-bs-toggle="tab" data-bs-target="#audit-pane-review"
                             type="button" role="tab"
                             aria-controls="audit-pane-review" aria-selected="false">
-                        <i class="bi bi-chat-left-text me-1"></i>Status
+                        <i class="bi bi-chat-left-text me-1"></i>{{ _("Status") }}
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">

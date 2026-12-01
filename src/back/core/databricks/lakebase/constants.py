@@ -29,6 +29,12 @@ POOL_ACQUIRE_TIMEOUT_S = 30.0
 # JWT (Postgres password) lifetime — refresh ~5 min before the 1 h expiry.
 TOKEN_TTL_S = 3300
 
+# Endpoint discovery and credential minting are short control-plane requests.
+# The SDK defaults (60 s per HTTP call, 300 s retry window) stall page loads
+# during outages; these bounds do not change database query/build timeouts.
+CONTROL_PLANE_HTTP_TIMEOUT_S = 10
+CONTROL_PLANE_RETRY_TIMEOUT_S = 20
+
 # libpq ``application_name`` labels used for connection tracing. They select
 # the per-workload pool namespace but are otherwise cosmetic.
 APPLICATION_NAME_REGISTRY = "ontobricks-registry"

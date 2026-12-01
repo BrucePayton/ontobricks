@@ -39,7 +39,7 @@
                 </button>
                 <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                         data-message="Give me the current status of the triple store.">
-                    <i class="bi bi-activity me-1"></i>Status
+                    <i class="bi bi-activity me-1"></i>{{ _("Status") }}
                 </button>
                 <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                         data-message="Pick any entity in the graph and describe it including its attributes and relationships.">
@@ -64,7 +64,7 @@
             <span class="graph-chat-hint-controls">
                 <span class="graph-chat-limit" title="Relationship traversal depth used when describing entities (1 = direct links only, 2 = neighbors of neighbors)">
                     <i class="bi bi-diagram-3"></i>
-                    <label for="chatDepth">Depth</label>
+                    <label for="chatDepth">{{ _("Depth") }}</label>
                     <select id="chatDepth" class="form-select form-select-sm">
                         <option value="1" selected>1</option>
                         <option value="2">2</option>

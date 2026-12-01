@@ -27,7 +27,7 @@
     async function loadReview() {
         const body = document.getElementById('reviewBody');
         if (!body) return;
-        body.innerHTML = spinner('Loading review status...');
+        body.innerHTML = spinner(window.OB.i18n.t('Loading review status...'));
 
         try {
             const vs = await (await fetch('/domain/version-status', {
@@ -66,7 +66,7 @@
             console.error('loadReview error:', err);
             showNotification('Could not load review status: ' + err.message, 'error');
             body.innerHTML =
-                '<div class="alert alert-danger small mb-0">Network error: ' +
+                ("<div class=\"alert alert-danger small mb-0\">" + escapeHtml(window.OB.i18n.t("Network error:")) + " ") +
                 escapeHtml(String(err)) + '</div>';
         }
     }
@@ -91,8 +91,8 @@
         const notes = actionNotes(d);
         const discussBtn =
             '<button type="button" class="btn btn-sm btn-outline-secondary" ' +
-            'data-review-discuss="1" title="Open the domain discussion">' +
-            '<i class="bi bi-chat-dots me-1"></i>Discussion</button>';
+            ("data-review-discuss=\"1\" title=\"" + escapeHtml(window.OB.i18n.t("Open the domain discussion")) + "\">") +
+            ("<i class=\"bi bi-chat-dots me-1\"></i>" + escapeHtml(window.OB.i18n.t("Discussion")) + "</button>");
         const right =
             '<div class="review-actions d-flex flex-wrap gap-2 justify-content-end">' +
             buttons.join('') + discussBtn + '</div>';
@@ -159,8 +159,7 @@
             stageBox({
                 state: stateOf(1), tone: 'inreview', icon: 'eye',
                 label: 'In Review',
-                desc: d.quorum + ' sign-off' + (d.quorum > 1 ? 's' : '') +
-                    ' required',
+                desc: window.OB.i18n.t('{count} sign-offs required', {count: window.OB.i18n.number(d.quorum)}),
                 footer: irFooter,
             }) +
             flowArrow('Publish', curIdx >= 2) +
@@ -193,12 +192,12 @@
             '<div class="review-stage-head">' +
             '<span class="review-stage-icon"><i class="bi bi-' + cfg.icon +
             '"></i></span>' +
-            '<span class="review-stage-label">' + escapeHtml(cfg.label) +
+            '<span class="review-stage-label">' + escapeHtml(window.OB.i18n.t(cfg.label)) +
             '</span>' +
             (cfg.state === 'current'
-                ? '<span class="review-stage-now">you are here</span>' : '') +
+                ? ("<span class=\"review-stage-now\">" + escapeHtml(window.OB.i18n.t("you are here")) + "</span>") : '') +
             '</div>' +
-            '<div class="review-stage-desc">' + escapeHtml(cfg.desc) + '</div>' +
+            '<div class="review-stage-desc">' + escapeHtml(window.OB.i18n.t(cfg.desc)) + '</div>' +
             '<div class="review-stage-foot">' + cfg.footer + '</div>' +
             '</div>';
     }
@@ -237,9 +236,9 @@
     function personChip(email) {
         const e = email || '';
         if (!e) {
-            return '<span class="review-person" title="unknown user">' +
+            return ("<span class=\"review-person\" title=\"" + escapeHtml(window.OB.i18n.t("unknown user")) + "\">") +
                 '<span class="review-avatar review-avatar-muted">?</span>' +
-                '<span class="review-person-name text-muted">unknown</span>' +
+                ("<span class=\"review-person-name text-muted\">" + escapeHtml(window.OB.i18n.t("unknown")) + "</span>") +
                 '</span>';
         }
         return '<span class="review-person" title="' + escapeHtml(e) + '">' +
@@ -276,15 +275,15 @@
     /* ── Consistency checks (soft) ─────────────────── */
     function consistencyCard() {
         return '<div class="card review-card mb-3"><div class="card-body">' +
-            '<h6 class="card-title"><i class="bi bi-clipboard-check me-2"></i>Consistency checks</h6>' +
-            '<p class="text-muted small mb-3">A quick readiness summary. ' +
+            ("<h6 class=\"card-title\"><i class=\"bi bi-clipboard-check me-2\"></i>" + escapeHtml(window.OB.i18n.t("Consistency checks")) + "</h6>") +
+            ("<p class=\"text-muted small mb-3\">" + escapeHtml(window.OB.i18n.t("A quick readiness summary.")) + " ") +
             'These checks are advisory &mdash; they do not block publishing.</p>' +
-            '<div id="reviewReadiness">' + spinner('Checking...') + '</div>' +
+            '<div id="reviewReadiness">' + spinner(window.OB.i18n.t('Checking...')) + '</div>' +
             '<div class="d-flex gap-2 mt-3">' +
             '<a class="btn btn-sm btn-outline-secondary" href="/domain/?section=validation">' +
-            '<i class="bi bi-speedometer2 me-1"></i>Open Cockpit</a>' +
+            ("<i class=\"bi bi-speedometer2 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Open Cockpit")) + "</a>") +
             '<a class="btn btn-sm btn-outline-secondary" href="/ontology/?section=pitfalls">' +
-            '<i class="bi bi-bug me-1"></i>Run Pitfalls</a>' +
+            ("<i class=\"bi bi-bug me-1\"></i>" + escapeHtml(window.OB.i18n.t("Run Pitfalls")) + "</a>") +
             '</div></div></div>';
     }
 
@@ -304,7 +303,7 @@
                 checkRow('Knowledge Graph built', dtwin.indicator === 'green',
                     dtwin.indicator === 'orange');
         } catch (err) {
-            el.innerHTML = '<div class="text-muted small">Readiness unavailable.</div>';
+            el.innerHTML = ("<div class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("Readiness unavailable.")) + "</div>");
         }
     }
 
@@ -321,11 +320,11 @@
     /* ── Domain access (who can view / edit / build) ───── */
     function teamCard() {
         return '<div class="card review-card mb-3"><div class="card-body">' +
-            '<h6 class="card-title"><i class="bi bi-people me-2"></i>Domain access</h6>' +
-            '<p class="text-muted small mb-3">People and groups with a role on ' +
+            ("<h6 class=\"card-title\"><i class=\"bi bi-people me-2\"></i>" + escapeHtml(window.OB.i18n.t("Domain access")) + "</h6>") +
+            ("<p class=\"text-muted small mb-3\">" + escapeHtml(window.OB.i18n.t("People and groups with a role on")) + " ") +
             'this domain. Roles are managed by administrators in ' +
             'Settings &rarr; Admin &rarr; Teams.</p>' +
-            '<div id="reviewTeam">' + spinner('Loading members...') + '</div>' +
+            '<div id="reviewTeam">' + spinner(window.OB.i18n.t('Loading members...')) + '</div>' +
             '</div></div>';
     }
 
@@ -374,7 +373,7 @@
                 .join('');
         } catch (err) {
             el.innerHTML =
-                '<div class="text-muted small">Member list unavailable.</div>';
+                ("<div class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("Member list unavailable.")) + "</div>");
         }
     }
 
@@ -465,7 +464,7 @@
     function btn(action, cls, icon, label) {
         return '<button type="button" class="btn btn-sm ' + cls + '" ' +
             'data-review-action="' + action + '">' +
-            '<i class="bi bi-' + icon + ' me-1"></i>' + escapeHtml(label) + '</button>';
+            '<i class="bi bi-' + icon + ' me-1"></i>' + escapeHtml(window.OB.i18n.t(label)) + '</button>';
     }
 
     function wireActions() {
@@ -488,8 +487,7 @@
             const r = await ReviewModals.promptComment({
                 title: 'Approve version', confirmText: 'Approve',
                 confirmClass: 'btn-success', icon: 'hand-thumbs-up',
-                message: 'Record your sign-off on v' + escapeHtml(state.version) +
-                    '. This counts toward the publish quorum.',
+                message: escapeHtml(window.OB.i18n.t('Record your sign-off on v{version}. This counts toward the publish quorum.', {version: state.version})),
             });
             if (r.confirmed) {
                 // Approve does not change the lifecycle status.
@@ -503,8 +501,7 @@
                 title: 'Request changes', confirmText: 'Request changes',
                 confirmClass: 'btn-danger', icon: 'arrow-counterclockwise',
                 requireComment: true,
-                message: 'Send v' + escapeHtml(state.version) +
-                    ' back to Draft for changes. Tell the author what to fix.',
+                message: escapeHtml(window.OB.i18n.t('Send v{version} back to Draft for changes. Tell the author what to fix.', {version: state.version})),
             });
             if (r.confirmed) {
                 await postAction('signoff',
@@ -515,19 +512,16 @@
         const dialogs = {
             submit: {
                 title: 'Submit for review', confirmText: 'Submit', icon: 'eye',
-                message: 'Submit v' + escapeHtml(state.version) +
-                    ' for review? Editing locks until it returns to Draft.',
+                message: escapeHtml(window.OB.i18n.t('Submit v{version} for review? Editing locks until it returns to Draft.', {version: state.version})),
             },
             publish: {
                 title: 'Publish version', confirmText: 'Publish', icon: 'broadcast',
-                message: 'Publish v' + escapeHtml(state.version) +
-                    '? It becomes the live version on the API/MCP surface.',
+                message: escapeHtml(window.OB.i18n.t('Publish v{version}? It becomes the live version on the API/MCP surface.', {version: state.version})),
             },
             reopen: {
                 title: 'Back to Draft', confirmText: 'Back to Draft',
                 icon: 'arrow-counterclockwise',
-                message: 'Send v' + escapeHtml(state.version) +
-                    ' back to Draft? This re-enables editing (admin only).',
+                message: escapeHtml(window.OB.i18n.t('Send v{version} back to Draft? This re-enables editing (admin only).', {version: state.version})),
             },
         };
         const dlg = dialogs[action];
@@ -579,7 +573,7 @@
             ? events.map(timelineItem).join('')
             : '<div class="text-muted small">No activity yet.</div>';
         return '<div class="card review-card"><div class="card-body">' +
-            '<h6 class="card-title"><i class="bi bi-clock-history me-2"></i>Audit trail</h6>' +
+            ("<h6 class=\"card-title\"><i class=\"bi bi-clock-history me-2\"></i>" + escapeHtml(window.OB.i18n.t("Audit trail")) + "</h6>") +
             '<div class="review-timeline">' + items + '</div></div></div>';
     }
 

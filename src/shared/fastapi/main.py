@@ -5,6 +5,7 @@ This is the main FastAPI application (UI, GraphQL, health).
 Run with: uvicorn shared.fastapi.main:app --reload --port 8000
 """
 
+import asyncio
 import os
 
 from fastapi import FastAPI
@@ -27,6 +28,7 @@ from back.core.databricks.request_identity import (
 )
 from back.core.logging import setup_logging, get_logger
 from shared.fastapi.ui_branding import UIBrandingMiddleware
+from shared.fastapi import LanguageMiddleware
 
 setup_logging()
 logger = get_logger(__name__)
@@ -385,16 +387,18 @@ class PermissionMiddleware(BaseHTTPMiddleware):
 
         email = request.headers.get("x-forwarded-email", "")
         request.state.user_email = email
+        # Use the routed path, not a URL reconstructed from an untrusted Host.
+        path = request.scope["path"]
 
         if not is_databricks_app():
             # Local / PAT dev has no proxy identity header, so resolve the
             # developer's e-mail once via SCIM /Me. Without this, audit
             # attribution (review sign-offs, status changes) records an
             # empty actor and sign-off counts stay stuck at 0/N.
-            if not email:
+            if not email and path != "/health" and not path.startswith("/static/"):
                 from back.core.databricks import get_local_user_email
 
-                request.state.user_email = get_local_user_email()
+                request.state.user_email = await asyncio.to_thread(get_local_user_email)
             request.state.user_role = "admin"
             request.state.user_domain_role = "admin"
             request.state.user_token = ""
@@ -412,10 +416,6 @@ class PermissionMiddleware(BaseHTTPMiddleware):
                 reset_request_identity(_tok)
 
         email, user_token = self._apply_acting_identity(request, email)
-
-        # Raw routed path, not request.url.path: the latter is reconstructed
-        # from the Host header and could be poisoned (BadHost / CVE-2026-48710).
-        path = request.scope["path"]
 
         if any(path.startswith(p) for p in _PERM_BYPASS_PREFIXES):
             # These prefixes skip the session role gate (programmatic /api,
@@ -437,7 +437,7 @@ class PermissionMiddleware(BaseHTTPMiddleware):
                 reset_request_identity(_tok)
 
         try:
-            role, domain_role = self._resolve_roles(request, email)
+            role, domain_role = await asyncio.to_thread(self._resolve_roles, request, email)
         except Exception as exc:
             logger.error(
                 "PermissionMiddleware: error resolving role for %s on %s: %s",
@@ -538,7 +538,7 @@ class PermissionMiddleware(BaseHTTPMiddleware):
             # version only the lock holder may mutate. Admins are NOT
             # auto-exempt — they must "take over" the lock first, which
             # preserves the single-writer invariant.
-            holder = self._session_edit_lock_holder(request)
+            holder = await asyncio.to_thread(self._session_edit_lock_holder, request)
             if holder:
                 return self._forbidden_json(
                     request,
@@ -738,6 +738,7 @@ def create_app() -> FastAPI:
 
     # Resolve UI branding once per page request after session setup.
     app.add_middleware(UIBrandingMiddleware, settings=settings)
+    app.add_middleware(LanguageMiddleware)
 
     # Custom file-based session middleware
     is_app = bool(os.getenv("DATABRICKS_APP_PORT"))

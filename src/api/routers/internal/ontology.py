@@ -40,6 +40,7 @@ from back.core.industry import (
     get_iof_catalog,
 )
 from back.core.industry.fhir import get_fhir_versions
+from shared import LanguageContext
 from back.core.logging import get_logger
 from back.core.w3c import SHACLService
 from back.core.w3c.shacl.constants import (
@@ -1353,7 +1354,7 @@ async def generate_business_rules_async(
             logger.exception("Business rules async generation failed: %s", e)
             tm.fail_task(task.id, "Business rules generation failed unexpectedly")
 
-    thread = threading.Thread(target=run_generation, daemon=True)
+    thread = threading.Thread(target=LanguageContext.bind(run_generation), daemon=True)
     thread.start()
 
     return {"success": True, "task_id": task.id, "message": "Agent task started"}
@@ -2078,7 +2079,7 @@ async def start_generate_detection(
             logger.exception("Generate detect task failed: %s", e)
             tm.fail_task(task.id, "Entity detection failed unexpectedly")
 
-    thread = threading.Thread(target=run_detection_task, daemon=True)
+    thread = threading.Thread(target=LanguageContext.bind(run_detection_task), daemon=True)
     thread.start()
 
     return {"success": True, "task_id": task.id, "message": "Detection task started"}
@@ -2237,7 +2238,7 @@ async def start_generate_completion(
             logger.exception("Generate completion task failed: %s", e)
             tm.fail_task(task.id, "Ontology completion failed unexpectedly")
 
-    thread = threading.Thread(target=run_completion_task, daemon=True)
+    thread = threading.Thread(target=LanguageContext.bind(run_completion_task), daemon=True)
     thread.start()
 
     return {"success": True, "task_id": task.id, "message": "Completion task started"}
@@ -2356,7 +2357,7 @@ async def auto_assign_icons(
             logger.exception("AutoIcons[%s]: unexpected failure: %s", task.id, exc)
             tm.fail_task(task.id, "Icon assignment failed unexpectedly")
 
-    threading.Thread(target=run_icons, daemon=True).start()
+    threading.Thread(target=LanguageContext.bind(run_icons), daemon=True).start()
     return {"success": True, "task_id": task.id, "message": "Agent task started"}
 
 
@@ -2625,7 +2626,7 @@ async def analyze_pitfalls(
             logger.exception("Pitfalls analysis failed: %s", exc)
             tm.fail_task(task.id, f"Analysis failed: {exc}")
 
-    thread = threading.Thread(target=run_analysis, daemon=True)
+    thread = threading.Thread(target=LanguageContext.bind(run_analysis), daemon=True)
     thread.start()
 
     return {"success": True, "task_id": task.id, "message": "Pitfalls analysis started"}

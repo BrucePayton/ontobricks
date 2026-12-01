@@ -4,7 +4,7 @@
 <div class="content-section">
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div class="me-auto">
-        <h4 class="mb-1"><i class="bi bi-lightning me-2"></i>Business Rules</h4>
+        <h4 class="mb-1"><i class="bi bi-lightning me-2"></i>{{ _("Business Rules") }}</h4>
         <p class="text-muted mb-0 small">Define inference and business rules across multiple rule paradigms</p>
     </div>
     <div class="btn-group btn-group-sm ontology-edit-btn me-2">
@@ -94,7 +94,7 @@
                     <div class="text-center py-4 text-muted" id="dtEmpty">
                         <i class="bi bi-table fs-1 d-block mb-2"></i>
                         <p class="mb-0">No decision tables defined</p>
-                        <small>Click <strong>Add Rule</strong> to create a decision table</small>
+                        <small>{{ _("Click") }} <strong>Add Rule</strong> to create a decision table</small>
                     </div>
                 </div>
             </div>
@@ -109,7 +109,7 @@
                     <div class="text-center py-4 text-muted" id="sparqlEmpty">
                         <i class="bi bi-braces fs-1 d-block mb-2"></i>
                         <p class="mb-0">No SPARQL rules defined</p>
-                        <small>Click <strong>Add Rule</strong> to create a CONSTRUCT rule</small>
+                        <small>{{ _("Click") }} <strong>Add Rule</strong> to create a CONSTRUCT rule</small>
                     </div>
                 </div>
             </div>
@@ -124,7 +124,7 @@
                     <div class="text-center py-4 text-muted" id="aggEmpty">
                         <i class="bi bi-calculator fs-1 d-block mb-2"></i>
                         <p class="mb-0">No aggregate rules defined</p>
-                        <small>Click <strong>Add Rule</strong> to create an aggregate rule</small>
+                        <small>{{ _("Click") }} <strong>Add Rule</strong> to create an aggregate rule</small>
                     </div>
                 </div>
             </div>
@@ -147,15 +147,15 @@
                     <div class="btn-group btn-group-sm">
                         <button type="button" class="btn btn-outline-secondary"
                                 onclick="SwrlModule.refreshSwrlText()">
-                            <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                            <i class="bi bi-arrow-clockwise me-1"></i>{{ _("Refresh") }}
                         </button>
                         <button type="button" class="btn btn-outline-secondary"
                                 onclick="SwrlModule.exportSwrl()">
-                            <i class="bi bi-download me-1"></i>Export
+                            <i class="bi bi-download me-1"></i>{{ _("Export") }}
                         </button>
                         <button type="button" class="btn btn-outline-secondary"
                                 onclick="SwrlModule.showSwrlImportModal()">
-                            <i class="bi bi-upload me-1"></i>Import
+                            <i class="bi bi-upload me-1"></i>{{ _("Import") }}
                         </button>
                     </div>
                 </div>
@@ -203,7 +203,7 @@
                                        placeholder="e.g., InferParentRelation">
                             </div>
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold mb-1">Description</label>
+                                <label class="form-label small fw-semibold mb-1">{{ _("Description") }}</label>
                                 <input type="text" class="form-control form-control-sm" id="swrlRuleDescription"
                                        placeholder="Optional &mdash; describe what this rule does">
                             </div>
@@ -272,7 +272,7 @@
                             </div>
                         </div>
                         <div class="swrl-pane-footer">
-                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                             <button type="button" class="btn btn-success btn-sm" id="swrlSaveBtn" data-swrl-action="saveRule">
                                 <i class="bi bi-check-lg me-1"></i> Save Rule
                             </button>
@@ -291,7 +291,7 @@
         <i class="bi bi-plus-circle me-2"></i> Add to THEN
     </div>
     <div class="swrl-ctx-item swrl-ctx-remove d-none" data-swrl-ctx="remove">
-        <i class="bi bi-x-circle me-2"></i> Remove
+        <i class="bi bi-x-circle me-2"></i> {{ _("Remove") }}
     </div>
 </div>
 
@@ -315,7 +315,7 @@
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold" for="dtName">Name <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-semibold" for="dtName">{{ _("Name") }} <span class="text-danger">*</span></label>
                         <input type="text" class="form-control form-control-sm" id="dtName" placeholder="e.g., RiskClassification">
                     </div>
                     <div class="col-md-4">
@@ -362,7 +362,7 @@
                     </div>
                     <div class="btn-group btn-group-sm">
                         <button type="button" class="btn btn-outline-secondary" data-br-action="dt-add-column">
-                            <i class="bi bi-plus-circle me-1"></i>Column
+                            <i class="bi bi-plus-circle me-1"></i>{{ _("Column") }}
                         </button>
                         <button type="button" class="btn btn-outline-secondary" data-br-action="dt-add-row">
                             <i class="bi bi-plus-circle me-1"></i>Row
@@ -422,9 +422,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-success btn-sm" data-br-action="dt-save">
-                    <i class="bi bi-check-lg me-1"></i>Save
+                    <i class="bi bi-check-lg me-1"></i>{{ _("Save") }}
                 </button>
             </div>
         </div>
@@ -442,11 +442,11 @@
             <div class="modal-body">
                 <input type="hidden" id="sparqlEditIndex" value="-1">
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Name <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-semibold">{{ _("Name") }} <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm" id="sparqlName" placeholder="e.g., InferTransitiveRelation">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Description</label>
+                    <label class="form-label small fw-semibold">{{ _("Description") }}</label>
                     <input type="text" class="form-control form-control-sm" id="sparqlDescription" placeholder="Optional description">
                 </div>
                 <div class="mb-3">
@@ -461,11 +461,11 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary btn-sm" data-br-action="sparql-validate">
-                    <i class="bi bi-check2-circle me-1"></i>Validate
+                    <i class="bi bi-check2-circle me-1"></i>{{ _("Validate") }}
                 </button>
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-success btn-sm" data-br-action="sparql-save">
-                    <i class="bi bi-check-lg me-1"></i>Save
+                    <i class="bi bi-check-lg me-1"></i>{{ _("Save") }}
                 </button>
             </div>
         </div>
@@ -491,7 +491,7 @@
                     reasoning can also classify them.
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold" for="aggName">Name <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-semibold" for="aggName">{{ _("Name") }} <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm" id="aggName" placeholder="e.g., HighOrderCountCheck">
                 </div>
                 <div class="mb-3">
@@ -560,7 +560,7 @@
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold" for="aggResultClass">Result Entity <small class="text-muted">(optional)</small></label>
+                    <label class="form-label small fw-semibold" for="aggResultClass">Result Entity <small class="text-muted">{{ _("(optional)") }}</small></label>
                     <select class="form-select form-select-sm" id="aggResultClass" aria-describedby="aggResultClassHelp">
                         <option value="">(none &mdash; violation only)</option>
                     </select>
@@ -576,9 +576,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-success btn-sm" data-br-action="agg-save">
-                    <i class="bi bi-check-lg me-1"></i>Save
+                    <i class="bi bi-check-lg me-1"></i>{{ _("Save") }}
                 </button>
             </div>
         </div>
@@ -615,7 +615,7 @@
                         <span class="small text-muted fw-semibold" id="brSuggestCount"></span>
                         <div class="d-flex gap-2">
                             <button class="btn btn-link btn-sm p-0 text-decoration-none"
-                                    data-br-action="suggest-select-all">Select all</button>
+                                    data-br-action="suggest-select-all">{{ _("Select all") }}</button>
                             <span class="text-muted">·</span>
                             <button class="btn btn-link btn-sm p-0 text-decoration-none"
                                     data-br-action="suggest-select-none">None</button>
@@ -625,7 +625,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-sm btn-primary d-none" id="brSuggestAcceptBtn"
                         data-br-action="suggest-accept">
                     <i class="bi bi-check-lg me-1"></i> Add selected rules
@@ -660,9 +660,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" onclick="SwrlModule.doSwrlImport()">
-                    <i class="bi bi-upload me-1"></i> Import
+                    <i class="bi bi-upload me-1"></i> {{ _("Import") }}
                 </button>
             </div>
         </div>

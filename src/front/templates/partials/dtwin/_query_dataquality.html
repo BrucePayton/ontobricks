@@ -19,7 +19,7 @@
             </select>
         </div>
         <button type="button" class="btn btn-sm btn-outline-primary" data-dq-action="run-all-checks" id="runDQChecksBtn">
-            <i class="bi bi-play-fill me-1"></i> Run
+            <i class="bi bi-play-fill me-1"></i> {{ _("Run") }}
         </button>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
                 title="Open the Knowledge Graph discussion" onclick="openTwinDiscussion()">
@@ -73,7 +73,7 @@
                 <!-- Execution target: always the triple-store VIEW, built by every graph engine -->
                 <div class="alert alert-light border small mb-3">
                     <strong><i class="bi bi-database me-1"></i>Source data</strong>
-                    <div class="font-monospace mt-1" id="dqExecTripleStoreTable">Loading...</div>
+                    <div class="font-monospace mt-1" id="dqExecTripleStoreTable">{{ _("Loading...") }}</div>
                     <div class="text-muted mt-1">
                         <i class="bi bi-info-circle me-1"></i>
                         Rules are compiled to SQL and run against this view, which holds the
@@ -85,7 +85,7 @@
                 <!-- Dimension Selection Tiles -->
                 <div class="d-flex justify-content-end gap-2 mb-2">
                     <a href="#" class="small text-decoration-none" data-dq-action="toggle-all-dims" data-dq-checked="1">
-                        <i class="bi bi-check-all me-1"></i>Select all
+                        <i class="bi bi-check-all me-1"></i>{{ _("Select all") }}
                     </a>
                     <span class="text-muted small">|</span>
                     <a href="#" class="small text-decoration-none" data-dq-action="toggle-all-dims" data-dq-checked="0">
@@ -198,7 +198,7 @@
                 <div id="dqExecInitMessage" class="text-center text-muted py-4">
                     <i class="bi bi-shield-check fs-1 d-block mb-2"></i>
                     <p>Run data quality checks to validate business rules and constraints against the triple store.</p>
-                    <small>Rules are defined in <strong>Ontology &gt; Data Quality</strong> and <strong>Business Rules</strong>.</small>
+                    <small>Rules are defined in <strong>Ontology &gt; Data Quality</strong> and <strong>{{ _("Business Rules") }}</strong>.</small>
                 </div>
 
                 <!-- Dimension Gauges -->
@@ -356,7 +356,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Close") }}</button>
             </div>
         </div>
     </div>

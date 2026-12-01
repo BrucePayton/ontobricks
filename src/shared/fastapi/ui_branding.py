@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any, Mapping
 
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -128,7 +129,7 @@ def _is_html_navigation_request(request: Request) -> bool:
     if request.method not in {"GET", "HEAD"}:
         return False
     path = request.scope.get("path", "")
-    if path.startswith("/static/"):
+    if path.startswith("/static/") or path == "/health":
         return False
     accept = (request.headers.get("accept") or "").lower()
     return "text/html" in accept
@@ -143,7 +144,7 @@ class UIBrandingMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next) -> Response:
         if _is_html_navigation_request(request):
-            resolved = resolve_request_ui_branding(request, self._settings)
+            resolved = await asyncio.to_thread(resolve_request_ui_branding, request, self._settings)
             request.state.ui_branding = resolved
             request.state.ui_branding_normalized = resolved
         return await call_next(request)

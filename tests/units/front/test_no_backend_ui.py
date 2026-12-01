@@ -46,7 +46,7 @@ def _render_select(**domain) -> str:
     from jinja2 import Environment
 
     template = Environment(autoescape=True).from_string(_select_markup())
-    return template.render(domain=domain)
+    return template.render(domain=domain, _=lambda label: label)
 
 
 def _backend_cards_markup() -> str:
@@ -61,7 +61,7 @@ def _render_backend_cards(**domain) -> str:
     from jinja2 import Environment
 
     template = Environment(autoescape=True).from_string(_backend_cards_markup())
-    return template.render(domain=domain)
+    return template.render(domain=domain, _=lambda label: label)
 
 
 class TestTheGraphBackendSelector:
@@ -85,8 +85,8 @@ class TestTheGraphBackendSelector:
         block_start = html.rindex("<div", 0, anchor)
         block = html[block_start : html.index("</div>", anchor) + len("</div>")]
         tmpl = Environment(autoescape=True).from_string(block)
-        assert "d-none" in tmpl.render(domain={"graph_backend": "lakebase"})
-        assert "d-none" not in tmpl.render(domain={"graph_backend": "none"})
+        assert "d-none" in tmpl.render(domain={"graph_backend": "lakebase"}, _=lambda label: label)
+        assert "d-none" not in tmpl.render(domain={"graph_backend": "none"}, _=lambda label: label)
 
 
 class TestTheGraphBackendCards:

@@ -243,6 +243,24 @@ locks, and the in-app Help Center set. `databricks.yml` `sync.exclude` is
 authoritative; `.databricksignore` is a reviewer/test mirror and is not read
 by the Databricks CLI.
 
+### Interface language
+
+Open **Settings → Internationalization**, choose **English** or **简体中文**,
+then select **Apply language**. Save unfinished edits before the page reloads.
+The choice is saved in this browser for one year; new browsers initially use
+their preferred supported language. The same preference supplies a language hint
+for new AI explanations and descriptions. Background jobs retain their submission
+language. Existing content, identifiers, source quotations and structured output
+contracts are preserved. See the [language settings guide](docs/user-guide.md#interface-language).
+
+### Page responsiveness
+
+Shared navigation, edit-lock operations and graph reads offload synchronous cloud
+I/O so a slow Lakebase operation can leave other pages responsive. Edit-lock
+heartbeats allow only one pending renewal per tab. In local mode, `/health` and
+static assets do not require a cloud identity lookup. Cloud queries and first-use
+CDN assets can still take time; see [performance troubleshooting](docs/development.md#10-performance-optimization).
+
 ## Documentation
 
 - **[Documentation hub](docs/README.md)** — start here

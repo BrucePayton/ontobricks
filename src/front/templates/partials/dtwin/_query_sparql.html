@@ -4,18 +4,18 @@
             <div class="flex-grow-1">
                 <label class="form-label small mb-1"
                        id="sparqlEditorHeading"
-                       for="sparqlSample">Sample</label>
+                       for="sparqlSample">{{ _("Sample") }}</label>
                 <select class="form-select form-select-sm"
                         id="sparqlSample">
-                    <option value="all">All triples</option>
-                    <option value="class">By class</option>
-                    <option value="label">By label</option>
-                    <option value="types">Entity types</option>
+                    <option value="all">{{ _("All triples") }}</option>
+                    <option value="class">{{ _("By class") }}</option>
+                    <option value="label">{{ _("By label") }}</option>
+                    <option value="types">{{ _("Entity types") }}</option>
                 </select>
             </div>
             <div class="sparql-limit-control">
                 <label class="form-label small mb-1"
-                       for="sparqlResultLimit">Limit</label>
+                       for="sparqlResultLimit">{{ _("Limit") }}</label>
                 <input class="form-control form-control-sm"
                        id="sparqlResultLimit"
                        type="number"
@@ -26,7 +26,7 @@
             <button type="button"
                     class="btn btn-sm btn-primary"
                     id="sparqlRunBtn">
-                <i class="bi bi-play-fill me-1"></i>Run
+                <i class="bi bi-play-fill me-1"></i>{{ _("Run") }}
             </button>
         </div>
         <textarea class="form-control font-monospace sparql-editor"
@@ -34,14 +34,14 @@
                   aria-label="SPARQL query"
                   spellcheck="false"></textarea>
         <section class="sparql-sql-pane" aria-labelledby="sparqlSqlHeading">
-            <strong class="small" id="sparqlSqlHeading">Generated SQL</strong>
-            <pre><code id="sparqlGeneratedSql">No SQL generated.</code></pre>
+            <strong class="small" id="sparqlSqlHeading">{{ _("Generated SQL") }}</strong>
+            <pre><code id="sparqlGeneratedSql">{{ _("No SQL generated.") }}</code></pre>
         </section>
     </section>
 
     <section class="sparql-results-pane" aria-labelledby="sparqlResultsHeading">
         <div class="query-pane-toolbar d-flex align-items-center gap-2">
-            <strong class="small me-auto" id="sparqlResultsHeading">Results</strong>
+            <strong class="small me-auto" id="sparqlResultsHeading">{{ _("Results") }}</strong>
             <span class="badge text-bg-secondary" id="sparqlResultCount">0</span>
             <button type="button"
                     class="btn btn-sm btn-outline-secondary"
@@ -53,7 +53,7 @@
                     class="btn btn-sm btn-outline-primary"
                     id="sparqlExploreBtn"
                     disabled>
-                <i class="bi bi-share me-1"></i>Show in Explorer
+                <i class="bi bi-share me-1"></i>{{ _("Show in Explorer") }}
             </button>
         </div>
         <div class="alert alert-info d-none"
@@ -64,7 +64,7 @@
              id="sparqlResultsContainer">
             <div class="results-empty-state">
                 <i class="bi bi-play-circle"></i>
-                <p class="mb-0">Run a query to see results.</p>
+                <p class="mb-0">{{ _("Run a query to see results.") }}</p>
             </div>
         </div>
     </section>

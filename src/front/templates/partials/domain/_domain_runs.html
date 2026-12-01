@@ -8,13 +8,13 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-list-check me-2"></i>Runs</h4>
+            <h4 class="mb-1"><i class="bi bi-list-check me-2"></i>{{ _("Runs") }}</h4>
             <p class="text-muted mb-0 small">Build and analytics history for this domain (newest first)</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReloadRuns"
                     onclick="loadDomainRuns()" title="Reload runs from the registry">
-                <i class="bi bi-arrow-counterclockwise me-1"></i> Refresh
+                <i class="bi bi-arrow-counterclockwise me-1"></i> {{ _("Refresh") }}
             </button>
         </div>
     </div>
@@ -46,7 +46,7 @@
 
             <div id="runsLoading" class="text-center py-5" style="display:none;">
                 <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
+                    <span class="visually-hidden">{{ _("Loading...") }}</span>
                 </div>
                 <p class="text-muted mt-2 small">Loading build runs from registry&hellip;</p>
             </div>
@@ -69,10 +69,10 @@
                             <tr>
                                 <th class="text-end" style="width:8%;">ID</th>
                                 <th style="width:24%;">Date &amp; Time</th>
-                                <th class="text-center" style="width:16%;">Version</th>
-                                <th class="text-center" style="width:18%;">Status</th>
+                                <th class="text-center" style="width:16%;">{{ _("Version") }}</th>
+                                <th class="text-center" style="width:18%;">{{ _("Status") }}</th>
                                 <th class="text-end" style="width:18%;">Triples</th>
-                                <th class="text-center" style="width:16%;">Details</th>
+                                <th class="text-center" style="width:16%;">{{ _("Details") }}</th>
                             </tr>
                         </thead>
                         <tbody id="runsTableBody">
@@ -89,7 +89,7 @@
 
             <div id="analyticsRunsLoading" class="text-center py-5" style="display:none;">
                 <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Loading...</span>
+                    <span class="visually-hidden">{{ _("Loading...") }}</span>
                 </div>
                 <p class="text-muted mt-2 small">Loading analytics runs from registry&hellip;</p>
             </div>
@@ -112,15 +112,15 @@
                             <tr>
                                 <th>Date &amp; Time</th>
                                 <th>Scope</th>
-                                <th class="text-center">Version</th>
-                                <th class="text-center">Status</th>
-                                <th class="text-end">Nodes</th>
-                                <th class="text-end">Edges</th>
+                                <th class="text-center">{{ _("Version") }}</th>
+                                <th class="text-center">{{ _("Status") }}</th>
+                                <th class="text-end">{{ _("Nodes") }}</th>
+                                <th class="text-end">{{ _("Edges") }}</th>
                                 <th class="text-end">Components</th>
                                 <th class="text-end">Avg Degree</th>
                                 <th class="text-end">Density</th>
                                 <th class="text-end">Duration</th>
-                                <th class="text-center">Details</th>
+                                <th class="text-center">{{ _("Details") }}</th>
                             </tr>
                         </thead>
                         <tbody id="analyticsRunsTableBody">

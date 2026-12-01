@@ -17,6 +17,7 @@ from back.core.helpers import (
     resolve_warehouse_id,
     run_blocking,
 )
+from shared import LanguageContext
 from back.core.logging import get_logger
 from back.objects.session import SessionManager, get_domain, get_session_manager
 from back.core.task_manager import get_task_manager
@@ -726,7 +727,7 @@ async def start_auto_assign(
             relationship_mappings=relationship_mappings,
         )
 
-    thread = threading.Thread(target=run_auto_assign, daemon=True)
+    thread = threading.Thread(target=LanguageContext.bind(run_auto_assign), daemon=True)
     thread.start()
     logger.info("Auto-assign: background thread started — task=%s", task.id)
 
@@ -819,7 +820,7 @@ async def single_auto_assign(
             existing_relationship_mappings=existing_relationship_mappings,
         )
 
-    thread = threading.Thread(target=_run, daemon=True)
+    thread = threading.Thread(target=LanguageContext.bind(_run), daemon=True)
     thread.start()
 
     return {"success": True, "task_id": task.id}

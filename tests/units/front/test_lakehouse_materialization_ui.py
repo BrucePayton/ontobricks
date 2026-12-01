@@ -62,7 +62,7 @@ def _render_picker(**domain) -> str:
     from jinja2 import Environment
 
     template = Environment(autoescape=True).from_string(_picker_markup())
-    return template.render(domain=domain)
+    return template.render(domain=domain, _=lambda label: label)
 
 
 class TestThePicker:

@@ -6,6 +6,7 @@ Extracted from :class:`SettingsService` (Fowler Extract Class).
 
 from __future__ import annotations
 
+import asyncio
 import importlib
 from typing import Any, Dict, Optional
 
@@ -121,7 +122,7 @@ class WarehouseSettings:
     ) -> Dict[str, Any]:
         """Test Databricks connectivity; returns success/message dict."""
         try:
-            client = _ss.get_databricks_client(_ss.get_domain(session_mgr), settings)
+            client = await asyncio.to_thread(_ss.get_databricks_client, _ss.get_domain(session_mgr), settings)
 
             if not client:
                 raise ValidationError(
@@ -153,7 +154,7 @@ class WarehouseSettings:
     ) -> Dict[str, Any]:
         """List warehouses from Databricks (``warehouses`` key on success)."""
         try:
-            client = _ss.get_databricks_client(_ss.get_domain(session_mgr), settings)
+            client = await asyncio.to_thread(_ss.get_databricks_client, _ss.get_domain(session_mgr), settings)
             if not client:
                 raise ValidationError("Databricks not configured")
             return {"warehouses": await _ss.run_blocking(client.get_warehouses)}

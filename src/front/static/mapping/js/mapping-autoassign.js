@@ -345,13 +345,13 @@ window.AutoAssignModule = {
             const allAssigned = unassignedEntities.length === 0 && unassignedRels.length === 0;
             if (allAssigned && classes.length > 0) {
                 startBtn.disabled = true;
-                startBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i> All Mapped';
+                startBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i> ' + window.OB.i18n.t('All Mapped');
                 startBtn.classList.remove('btn-primary');
                 startBtn.classList.add('btn-success');
             } else {
                 startBtn.disabled = false;
                 const count = unassignedEntities.length + unassignedRels.length;
-                startBtn.innerHTML = `<i class="bi bi-lightning-charge me-2"></i> Auto-Map (${count})`;
+                startBtn.innerHTML = `<i class="bi bi-lightning-charge me-2"></i> ${window.OB.i18n.t('Auto-Map')} (${count})`;
                 startBtn.classList.remove('btn-success');
                 startBtn.classList.add('btn-primary');
             }
@@ -471,7 +471,7 @@ window.AutoAssignModule = {
                     
                     if (typeof refreshTasks === 'function') refreshTasks();
                     
-                    showNotification('Auto-map completed!', 'success');
+                    showNotification(window.OB.i18n.t("Auto-map completed!"), 'success');
                     break;
                 } else if (task.status === 'failed') {
                     sessionStorage.removeItem(AUTO_ASSIGN_TASK_KEY);
@@ -487,7 +487,7 @@ window.AutoAssignModule = {
                     this.isRunning = false;
                     this.hideProgressUI();
                     this.enableSidebarMenus();
-                    showNotification('Auto-map was cancelled', 'warning');
+                    showNotification(window.OB.i18n.t("Auto-map was cancelled"), 'warning');
                     break;
                 }
             } catch (error) {
@@ -497,7 +497,7 @@ window.AutoAssignModule = {
                 this.isRunning = false;
                 this.hideProgressUI();
                 this.enableSidebarMenus();
-                showNotification('Error monitoring auto-map', 'error');
+                showNotification(window.OB.i18n.t("Error monitoring auto-map"), 'error');
                 break;
             }
         }
@@ -516,7 +516,7 @@ window.AutoAssignModule = {
         const properties = this.filterObjectProperties(ontology.properties || []);
         
         if (classes.length === 0 && properties.length === 0) {
-            showNotification('No ontology entities or properties found', 'info');
+            showNotification(window.OB.i18n.t("No ontology entities or properties found"), 'info');
             return;
         }
         
@@ -538,7 +538,7 @@ window.AutoAssignModule = {
         const unassignedProperties = activeProperties.filter(p => !assignedRelUris.has(p.uri));
         
         if (unassignedClasses.length === 0 && unassignedProperties.length === 0) {
-            showNotification('All entities and relationships are already assigned', 'info');
+            showNotification(window.OB.i18n.t("All entities and relationships are already assigned"), 'info');
             return;
         }
         
@@ -647,7 +647,7 @@ window.AutoAssignModule = {
         });
         
         if (partialEntities.length === 0) {
-            showNotification('All attributes are already assigned', 'info');
+            showNotification(window.OB.i18n.t("All attributes are already assigned"), 'info');
             return;
         }
         
@@ -720,7 +720,7 @@ window.AutoAssignModule = {
                 credentials: 'same-origin'
             });
             const messageEl = document.getElementById('autoAssignOverlayMessage');
-            if (messageEl) messageEl.textContent = 'Cancelling…';
+            if (messageEl) messageEl.textContent = window.OB.i18n.t("Cancelling\u2026");
         } catch (e) {
             console.error('[AutoAssign] Cancel error:', e);
         }
@@ -751,13 +751,13 @@ window.AutoAssignModule = {
         // Update badge
         const badge = document.getElementById('autoAssignReportBadge');
         if (this.isCancelled) {
-            badge.textContent = 'Cancelled';
+            badge.textContent = window.OB.i18n.t("Cancelled");
             badge.className = 'badge bg-warning';
         } else if (failedCount > 0) {
-            badge.textContent = 'Completed with errors';
+            badge.textContent = window.OB.i18n.t("Completed with errors");
             badge.className = 'badge bg-warning';
         } else {
-            badge.textContent = 'Complete';
+            badge.textContent = window.OB.i18n.t("Complete");
             badge.className = 'badge bg-success';
         }
         

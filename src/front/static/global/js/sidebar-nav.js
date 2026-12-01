@@ -207,7 +207,7 @@ const SidebarNav = {
         const btn = document.createElement('button');
         btn.className = 'sidebar-toggle';
         btn.type = 'button';
-        btn.title = 'Collapse / Expand sidebar';
+        btn.title = window.OB.i18n.t('Collapse / Expand sidebar');
         btn.innerHTML = '<i class="bi bi-layout-sidebar-inset"></i>';
         btn.addEventListener('click', () => SidebarNav.toggleCollapse());
         nav.insertBefore(btn, nav.firstChild);

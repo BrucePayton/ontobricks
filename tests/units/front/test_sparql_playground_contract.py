@@ -124,7 +124,7 @@ def test_generated_sql_pane_is_persistent_below_editor_and_outside_results():
         '<section class="sparql-sql-pane"'
     )
     assert 'aria-labelledby="sparqlSqlHeading"' in editor_html
-    assert 'id="sparqlGeneratedSql">No SQL generated.</code>' in editor_html
+    assert 'id="sparqlGeneratedSql">{{ _("No SQL generated.") }}</code>' in editor_html
     assert "sparql-sql-pane" not in results_html
     assert "sparqlGeneratedSql" not in results_html
     assert "<details" not in html
@@ -431,7 +431,7 @@ def test_generated_sql_display_only_updates_text():
     js = read(JS)
     start = js.index("function displayGeneratedSql(sql)")
     body = js[start : js.index("\n    function displayError(", start)]
-    assert 'target.textContent = sql || "No SQL generated.";' in body
+    assert 'target.textContent = sql || window.OB.i18n.t("No SQL generated.");' in body
     assert 'target.closest("details")' not in body
     assert "disclosure.open" not in body
 

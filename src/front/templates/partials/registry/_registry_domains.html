@@ -14,10 +14,10 @@
                 <i class="bi bi-file-earmark-plus me-1"></i> Create a New Domain
             </button>
             <button type="button" class="btn btn-sm btn-outline-primary" id="btnExportDomains" title="Export domains to a .obx file">
-                <i class="bi bi-box-arrow-up me-1"></i> Export
+                <i class="bi bi-box-arrow-up me-1"></i> {{ _("Export") }}
             </button>
             <button type="button" class="btn btn-sm btn-outline-primary" id="btnImportDomains" data-requires-app="admin" title="Import a .obx file into the registry">
-                <i class="bi bi-box-arrow-in-down me-1"></i> Import
+                <i class="bi bi-box-arrow-in-down me-1"></i> {{ _("Import") }}
             </button>
         </div>
     </div>
@@ -25,7 +25,7 @@
     <div id="registryDomainsSection" class="d-flex">
         <div id="registryDomainsList" class="w-100">
             <div class="text-center text-muted small py-3">
-                <span class="spinner-border spinner-border-sm me-1"></span> Loading domains...
+                <span class="spinner-border spinner-border-sm me-1"></span> {{ _("Loading domains...") }}
             </div>
         </div>
     </div>

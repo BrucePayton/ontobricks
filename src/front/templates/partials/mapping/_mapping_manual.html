@@ -4,23 +4,23 @@
 <div class="content-section">
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div class="me-auto">
-        <h4 class="mb-1"><i class="bi bi-list-nested me-2"></i>Manual Mapping</h4>
-        <p class="text-muted mb-0 small">Manually configure SQL queries and column mappings for each entity and relationship</p>
+        <h4 class="mb-1"><i class="bi bi-list-nested me-2"></i>{{ _("Manual Mapping") }}</h4>
+        <p class="text-muted mb-0 small">{{ _("Manually configure SQL queries and column mappings for each entity and relationship") }}</p>
     </div>
     <div class="d-flex gap-2">
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-outline-secondary" data-action="manual-expand-all" title="Expand All">
+            <button type="button" class="btn btn-outline-secondary" data-action="manual-expand-all" title="{{ _("Expand All") }}">
                 <i class="bi bi-arrows-expand"></i>
             </button>
-            <button type="button" class="btn btn-outline-secondary" data-action="manual-collapse-all" title="Collapse All">
+            <button type="button" class="btn btn-outline-secondary" data-action="manual-collapse-all" title="{{ _("Collapse All") }}">
                 <i class="bi bi-arrows-collapse"></i>
             </button>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-primary" data-action="manual-refresh" title="Refresh">
-            <i class="bi bi-arrow-clockwise"></i> Refresh
+        <button type="button" class="btn btn-sm btn-outline-primary" data-action="manual-refresh" title="{{ _("Refresh") }}">
+            <i class="bi bi-arrow-clockwise"></i> {{ _("Refresh") }}
             </button>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-                title="Open the mappings discussion" onclick="openMappingDiscussion()">
+                title="{{ _("Open the mappings discussion") }}" onclick="openMappingDiscussion()">
             <i class="bi bi-chat-dots"></i>
         </button>
         </div>
@@ -30,39 +30,39 @@
         <div id="manual-container" class="manual-vertical-container">
             <!-- Tree View (top) -->
             <div class="manual-tree-pane">
-                <p class="text-muted small mb-3 px-3 pt-3">View mapping status by category. Click on an item to configure its mapping.</p>
+                <p class="text-muted small mb-3 px-3 pt-3">{{ _("View mapping status by category. Click on an item to configure its mapping.") }}</p>
                 <div id="manualAssignmentTree" class="px-3 pb-3">
-                    <div class="text-muted small">Loading...</div>
+                    <div class="text-muted small">{{ _("Loading...") }}</div>
                 </div>
             </div>
             
             <!-- Bottom Detail Panel - Same layout as Designer panel -->
             <div class="manual-bottom-panel" id="manualBottomPanel">
                 <div class="panel-header">
-                    <h6 id="manualPanelTitle"><i class="bi bi-box"></i> <span id="manualPanelItemName">Select an item above</span></h6>
+                    <h6 id="manualPanelTitle"><i class="bi bi-box"></i> <span id="manualPanelItemName">{{ _("Select an item above") }}</span></h6>
                 </div>
                 <div class="panel-body" id="manualPanelBody">
                     <div class="text-muted small text-center py-4">
-                        <i class="bi bi-hand-index"></i> Click on an entity or relationship above to configure its mapping
+                        <i class="bi bi-hand-index"></i> {{ _("Click on an entity or relationship above to configure its mapping") }}
                     </div>
                 </div>
                 <div class="panel-footer" id="manualPanelFooter">
                     <div class="d-flex flex-column justify-content-between h-100">
                         <div class="d-flex flex-column gap-2">
-                            <button type="button" class="btn btn-outline-secondary btn-sm panel-action-btn" id="manualResetBtn" data-action="manual-reset-panel" title="Remove mapping">
-                                <i class="bi bi-arrow-counterclockwise"></i> Unmap
+                            <button type="button" class="btn btn-outline-secondary btn-sm panel-action-btn" id="manualResetBtn" data-action="manual-reset-panel" title="{{ _("Remove mapping") }}">
+                                <i class="bi bi-arrow-counterclockwise"></i> {{ _("Unmap") }}
                             </button>
                             <button type="button" class="btn btn-outline-primary btn-sm panel-action-btn"
                                     id="manualAutoMapBtn" data-action="manual-auto-map" data-requires-llm
-                                    title="Generate SQL, execute, and auto-map columns">
+                                    title="{{ _("Generate SQL, execute, and auto-map columns") }}">
                                 <span class="spinner-border spinner-border-sm d-none me-1" role="status"></span>
-                                <i class="bi bi-lightning-charge"></i> Auto-Map
+                                <i class="bi bi-lightning-charge"></i> {{ _("Auto-Map") }}
                             </button>
                         </div>
                         <div class="d-flex flex-column gap-2">
-                            <button type="button" class="btn btn-secondary btn-sm panel-action-btn" data-action="manual-close-panel">Cancel</button>
+                            <button type="button" class="btn btn-secondary btn-sm panel-action-btn" data-action="manual-close-panel">{{ _("Cancel") }}</button>
                             <button type="button" class="btn btn-dark btn-sm panel-action-btn" id="manualSavePanelBtn" data-action="manual-save-mapping" disabled>
-                                <i class="bi bi-check-circle"></i> Apply
+                                <i class="bi bi-check-circle"></i> {{ _("Apply") }}
                             </button>
                         </div>
                     </div>

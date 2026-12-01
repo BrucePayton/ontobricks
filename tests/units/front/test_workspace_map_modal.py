@@ -37,7 +37,7 @@ def _menus() -> dict[str, dict]:
 def _render_modal() -> str:
     environment = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=True)
     template = environment.get_template("partials/layout/_workspace_map_modal.html")
-    return template.render(menu_config=json.loads(_read(MENU_CONFIG)))
+    return template.render(menu_config=json.loads(_read(MENU_CONFIG)), _=lambda label: label)
 
 
 def test_base_includes_workspace_map_modal():

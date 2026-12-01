@@ -27,44 +27,44 @@
                     </g>
                 </g>
             </svg>
-            <span class="ob-spinner-label">Loading Knowledge Graph information...</span>
+            <span class="ob-spinner-label">{{ _("Loading Knowledge Graph information...") }}</span>
         </div>
     </div>
 
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-fast-forward me-2"></i>Build Knowledge Graph</h4>
-            <p class="text-muted mb-0 small">Triple store status and build execution</p>
+            <h4 class="mb-1"><i class="bi bi-fast-forward me-2"></i>{{ _("Build Knowledge Graph") }}</h4>
+            <p class="text-muted mb-0 small">{{ _("Triple store status and build execution") }}</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <span id="syncStatusText" class="text-muted small"></span>
             <button type="button" class="btn btn-sm btn-outline-secondary" data-sync-action="refresh-triple-store"
-                    title="Refresh status from the triple store">
-                <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                    title="{{ _("Refresh status from the triple store") }}">
+                <i class="bi bi-arrow-clockwise me-1"></i>{{ _("Refresh") }}
             </button>
             {% set _dr = get_user_domain_role() %}
             {% if _dr not in ('viewer', 'editor', 'none') %}
             <button type="button" class="btn btn-sm btn-outline-secondary d-none"
                     id="syncAdjacencyRefreshBtn" data-sync-action="refresh-adjacency-only"
-                    title="Rebuild graph cache">
-                <i class="bi bi-diagram-3 me-1"></i>Refresh cache
+                    title="{{ _("Rebuild graph cache") }}">
+                <i class="bi bi-diagram-3 me-1"></i>{{ _("Refresh cache") }}
             </button>
             {% else %}
             <button type="button" class="btn btn-sm btn-outline-secondary d-none" disabled
                     id="syncAdjacencyRefreshBtn"
-                    title="Only builders and admins can refresh the graph cache">
-                <i class="bi bi-lock me-1"></i>Refresh cache
+                    title="{{ _("Only builders and admins can refresh the graph cache") }}">
+                <i class="bi bi-lock me-1"></i>{{ _("Refresh cache") }}
             </button>
             {% endif %}
             {% include "partials/dtwin/_purge_inferences_button.html" %}
             {% if _dr not in ('viewer', 'editor', 'none') %}
             <button type="button" class="btn btn-sm btn-primary" id="syncStartBtn" data-sync-action="start-triple-store-sync" disabled>
-                <i class="bi bi-fast-forward me-1"></i>Build
+                <i class="bi bi-fast-forward me-1"></i>{{ _("Build") }}
             </button>
             {% else %}
             <button type="button" class="btn btn-sm btn-outline-secondary" disabled
-                    title="Only builders and admins can build a graph viewer">
-                <i class="bi bi-lock me-1"></i> Build
+                    title="{{ _("Only builders and admins can build a graph viewer") }}">
+                <i class="bi bi-lock me-1"></i> {{ _("Build") }}
             </button>
             {% endif %}
         </div>
@@ -74,9 +74,9 @@
     <div id="syncRebuildWarning" class="alert alert-warning d-none align-items-start gap-2 mb-3">
         <i class="bi bi-exclamation-triangle-fill fs-5 mt-1 flex-shrink-0"></i>
         <div>
-            <strong>Ontology or assignments have changed</strong> since the last Knowledge Graph build.
+            <strong>{{ _("Ontology or assignments have changed") }}</strong> {{ _("since the last Knowledge Graph build.") }}
             <span class="d-block small text-muted mt-1">
-                The triple store may be out of date. Click <strong>Build</strong> to regenerate it with the latest configuration.
+                {{ _("The triple store may be out of date. Click") }} <strong>{{ _("Build") }}</strong> {{ _("to regenerate it with the latest configuration.") }}
             </span>
         </div>
     </div>
@@ -95,26 +95,26 @@
 
             <!-- Readiness tiles -->
             <div id="syncReadinessCard" class="mb-3">
-                <h6 class="mb-2 fw-semibold"><i class="bi bi-clipboard-check me-1"></i> Readiness Status</h6>
+                <h6 class="mb-2 fw-semibold"><i class="bi bi-clipboard-check me-1"></i> {{ _("Readiness Status") }}</h6>
                 <div id="syncReadinessStaleIndicators" class="d-flex flex-wrap align-items-center gap-2 mb-2 d-none">
-                    <span class="text-muted small">Out of sync with last build:</span>
+                    <span class="text-muted small">{{ _("Out of sync with last build:") }}</span>
                     <span id="syncBadgeOntologyChanged" class="badge bg-warning bg-opacity-10 text-warning border border-warning d-none"
                           title="Ontology was modified in this session; run Build to refresh the triple store.">
-                        <i class="bi bi-journal-bookmark me-1"></i>Ontology
+                        <i class="bi bi-journal-bookmark me-1"></i>{{ _("Ontology") }}
                     </span>
                     <span id="syncBadgeAssignmentChanged" class="badge bg-info bg-opacity-10 text-info border border-info d-none"
                           title="Mapping assignments were modified in this session; run Build to refresh the triple store.">
-                        <i class="bi bi-diagram-2 me-1"></i>Mapping
+                        <i class="bi bi-diagram-2 me-1"></i>{{ _("Mapping") }}
                     </span>
                 </div>
                 <div id="syncReadinessContent" class="d-none">
                     <div class="d-flex align-items-center gap-2">
-                        <span class="text-muted small"><i class="bi bi-diagram-2 me-1"></i>Mapping</span>
+                        <span class="text-muted small"><i class="bi bi-diagram-2 me-1"></i>{{ _("Mapping") }}</span>
                         <span id="syncMappingReadyBadge"></span>
                     </div>
                     <div class="alert alert-warning small mb-0 mt-2 d-none" id="syncNotReadyAlert">
                         <i class="bi bi-exclamation-triangle me-1"></i>
-                        Mapping must be ready before you can build.
+                        {{ _("Mapping must be ready before you can build.") }}
                     </div>
                 </div>
             </div>
@@ -123,7 +123,7 @@
             <div class="card mb-3">
                 <div class="card-body">
                     <label class="form-label fw-semibold mb-2" id="syncTargetLabel">
-                        <i class="bi bi-lightning-charge me-1"></i>Knowledge Graph
+                        <i class="bi bi-lightning-charge me-1"></i>{{ _("Knowledge Graph") }}
                     </label>
                     <input type="hidden" id="syncTriplestoreTable">
 
@@ -132,12 +132,12 @@
                         <div class="small mb-3">
                             <div class="d-flex align-items-center gap-1 mb-1">
                                 <i class="bi bi-clock-history text-muted"></i>
-                                <strong class="text-muted">Last Built</strong>
+                                <strong class="text-muted">{{ _("Last Built") }}</strong>
                                 <span id="dtLastBuilt" class="ms-1 text-muted">&mdash;</span>
                             </div>
                             <div class="d-flex align-items-center gap-1">
                                 <i class="bi bi-pencil-square text-muted"></i>
-                                <strong class="text-muted">Last Updated</strong>
+                                <strong class="text-muted">{{ _("Last Updated") }}</strong>
                                 <span id="dtLastUpdate" class="ms-1 text-muted">&mdash;</span>
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                             <div class="dt-arch-node" id="dtZeroCopyCard">
                                 <div class="dt-arch-header">
                                     <i class="bi bi-database fs-4 dt-arch-icon-triplestore flex-shrink-0"></i>
-                                    <span class="dt-arch-title">Triple-Store Gateway</span>
+                                    <span class="dt-arch-title">{{ _("Triple-Store Gateway") }}</span>
                                     <span class="dt-arch-badge" id="dtExistView"></span>
                                 </div>
                                 <code class="dt-arch-name" id="dtViewName">N/A</code>
@@ -172,7 +172,7 @@
                                 <div class="dt-arch-node" id="dtLakebaseSyncedUcRow">
                                     <div class="dt-arch-header">
                                         <i class="bi bi-arrow-repeat fs-4 dt-arch-icon-sync-lg flex-shrink-0"></i>
-                                        <span class="dt-arch-title">Sync</span>
+                                        <span class="dt-arch-title">{{ _("Sync") }}</span>
                                         <span class="dt-arch-badge" id="dtLakebaseSyncedUcExists"></span>
                                     </div>
                                     <code class="dt-arch-name" id="dtLakebaseSyncedUc">—</code>
@@ -240,14 +240,14 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <h6 class="card-title mb-0">
-                            <i class="bi bi-list-check me-1"></i>Building Knowledge Graph
+                            <i class="bi bi-list-check me-1"></i>{{ _("Building Knowledge Graph") }}
                             <span id="syncBuildLogBadge" class="badge bg-primary ms-1 d-none"></span>
                         </h6>
                         <div class="d-flex align-items-center gap-2">
                             <small class="text-muted" id="syncBuildLogTotal"></small>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2"
                                     id="syncBuildLogExport" title="Download the build log as a text file" disabled>
-                                <i class="bi bi-download me-1"></i>Export
+                                <i class="bi bi-download me-1"></i>{{ _("Export") }}
                             </button>
                             <button type="button" class="btn btn-link btn-sm p-0 text-muted"
                                     id="syncBuildLogHide" title="Hide log">
@@ -256,7 +256,7 @@
                         </div>
                     </div>
                     <p class="text-muted small mb-2" id="syncBuildLogIntro">
-                        Live progress of the build. Each row is one stage; details appear under the running stage.
+                        {{ _("Live progress of the build. Each row is one stage; details appear under the running stage.") }}
                     </p>
                     <div id="syncBuildLogList" class="sync-build-log"></div>
                 </div>
@@ -265,7 +265,7 @@
             <!-- Last Sync Result -->
             <div class="card d-none" id="syncResultCard">
                 <div class="card-body">
-                    <h6 class="card-title"><i class="bi bi-check-circle text-success me-1"></i>Sync Result</h6>
+                    <h6 class="card-title"><i class="bi bi-check-circle text-success me-1"></i>{{ _("Sync Result") }}</h6>
                     <div id="syncResultContent"></div>
                 </div>
             </div>

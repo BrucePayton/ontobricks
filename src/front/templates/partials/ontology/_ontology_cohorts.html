@@ -7,14 +7,14 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-people-fill me-2"></i>Cohorts</h4>
+            <h4 class="mb-1"><i class="bi bi-people-fill me-2"></i>{{ _("Cohorts") }}</h4>
             <p class="text-muted mb-0 small">
                 Design constraint-based grouping rules — preview &amp; execute from
                 <em>Knowledge Graph → Cohorts</em><br>
                 <i class="bi bi-box"></i>
                 Domain: <code class="text-primary">{{ domain_name }}</code>
                 <span class="badge bg-secondary bg-opacity-50 cohort-fs-tiny">v{{ current_version }}</span>
-                <span class="js-version-status-badge badge border bg-warning-subtle text-dark border-warning" style="font-size:0.6rem;">Draft</span>
+                <span class="js-version-status-badge badge border bg-warning-subtle text-dark border-warning" style="font-size:0.6rem;">{{ _("Draft") }}</span>
             </p>
         </div>
         <div class="d-flex align-items-center gap-2">
@@ -83,7 +83,7 @@
                                     </div>
                                 </div>
                                 <div class="col-md-7">
-                                    <label class="form-label small mb-1">Description (optional)</label>
+                                    <label class="form-label small mb-1">{{ _("Description (optional)") }}</label>
                                     <input type="text" class="form-control form-control-sm"
                                            id="cohortRuleDescription"
                                            placeholder="Plain-English description for fellow users">
@@ -121,7 +121,7 @@
                             <h6 class="cohort-section-title">
                                 <span class="cohort-step">3</span>
                                 Link members via a shared entity
-                                <span class="text-muted small ms-2">(optional)</span>
+                                <span class="text-muted small ms-2">{{ _("(optional)") }}</span>
                             </h6>
                             <p class="form-text small text-muted mt-0 mb-2">
                                 Two members are <strong>linked</strong> when they reach the
@@ -167,7 +167,7 @@
                             <h6 class="cohort-section-title">
                                 <span class="cohort-step">4</span>
                                 Conditions every member must satisfy
-                                <span class="text-muted small ms-2">(optional)</span>
+                                <span class="text-muted small ms-2">{{ _("(optional)") }}</span>
                             </h6>
                             <p class="form-text small text-muted mt-0 mb-2">
                                 Attribute filters that narrow who qualifies for a cohort. Pick
@@ -224,7 +224,7 @@
                                                class="form-check-input" value="connected" checked
                                                onchange="CohortModule.markDirty()">
                                         <i class="bi bi-share text-primary"></i>
-                                        <span class="cohort-tile-title">Connected</span>
+                                        <span class="cohort-tile-title">{{ _("Connected") }}</span>
                                         <small class="text-muted d-block">
                                             Transitive: A↔B and B↔C ⇒ {A,B,C} are one cohort.
                                         </small>
