@@ -83,7 +83,7 @@ const DocManager = {
                     <i class="bi ${fileIcon(f.name)} me-1"></i>${f.name}
                     <span class="text-muted">(${formatSize(f.size)})</span>
                 </span>
-                <button class="btn btn-sm btn-link text-secondary p-0" onclick="DocManager.removeFromQueue(${i})" title="Remove">
+                <button class="btn btn-sm btn-link text-secondary p-0" onclick="DocManager.removeFromQueue(${i})" title="${escapeHtml(window.OB.i18n.t("Remove"))}">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
@@ -96,7 +96,7 @@ const DocManager = {
 
         const btn = document.getElementById('docUploadBtn');
         btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Uploading...';
+        btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Uploading...")) + "");
 
         const formData = new FormData();
         for (const f of this.queuedFiles) {
@@ -128,13 +128,13 @@ const DocManager = {
             showNotification('Upload error: ' + err.message, 'error');
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-cloud-upload"></i> Upload All';
+            btn.innerHTML = ("<i class=\"bi bi-cloud-upload\"></i> " + escapeHtml(window.OB.i18n.t("Upload All")) + "");
         }
     },
 
     async refreshList() {
         const container = document.getElementById('docFileList');
-        container.innerHTML = '<div class="text-muted small"><span class="spinner-border spinner-border-sm me-1"></span> Loading...</div>';
+        container.innerHTML = ("<div class=\"text-muted small\"><span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading...")) + "</div>");
 
         try {
             const resp = await fetch('/domain/documents/list', { credentials: 'same-origin' });
@@ -153,7 +153,7 @@ const DocManager = {
             this.selected.forEach(name => { if (!present.has(name)) this.selected.delete(name); });
 
             if (files.length === 0) {
-                container.innerHTML = '<div class="text-muted small fst-italic"><i class="bi bi-folder2-open"></i> No documents uploaded yet.</div>';
+                container.innerHTML = ("<div class=\"text-muted small fst-italic\"><i class=\"bi bi-folder2-open\"></i> " + escapeHtml(window.OB.i18n.t("No documents uploaded yet.")) + "</div>");
                 this.updateSelectionUI();
                 return;
             }
@@ -165,7 +165,7 @@ const DocManager = {
                         <input type="checkbox" class="form-check-input mt-0 me-2" id="docSelectAll"
                                ${allChecked ? 'checked' : ''}
                                onchange="DocManager.toggleSelectAll(this.checked)">
-                        Select all
+                        ${escapeHtml(window.OB.i18n.t("Select all"))}
                     </label>
                     ${files.map(f => {
                         const encodedName = encodeURIComponent(f.name);
@@ -174,8 +174,8 @@ const DocManager = {
                         const retryButton = f.parse_status === 'failed' && f.parser !== 'unsupported'
                             ? `<button class="btn btn-sm btn-outline-secondary py-0 px-2"
                                       onclick="DocManager.retryParse(decodeURIComponent('${encodedName}'))"
-                                      title="Retry parsing">
-                                   <i class="bi bi-arrow-repeat me-1"></i>Retry
+                                      title="${escapeHtml(window.OB.i18n.t("Retry parsing"))}">
+                                   <i class="bi bi-arrow-repeat me-1"></i>${escapeHtml(window.OB.i18n.t("Retry"))}
                                </button>`
                             : '';
                         return `
@@ -195,11 +195,11 @@ const DocManager = {
                                 ${parseStatusBadge(f)}
                                 ${retryButton}
                                 <button class="btn btn-sm btn-outline-primary py-0 px-1"
-                                        onclick="DocumentPreview.open(decodeURIComponent('${encodedName}'))" title="View parsed content">
+                                        onclick="DocumentPreview.open(decodeURIComponent('${encodedName}'))" title="${escapeHtml(window.OB.i18n.t("View parsed content"))}">
                                     <i class="bi bi-eye"></i>
                                 </button>
                                 <button class="btn btn-sm btn-outline-secondary py-0 px-1"
-                                        onclick="DocManager.deleteFile(decodeURIComponent('${encodedName}'))" title="Purge">
+                                        onclick="DocManager.deleteFile(decodeURIComponent('${encodedName}'))" title="${escapeHtml(window.OB.i18n.t("Purge"))}">
                                     <i class="bi bi-trash"></i>
                                 </button>
                             </div>

@@ -5,7 +5,7 @@
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div>
         <h4 class="mb-1"><i class="bi bi-file-earmark-text me-2"></i>{{ _("Knowledge Store") }}</h4>
-        <p class="text-muted mb-0 small">Upload documents, parse them once, and consult the retrieved text</p>
+        <p class="text-muted mb-0 small">{{ _("Upload documents, parse them once, and consult the retrieved text") }}</p>
     </div>
     <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
             title="{{ _("Open the domain discussion") }}" onclick="openDomainDiscussion()">
@@ -21,32 +21,31 @@
     </div>
     <div class="card-body">
         <p class="text-muted mb-3">
-            Upload files to the domain's Knowledge Store.
-            The domain must be saved to the registry first.
+            {{ _("Upload files to the domain's Knowledge Store. The domain must be saved to the registry first.") }}
         </p>
         <div class="alert alert-info d-flex align-items-start py-2" role="note">
             <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
-            <span class="small">Files are parsed once after upload (max 10&nbsp;MB per file); only the retrieved text is kept. Generate and Mapping use that same ready document text.</span>
+            <span class="small">{{ _("Files are parsed once after upload (max 10 MB per file); only the retrieved text is kept. Generate and Mapping use that same ready document text.") }}</span>
         </div>
 
         <!-- Drop Zone -->
         <div id="docDropZone" class="doc-drop-zone">
             <i class="bi bi-cloud-arrow-up fs-1 text-muted"></i>
-            <p class="mb-1 fw-semibold">Drag &amp; drop files here</p>
-            <p class="text-muted small mb-2">or</p>
+            <p class="mb-1 fw-semibold">{{ _("Drag & drop files here") }}</p>
+            <p class="text-muted small mb-2">{{ _("or") }}</p>
             <label class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-folder2-open"></i> Browse Files
+                <i class="bi bi-folder2-open"></i> {{ _("Browse Files") }}
                 <input type="file" id="docFileInput" multiple class="d-none">
             </label>
         </div>
 
         <!-- Upload queue -->
         <div id="docUploadQueue" class="mt-3 d-none">
-            <h6 class="mb-2"><i class="bi bi-list-check"></i> Upload Queue</h6>
+            <h6 class="mb-2"><i class="bi bi-list-check"></i> {{ _("Upload Queue") }}</h6>
             <div id="docQueueList"></div>
             <div class="d-flex gap-2 mt-3">
                 <button class="btn btn-primary btn-sm" id="docUploadBtn" disabled>
-                    <i class="bi bi-cloud-upload"></i> Upload All
+                    <i class="bi bi-cloud-upload"></i> {{ _("Upload All") }}
                 </button>
                 <button class="btn btn-outline-secondary btn-sm" id="docClearQueueBtn">
                     <i class="bi bi-x-lg"></i> {{ _("Clear") }}
@@ -59,13 +58,13 @@
 <!-- Parsed Documents Card -->
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-file-earmark-text"></i> Parsed Documents</span>
+        <span><i class="bi bi-file-earmark-text"></i> {{ _("Parsed Documents") }}</span>
         <div class="d-flex align-items-center gap-2">
             <button class="btn btn-sm btn-outline-danger d-none" id="docPurgeSelectedBtn"
-                    title="Purge the selected documents">
-                <i class="bi bi-trash me-1"></i>Purge selected (<span id="docSelectedCount">0</span>)
+                    title="{{ _("Purge the selected documents") }}">
+                <i class="bi bi-trash me-1"></i>{{ _("Purge selected (") }}<span id="docSelectedCount">0</span>)
             </button>
-            <button class="btn btn-sm btn-outline-secondary" id="docRefreshBtn" title="Refresh file list">
+            <button class="btn btn-sm btn-outline-secondary" id="docRefreshBtn" title="{{ _("Refresh file list") }}">
                 <i class="bi bi-arrow-clockwise"></i>
             </button>
         </div>
@@ -73,7 +72,7 @@
     <div class="card-body">
         <div id="docFileList" aria-live="polite">
             <div class="text-muted small fst-italic">
-                <i class="bi bi-info-circle"></i> Save the domain to the registry to enable the Knowledge Store.
+                <i class="bi bi-info-circle"></i> {{ _("Save the domain to the registry to enable the Knowledge Store.") }}
             </div>
         </div>
     </div>

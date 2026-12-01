@@ -65,7 +65,7 @@
     // ------------------------------------------------------------------
 
     const ARROWS = { out: '→', in: '←', parent: '↑', child: '↓' };
-    const EMPTY_RELATED = '<p class="text-muted small mb-0">Select an entity to see its related entities.</p>';
+    const emptyRelated = () => ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("Select an entity to see its related entities.")) + "</p>");
     const state = { domain: '', catalog: null, selected: new Set(), renames: {}, mode: {} };
     const $ = id => document.getElementById(id);
 
@@ -99,7 +99,7 @@
         $('entityImportBody').classList.add('d-none');
         $('entityImportSearch').value = '';
         const select = $('entityImportDomain');
-        select.innerHTML = '<option value="">Select a domain…</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a domain…")) + "</option>");
         render();
         bootstrap.Modal.getOrCreateInstance($('entityImportModal')).show();
         try {
@@ -123,8 +123,8 @@
         render();
         if (!domain) return;
         $('entityImportList').innerHTML =
-            '<div class="text-muted small"><span class="spinner-border spinner-border-sm me-2"></span>Loading…</div>';
-        $('entityImportRelated').innerHTML = EMPTY_RELATED;
+            ("<div class=\"text-muted small\"><span class=\"spinner-border spinner-border-sm me-2\"></span>" + escapeHtml(window.OB.i18n.t("Loading…")) + "</div>");
+        $('entityImportRelated').innerHTML = emptyRelated();
         $('entityImportBody').classList.remove('d-none');
         try {
             const catalog = await getJson(`/ontology/entity-import/domains/${encodeURIComponent(domain)}/catalog`);
@@ -159,15 +159,15 @@
             : '';
         return `
             <div class="btn-group btn-group-sm mt-2" role="group" aria-label="Conflict for ${name}">
-                <button type="button" class="btn btn-outline-secondary ${renaming ? '' : 'active'}" data-mode="keep" data-name="${name}">Keep existing</button>
-                <button type="button" class="btn btn-outline-secondary ${renaming ? 'active' : ''}" data-mode="rename" data-name="${name}">Rename</button>
+                <button type="button" class="btn btn-outline-secondary ${renaming ? '' : 'active'}" data-mode="keep" data-name="${name}">${escapeHtml(window.OB.i18n.t("Keep existing"))}</button>
+                <button type="button" class="btn btn-outline-secondary ${renaming ? 'active' : ''}" data-mode="rename" data-name="${name}">${escapeHtml(window.OB.i18n.t("Rename"))}</button>
             </div>${input}`;
     }
 
     function entityRow(e) {
         const name = escapeHtml(e.name);
         const checked = state.selected.has(e.name);
-        const exists = e.exists ? '<span class="badge text-bg-warning ms-2">Exists</span>' : '';
+        const exists = e.exists ? ("<span class=\"badge text-bg-warning ms-2\">" + escapeHtml(window.OB.i18n.t("Exists")) + "</span>") : '';
         return `
             <div class="list-group-item">
                 <div class="form-check mb-0">
@@ -195,7 +195,7 @@
         return `
             <div class="mb-3">
                 <div class="fw-semibold small mb-1">${escapeHtml(name)}</div>
-                ${rows || '<p class="text-muted small mb-0">No related entities.</p>'}
+                ${rows || ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("No related entities.")) + "</p>")}
             </div>`;
     }
 
@@ -228,11 +228,11 @@
             const rows = state.catalog.entities
                 .filter(e => !filter || (e.label || e.name).toLowerCase().includes(filter))
                 .map(entityRow).join('');
-            $('entityImportList').innerHTML = rows || '<p class="text-muted small mb-0">No entities.</p>';
+            $('entityImportList').innerHTML = rows || ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("No entities.")) + "</p>");
             const selected = [...state.selected];
             $('entityImportRelated').innerHTML = selected.length
                 ? selected.map(relatedBlock).join('')
-                : EMPTY_RELATED;
+                : emptyRelated();
         }
         renderSummary();
     }

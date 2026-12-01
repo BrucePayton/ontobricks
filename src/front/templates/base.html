@@ -85,7 +85,7 @@
                     {% if menu.navbar_modal|default(false) and menu.id == 'registry' %}
                     <li class="nav-item">
                         <a class="nav-link" href="#" id="registryModalToggle"
-                           title="{{ _(menu.label) }}" aria-label="Open {{ _(menu.label) }}">
+                           title="{{ _(menu.label) }}" aria-label="{{ _("Open {name}").format(name=_(menu.label)) }}">
                             <i class="bi {{ menu.icon }}"></i>
                         </a>
                     </li>
@@ -127,13 +127,13 @@
                     </li>
                     <!-- SQL Warehouse status indicator (admin-only) -->
                     <li class="nav-item" data-requires-app="admin">
-                        <a class="nav-link" href="/settings" id="warehouseStatusLink" title="SQL Warehouse – click to configure">
+                        <a class="nav-link" href="/settings" id="warehouseStatusLink" title="{{ _("SQL Warehouse – click to configure") }}">
                             <i class="bi bi-server ob-warehouse-status-icon" id="warehouseStatusIcon"></i>
                         </a>
                     </li>
                     <!-- Task Tracker -->
                     <li class="nav-item dropdown">
-                        <a class="nav-link position-relative" href="#" id="taskTrackerToggle" title="Background tasks">
+                        <a class="nav-link position-relative" href="#" id="taskTrackerToggle" title="{{ _("Background tasks") }}">
                             <i class="bi bi-hourglass-split"></i>
                             <span id="taskTrackerBadge" class="position-absolute start-100 translate-middle badge rounded-pill bg-danger ob-hidden ob-navbar-count-badge">
                                 0
@@ -179,7 +179,7 @@
                     </li>
                     <!-- Help Center -->
                     <li class="nav-item">
-                        <a class="nav-link" href="#" id="helpCenterToggle" title="Help &amp; documentation" aria-label="Open help center">
+                        <a class="nav-link" href="#" id="helpCenterToggle" title="{{ _("Help & documentation") }}" aria-label="{{ _("Open help center") }}">
                             <i class="bi bi-question-circle"></i>
                         </a>
                     </li>
@@ -223,7 +223,7 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link" href="#" id="userMenuDropdown" role="button"
                            data-bs-toggle="dropdown" aria-expanded="false"
-                           title="{{ _email }}" aria-label="Current user">
+                           title="{{ _email }}" aria-label="{{ _("Current user") }}">
                             <i class="bi bi-person-circle"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end ob-user-menu" aria-labelledby="userMenuDropdown">
@@ -258,7 +258,7 @@
         {% if m.id == 'digitaltwin'%}{% set kg_m.v       = m %}{% endif %}
         {% if m.id == 'domain'     %}{% set domain_m.v   = m %}{% endif %}
     {% endfor %}
-    <nav id="obSubnav" class="ob-subnav d-none" aria-label="Section navigation">
+    <nav id="obSubnav" class="ob-subnav d-none" aria-label="{{ _("Section navigation") }}">
         <div class="container-fluid">
             <ul class="ob-subnav-nav">
                 {% if domain_m.v %}
@@ -266,8 +266,8 @@
                     <a class="ob-subnav-context-trigger"
                        href="{{ domain_m.v.route }}"
                        id="domainContextTrigger"
-                       title="Open workspace map"
-                       aria-label="Open workspace map for Domain">
+                       title="{{ _("Open workspace map") }}"
+                       aria-label="{{ _("Open workspace map for Domain") }}">
                         <i class="bi {{ domain_m.v.icon }}"></i>
                         <span class="ob-subnav-context-copy">
                             <span id="currentDomainName"
@@ -394,7 +394,7 @@
 
                 <!-- Breadcrumb — inline between tabs and Save button -->
                 <li class="ob-subnav-item ob-subnav-breadcrumb-wrap d-none" id="obBreadcrumbWrap" data-subnav-domain-chrome>
-                    <nav id="obBreadcrumb" aria-label="breadcrumb">
+                    <nav id="obBreadcrumb" aria-label="{{ _("breadcrumb") }}">
                         <ol class="breadcrumb mb-0" id="obBreadcrumbList"></ol>
                     </nav>
                 </li>
@@ -408,27 +408,27 @@
                     <a class="ob-subnav-switch-btn btn-requires-domain" href="#"
                        data-navbar-action="{{ switch_action.v.action }}"
                        {% if switch_action.v.element_id %}id="{{ switch_action.v.element_id }}"{% endif %}
-                       title="Reload the current domain or switch to another version">
+                       title="{{ _("Reload the current domain or switch to another version") }}">
                         <i class="bi {{ switch_action.v.icon }}"></i>
-                        <span class="ob-subnav-label">{{ switch_action.v.label }}</span>
+                        <span class="ob-subnav-label">{{ _(switch_action.v.label) }}</span>
                     </a>
                     {% endif %}
                     {% if close_action.v %}
                     <a class="ob-subnav-close-btn btn-requires-domain" href="#"
                        data-navbar-action="{{ close_action.v.action }}"
                        {% if close_action.v.element_id %}id="{{ close_action.v.element_id }}"{% endif %}
-                       title="Close the domain and release the edit lock">
+                       title="{{ _("Close the domain and release the edit lock") }}">
                         <i class="bi {{ close_action.v.icon }}"></i>
-                        <span class="ob-subnav-label">{{ close_action.v.label }}</span>
+                        <span class="ob-subnav-label">{{ _(close_action.v.label) }}</span>
                     </a>
                     {% endif %}
                     {% if save_action.v %}
                     <a class="ob-subnav-save-btn btn-requires-domain" href="#"
                        data-navbar-action="{{ save_action.v.action }}"
                        {% if save_action.v.element_id %}id="{{ save_action.v.element_id }}"{% endif %}
-                       title="Save domain to Unity Catalog">
+                       title="{{ _("Save domain to Unity Catalog") }}">
                         <i class="bi {{ save_action.v.icon }}"></i>
-                        <span class="ob-subnav-label">{{ save_action.v.label }}</span>
+                        <span class="ob-subnav-label">{{ _(save_action.v.label) }}</span>
                     </a>
                     {% endif %}
                 </li>
@@ -476,7 +476,7 @@
     </div>
 
     <!-- Breadcrumb -->
-    <nav id="obBreadcrumb" class="ob-breadcrumb d-none" aria-label="breadcrumb">
+    <nav id="obBreadcrumb" class="ob-breadcrumb d-none" aria-label="{{ _("breadcrumb") }}">
         <ol class="breadcrumb mb-0" id="obBreadcrumbList"></ol>
     </nav>
 

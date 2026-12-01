@@ -564,7 +564,7 @@ class TwinBackgroundTasks:
                 triples = [
                     {"subject": t.subject, "predicate": t.predicate, "object": t.object}
                     for t in result.inferred_triples
-                    if is_uri(t.subject) and is_uri(t.predicate) and is_uri(t.object)
+                    if is_uri(t.subject) and is_uri(t.predicate) and isinstance(t.object, str)
                 ]
                 if triples:
                     try:

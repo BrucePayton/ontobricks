@@ -49,7 +49,7 @@ WHERE {
         if (sqlContent) sqlContent.innerHTML = `
             <div class="d-flex flex-column align-items-center justify-content-center h-100 p-4" style="color: #dc3545; min-height: 400px;">
                 <i class="bi bi-exclamation-triangle" style="font-size: 3rem;"></i>
-                <p class="mt-3 text-center">Error: ${error.message}</p>
+                <p class="mt-3 text-center">${escapeHtml(window.OB.i18n.t("Error:"))} ${error.message}</p>
             </div>
         `;
     } finally {
@@ -63,12 +63,12 @@ function copyMappingSql() {
     
     if (pre) {
         navigator.clipboard.writeText(pre.textContent).then(() => {
-            showNotification('SQL copied to clipboard', 'success', 1500);
+            showNotification(window.OB.i18n.t('SQL copied to clipboard'), 'success', 1500);
         }).catch(() => {
-            showNotification('Failed to copy SQL', 'error');
+            showNotification(window.OB.i18n.t('Failed to copy SQL'), 'error');
         });
     } else {
-        showNotification('No SQL to copy. Click Refresh first.', 'warning');
+        showNotification(window.OB.i18n.t('No SQL to copy. Click Refresh first.'), 'warning');
     }
 }
 

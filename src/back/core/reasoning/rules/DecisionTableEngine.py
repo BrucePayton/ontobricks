@@ -113,6 +113,7 @@ class DecisionTableEngine:
         result = ReasoningResult()
         base_uri = ontology.get("base_uri", "")
         uri_map = self._build_uri_map(ontology)
+        errors = []
         for dt in tables:
             if not dt.get("enabled", True):
                 continue
@@ -123,6 +124,7 @@ class DecisionTableEngine:
                 )
                 result.merge(dt_result)
             except Exception as e:
+                errors.append(str(e))
                 logger.error("Decision table '%s' failed: %s", dt.get("name", "?"), e)
                 result.violations.append(
                     RuleViolation(
@@ -135,6 +137,7 @@ class DecisionTableEngine:
                 )
         result.stats = {
             "phase": "decision_tables",
+            "error": "; ".join(errors),
             "tables_count": len(tables),
             "violations_count": len(result.violations),
             "inferred_count": len(result.inferred_triples),
@@ -209,7 +212,7 @@ class DecisionTableEngine:
             )
 
     def _execute_combined(self, dt, store, table_name, base_uri, result, dt_name, output):
-        query = self.build_violation_sql(dt, store.sql_table_reference(table_name), base_uri)
+        query = self.build_violation_sql(dt, store.sql_table_reference(table_name), base_uri, dialect=getattr(store, "sql_flavor", lambda: "databricks")())
         if not query:
             logger.warning("Decision table '%s': query builder returned None", dt_name)
             return
@@ -226,7 +229,8 @@ class DecisionTableEngine:
         matches: Dict[str, List[int]] = {}
         for ri, row in enumerate(dt.get("rows", [])):
             query = self.build_violation_sql(
-                {**dt, "rows": [row], "row_logic": "or"}, tbl_ref, base_uri
+                {**dt, "rows": [row], "row_logic": "or"}, tbl_ref, base_uri,
+                dialect=getattr(store, "sql_flavor", lambda: "databricks")()
             )
             if not query:
                 continue
@@ -259,18 +263,21 @@ class DecisionTableEngine:
 
     @staticmethod
     def _run_query(store, query, dt_name):
-        subjects = []
-        try:
-            raw = store.execute_query(query)
-            for row in raw:
-                s = row.get("s", "")
-                if s:
-                    subjects.append(s)
-        except Exception as e:
-            logger.error("Decision table query failed for '%s': %s", dt_name, e)
-        return subjects
+        # Let execute_tables report an execution error instead of silently
+        # returning zero matches and presenting the rule as successful.
+        return [row["s"] for row in store.execute_query(query) if row.get("s")]
 
-    def build_violation_sql(self, dt, table, base_uri):
+    @staticmethod
+    def _numeric_expression(expression, dialect):
+        if dialect != "postgres":
+            return sql_numeric(expression)
+        pattern = "^[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)?$"
+        return (
+            f"CASE WHEN BTRIM({expression}) ~ '{pattern}' "
+            f"THEN CAST({expression} AS NUMERIC) ELSE NULL END"
+        )
+
+    def build_violation_sql(self, dt, table, base_uri, dialect="databricks"):
         target_cls_uri = dt.get("target_class_uri", "")
         inputs = dt.get("input_columns", [])
         rows = dt.get("rows", [])
@@ -288,7 +295,7 @@ class DecisionTableEngine:
             for j, cond in enumerate(conds):
                 op = cond.get("op", "any")
                 val = cond.get("value", "")
-                if op == "any" or not val:
+                if op == "any" or val is None or str(val) == "":
                     continue
                 if j >= len(inputs) or not inputs[j].get("property_uri"):
                     continue
@@ -298,10 +305,10 @@ class DecisionTableEngine:
                 alias = f"inp{j}"
                 used_cols.add(j)
                 if is_sql_numeric(val):
-                    v_expr = val
+                    v_expr = str(val)
                     lhs = (
-                        sql_numeric(f"{alias}.object")
-                        if op in DT_NUMERIC_OPS
+                        self._numeric_expression(f"{alias}.object", dialect)
+                        if op in DT_NUMERIC_OPS or op in {"eq", "neq"}
                         else f"{alias}.object"
                     )
                 else:
@@ -314,6 +321,8 @@ class DecisionTableEngine:
                 parts.append(f"{lhs} {sql_op.format(v=v_expr)}")
             if parts:
                 row_conditions.append("(" + " AND ".join(parts) + ")")
+            elif conds and all(c.get("op", "any") == "any" for c in conds):
+                row_conditions.append("TRUE")
         if not row_conditions:
             return None
         # LEFT JOIN: a column only constrains rows whose cell holds a condition.

@@ -9,35 +9,35 @@
                     <span class="help-title-logo me-2">
                         <img data-brand-icon src="{{ ui_branding_for().logo_url }}" alt="" width="22" height="22">
                     </span>
-                    <span data-brand-title>{{ ui_branding_for().app_title }}</span> Help Center
+                    <span data-brand-title>{{ ui_branding_for().app_title }}</span> {{ _("Help Center") }}
                 </h5>
                 <div class="help-modal-search ms-auto me-3 flex-grow-1">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
-                        <input type="search" id="helpSearchInput" class="form-control" placeholder="Search help...">
+                        <input type="search" id="helpSearchInput" class="form-control" placeholder="{{ _("Search help...") }}">
                     </div>
                 </div>
                 <button type="button" class="btn btn-sm help-modal-expand-btn me-2" id="helpMaximizeToggle"
-                        title="Expand to full screen" aria-label="Expand to full screen" aria-pressed="false">
+                        title="{{ _("Expand to full screen") }}" aria-label="{{ _("Expand to full screen") }}" aria-pressed="false">
                     <i class="bi bi-arrows-fullscreen"></i>
                 </button>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body p-0">
                 <div class="help-modal-body d-flex">
                     <!-- Sidebar navigation -->
                     <nav class="help-sidebar">
                         <ul class="nav flex-column help-nav" role="tablist">
-                            <li class="nav-item"><a class="nav-link active" data-help-section="welcome" href="#help-welcome"><i class="bi bi-stars"></i> Welcome</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="starter" href="#help-starter"><i class="bi bi-rocket-takeoff"></i> Starter Guide</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="workflow" href="#help-workflow"><i class="bi bi-signpost-2"></i> Step-by-Step Workflow</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="features" href="#help-features"><i class="bi bi-stars"></i> Feature Guide</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="faq" href="#help-faq"><i class="bi bi-question-circle"></i> FAQ</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="troubleshoot" href="#help-troubleshoot"><i class="bi bi-tools"></i> Troubleshooting</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="shortcuts" href="#help-shortcuts"><i class="bi bi-keyboard"></i> Keyboard Shortcuts</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="glossary" href="#help-glossary"><i class="bi bi-book"></i> Glossary</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="resources" href="#help-resources"><i class="bi bi-box-arrow-up-right"></i> Resources</a></li>
-                            <li class="nav-item"><a class="nav-link" data-help-section="docs" href="#help-docs"><i class="bi bi-file-earmark-text"></i> Documentation</a></li>
+                            <li class="nav-item"><a class="nav-link active" data-help-section="welcome" href="#help-welcome"><i class="bi bi-stars"></i> {{ _("Welcome") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="starter" href="#help-starter"><i class="bi bi-rocket-takeoff"></i> {{ _("Starter Guide") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="workflow" href="#help-workflow"><i class="bi bi-signpost-2"></i> {{ _("Step-by-Step Workflow") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="features" href="#help-features"><i class="bi bi-stars"></i> {{ _("Feature Guide") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="faq" href="#help-faq"><i class="bi bi-question-circle"></i> {{ _("FAQ") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="troubleshoot" href="#help-troubleshoot"><i class="bi bi-tools"></i> {{ _("Troubleshooting") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="shortcuts" href="#help-shortcuts"><i class="bi bi-keyboard"></i> {{ _("Keyboard Shortcuts") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="glossary" href="#help-glossary"><i class="bi bi-book"></i> {{ _("Glossary") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="resources" href="#help-resources"><i class="bi bi-box-arrow-up-right"></i> {{ _("Resources") }}</a></li>
+                            <li class="nav-item"><a class="nav-link" data-help-section="docs" href="#help-docs"><i class="bi bi-file-earmark-text"></i> {{ _("Documentation") }}</a></li>
                         </ul>
                     </nav>
 
@@ -50,8 +50,8 @@
                                     <img data-brand-icon src="{{ ui_branding_for().logo_url }}" alt="{{ ui_branding_for().app_title }}" width="48" height="48">
                                 </div>
                                 <div>
-                                    <h2>Welcome to <span data-brand-title>{{ ui_branding_for().app_title }}</span></h2>
-                                    <p class="lead mb-0">The Knowledge Graph Builder for Databricks &mdash; design an ontology, map Databricks tables to it, materialize a knowledge graph, and explore it visually.</p>
+                                    <h2>{{ _("Welcome to") }} <span data-brand-title>{{ ui_branding_for().app_title }}</span></h2>
+                                    <p class="lead mb-0">{{ _("The Knowledge Graph Builder for Databricks — design an ontology, map Databricks tables to it, materialize a knowledge graph, and explore it visually.") }}</p>
                                 </div>
                             </div>
 
@@ -59,134 +59,134 @@
                                 <div class="col-md-6">
                                     <div class="help-card">
                                         <div class="help-card-icon bg-soft-primary"><i class="bi bi-rocket-takeoff"></i></div>
-                                        <h5>New here?</h5>
-                                        <p>Follow the <a href="#help-starter" data-help-jump="starter">Starter Guide</a> &mdash; build a full graph viewer in four clicks using the LLM-powered automation pipeline.</p>
+                                        <h5>{{ _("New here?") }}</h5>
+                                        <p>{{ _("Follow the") }} <a href="#help-starter" data-help-jump="starter">{{ _("Starter Guide") }}</a> {{ _("— build a full graph viewer in four clicks using the LLM-powered automation pipeline.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-card">
                                         <div class="help-card-icon bg-soft-success"><i class="bi bi-signpost-2"></i></div>
-                                        <h5>Want the full flow?</h5>
-                                        <p>Read the <a href="#help-workflow" data-help-jump="workflow">Step-by-Step Workflow</a> to master ontology design, mapping, synchronization and exploration.</p>
+                                        <h5>{{ _("Want the full flow?") }}</h5>
+                                        <p>{{ _("Read the") }} <a href="#help-workflow" data-help-jump="workflow">{{ _("Step-by-Step Workflow") }}</a> {{ _("to master ontology design, mapping, synchronization and exploration.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-card">
                                         <div class="help-card-icon bg-soft-warning"><i class="bi bi-question-circle"></i></div>
-                                        <h5>Stuck?</h5>
-                                        <p>Check the <a href="#help-faq" data-help-jump="faq">FAQ</a> and <a href="#help-troubleshoot" data-help-jump="troubleshoot">Troubleshooting</a> sections for common questions and fixes.</p>
+                                        <h5>{{ _("Stuck?") }}</h5>
+                                        <p>{{ _("Check the") }} <a href="#help-faq" data-help-jump="faq">{{ _("FAQ") }}</a> {{ _("and") }} <a href="#help-troubleshoot" data-help-jump="troubleshoot">{{ _("Troubleshooting") }}</a> {{ _("sections for common questions and fixes.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-card">
                                         <div class="help-card-icon bg-soft-info"><i class="bi bi-keyboard"></i></div>
-                                        <h5>Power user?</h5>
-                                        <p>Speed up your workflow with <a href="#help-shortcuts" data-help-jump="shortcuts">Keyboard Shortcuts</a> and advanced features.</p>
+                                        <h5>{{ _("Power user?") }}</h5>
+                                        <p>{{ _("Speed up your workflow with") }} <a href="#help-shortcuts" data-help-jump="shortcuts">{{ _("Keyboard Shortcuts") }}</a> {{ _("and advanced features.") }}</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <h4 class="mt-4"><i class="bi bi-diagram-3 me-2"></i>The OntoBricks pipeline</h4>
+                            <h4 class="mt-4"><i class="bi bi-diagram-3 me-2"></i>{{ _("The OntoBricks pipeline") }}</h4>
                             <div class="help-pipeline">
-                                <div class="help-step"><span class="help-step-num">1</span><div><strong>Registry</strong><br><small>Browse and select a domain</small></div></div>
+                                <div class="help-step"><span class="help-step-num">1</span><div><strong>{{ _("Registry") }}</strong><br><small>{{ _("Browse and select a domain") }}</small></div></div>
                                 <div class="help-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                                <div class="help-step"><span class="help-step-num">2</span><div><strong>Domain</strong><br><small>Define metadata, documents, data assets</small></div></div>
+                                <div class="help-step"><span class="help-step-num">2</span><div><strong>{{ _("Domain") }}</strong><br><small>{{ _("Define metadata, documents, data assets") }}</small></div></div>
                                 <div class="help-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                                <div class="help-step"><span class="help-step-num">3</span><div><strong>Ontology</strong><br><small>Design entities &amp; relationships (OWL)</small></div></div>
+                                <div class="help-step"><span class="help-step-num">3</span><div><strong>{{ _("Ontology") }}</strong><br><small>{{ _("Design entities & relationships (OWL)") }}</small></div></div>
                                 <div class="help-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                                <div class="help-step"><span class="help-step-num">4</span><div><strong>Mapping</strong><br><small>Map ontology to UC tables (R2RML)</small></div></div>
+                                <div class="help-step"><span class="help-step-num">4</span><div><strong>{{ _("Mapping") }}</strong><br><small>{{ _("Map ontology to UC tables (R2RML)") }}</small></div></div>
                                 <div class="help-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                                <div class="help-step"><span class="help-step-num">5</span><div><strong>Knowledge Graph</strong><br><small>Synchronize, explore, query</small></div></div>
+                                <div class="help-step"><span class="help-step-num">5</span><div><strong>{{ _("Knowledge Graph") }}</strong><br><small>{{ _("Synchronize, explore, query") }}</small></div></div>
                             </div>
                         </section>
 
                         <!-- STARTER GUIDE -->
                         <section class="help-section" id="help-starter" data-help-section-panel="starter">
-                            <h2><i class="bi bi-rocket-takeoff me-2"></i>Starter Guide &mdash; Build a Knowledge Graph in 4 Clicks</h2>
-                            <p class="text-muted">OntoBricks can generate an end-to-end graph viewer from your Databricks tables using LLM-powered automation. Here is the fastest path from zero to a queryable graph.</p>
+                            <h2><i class="bi bi-rocket-takeoff me-2"></i>{{ _("Starter Guide — Build a Knowledge Graph in 4 Clicks") }}</h2>
+                            <p class="text-muted">{{ _("OntoBricks can generate an end-to-end graph viewer from your Databricks tables using LLM-powered automation. Here is the fastest path from zero to a queryable graph.") }}</p>
 
-                            <h5 class="mt-4"><i class="bi bi-check2-circle me-2"></i>Prerequisites</h5>
+                            <h5 class="mt-4"><i class="bi bi-check2-circle me-2"></i>{{ _("Prerequisites") }}</h5>
                             <ul>
-                                <li>A Databricks workspace with Unity Catalog enabled</li>
-                                <li>A running SQL Warehouse</li>
-                                <li>A Lakebase Autoscaling database for the registry and Knowledge Store (configure via <em>Settings &rarr; Registry &rarr; Initialize</em> if empty)</li>
-                                <li>A Databricks AI Gateway model service or Model Serving endpoint (for LLM-powered automation)</li>
+                                <li>{{ _("A Databricks workspace with Unity Catalog enabled") }}</li>
+                                <li>{{ _("A running SQL Warehouse") }}</li>
+                                <li>{{ _("A Lakebase Autoscaling database for the registry and Knowledge Store (configure via") }} <em>{{ _("Settings → Registry → Initialize") }}</em> {{ _("if empty)") }}</li>
+                                <li>{{ _("A Databricks AI Gateway model service or Model Serving endpoint (for LLM-powered automation)") }}</li>
                             </ul>
 
                             <div class="help-steps">
                                 <div class="help-step-card">
                                     <div class="help-step-badge">1</div>
                                     <div>
-                                        <h5><i class="bi bi-plus-circle me-2"></i>Create a Domain</h5>
-                                        <p>As an Admin (<code>CAN_MANAGE</code>), open <strong>Registry</strong> &rarr; click <em>New Domain</em>. Give it a name (e.g. <code>sales_demo</code>), then open the <strong>Domain</strong> tab and click <em>Save Domain</em> (<kbd>Cmd/Ctrl+S</kbd>). Editors and Builders open an assigned domain from Home or Registry Browse. The domain must be saved before ontology, mapping and digital-twin features unlock.</p>
+                                        <h5><i class="bi bi-plus-circle me-2"></i>{{ _("Create a Domain") }}</h5>
+                                        <p>{{ _("As an Admin (") }}<code>CAN_MANAGE</code>{{ _("), open") }} <strong>{{ _("Registry") }}</strong> {{ _("→ click") }} <em>{{ _("New Domain") }}</em>{{ _(". Give it a name (e.g.") }} <code>sales_demo</code>{{ _("), then open the") }} <strong>{{ _("Domain") }}</strong> {{ _("tab and click") }} <em>{{ _("Save Domain") }}</em> (<kbd>Cmd/Ctrl+S</kbd>{{ _("). Editors and Builders open an assigned domain from Home or Registry Browse. The domain must be saved before ontology, mapping and digital-twin features unlock.") }}</p>
                                     </div>
                                 </div>
                                 <div class="help-step-card">
                                     <div class="help-step-badge">2</div>
                                     <div>
-                                        <h5><i class="bi bi-database me-2"></i>Import Metadata</h5>
-                                        <p>Go to <strong>Domain &rarr; Data Assets</strong>, pick your <em>catalog</em> and <em>schema</em>, then click <em>Import Metadata</em>. OntoBricks fetches table and column metadata from Unity Catalog.</p>
+                                        <h5><i class="bi bi-database me-2"></i>{{ _("Import Metadata") }}</h5>
+                                        <p>{{ _("Go to") }} <strong>{{ _("Domain → Data Assets") }}</strong>{{ _(", pick your") }} <em>{{ _("catalog") }}</em> {{ _("and") }} <em>{{ _("schema") }}</em>{{ _(", then click") }} <em>{{ _("Import Metadata") }}</em>{{ _(". OntoBricks fetches table and column metadata from Unity Catalog.") }}</p>
                                     </div>
                                 </div>
                                 <div class="help-step-card help-step-optional">
                                     <div class="help-step-badge help-step-badge-optional"><i class="bi bi-plus-lg"></i></div>
                                     <div>
-                                        <h5><i class="bi bi-file-earmark-text me-2"></i>Import Documents <span class="help-optional-tag">Optional</span></h5>
-                                        <p>Before generating, open <strong>Domain &rarr; Documents</strong> and attach reference material (PDFs, Office, images, text). Files are parsed into the versioned <strong>Knowledge Store</strong> (parsed text in Lakebase; originals are not kept). Generate and Mapping share that corpus.</p>
+                                        <h5><i class="bi bi-file-earmark-text me-2"></i>{{ _("Import Documents") }} <span class="help-optional-tag">{{ _("Optional") }}</span></h5>
+                                        <p>{{ _("Before generating, open") }} <strong>{{ _("Domain → Documents") }}</strong> {{ _("and attach reference material (PDFs, Office, images, text). Files are parsed into the versioned") }} <strong>{{ _("Knowledge Store") }}</strong> {{ _("(parsed text in Lakebase; originals are not kept). Generate and Mapping share that corpus.") }}</p>
                                     </div>
                                 </div>
                                 <div class="help-step-card">
                                     <div class="help-step-badge">3</div>
                                     <div>
-                                        <h5><i class="bi bi-magic me-2"></i>Generate the Ontology</h5>
-                                        <p>Open <strong>Ontology &rarr; Generate</strong> (AI Wizard). Stage 1 detects entities, you review and lock the catalog, then Stage 3 completes relations, attributes and axioms. The merge <strong>appends</strong> to the ontology instead of replacing it. Review the result on the Studio canvas.</p>
+                                        <h5><i class="bi bi-magic me-2"></i>{{ _("Generate the Ontology") }}</h5>
+                                        <p>{{ _("Open") }} <strong>{{ _("Ontology → Generate") }}</strong> {{ _("(AI Wizard). Stage 1 detects entities, you review and lock the catalog, then Stage 3 completes relations, attributes and axioms. The merge") }} <strong>{{ _("appends") }}</strong> {{ _("to the ontology instead of replacing it. Review the result on the Studio canvas.") }}</p>
                                     </div>
                                 </div>
                                 <div class="help-step-card">
                                     <div class="help-step-badge">4</div>
                                     <div>
-                                        <h5><i class="bi bi-shuffle me-2"></i>Map your data &amp; Sync</h5>
-                                        <p>Open <strong>Mapping</strong> to connect your ontology to Databricks tables. You can either <strong>map manually</strong> using the <em>Studio</em> or <em>Manual</em> views (click each entity / relationship, write or tweak the SQL, assign columns), or <strong>let an agent do it for you</strong> via <em>Auto-Map</em> &rarr; <em>Start Auto-Map</em>. Once mappings are in place, go to <strong>Knowledge Graph &rarr; Sync</strong> and click <em>Synchronize</em> &mdash; triples are materialized into your triple store.</p>
+                                        <h5><i class="bi bi-shuffle me-2"></i>{{ _("Map your data & Sync") }}</h5>
+                                        <p>{{ _("Open") }} <strong>{{ _("Mapping") }}</strong> {{ _("to connect your ontology to Databricks tables. You can either") }} <strong>{{ _("map manually") }}</strong> {{ _("using the") }} <em>{{ _("Studio") }}</em> {{ _("or") }} <em>{{ _("Manual") }}</em> {{ _("views (click each entity / relationship, write or tweak the SQL, assign columns), or") }} <strong>{{ _("let an agent do it for you") }}</strong> {{ _("via") }} <em>{{ _("Auto-Map") }}</em> &rarr; <em>{{ _("Start Auto-Map") }}</em>{{ _(". Once mappings are in place, go to") }} <strong>{{ _("Knowledge Graph → Sync") }}</strong> {{ _("and click") }} <em>{{ _("Synchronize") }}</em> {{ _("— triples are materialized into your triple store.") }}</p>
                                     </div>
                                 </div>
                                 <div class="help-step-card">
                                     <div class="help-step-badge"><i class="bi bi-check2"></i></div>
                                     <div>
-                                        <h5><i class="bi bi-eye me-2"></i>Explore</h5>
-                                        <p>Head to <strong>Knowledge Graph &rarr; Explorer</strong> to browse the graph, or <strong>Query</strong> for GraphQL and SPARQL. Viewers can search Explorer and use Graph Chat; load and node-action writes stay blocked.</p>
+                                        <h5><i class="bi bi-eye me-2"></i>{{ _("Explore") }}</h5>
+                                        <p>{{ _("Head to") }} <strong>{{ _("Knowledge Graph → Explorer") }}</strong> {{ _("to browse the graph, or") }} <strong>{{ _("Query") }}</strong> {{ _("for GraphQL and SPARQL. Viewers can search Explorer and use Graph Chat; load and node-action writes stay blocked.") }}</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="alert alert-info mt-3">
-                                <i class="bi bi-lightbulb me-2"></i><strong>Tip:</strong> You can navigate away from long-running tasks (Auto-Map, Sync, Data Quality) &mdash; they run in the background and their progress is tracked in the <i class="bi bi-hourglass-split"></i> <strong>Background Tasks</strong> panel in the navbar.
+                                <i class="bi bi-lightbulb me-2"></i><strong>{{ _("Tip:") }}</strong> {{ _("You can navigate away from long-running tasks (Auto-Map, Sync, Data Quality) — they run in the background and their progress is tracked in the") }} <i class="bi bi-hourglass-split"></i> <strong>{{ _("Background Tasks") }}</strong> {{ _("panel in the navbar.") }}
                             </div>
                         </section>
 
                         <!-- WORKFLOW -->
                         <section class="help-section" id="help-workflow" data-help-section-panel="workflow">
-                            <h2><i class="bi bi-signpost-2 me-2"></i>Step-by-Step Workflow</h2>
-                            <p class="text-muted">The full OntoBricks workflow, in detail. Each step corresponds to a main navbar item.</p>
+                            <h2><i class="bi bi-signpost-2 me-2"></i>{{ _("Step-by-Step Workflow") }}</h2>
+                            <p class="text-muted">{{ _("The full OntoBricks workflow, in detail. Each step corresponds to a main navbar item.") }}</p>
 
                             <div class="accordion help-accordion" id="helpWorkflowAccordion">
                                 <!-- Registry -->
                                 <div class="accordion-item">
                                     <h2 class="accordion-header">
                                         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#hw1">
-                                            <i class="bi bi-boxes me-2"></i><strong>1. Registry</strong> &mdash; manage domains
+                                            <i class="bi bi-boxes me-2"></i><strong>{{ _("1. Registry") }}</strong> {{ _("— manage domains") }}
                                         </button>
                                     </h2>
                                     <div id="hw1" class="accordion-collapse collapse show" data-bs-parent="#helpWorkflowAccordion">
                                         <div class="accordion-body">
-                                            <p>The Registry is the central index of all domains (ontology + mapping + triple store) stored in Lakebase Postgres. Loading a domain opens <strong>Domain &rarr; General</strong>.</p>
+                                            <p>{{ _("The Registry is the central index of all domains (ontology + mapping + triple store) stored in Lakebase Postgres. Loading a domain opens") }} <strong>{{ _("Domain → General") }}</strong>.</p>
                                             <ul>
-                                                <li><strong>Browse</strong> &mdash; list and open existing domains</li>
-                                                <li><strong>New Domain</strong> (Admin only) &mdash; create a fresh domain</li>
-                                                <li><strong>Load Domain</strong> (navbar) &mdash; open an existing domain from the registry</li>
-                                                <li><strong>Export / Import</strong> &mdash; move domains between environments as a portable <code>.obx</code> file (see the <a href="#help-docs/advanced-features#registry-import-and-export" data-help-jump="docs" data-help-doc="advanced-features" data-help-anchor="registry-import-and-export">Registry import and export</a> guide)</li>
-                                                <li><strong>Bridges</strong> &mdash; cross-domain links that allow navigating from one graph viewer to another</li>
+                                                <li><strong>{{ _("Browse") }}</strong> {{ _("— list and open existing domains") }}</li>
+                                                <li><strong>{{ _("New Domain") }}</strong> {{ _("(Admin only) — create a fresh domain") }}</li>
+                                                <li><strong>{{ _("Load Domain") }}</strong> {{ _("(navbar) — open an existing domain from the registry") }}</li>
+                                                <li><strong>{{ _("Export / Import") }}</strong> {{ _("— move domains between environments as a portable") }} <code>.obx</code> {{ _("file (see the") }} <a href="#help-docs/advanced-features#registry-import-and-export" data-help-jump="docs" data-help-doc="advanced-features" data-help-anchor="registry-import-and-export">{{ _("Registry import and export") }}</a> {{ _("guide)") }}</li>
+                                                <li><strong>{{ _("Bridges") }}</strong> {{ _("— cross-domain links that allow navigating from one graph viewer to another") }}</li>
                                             </ul>
-                                            <p class="text-muted small mb-0">Automation (<em>Settings &rarr; Automation &rarr; Scheduler</em>) and the REST <em>API</em> reference (<em>Settings &rarr; Developer</em>) are configured from Settings, not the Registry modal.</p>
+                                            <p class="text-muted small mb-0">{{ _("Automation (") }}<em>{{ _("Settings → Automation → Scheduler") }}</em>{{ _(") and the REST") }} <em>API</em> {{ _("reference (") }}<em>{{ _("Settings → Developer") }}</em>{{ _(") are configured from Settings, not the Registry modal.") }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -195,20 +195,20 @@
                                 <div class="accordion-item">
                                     <h2 class="accordion-header">
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hw2">
-                                            <i class="bi bi-box me-2"></i><strong>2. Domain</strong> &mdash; configure metadata, sources, documents
+                                            <i class="bi bi-box me-2"></i><strong>{{ _("2. Domain") }}</strong> {{ _("— configure metadata, sources, documents") }}
                                         </button>
                                     </h2>
                                     <div id="hw2" class="accordion-collapse collapse" data-bs-parent="#helpWorkflowAccordion">
                                         <div class="accordion-body">
                                             <ul>
-                                                <li><strong>General</strong> &mdash; name, description, base URI, custom URI override</li>
-                                                <li><strong>Versions</strong> &mdash; manage snapshots of your domain</li>
-                                                <li><strong>Cockpit</strong> &mdash; overall readiness dashboard (ontology &check;, mapping &check;, sync &check;)</li>
-                                                <li><strong>Data Assets</strong> &mdash; import Unity Catalog metadata (catalog, schema, tables, columns)</li>
-                                                <li><strong>Knowledge Store</strong> &mdash; upload documents; parsed text is stored in Lakebase and shared by Generate and Mapping</li>
+                                                <li><strong>{{ _("General") }}</strong> {{ _("— name, description, base URI, custom URI override") }}</li>
+                                                <li><strong>{{ _("Versions") }}</strong> {{ _("— manage snapshots of your domain") }}</li>
+                                                <li><strong>{{ _("Cockpit") }}</strong> {{ _("— overall readiness dashboard (ontology ✓, mapping ✓, sync ✓)") }}</li>
+                                                <li><strong>{{ _("Data Assets") }}</strong> {{ _("— import Unity Catalog metadata (catalog, schema, tables, columns)") }}</li>
+                                                <li><strong>{{ _("Knowledge Store") }}</strong> {{ _("— upload documents; parsed text is stored in Lakebase and shared by Generate and Mapping") }}</li>
                                             </ul>
-                                            <p>Loading a domain (Home, navbar Load, Registry, Versions) always opens <strong>Domain &rarr; General</strong>.</p>
-                                            <p><strong>Save</strong> your domain (<kbd>Cmd/Ctrl+S</kbd>) before moving to Ontology or Mapping.</p>
+                                            <p>{{ _("Loading a domain (Home, navbar Load, Registry, Versions) always opens") }} <strong>{{ _("Domain → General") }}</strong>.</p>
+                                            <p><strong>{{ _("Save") }}</strong> {{ _("your domain (") }}<kbd>Cmd/Ctrl+S</kbd>{{ _(") before moving to Ontology or Mapping.") }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -217,32 +217,32 @@
                                 <div class="accordion-item">
                                     <h2 class="accordion-header">
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hw3">
-                                            <i class="bi bi-bezier2 me-2"></i><strong>3. Ontology</strong> &mdash; design your OWL model
+                                            <i class="bi bi-bezier2 me-2"></i><strong>{{ _("3. Ontology") }}</strong> {{ _("— design your OWL model") }}
                                         </button>
                                     </h2>
                                     <div id="hw3" class="accordion-collapse collapse" data-bs-parent="#helpWorkflowAccordion">
                                         <div class="accordion-body">
-                                            <p>Four ways to build an ontology:</p>
+                                            <p>{{ _("Four ways to build an ontology:") }}</p>
                                             <ol>
-                                                <li><strong>Studio</strong> &mdash; drag &amp; drop entities, relationships, inheritance arrows on the OntoViz canvas. Auto-save. Click the smiley face (<i class="bi bi-emoji-smile"></i>) to auto-assign emoji icons via LLM.</li>
-                                                <li><strong>Generate (Wizard)</strong> &mdash; AI generates the full ontology from your UC metadata. Pick a Quick Template or write custom guidelines.</li>
-                                                <li><strong>Import</strong> &mdash; load OWL/RDFS files, or pull industry standards: <em>FIBO</em>, <em>CDISC</em>, <em>IOF</em>.</li>
-                                                <li><strong>Form-based</strong> &mdash; use the <strong>Entities</strong> and <strong>Relationships</strong> sidebar sections to add entities and object properties manually.</li>
+                                                <li><strong>{{ _("Studio") }}</strong> {{ _("— drag & drop entities, relationships, inheritance arrows on the OntoViz canvas. Auto-save. Click the smiley face (") }}<i class="bi bi-emoji-smile"></i>{{ _(") to auto-assign emoji icons via LLM.") }}</li>
+                                                <li><strong>{{ _("Generate (Wizard)") }}</strong> {{ _("— AI generates the full ontology from your UC metadata. Pick a Quick Template or write custom guidelines.") }}</li>
+                                                <li><strong>{{ _("Import") }}</strong> {{ _("— load OWL/RDFS files, or pull industry standards:") }} <em>FIBO</em>, <em>CDISC</em>, <em>IOF</em>.</li>
+                                                <li><strong>{{ _("Form-based") }}</strong> {{ _("— use the") }} <strong>{{ _("Entities") }}</strong> {{ _("and") }} <strong>{{ _("Relationships") }}</strong> {{ _("sidebar sections to add entities and object properties manually.") }}</li>
                                             </ol>
-                                            <p>Additional sidebar sections:</p>
+                                            <p>{{ _("Additional sidebar sections:") }}</p>
                                             <ul>
-                                                <li><strong>Groups</strong> &mdash; organize entities logically for readability</li>
-                                                <li><strong>Business Views</strong> &mdash; curated subsets for end-users</li>
+                                                <li><strong>{{ _("Groups") }}</strong> {{ _("— organize entities logically for readability") }}</li>
+                                                <li><strong>{{ _("Business Views") }}</strong> {{ _("— curated subsets for end-users") }}</li>
                                             </ul>
-                                            <p><strong>Advanced features</strong> (Advanced section):</p>
+                                            <p><strong>{{ _("Advanced features") }}</strong> {{ _("(Advanced section):") }}</p>
                                             <ul>
-                                                <li><strong>Data Quality (SHACL)</strong> &mdash; define shapes for completeness, cardinality, pattern, consistency...</li>
-                                                <li><strong>Business Rules (SWRL)</strong> &mdash; author inference rules using the graphical D3 editor</li>
-                                                <li><strong>Cohorts</strong> &mdash; design constraint-based grouping rules (&ldquo;which entities travel together?&rdquo;); run &amp; preview them from <strong>Knowledge Graph &rarr; Cohorts</strong>. See the <a href="#help-docs/advanced-features#cohort-discovery" data-help-jump="docs" data-help-doc="advanced-features" data-help-anchor="cohort-discovery">Cohort discovery</a> guide.</li>
-                                                <li><strong>Expr. &amp; Axioms</strong> &mdash; equivalent, disjoint, union, inverse, property chains...</li>
-                                                <li><strong>Pitfalls</strong> &mdash; detect structural, logical and semantic modeling issues, with a precision score</li>
+                                                <li><strong>{{ _("Data Quality (SHACL)") }}</strong> {{ _("— define shapes for completeness, cardinality, pattern, consistency...") }}</li>
+                                                <li><strong>{{ _("Business Rules (SWRL)") }}</strong> {{ _("— author inference rules using the graphical D3 editor") }}</li>
+                                                <li><strong>{{ _("Cohorts") }}</strong> {{ _("— design constraint-based grouping rules (“which entities travel together?”); run & preview them from") }} <strong>{{ _("Knowledge Graph → Cohorts") }}</strong>{{ _(". See the") }} <a href="#help-docs/advanced-features#cohort-discovery" data-help-jump="docs" data-help-doc="advanced-features" data-help-anchor="cohort-discovery">{{ _("Cohort discovery") }}</a> {{ _("guide.") }}</li>
+                                                <li><strong>{{ _("Expr. & Axioms") }}</strong> {{ _("— equivalent, disjoint, union, inverse, property chains...") }}</li>
+                                                <li><strong>{{ _("Pitfalls") }}</strong> {{ _("— detect structural, logical and semantic modeling issues, with a precision score") }}</li>
                                             </ul>
-                                            <p>Export the generated OWL/Turtle from <strong>Studio</strong> with <strong>Export</strong> (top right).</p>
+                                            <p>{{ _("Export the generated OWL/Turtle from") }} <strong>{{ _("Studio") }}</strong> {{ _("with") }} <strong>{{ _("Export") }}</strong> {{ _("(top right).") }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -251,22 +251,22 @@
                                 <div class="accordion-item">
                                     <h2 class="accordion-header">
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hw4">
-                                            <i class="bi bi-shuffle me-2"></i><strong>4. Mapping</strong> &mdash; connect ontology to Databricks tables
+                                            <i class="bi bi-shuffle me-2"></i><strong>{{ _("4. Mapping") }}</strong> {{ _("— connect ontology to Databricks tables") }}
                                         </button>
                                     </h2>
                                     <div id="hw4" class="accordion-collapse collapse" data-bs-parent="#helpWorkflowAccordion">
                                         <div class="accordion-body">
-                                            <p>Several complementary interfaces:</p>
+                                            <p>{{ _("Several complementary interfaces:") }}</p>
                                             <ul>
-                                                <li><strong>Studio</strong> &mdash; force-directed graph of your ontology. Click nodes to open the mapping panel (Wizard / SQL / Mapping tabs). Use <strong>Export</strong> (top right) to download the generated R2RML.</li>
-                                                <li><strong>Manual</strong> &mdash; tree grouped by mapping status (unmapped, partial, mapped)</li>
-                                                <li><strong>Auto-Map</strong> &mdash; LLM generates SQL mappings for every entity and relationship in one shot</li>
-                                                <li><strong>Import</strong> &mdash; load mappings from a file</li>
-                                                <li><strong>Diagnostics</strong> &mdash; consistency checks on the mapping</li>
-                                                <li><strong>Spark SQL</strong> &mdash; preview generated Spark SQL</li>
+                                                <li><strong>{{ _("Studio") }}</strong> {{ _("— force-directed graph of your ontology. Click nodes to open the mapping panel (Wizard / SQL / Mapping tabs). Use") }} <strong>{{ _("Export") }}</strong> {{ _("(top right) to download the generated R2RML.") }}</li>
+                                                <li><strong>{{ _("Manual") }}</strong> {{ _("— tree grouped by mapping status (unmapped, partial, mapped)") }}</li>
+                                                <li><strong>{{ _("Auto-Map") }}</strong> {{ _("— LLM generates SQL mappings for every entity and relationship in one shot") }}</li>
+                                                <li><strong>{{ _("Import") }}</strong> {{ _("— load mappings from a file") }}</li>
+                                                <li><strong>{{ _("Diagnostics") }}</strong> {{ _("— consistency checks on the mapping") }}</li>
+                                                <li><strong>Spark SQL</strong> {{ _("— preview generated Spark SQL") }}</li>
                                             </ul>
-                                            <p>In the mapping panel, the <em>Mapping</em> tab lets you assign columns as <strong>ID</strong>, <strong>Label</strong> or a specific <strong>attribute</strong>, with a live data preview.</p>
-                                            <div class="alert alert-warning small mb-0"><i class="bi bi-exclamation-triangle me-1"></i> Mappings store the query <em>without</em> a <code>LIMIT</code> &mdash; the preview limit only affects the UI.</div>
+                                            <p>{{ _("In the mapping panel, the") }} <em>{{ _("Mapping") }}</em> {{ _("tab lets you assign columns as") }} <strong>ID</strong>, <strong>{{ _("Label") }}</strong> {{ _("or a specific") }} <strong>{{ _("attribute") }}</strong>{{ _(", with a live data preview.") }}</p>
+                                            <div class="alert alert-warning small mb-0"><i class="bi bi-exclamation-triangle me-1"></i> {{ _("Mappings store the query") }} <em>{{ _("without") }}</em> a <code>LIMIT</code> {{ _("— the preview limit only affects the UI.") }}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -275,22 +275,22 @@
                                 <div class="accordion-item">
                                     <h2 class="accordion-header">
                                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#hw5">
-                                            <i class="bi bi-radar me-2"></i><strong>5. Knowledge Graph</strong> &mdash; materialize &amp; explore
+                                            <i class="bi bi-radar me-2"></i><strong>{{ _("5. Knowledge Graph") }}</strong> {{ _("— materialize & explore") }}
                                         </button>
                                     </h2>
                                     <div id="hw5" class="accordion-collapse collapse" data-bs-parent="#helpWorkflowAccordion">
                                         <div class="accordion-body">
                                             <ul>
-                                                <li><strong>Build</strong> / <strong>Runs</strong> &mdash; trigger a synchronization and inspect its run history</li>
-                                                <li><strong>Overview</strong> / <strong>Analytics</strong> &mdash; insight dashboards: entity &amp; relationship counts, last sync timestamp, quality status, usage trends</li>
-                                                <li><strong>Explorer</strong> &mdash; interactive sigma.js WebGL graph. Search, filter, detect clusters (Louvain / Label Propagation / Greedy Modularity), color-by-cluster, collapse into super-nodes</li>
-                                                <li><strong>Query</strong> &mdash; auto-generated GraphQL playground for programmatic access</li>
-                                                <li><strong>Chat</strong> &mdash; ask natural-language questions over the materialized graph</li>
-                                                <li><strong>Data Quality</strong> &mdash; run SHACL / constraint validation against the triple store</li>
-                                                <li><strong>Inference</strong> &mdash; OWL 2 RL &amp; SWRL reasoning (SQL on Delta / Lakebase; Cypher on Neo4j)</li>
-                                                <li><strong>Cohorts</strong> &mdash; run &amp; preview the constraint-based grouping rules designed in <strong>Ontology &rarr; Advanced &rarr; Cohorts</strong></li>
+                                                <li><strong>{{ _("Build") }}</strong> / <strong>{{ _("Runs") }}</strong> {{ _("— trigger a synchronization and inspect its run history") }}</li>
+                                                <li><strong>{{ _("Overview") }}</strong> / <strong>{{ _("Analytics") }}</strong> {{ _("— insight dashboards: entity & relationship counts, last sync timestamp, quality status, usage trends") }}</li>
+                                                <li><strong>{{ _("Explorer") }}</strong> {{ _("— interactive sigma.js WebGL graph. Search, filter, detect clusters (Louvain / Label Propagation / Greedy Modularity), color-by-cluster, collapse into super-nodes") }}</li>
+                                                <li><strong>{{ _("Query") }}</strong> {{ _("— auto-generated GraphQL playground for programmatic access") }}</li>
+                                                <li><strong>{{ _("Chat") }}</strong> {{ _("— ask natural-language questions over the materialized graph") }}</li>
+                                                <li><strong>{{ _("Data Quality") }}</strong> {{ _("— run SHACL / constraint validation against the triple store") }}</li>
+                                                <li><strong>{{ _("Inference") }}</strong> {{ _("— OWL 2 RL & SWRL reasoning (SQL on Delta / Lakebase; Cypher on Neo4j)") }}</li>
+                                                <li><strong>{{ _("Cohorts") }}</strong> {{ _("— run & preview the constraint-based grouping rules designed in") }} <strong>{{ _("Ontology → Advanced → Cohorts") }}</strong></li>
                                             </ul>
-                                            <p>A <em>Readiness Status</em> indicator tells you when ontology &amp; mapping are both ready to sync.</p>
+                                            <p>A <em>{{ _("Readiness Status") }}</em> {{ _("indicator tells you when ontology & mapping are both ready to sync.") }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -299,77 +299,77 @@
 
                         <!-- FEATURES -->
                         <section class="help-section" id="help-features" data-help-section-panel="features">
-                            <h2><i class="bi bi-stars me-2"></i>Feature Guide</h2>
+                            <h2><i class="bi bi-stars me-2"></i>{{ _("Feature Guide") }}</h2>
 
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-robot"></i></div>
-                                        <h5>AI Assistant</h5>
-                                        <p>A floating assistant in the <em>Model</em> view lets you edit the ontology with natural-language commands (&ldquo;add entity Customer&rdquo;, &ldquo;remove orphans&rdquo;, &ldquo;list relationships&rdquo;...).</p>
+                                        <h5>{{ _("AI Assistant") }}</h5>
+                                        <p>{{ _("A floating assistant in the") }} <em>{{ _("Model") }}</em> {{ _("view lets you edit the ontology with natural-language commands (“add entity Customer”, “remove orphans”, “list relationships”...).") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-share"></i></div>
-                                        <h5>Interactive Graph Viewer</h5>
-                                        <p>Two-phase search, configurable depth, cross-domain bridges, cluster detection (client-side Graphology / server-side NetworkX), color-by-cluster, super-nodes.</p>
+                                        <h5>{{ _("Interactive Graph Viewer") }}</h5>
+                                        <p>{{ _("Two-phase search, configurable depth, cross-domain bridges, cluster detection (client-side Graphology / server-side NetworkX), color-by-cluster, super-nodes.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-bar-chart-line"></i></div>
-                                        <h5>Dashboard embedding</h5>
-                                        <p>Assign a Databricks dashboard to an entity type; parameters are auto-populated from entity attributes when viewed in the Knowledge Graph.</p>
+                                        <h5>{{ _("Dashboard embedding") }}</h5>
+                                        <p>{{ _("Assign a Databricks dashboard to an entity type; parameters are auto-populated from entity attributes when viewed in the Knowledge Graph.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-shield-check"></i></div>
-                                        <h5>SHACL Data Quality</h5>
-                                        <p>Six categories (Completeness, Cardinality, Uniqueness, Consistency, Conformance, Structural) executed as SQL or PySHACL. Per-rule progress, violation caps, severity levels.</p>
+                                        <h5>{{ _("SHACL Data Quality") }}</h5>
+                                        <p>{{ _("Six categories (Completeness, Cardinality, Uniqueness, Consistency, Conformance, Structural) executed as SQL or PySHACL. Per-rule progress, violation caps, severity levels.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-lightning"></i></div>
-                                        <h5>SWRL Reasoning</h5>
-                                        <p>Graphical D3 rule editor. Rules compile to SQL (Delta / Lakebase) or run as Cypher on Neo4j. Per-rule progress tracking during inference.</p>
+                                        <h5>{{ _("SWRL Reasoning") }}</h5>
+                                        <p>{{ _("Graphical D3 rule editor. Rules compile to SQL (Delta / Lakebase) or run as Cypher on Neo4j. Per-rule progress tracking during inference.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-signpost-split"></i></div>
-                                        <h5>Cross-domain Bridges</h5>
-                                        <p>Link entities from different domains. The navbar bridges navigation automatically switches domains and focuses the target entity.</p>
+                                        <h5>{{ _("Cross-domain Bridges") }}</h5>
+                                        <p>{{ _("Link entities from different domains. The navbar bridges navigation automatically switches domains and focuses the target entity.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-chat-dots"></i></div>
-                                        <h5>Graph Chat</h5>
-                                        <p>Ask natural-language questions about your materialized graph from <strong>Knowledge Graph &rarr; Chat</strong> and get answers grounded in real entities and relationships.</p>
+                                        <h5>{{ _("Graph Chat") }}</h5>
+                                        <p>{{ _("Ask natural-language questions about your materialized graph from") }} <strong>{{ _("Knowledge Graph → Chat") }}</strong> {{ _("and get answers grounded in real entities and relationships.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-people-fill"></i></div>
-                                        <h5>Cohort Discovery</h5>
-                                        <p>Deterministic, explainable rules that group entities which &ldquo;travel together&rdquo;. Design in <strong>Ontology &rarr; Advanced &rarr; Cohorts</strong>, run &amp; preview in <strong>Knowledge Graph &rarr; Cohorts</strong>.</p>
+                                        <h5>{{ _("Cohort Discovery") }}</h5>
+                                        <p>{{ _("Deterministic, explainable rules that group entities which “travel together”. Design in") }} <strong>{{ _("Ontology → Advanced → Cohorts") }}</strong>{{ _(", run & preview in") }} <strong>{{ _("Knowledge Graph → Cohorts") }}</strong>.</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-plug"></i></div>
-                                        <h5>MCP Integration</h5>
-                                        <p>Expose the graph viewer to LLM agents through the Model Context Protocol. Deploy the companion <code>mcp-ontobricks</code> app and connect from Cursor, Claude Desktop or the Databricks Playground.</p>
+                                        <h5>{{ _("MCP Integration") }}</h5>
+                                        <p>{{ _("Expose the graph viewer to LLM agents through the Model Context Protocol. Deploy the companion") }} <code>mcp-ontobricks</code> {{ _("app and connect from Cursor, Claude Desktop or the Databricks Playground.") }}</p>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-feature">
                                         <div class="help-feature-icon"><i class="bi bi-cloud-arrow-up"></i></div>
-                                        <h5>Unity Catalog first</h5>
-                                        <p>All domains are stored in UC volumes; triples land in a Delta view plus the domain's Graph DB engine (<strong>Lakebase</strong>, <strong>Lakehouse</strong>, or <strong>Neo4j</strong>). Incremental sync by default.</p>
+                                        <h5>{{ _("Unity Catalog first") }}</h5>
+                                        <p>{{ _("All domains are stored in UC volumes; triples land in a Delta view plus the domain's Graph DB engine (") }}<strong>Lakebase</strong>, <strong>Lakehouse</strong>{{ _(", or") }} <strong>Neo4j</strong>{{ _("). Incremental sync by default.") }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -377,174 +377,174 @@
 
                         <!-- FAQ -->
                         <section class="help-section" id="help-faq" data-help-section-panel="faq">
-                            <h2><i class="bi bi-question-circle me-2"></i>Frequently Asked Questions</h2>
+                            <h2><i class="bi bi-question-circle me-2"></i>{{ _("Frequently Asked Questions") }}</h2>
 
                             <div class="accordion help-accordion" id="helpFaqAccordion">
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">What is an ontology, really?</button></h2>
-                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">An ontology is a formal description of the concepts (classes/entities), their properties (attributes), and the relationships between them in a domain. OntoBricks expresses ontologies in the W3C <strong>OWL</strong> standard and materializes data as RDF triples.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">{{ _("What is an ontology, really?") }}</button></h2>
+                                    <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("An ontology is a formal description of the concepts (classes/entities), their properties (attributes), and the relationships between them in a domain. OntoBricks expresses ontologies in the W3C") }} <strong>OWL</strong> {{ _("standard and materializes data as RDF triples.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Do I have to write OWL or SPARQL by hand?</button></h2>
-                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">No. The visual <em>Studio</em> and the <em>AI Wizard</em> generate OWL automatically. For querying, use the <strong>GraphQL</strong> endpoint or the interactive Graph Viewer &mdash; SPARQL is optional.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">{{ _("Do I have to write OWL or SPARQL by hand?") }}</button></h2>
+                                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("No. The visual") }} <em>{{ _("Studio") }}</em> {{ _("and the") }} <em>{{ _("AI Wizard") }}</em> {{ _("generate OWL automatically. For querying, use the") }} <strong>GraphQL</strong> {{ _("endpoint or the interactive Graph Viewer — SPARQL is optional.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Which triple store backends are supported?</button></h2>
-                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">OntoBricks always materializes a <strong>Delta</strong> view in Unity Catalog (governance + lineage). Each domain also picks a <strong>Graph DB</strong> engine &mdash; <strong>Lakebase</strong> (Postgres), <strong>Lakehouse</strong> (Delta triples), or <strong>Neo4j</strong> (typed property graph over Bolt) &mdash; under <em>Domain &rarr; General &rarr; Knowledge Graph</em>. Engine connection settings live under <em>Settings &rarr; Back end</em>. See the in-app <a href="#help-docs/backend#neo4j-backend" data-help-jump="docs" data-help-doc="backend" data-help-anchor="neo4j-backend">Neo4j Backend</a> guide for Aura / Community / Enterprise requirements.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">{{ _("Which triple store backends are supported?") }}</button></h2>
+                                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("OntoBricks always materializes a") }} <strong>Delta</strong> {{ _("view in Unity Catalog (governance + lineage). Each domain also picks a") }} <strong>{{ _("Graph DB") }}</strong> {{ _("engine —") }} <strong>Lakebase</strong> {{ _("(Postgres),") }} <strong>Lakehouse</strong> {{ _("(Delta triples), or") }} <strong>Neo4j</strong> {{ _("(typed property graph over Bolt) — under") }} <em>{{ _("Domain → General → Knowledge Graph") }}</em>{{ _(". Engine connection settings live under") }} <em>{{ _("Settings → Back end") }}</em>{{ _(". See the in-app") }} <a href="#help-docs/backend#neo4j-backend" data-help-jump="docs" data-help-doc="backend" data-help-anchor="neo4j-backend">{{ _("Neo4j Backend") }}</a> {{ _("guide for Aura / Community / Enterprise requirements.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Why do I see grey/disabled menu items?</button></h2>
-                                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">Many features require a <em>saved domain</em>. Create/load a domain from the Registry (a load always opens <em>Domain &rarr; General</em>), then save it (<kbd>Cmd/Ctrl+S</kbd>). Ontology, Mapping and Knowledge Graph then become enabled.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">{{ _("Why do I see grey/disabled menu items?") }}</button></h2>
+                                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("Many features require a") }} <em>{{ _("saved domain") }}</em>{{ _(". Create/load a domain from the Registry (a load always opens") }} <em>{{ _("Domain → General") }}</em>{{ _("), then save it (") }}<kbd>Cmd/Ctrl+S</kbd>{{ _("). Ontology, Mapping and Knowledge Graph then become enabled.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Auto-Map is running &mdash; can I leave the page?</button></h2>
-                                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">Yes. Auto-Map, Sync, Data Quality and Inference all run as <em>background tasks</em>. Their progress is tracked in the <i class="bi bi-hourglass-split"></i> navbar icon &mdash; you can navigate anywhere and come back.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">{{ _("Auto-Map is running — can I leave the page?") }}</button></h2>
+                                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("Yes. Auto-Map, Sync, Data Quality and Inference all run as") }} <em>{{ _("background tasks") }}</em>{{ _(". Their progress is tracked in the") }} <i class="bi bi-hourglass-split"></i> {{ _("navbar icon — you can navigate anywhere and come back.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">How does the LLM automation pick the right model?</button></h2>
-                                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">You select a Databricks Model Serving endpoint in <em>Settings</em>. The Wizard and Auto-Map features call this endpoint with prompts that include your UC metadata, documents and ontology context.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">{{ _("How does the LLM automation pick the right model?") }}</button></h2>
+                                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("You select a Databricks Model Serving endpoint in") }} <em>{{ _("Settings") }}</em>{{ _(". The Wizard and Auto-Map features call this endpoint with prompts that include your UC metadata, documents and ontology context.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">Can I version my ontology?</button></h2>
-                                    <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">Yes. Use <strong>Domain &rarr; Versions</strong> to snapshot the current state. You can roll back or fork a version at any time.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">{{ _("Can I version my ontology?") }}</button></h2>
+                                    <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("Yes. Use") }} <strong>{{ _("Domain → Versions") }}</strong> {{ _("to snapshot the current state. You can roll back or fork a version at any time.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">How do I share a link to a specific section?</button></h2>
-                                    <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">Every sidebar section is deep-linkable. Simply copy the current URL &mdash; it already contains the <code>?section=...</code> parameter. Back/Forward in the browser works as expected.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">{{ _("How do I share a link to a specific section?") }}</button></h2>
+                                    <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("Every sidebar section is deep-linkable. Simply copy the current URL — it already contains the") }} <code>?section=...</code> {{ _("parameter. Back/Forward in the browser works as expected.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">How are bridges between domains defined?</button></h2>
-                                    <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">Go to <strong>Registry &rarr; Bridges</strong> to declare cross-domain links. In the Graph Viewer, right-clicking an entity exposes available bridges; clicking one switches domains and focuses the target entity.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">{{ _("How are bridges between domains defined?") }}</button></h2>
+                                    <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("Go to") }} <strong>{{ _("Registry → Bridges") }}</strong> {{ _("to declare cross-domain links. In the Graph Viewer, right-clicking an entity exposes available bridges; clicking one switches domains and focuses the target entity.") }}</div></div>
                                 </div>
                                 <div class="accordion-item">
-                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">Is CSRF protection enabled?</button></h2>
-                                    <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">Yes. A double-submit cookie guards every state-changing request. This is transparent to users of the web UI.</div></div>
+                                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">{{ _("Is CSRF protection enabled?") }}</button></h2>
+                                    <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#helpFaqAccordion"><div class="accordion-body">{{ _("Yes. A double-submit cookie guards every state-changing request. This is transparent to users of the web UI.") }}</div></div>
                                 </div>
                             </div>
                         </section>
 
                         <!-- TROUBLESHOOT -->
                         <section class="help-section" id="help-troubleshoot" data-help-section-panel="troubleshoot">
-                            <h2><i class="bi bi-tools me-2"></i>Troubleshooting</h2>
+                            <h2><i class="bi bi-tools me-2"></i>{{ _("Troubleshooting") }}</h2>
 
                             <div class="help-trouble">
-                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>&ldquo;The warehouse icon is grey/yellow.&rdquo;</h5>
-                                <p>Your SQL Warehouse is not yet configured or is starting. Click the <i class="bi bi-server"></i> icon (admin-only) or go to <strong>Settings</strong> to pick a warehouse and wait for it to reach the <em>running</em> state.</p>
+                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>{{ _("“The warehouse icon is grey/yellow.”") }}</h5>
+                                <p>{{ _("Your SQL Warehouse is not yet configured or is starting. Click the") }} <i class="bi bi-server"></i> {{ _("icon (admin-only) or go to") }} <strong>{{ _("Settings") }}</strong> {{ _("to pick a warehouse and wait for it to reach the") }} <em>{{ _("running") }}</em> {{ _("state.") }}</p>
                             </div>
                             <div class="help-trouble">
-                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>&ldquo;Registry is empty / no domains shown.&rdquo;</h5>
-                                <p>Open <strong>Settings &rarr; Registry</strong> and click <em>Initialize</em>. This creates or verifies the Lakebase registry schema (domains, versions, permissions, Knowledge Store). A UC Volume is no longer required for the registry.</p>
+                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>{{ _("“Registry is empty / no domains shown.”") }}</h5>
+                                <p>{{ _("Open") }} <strong>{{ _("Settings → Registry") }}</strong> {{ _("and click") }} <em>{{ _("Initialize") }}</em>{{ _(". This creates or verifies the Lakebase registry schema (domains, versions, permissions, Knowledge Store). A UC Volume is no longer required for the registry.") }}</p>
                             </div>
                             <div class="help-trouble">
-                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>&ldquo;Auto-Map failed on some entities.&rdquo;</h5>
-                                <p>Open <strong>Mapping &rarr; Auto-Map</strong> &mdash; the report table shows which entities failed and why. For entities with missing attribute mappings only, click <em>Re-Assign Missing Attributes</em> to retry just those.</p>
+                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>{{ _("“Auto-Map failed on some entities.”") }}</h5>
+                                <p>{{ _("Open") }} <strong>{{ _("Mapping → Auto-Map") }}</strong> {{ _("— the report table shows which entities failed and why. For entities with missing attribute mappings only, click") }} <em>{{ _("Re-Assign Missing Attributes") }}</em> {{ _("to retry just those.") }}</p>
                             </div>
                             <div class="help-trouble">
-                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>&ldquo;Sync is very slow.&rdquo;</h5>
-                                <p>Large mappings benefit from a larger SQL Warehouse. Also check that your mappings are reasonable SQL (avoid unnecessary cross-joins). Data movement is handled by Databricks Lakeflow synced tables.</p>
+                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>{{ _("“Sync is very slow.”") }}</h5>
+                                <p>{{ _("Large mappings benefit from a larger SQL Warehouse. Also check that your mappings are reasonable SQL (avoid unnecessary cross-joins). Data movement is handled by Databricks Lakeflow synced tables.") }}</p>
                             </div>
                             <div class="help-trouble">
-                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>&ldquo;Session state leaked after switching domains.&rdquo;</h5>
-                                <p>Refresh the browser once. The latest version resets all per-domain state on switch &mdash; if you still see staleness, report it with a changelog reference.</p>
+                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>{{ _("“Session state leaked after switching domains.”") }}</h5>
+                                <p>{{ _("Refresh the browser once. The latest version resets all per-domain state on switch — if you still see staleness, report it with a changelog reference.") }}</p>
                             </div>
                             <div class="help-trouble">
-                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>&ldquo;I see &lsquo;requires domain saved&rsquo; tooltips everywhere.&rdquo;</h5>
-                                <p>An Admin (<code>CAN_MANAGE</code>) must first create and save a domain: Registry &rarr; <em>New Domain</em> &rarr; then on the Domain page press <kbd>Cmd/Ctrl+S</kbd>. Editors and Builders can then open assigned domains from Home or Registry Browse.</p>
+                                <h5><i class="bi bi-exclamation-circle text-warning me-2"></i>{{ _("“I see ‘requires domain saved’ tooltips everywhere.”") }}</h5>
+                                <p>{{ _("An Admin (") }}<code>CAN_MANAGE</code>{{ _(") must first create and save a domain: Registry →") }} <em>{{ _("New Domain") }}</em> {{ _("→ then on the Domain page press") }} <kbd>Cmd/Ctrl+S</kbd>{{ _(". Editors and Builders can then open assigned domains from Home or Registry Browse.") }}</p>
                             </div>
                         </section>
 
                         <!-- SHORTCUTS -->
                         <section class="help-section" id="help-shortcuts" data-help-section-panel="shortcuts">
-                            <h2><i class="bi bi-keyboard me-2"></i>Keyboard Shortcuts</h2>
-                            <p class="text-muted">On macOS use <kbd>Cmd</kbd>; on Windows/Linux use <kbd>Ctrl</kbd>.</p>
+                            <h2><i class="bi bi-keyboard me-2"></i>{{ _("Keyboard Shortcuts") }}</h2>
+                            <p class="text-muted">{{ _("On macOS use") }} <kbd>Cmd</kbd>{{ _("; on Windows/Linux use") }} <kbd>Ctrl</kbd>.</p>
                             <table class="table table-sm table-striped help-table">
-                                <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+                                <thead><tr><th>{{ _("Shortcut") }}</th><th>{{ _("Action") }}</th></tr></thead>
                                 <tbody>
-                                    <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd></td><td>Save the current domain</td></tr>
-                                    <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>K</kbd></td><td>Focus the sidebar search (when available)</td></tr>
-                                    <tr><td><kbd>?</kbd></td><td>Toggle the compact keyboard-shortcut overlay</td></tr>
-                                    <tr><td><kbd>Esc</kbd></td><td>Close the active overlay/modal</td></tr>
-                                    <tr><td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td><td>Back / Forward in breadcrumb navigation</td></tr>
+                                    <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>S</kbd></td><td>{{ _("Save the current domain") }}</td></tr>
+                                    <tr><td><kbd>Cmd/Ctrl</kbd> + <kbd>K</kbd></td><td>{{ _("Focus the sidebar search (when available)") }}</td></tr>
+                                    <tr><td><kbd>?</kbd></td><td>{{ _("Toggle the compact keyboard-shortcut overlay") }}</td></tr>
+                                    <tr><td><kbd>Esc</kbd></td><td>{{ _("Close the active overlay/modal") }}</td></tr>
+                                    <tr><td><kbd>&larr;</kbd> / <kbd>&rarr;</kbd></td><td>{{ _("Back / Forward in breadcrumb navigation") }}</td></tr>
                                 </tbody>
                             </table>
-                            <h5 class="mt-4">Graph interactions (Graph Viewer / Model)</h5>
+                            <h5 class="mt-4">{{ _("Graph interactions (Graph Viewer / Model)") }}</h5>
                             <table class="table table-sm table-striped help-table">
                                 <tbody>
-                                    <tr><td>Scroll</td><td>Zoom in/out</td></tr>
-                                    <tr><td>Click + drag background</td><td>Pan</td></tr>
-                                    <tr><td>Hover node</td><td>Highlight the node and its neighbors</td></tr>
-                                    <tr><td>Click node</td><td>Select / lock highlight</td></tr>
-                                    <tr><td>Right-click node</td><td>Context menu (bridges, details, filters)</td></tr>
+                                    <tr><td>{{ _("Scroll") }}</td><td>{{ _("Zoom in/out") }}</td></tr>
+                                    <tr><td>{{ _("Click + drag background") }}</td><td>{{ _("Pan") }}</td></tr>
+                                    <tr><td>{{ _("Hover node") }}</td><td>{{ _("Highlight the node and its neighbors") }}</td></tr>
+                                    <tr><td>{{ _("Click node") }}</td><td>{{ _("Select / lock highlight") }}</td></tr>
+                                    <tr><td>{{ _("Right-click node") }}</td><td>{{ _("Context menu (bridges, details, filters)") }}</td></tr>
                                 </tbody>
                             </table>
                         </section>
 
                         <!-- GLOSSARY -->
                         <section class="help-section" id="help-glossary" data-help-section-panel="glossary">
-                            <h2><i class="bi bi-book me-2"></i>Glossary</h2>
+                            <h2><i class="bi bi-book me-2"></i>{{ _("Glossary") }}</h2>
                             <dl class="help-glossary">
-                                <dt>Ontology</dt><dd>Formal model of entities (classes), their attributes (data properties) and relationships (object properties), expressed in OWL.</dd>
-                                <dt>Entity</dt><dd>A concept in the domain (e.g. <em>Customer</em>, <em>Order</em>); the underlying OWL term is <em>Class</em>.</dd>
-                                <dt>Attribute / Data Property</dt><dd>A scalar value attached to an entity (e.g. <em>email</em>, <em>birthDate</em>).</dd>
-                                <dt>Relationship / Object Property</dt><dd>A link between two entities (e.g. <em>Customer placedOrder Order</em>).</dd>
-                                <dt>OWL</dt><dd>W3C Web Ontology Language &mdash; the vocabulary OntoBricks uses to describe the ontology.</dd>
-                                <dt>RDF / Triple</dt><dd>Subject-Predicate-Object statement &mdash; the native data model of the triple store.</dd>
-                                <dt>R2RML</dt><dd>W3C standard for mapping relational data (SQL tables) to RDF triples.</dd>
-                                <dt>SHACL</dt><dd>W3C Shapes Constraint Language &mdash; used for data quality validation.</dd>
-                                <dt>SWRL</dt><dd>Semantic Web Rule Language &mdash; &ldquo;IF ... THEN ...&rdquo; inference rules.</dd>
-                                <dt>Knowledge Graph</dt><dd>A materialized, queryable graph representation of your Databricks data, built from your ontology and mappings.</dd>
-                                <dt>Bridge</dt><dd>Cross-domain link between entities of two different domains.</dd>
-                                <dt>Cohort Discovery</dt><dd>Deterministic, explainable rules that group entities which &ldquo;travel together&rdquo; &mdash; designed under <em>Ontology &rarr; Advanced &rarr; Cohorts</em>, run under <em>Knowledge Graph &rarr; Cohorts</em>.</dd>
-                                <dt>Triple Store</dt><dd>Backend where mapped triples are physically stored &mdash; always a Delta view in Unity Catalog, plus the domain Graph DB.</dd>
-                                <dt>Graph DB</dt><dd>Per-domain engine for graph queries and reasoning: <strong>Lakebase</strong> (Postgres), <strong>Lakehouse</strong> (Delta), or <strong>Neo4j</strong> (Bolt / Cypher).</dd>
-                                <dt>Neo4j</dt><dd>Optional Graph DB backend that stores the Knowledge Graph as a typed property graph (nodes, labels, relationships) instead of flat triples. Requires Neo4j 5.x (Aura recommended).</dd>
-                                <dt>Unity Catalog (UC)</dt><dd>Databricks unified governance for catalogs, schemas, tables and volumes.</dd>
-                                <dt>MCP</dt><dd>Model Context Protocol &mdash; exposes the graph viewer to LLM agents.</dd>
+                                <dt>{{ _("Ontology") }}</dt><dd>{{ _("Formal model of entities (classes), their attributes (data properties) and relationships (object properties), expressed in OWL.") }}</dd>
+                                <dt>{{ _("Entity") }}</dt><dd>{{ _("A concept in the domain (e.g.") }} <em>{{ _("Customer") }}</em>, <em>{{ _("Order") }}</em>{{ _("); the underlying OWL term is") }} <em>{{ _("Class") }}</em>.</dd>
+                                <dt>{{ _("Attribute / Data Property") }}</dt><dd>{{ _("A scalar value attached to an entity (e.g.") }} <em>{{ _("email") }}</em>, <em>{{ _("birthDate") }}</em>).</dd>
+                                <dt>{{ _("Relationship / Object Property") }}</dt><dd>{{ _("A link between two entities (e.g.") }} <em>{{ _("Customer placedOrder Order") }}</em>).</dd>
+                                <dt>OWL</dt><dd>{{ _("W3C Web Ontology Language — the vocabulary OntoBricks uses to describe the ontology.") }}</dd>
+                                <dt>{{ _("RDF / Triple") }}</dt><dd>{{ _("Subject-Predicate-Object statement — the native data model of the triple store.") }}</dd>
+                                <dt>R2RML</dt><dd>{{ _("W3C standard for mapping relational data (SQL tables) to RDF triples.") }}</dd>
+                                <dt>SHACL</dt><dd>{{ _("W3C Shapes Constraint Language — used for data quality validation.") }}</dd>
+                                <dt>SWRL</dt><dd>{{ _("Semantic Web Rule Language — “IF ... THEN ...” inference rules.") }}</dd>
+                                <dt>{{ _("Knowledge Graph") }}</dt><dd>{{ _("A materialized, queryable graph representation of your Databricks data, built from your ontology and mappings.") }}</dd>
+                                <dt>{{ _("Bridge") }}</dt><dd>{{ _("Cross-domain link between entities of two different domains.") }}</dd>
+                                <dt>{{ _("Cohort Discovery") }}</dt><dd>{{ _("Deterministic, explainable rules that group entities which “travel together” — designed under") }} <em>{{ _("Ontology → Advanced → Cohorts") }}</em>{{ _(", run under") }} <em>{{ _("Knowledge Graph → Cohorts") }}</em>.</dd>
+                                <dt>{{ _("Triple Store") }}</dt><dd>{{ _("Backend where mapped triples are physically stored — always a Delta view in Unity Catalog, plus the domain Graph DB.") }}</dd>
+                                <dt>{{ _("Graph DB") }}</dt><dd>{{ _("Per-domain engine for graph queries and reasoning:") }} <strong>Lakebase</strong> {{ _("(Postgres),") }} <strong>Lakehouse</strong> {{ _("(Delta), or") }} <strong>Neo4j</strong> {{ _("(Bolt / Cypher).") }}</dd>
+                                <dt>Neo4j</dt><dd>{{ _("Optional Graph DB backend that stores the Knowledge Graph as a typed property graph (nodes, labels, relationships) instead of flat triples. Requires Neo4j 5.x (Aura recommended).") }}</dd>
+                                <dt>Unity Catalog (UC)</dt><dd>{{ _("Databricks unified governance for catalogs, schemas, tables and volumes.") }}</dd>
+                                <dt>MCP</dt><dd>{{ _("Model Context Protocol — exposes the graph viewer to LLM agents.") }}</dd>
                             </dl>
                         </section>
 
                         <!-- RESOURCES -->
                         <section class="help-section" id="help-resources" data-help-section-panel="resources">
-                            <h2><i class="bi bi-box-arrow-up-right me-2"></i>Resources</h2>
+                            <h2><i class="bi bi-box-arrow-up-right me-2"></i>{{ _("Resources") }}</h2>
 
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="help-card">
-                                        <h5><i class="bi bi-book me-2"></i>OntoBricks documentation</h5>
-                                        <p class="text-muted small mb-2">Same categories as the docs hub:</p>
-                                        <p class="small text-muted mb-1">Start here</p>
+                                        <h5><i class="bi bi-book me-2"></i>{{ _("OntoBricks documentation") }}</h5>
+                                        <p class="text-muted small mb-2">{{ _("Same categories as the docs hub:") }}</p>
+                                        <p class="small text-muted mb-1">{{ _("Start here") }}</p>
                                         <ul class="list-unstyled mb-2">
-                                            <li><a href="#help-docs/getting-started" data-help-jump="docs" data-help-doc="getting-started"><i class="bi bi-rocket-takeoff me-1"></i>Get Started</a></li>
-                                            <li><a href="#help-docs/examples" data-help-jump="docs" data-help-doc="examples"><i class="bi bi-lightbulb me-1"></i>Examples</a></li>
+                                            <li><a href="#help-docs/getting-started" data-help-jump="docs" data-help-doc="getting-started"><i class="bi bi-rocket-takeoff me-1"></i>{{ _("Get Started") }}</a></li>
+                                            <li><a href="#help-docs/examples" data-help-jump="docs" data-help-doc="examples"><i class="bi bi-lightbulb me-1"></i>{{ _("Examples") }}</a></li>
                                         </ul>
-                                        <p class="small text-muted mb-1">Using OntoBricks</p>
+                                        <p class="small text-muted mb-1">{{ _("Using OntoBricks") }}</p>
                                         <ul class="list-unstyled mb-2">
-                                            <li><a href="#help-docs/user-guide" data-help-jump="docs" data-help-doc="user-guide"><i class="bi bi-journal-text me-1"></i>User Guide</a></li>
-                                            <li><a href="#help-docs/advanced-features" data-help-jump="docs" data-help-doc="advanced-features"><i class="bi bi-stars me-1"></i>Advanced features</a></li>
+                                            <li><a href="#help-docs/user-guide" data-help-jump="docs" data-help-doc="user-guide"><i class="bi bi-journal-text me-1"></i>{{ _("User Guide") }}</a></li>
+                                            <li><a href="#help-docs/advanced-features" data-help-jump="docs" data-help-doc="advanced-features"><i class="bi bi-stars me-1"></i>{{ _("Advanced features") }}</a></li>
                                             <li><a href="#help-docs/mcp" data-help-jump="docs" data-help-doc="mcp"><i class="bi bi-plug me-1"></i>MCP</a></li>
                                         </ul>
-                                        <p class="small text-muted mb-1">Platform</p>
+                                        <p class="small text-muted mb-1">{{ _("Platform") }}</p>
                                         <ul class="list-unstyled mb-2">
-                                            <li><a href="#help-docs/backend" data-help-jump="docs" data-help-doc="backend"><i class="bi bi-database me-1"></i>Graph backends</a> &mdash; <a href="#help-docs/backend#lakebase-graph-store" data-help-jump="docs" data-help-doc="backend" data-help-anchor="lakebase-graph-store">Lakebase</a> &middot; <a href="#help-docs/backend#neo4j-backend" data-help-jump="docs" data-help-doc="backend" data-help-anchor="neo4j-backend">Neo4j Backend</a></li>
-                                            <li><a href="#help-docs/architecture" data-help-jump="docs" data-help-doc="architecture"><i class="bi bi-diagram-3 me-1"></i>Architecture</a></li>
-                                            <li><a href="#help-docs/api" data-help-jump="docs" data-help-doc="api"><i class="bi bi-braces me-1"></i>API Reference</a></li>
+                                            <li><a href="#help-docs/backend" data-help-jump="docs" data-help-doc="backend"><i class="bi bi-database me-1"></i>{{ _("Graph backends") }}</a> &mdash; <a href="#help-docs/backend#lakebase-graph-store" data-help-jump="docs" data-help-doc="backend" data-help-anchor="lakebase-graph-store">Lakebase</a> &middot; <a href="#help-docs/backend#neo4j-backend" data-help-jump="docs" data-help-doc="backend" data-help-anchor="neo4j-backend">{{ _("Neo4j Backend") }}</a></li>
+                                            <li><a href="#help-docs/architecture" data-help-jump="docs" data-help-doc="architecture"><i class="bi bi-diagram-3 me-1"></i>{{ _("Architecture") }}</a></li>
+                                            <li><a href="#help-docs/api" data-help-jump="docs" data-help-doc="api"><i class="bi bi-braces me-1"></i>{{ _("API Reference") }}</a></li>
                                         </ul>
-                                        <p class="small text-muted mb-1">Deploy &amp; develop</p>
+                                        <p class="small text-muted mb-1">{{ _("Deploy & develop") }}</p>
                                         <ul class="list-unstyled mb-2">
-                                            <li><a href="#help-docs/deployment" data-help-jump="docs" data-help-doc="deployment"><i class="bi bi-cloud-arrow-up me-1"></i>Deployment</a></li>
-                                            <li><a href="#help-docs/development" data-help-jump="docs" data-help-doc="development"><i class="bi bi-code-slash me-1"></i>Development</a></li>
-                                            <li><a href="#help-docs" data-help-jump="docs"><i class="bi bi-collection me-1"></i>Browse all docs</a></li>
+                                            <li><a href="#help-docs/deployment" data-help-jump="docs" data-help-doc="deployment"><i class="bi bi-cloud-arrow-up me-1"></i>{{ _("Deployment") }}</a></li>
+                                            <li><a href="#help-docs/development" data-help-jump="docs" data-help-doc="development"><i class="bi bi-code-slash me-1"></i>{{ _("Development") }}</a></li>
+                                            <li><a href="#help-docs" data-help-jump="docs"><i class="bi bi-collection me-1"></i>{{ _("Browse all docs") }}</a></li>
                                         </ul>
                                         <hr class="my-2">
                                         <ul class="list-unstyled mb-0 small">
-                                            <li><a href="/about">About OntoBricks</a></li>
-                                            <li><a href="https://github.com/databrickslabs/ontobricks" target="_blank" rel="noopener">GitHub repository <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="/about">{{ _("About OntoBricks") }}</a></li>
+                                            <li><a href="https://github.com/databrickslabs/ontobricks" target="_blank" rel="noopener">{{ _("GitHub repository") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
                                         </ul>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-card">
-                                        <h5><i class="bi bi-globe me-2"></i>W3C standards</h5>
+                                        <h5><i class="bi bi-globe me-2"></i>{{ _("W3C standards") }}</h5>
                                         <ul class="list-unstyled mb-0">
                                             <li><a href="https://www.w3.org/TR/owl2-overview/" target="_blank" rel="noopener">OWL 2 <i class="bi bi-box-arrow-up-right small"></i></a></li>
                                             <li><a href="https://www.w3.org/TR/r2rml/" target="_blank" rel="noopener">R2RML <i class="bi bi-box-arrow-up-right small"></i></a></li>
@@ -555,11 +555,11 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="help-card">
-                                        <h5><i class="bi bi-building me-2"></i>Industry standards (importable)</h5>
+                                        <h5><i class="bi bi-building me-2"></i>{{ _("Industry standards (importable)") }}</h5>
                                         <ul class="list-unstyled mb-0">
-                                            <li><a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">FIBO &mdash; Financial Industry <i class="bi bi-box-arrow-up-right small"></i></a></li>
-                                            <li><a href="https://www.cdisc.org/standards" target="_blank" rel="noopener">CDISC &mdash; Clinical Data <i class="bi bi-box-arrow-up-right small"></i></a></li>
-                                            <li><a href="https://www.industrialontologies.org/" target="_blank" rel="noopener">IOF &mdash; Industrial Ontologies <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="https://spec.edmcouncil.org/fibo/" target="_blank" rel="noopener">{{ _("FIBO — Financial Industry") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="https://www.cdisc.org/standards" target="_blank" rel="noopener">{{ _("CDISC — Clinical Data") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="https://www.industrialontologies.org/" target="_blank" rel="noopener">{{ _("IOF — Industrial Ontologies") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -567,10 +567,10 @@
                                     <div class="help-card">
                                         <h5><i class="bi bi-cloud me-2"></i>Databricks</h5>
                                         <ul class="list-unstyled mb-0">
-                                            <li><a href="https://docs.databricks.com/" target="_blank" rel="noopener">Databricks documentation <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="https://docs.databricks.com/" target="_blank" rel="noopener">{{ _("Databricks documentation") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
                                             <li><a href="https://docs.databricks.com/en/data-governance/unity-catalog/index.html" target="_blank" rel="noopener">Unity Catalog <i class="bi bi-box-arrow-up-right small"></i></a></li>
-                                            <li><a href="https://docs.databricks.com/en/machine-learning/model-serving/index.html" target="_blank" rel="noopener">Model Serving <i class="bi bi-box-arrow-up-right small"></i></a></li>
-                                            <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol (MCP) <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="https://docs.databricks.com/en/machine-learning/model-serving/index.html" target="_blank" rel="noopener">{{ _("Model Serving") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
+                                            <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">{{ _("Model Context Protocol (MCP)") }} <i class="bi bi-box-arrow-up-right small"></i></a></li>
                                         </ul>
                                     </div>
                                 </div>
@@ -578,23 +578,23 @@
 
                             <div class="alert alert-primary mt-4 mb-0">
                                 <i class="bi bi-chat-dots me-2"></i>
-                                Found a bug or have a suggestion? Open an issue on the
-                                <a href="https://github.com/databrickslabs/ontobricks/issues" target="_blank" rel="noopener" class="alert-link">GitHub tracker</a>.
+                                {{ _("Found a bug or have a suggestion? Open an issue on the") }}
+                                <a href="https://github.com/databrickslabs/ontobricks/issues" target="_blank" rel="noopener" class="alert-link">{{ _("GitHub tracker") }}</a>.
                             </div>
                         </section>
 
                         <!-- DOCUMENTATION (dynamic, from /docs/*.md) -->
                         <section class="help-section help-docs-section" id="help-docs" data-help-section-panel="docs" data-help-skip-search="1">
                             <div class="help-docs-layout">
-                                <aside class="help-docs-index" aria-label="Documentation index">
+                                <aside class="help-docs-index" aria-label="{{ _("Documentation index") }}">
                                     <div class="help-docs-index-header">
-                                        <h6 class="mb-2"><i class="bi bi-journals me-2"></i>Documentation</h6>
-                                        <p class="text-muted small mb-0">Full docs rendered from the project's <code>docs/</code> folder.</p>
+                                        <h6 class="mb-2"><i class="bi bi-journals me-2"></i>{{ _("Documentation") }}</h6>
+                                        <p class="text-muted small mb-0">{{ _("Full docs rendered from the project's") }} <code>docs/</code> {{ _("folder.") }}</p>
                                     </div>
-                                    <nav class="help-docs-nav" id="helpDocsNav" aria-label="Documentation list">
+                                    <nav class="help-docs-nav" id="helpDocsNav" aria-label="{{ _("Documentation list") }}">
                                         <div class="help-docs-loading text-muted small p-2">
                                             <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-                                            Loading index...
+                                            {{ _("Loading index...") }}
                                         </div>
                                     </nav>
                                 </aside>
@@ -602,18 +602,18 @@
                                 <div class="help-docs-viewer" id="helpDocsViewer">
                                     <header class="help-docs-viewer-header">
                                         <div>
-                                            <h4 class="help-docs-viewer-title mb-0" id="helpDocsTitle">Select a document</h4>
+                                            <h4 class="help-docs-viewer-title mb-0" id="helpDocsTitle">{{ _("Select a document") }}</h4>
                                             <div class="help-docs-viewer-meta text-muted small" id="helpDocsMeta"></div>
                                         </div>
                                         <a class="btn btn-sm btn-outline-secondary help-docs-github-link d-none" id="helpDocsGithub" href="#" target="_blank" rel="noopener">
-                                            <i class="bi bi-github me-1"></i>View on GitHub
+                                            <i class="bi bi-github me-1"></i>{{ _("View on GitHub") }}
                                         </a>
                                     </header>
                                     <article class="help-docs-rendered markdown-body" id="helpDocsBody">
                                         <div class="help-docs-placeholder text-center text-muted py-5">
                                             <i class="bi bi-journal-text fs-1 d-block mb-3"></i>
-                                            <h5>Browse the full documentation</h5>
-                                            <p class="mb-0">Pick a document on the left to start reading.</p>
+                                            <h5>{{ _("Browse the full documentation") }}</h5>
+                                            <p class="mb-0">{{ _("Pick a document on the left to start reading.") }}</p>
                                         </div>
                                     </article>
                                 </div>
@@ -624,8 +624,8 @@
                         <section class="help-section help-search-empty d-none" data-help-section-panel="__empty">
                             <div class="text-center text-muted py-5">
                                 <i class="bi bi-search fs-1 d-block mb-3"></i>
-                                <h5>No help topic matches your search.</h5>
-                                <p>Try different keywords, or browse the sections on the left.</p>
+                                <h5>{{ _("No help topic matches your search.") }}</h5>
+                                <p>{{ _("Try different keywords, or browse the sections on the left.") }}</p>
                             </div>
                         </section>
                     </div>
@@ -634,9 +634,9 @@
             <div class="modal-footer help-modal-footer">
                 <small class="text-muted me-auto">
                     <i class="bi bi-info-circle me-1"></i>
-                    Tip: press <kbd>?</kbd> anywhere for the keyboard-shortcut overlay.
+                    {{ _("Tip: press") }} <kbd>?</kbd> {{ _("anywhere for the keyboard-shortcut overlay.") }}
                 </small>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Close") }}</button>
             </div>
         </div>
     </div>

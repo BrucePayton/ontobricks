@@ -90,6 +90,22 @@ def test_engine_default_max_tokens_matches_settings_default():
     assert DEFAULT_MAX_TOKENS == Settings.model_fields["dtwin_chat_max_tokens"].default
 
 
+@pytest.mark.parametrize("evidence, expected", [
+    ("id: CUST1", "CUST1"),
+    ("uri: https://example.org/Customer/CUST1", "[CUST1](/resolve?uri=https://example.org/Customer/CUST1)"),
+    ("uri: https://example.org/Customer/CUST10", "CUST1"),
+])
+def test_entity_links_require_exact_returned_uri(evidence, expected):
+    answer = {"choices": [{"message": {"content": "[CUST1](/resolve?uri=https://example.org/Customer/CUST1)"}}]}
+    with (
+        patch("agents.agent_dtwin_chat.engine.call_serving_endpoint", side_effect=[_tool_call_response(), answer]),
+        patch("agents.agent_dtwin_chat.engine.dispatch_tool", return_value=evidence),
+    ):
+        result = run_agent(host="h", token="t", endpoint_name="e", base_url="http://localhost:8000",
+                           domain_name="main", registry_params={}, session_cookies={}, user_message="Show CUST1")
+    assert result.reply == expected
+
+
 @pytest.mark.parametrize("configured, expected", [(None, 8192), (4096, 4096)])
 def test_run_agent_sends_the_configured_max_tokens(configured, expected):
     extra = {} if configured is None else {"max_tokens": configured}

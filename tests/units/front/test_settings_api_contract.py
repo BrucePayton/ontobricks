@@ -1,5 +1,7 @@
 """Contracts for the curated Settings → API reference."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 import pytest
@@ -12,7 +14,7 @@ SCRIPT = REPO_ROOT / "src/front/static/query/js/query-api.js"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def test_domains_card_documents_backend_and_graph_availability():

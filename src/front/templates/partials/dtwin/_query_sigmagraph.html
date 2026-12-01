@@ -2,15 +2,15 @@
 <!-- JS: /static/query/js/query-sigmagraph.js -->
 <!-- Graph Explorer Section -->
 
-<div class="section-header d-flex justify-content-between align-items-center mb-4">
+<div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
     <div>
-        <h4 class="mb-1"><i class="bi bi-share me-2"></i>Graph Explorer{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
-        <p class="text-muted mb-0 small">Interactive graph visualization</p>
+        <h4 class="mb-1"><i class="bi bi-share me-2"></i>{{ _("Graph Explorer") }}{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
+        <p class="text-muted mb-0 small">{{ _("Interactive graph visualization") }}</p>
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
         <div class="form-check form-check-inline mb-0">
             <input class="form-check-input" type="checkbox" id="sgShowLabels" checked data-sg-change="toggleLabels">
-            <label class="form-check-label small" for="sgShowLabels">Labels</label>
+            <label class="form-check-label small" for="sgShowLabels">{{ _("Labels") }}</label>
         </div>
         <div class="form-check form-check-inline mb-0">
             <input class="form-check-input" type="checkbox" id="sgShowEdgeLabels" checked data-sg-change="toggleEdgeLabels">
@@ -18,19 +18,19 @@
         </div>
         <div class="form-check form-check-inline mb-0">
             <input class="form-check-input" type="checkbox" id="sgHideOrphans" data-sg-change="refresh">
-            <label class="form-check-label small" for="sgHideOrphans">Hide orphans</label>
+            <label class="form-check-label small" for="sgHideOrphans">{{ _("Hide orphans") }}</label>
         </div>
         <div class="form-check form-check-inline mb-0">
             <input class="form-check-input" type="checkbox" id="sgShowInferred" checked data-sg-change="toggleInferred">
-            <label class="form-check-label small" for="sgShowInferred">Inferred</label>
+            <label class="form-check-label small" for="sgShowInferred">{{ _("Inferred") }}</label>
         </div>
-        <div class="form-check form-check-inline mb-0" title="Ring the entities whose SHACL facets were checked">
+        <div class="form-check form-check-inline mb-0" title="{{ _("Ring the entities whose SHACL facets were checked") }}">
             <input class="form-check-input" type="checkbox" id="sgShowQualityRings" checked data-sg-change="toggleQualityRings">
             <label class="form-check-label small" for="sgShowQualityRings">{{ _("Quality") }}</label>
         </div>
         <div class="d-inline-flex align-items-center gap-1 mb-0">
             <label class="form-label small mb-0 text-muted" for="sgMaxEntities"><i class="bi bi-speedometer2"></i></label>
-            <select class="form-select form-select-sm py-0 sg-compact-select" id="sgMaxEntities" title="Max entities returned by graph search">
+            <select class="form-select form-select-sm py-0 sg-compact-select" id="sgMaxEntities" title="{{ _("Max entities returned by graph search") }}">
                 <!-- Option values must stay within GraphFilter.EXPLORER_MAX_ENTITIES_* -->
                 <option value="500">500</option>
                 <option value="1000">1 000</option>
@@ -40,32 +40,36 @@
                 <option value="20000">20 000</option>
             </select>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-secondary" data-sg-action="openFindPathModal" title="Find shortest path between two loaded entities">
-            <i class="bi bi-signpost-split me-1"></i> Find Path
+        <button type="button" class="btn btn-sm btn-primary" id="sgBrowseGraphBtn" data-sg-action="browseGraph">
+            <i class="bi bi-globe2 me-1"></i>{{ _("Browse graph") }}
         </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" data-sg-action="openOntologyViewer" title="View ontology model">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-sg-action="openFindPathModal" title="{{ _("Find shortest path between two loaded entities") }}">
+            <i class="bi bi-signpost-split me-1"></i> {{ _("Find Path") }}
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-sg-action="openOntologyViewer" title="{{ _("View ontology model") }}">
             <i class="bi bi-bezier2"></i> {{ _("Ontology") }}
         </button>
         <div class="btn-group btn-group-sm">
-            <button type="button" class="btn btn-outline-primary" data-sg-action="reload" title="Reload from Results">
+            <button type="button" class="btn btn-outline-primary" data-sg-action="reload" title="{{ _("Reload from Results") }}">
                 <i class="bi bi-arrow-counterclockwise"></i>
             </button>
-            <button type="button" class="btn btn-outline-secondary" data-sg-action="zoomIn" title="Zoom In">
+            <button type="button" class="btn btn-outline-secondary" data-sg-action="zoomIn" title="{{ _("Zoom In") }}">
                 <i class="bi bi-zoom-in"></i>
             </button>
-            <button type="button" class="btn btn-outline-secondary" data-sg-action="zoomOut" title="Zoom Out">
+            <button type="button" class="btn btn-outline-secondary" data-sg-action="zoomOut" title="{{ _("Zoom Out") }}">
                 <i class="bi bi-zoom-out"></i>
             </button>
-            <button type="button" class="btn btn-outline-secondary" data-sg-action="fitToView" title="Fit to View">
+            <button type="button" class="btn btn-outline-secondary" data-sg-action="fitToView" title="{{ _("Fit to View") }}">
                 <i class="bi bi-arrows-fullscreen"></i>
             </button>
         </div>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-                title="Open the Knowledge Graph discussion" onclick="openTwinDiscussion()">
+                title="{{ _("Open the Knowledge Graph discussion") }}" onclick="openTwinDiscussion()">
             <i class="bi bi-chat-dots"></i>
         </button>
     </div>
 </div>
+<p id="sgOverviewStatus" class="small text-muted mb-2 d-none" role="status" aria-live="polite"></p>
 <div class="visualization-layout" id="sgLayout">
     <!-- Graph Wrapper (graph + filter pane) -->
     <div class="graph-wrapper" id="sgGraphWrapper">
@@ -98,7 +102,7 @@
                                     </g>
                                 </g>
                             </svg>
-                            <span class="ob-spinner-label" id="sgLoadingLabel">Loading graph data…</span>
+                            <span class="ob-spinner-label" id="sgLoadingLabel">{{ _("Loading graph data…") }}</span>
                         </div>
                     </div>
                     <!-- Node Context Menu (dynamic content) -->
@@ -106,40 +110,40 @@
                     <!-- Canvas Context Menu -->
                     <div id="sgContextMenu" class="graph-context-menu">
                         <div class="ctx-item" data-sg-ctx="openFindPopup">
-                            <i class="bi bi-geo-alt"></i> Find in graph
+                            <i class="bi bi-geo-alt"></i> {{ _("Find in graph") }}
                         </div>
                         <div class="ctx-item" data-sg-ctx="openFindPathModal">
-                            <i class="bi bi-signpost-split"></i> Find Path
+                            <i class="bi bi-signpost-split"></i> {{ _("Find Path") }}
                         </div>
                         <div class="ctx-divider"></div>
                         <div class="ctx-item" data-sg-ctx="openGroupsPopup">
                             <i class="bi bi-collection"></i> {{ _("Groups") }}
                         </div>
                         <div class="ctx-item" data-sg-ctx="expandAllGroups">
-                            <i class="bi bi-arrows-expand"></i> Expand all
+                            <i class="bi bi-arrows-expand"></i> {{ _("Expand all") }}
                         </div>
                         <div class="ctx-item" data-sg-ctx="collapseAllGroups">
-                            <i class="bi bi-arrows-collapse"></i> Collapse all
+                            <i class="bi bi-arrows-collapse"></i> {{ _("Collapse all") }}
                         </div>
                         <div class="ctx-divider"></div>
                         <div class="ctx-item" data-sg-ctx="fitToView">
-                            <i class="bi bi-arrows-fullscreen"></i> Fit to view
+                            <i class="bi bi-arrows-fullscreen"></i> {{ _("Fit to view") }}
                         </div>
                         <div class="ctx-item" data-sg-ctx="reload">
-                            <i class="bi bi-arrow-counterclockwise"></i> Reload
+                            <i class="bi bi-arrow-counterclockwise"></i> {{ _("Reload") }}
                         </div>
                     </div>
                     <!-- Find Popup (floating) -->
                     <div id="sgFindPopup" class="sg-canvas-popup d-none">
                         <div class="sg-find-popup-header">
-                            <span class="small fw-semibold"><i class="bi bi-geo-alt"></i> Find in graph</span>
+                            <span class="small fw-semibold"><i class="bi bi-geo-alt"></i> {{ _("Find in graph") }}</span>
                             <button type="button" class="btn-close btn-close-sm" data-sg-action="closeFindPopup" aria-label="{{ _("Close") }}"></button>
                         </div>
                         <div class="sg-find-popup-body">
                             <input type="text" class="form-control form-control-sm mb-2" id="sgSearchValue" placeholder="{{ _("Search entities...") }}" data-sg-keyenter="applySearch">
                             <div class="d-flex gap-1">
                                 <button type="button" class="btn btn-sm btn-primary flex-grow-1" data-sg-action="applySearch">
-                                    <i class="bi bi-geo-alt"></i> Highlight
+                                    <i class="bi bi-geo-alt"></i> {{ _("Highlight") }}
                                 </button>
                                 <button type="button" class="btn btn-sm btn-outline-warning d-none" data-sg-action="clearSearch" title="{{ _("Clear") }}" id="sgClearSearchBtn">
                                     <i class="bi bi-x-circle"></i>
@@ -156,10 +160,10 @@
                             <span class="small fw-semibold text-warning"><i class="bi bi-collection"></i> {{ _("Groups") }}</span>
                             <div class="d-flex align-items-center gap-1">
                                 <div class="btn-group btn-group-sm">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="collapseAllGroups" title="Collapse all">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="collapseAllGroups" title="{{ _("Collapse all") }}">
                                         <i class="bi bi-arrows-collapse"></i>
                                     </button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="expandAllGroups" title="Expand all">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="expandAllGroups" title="{{ _("Expand all") }}">
                                         <i class="bi bi-arrows-expand"></i>
                                     </button>
                                 </div>
@@ -168,17 +172,17 @@
                         </div>
                         <div class="sg-find-popup-body">
                             <div id="sgGroupsChips" class="filter-chips">
-                                <span class="text-muted small">No groups defined</span>
+                                <span class="text-muted small">{{ _("No groups defined") }}</span>
                             </div>
                         </div>
                     </div>
                     <!-- Graph Stats -->
                     <div id="sgStats" class="px-2 py-1 justify-content-between align-items-center d-none">
                         <span class="text-muted small">
-                            <span id="sgNodeCount">0 entities</span> &bull; <span id="sgEdgeCount">0 relationships</span>
+                            <span id="sgNodeCount">{{ _("0 entities") }}</span> &bull; <span id="sgEdgeCount">{{ _("0 relationships") }}</span>
                         </span>
                         <span class="text-muted small">
-                            <i class="bi bi-info-circle"></i> Scroll to zoom &bull; Drag to pan &bull; Click to see details &bull; Right-click to find
+                            <i class="bi bi-info-circle"></i> {{ _("Scroll to zoom • Drag to pan • Click to see details • Right-click to find") }}
                         </span>
                     </div>
                 </div>
@@ -189,7 +193,7 @@
     </div>
     
     <!-- Vertical Resize Handle -->
-    <div class="resize-handle" id="sgResizeHandle" title="Drag to resize panels">
+    <div class="resize-handle" id="sgResizeHandle" title="{{ _("Drag to resize panels") }}">
         <div class="resize-handle-bar"></div>
     </div>
     
@@ -205,7 +209,7 @@
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="sgTabView" data-bs-toggle="tab" data-bs-target="#sgTabViewPane" type="button" role="tab" aria-selected="false">
-                            <i class="bi bi-sliders"></i> View
+                            <i class="bi bi-sliders"></i> {{ _("View") }}
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
@@ -222,7 +226,7 @@
                         <div id="sgDetailsContent" class="sg-tab-inner p-3">
                             <div class="entity-details-placeholder">
                                 <i class="bi bi-cursor"></i>
-                                <p class="small mb-0">Click on an entity or<br>relationship to view details</p>
+                                <p class="small mb-0">{{ _("Click on an entity or") }}<br>{{ _("relationship to view details") }}</p>
                             </div>
                         </div>
                     </div>
@@ -231,68 +235,68 @@
                         <div class="sg-tab-inner p-3">
                             <!-- Data Clusters section -->
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="small fw-semibold text-success"><i class="bi bi-bezier2"></i> Data Clusters</span>
+                                <span class="small fw-semibold text-success"><i class="bi bi-bezier2"></i> {{ _("Data Clusters") }}</span>
                                 <div class="btn-group btn-group-sm">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="collapseAllClusters" title="Collapse all clusters">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="collapseAllClusters" title="{{ _("Collapse all clusters") }}">
                                         <i class="bi bi-arrows-collapse"></i>
                                     </button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="expandAllClusters" title="Expand all clusters">
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="expandAllClusters" title="{{ _("Expand all clusters") }}">
                                         <i class="bi bi-arrows-expand"></i>
                                     </button>
                                 </div>
                             </div>
                             <div class="sg-cluster-controls mb-2">
-                                <label class="form-label small mb-1" for="sgClusterAlgorithm">Algorithm</label>
+                                <label class="form-label small mb-1" for="sgClusterAlgorithm">{{ _("Algorithm") }}</label>
                                 <select class="form-select form-select-sm mb-1" id="sgClusterAlgorithm">
                                     <option value="louvain" selected>Louvain</option>
-                                    <option value="label_propagation">Label Propagation</option>
-                                    <option value="greedy_modularity">Greedy Modularity</option>
+                                    <option value="label_propagation">{{ _("Label Propagation") }}</option>
+                                    <option value="greedy_modularity">{{ _("Greedy Modularity") }}</option>
                                 </select>
-                                <label class="form-label small mb-1" for="sgClusterResolution">Resolution: <span id="sgClusterResolutionValue">1.00</span></label>
+                                <label class="form-label small mb-1" for="sgClusterResolution">{{ _("Resolution:") }} <span id="sgClusterResolutionValue">1.00</span></label>
                                 <input type="range" class="form-range form-range-sm sg-cluster-slider" id="sgClusterResolution"
                                        min="0.1" max="3.0" step="0.05" value="1.0"
                                        data-sg-input="updateClusterResolutionLabel">
                                 <div class="d-flex gap-1 mt-1">
                                     <button type="button" class="btn btn-sm btn-outline-success flex-grow-1" data-sg-action="detectClusters">
-                                        <i class="bi bi-bezier2"></i> Detect (local)
+                                        <i class="bi bi-bezier2"></i> {{ _("Detect (local)") }}
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" data-sg-action="detectClustersBackend" title="Run detection on full graph via backend">
-                                        <i class="bi bi-cloud-arrow-down"></i> Full graph
+                                    <button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" data-sg-action="detectClustersBackend" title="{{ _("Run detection on full graph via backend") }}">
+                                        <i class="bi bi-cloud-arrow-down"></i> {{ _("Full graph") }}
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-warning" data-sg-action="clearClusters" title="Clear clusters">
+                                    <button type="button" class="btn btn-sm btn-outline-warning" data-sg-action="clearClusters" title="{{ _("Clear clusters") }}">
                                         <i class="bi bi-x-lg"></i>
                                     </button>
                                 </div>
                                 <div class="form-check mt-2 mb-1">
                                     <input class="form-check-input" type="checkbox" id="sgClusterColorBy" data-sg-change="toggleClusterColorBy">
-                                    <label class="form-check-label small" for="sgClusterColorBy">Color by cluster</label>
+                                    <label class="form-check-label small" for="sgClusterColorBy">{{ _("Color by cluster") }}</label>
                                 </div>
                             </div>
                             <div class="small text-muted mb-1" id="sgClusterCount"></div>
                             <div id="sgClusterList" class="sg-cluster-list">
-                                <span class="text-muted small">No clusters detected yet.</span>
+                                <span class="text-muted small">{{ _("No clusters detected yet.") }}</span>
                             </div>
                             <hr class="my-3">
                             <!-- Entity Types section -->
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="small fw-semibold text-info"><i class="bi bi-eye"></i> Entity Types</span>
+                                <span class="small fw-semibold text-info"><i class="bi bi-eye"></i> {{ _("Entity Types") }}</span>
                                 <div class="btn-group btn-group-sm">
-                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="selectAllTypes" title="Show all">
-                                        <i class="bi bi-check-all"></i> All
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="selectAllTypes" title="{{ _("Show all") }}">
+                                        <i class="bi bi-check-all"></i> {{ _("All") }}
                                     </button>
-                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="clearAllTypes" title="Hide all">
-                                        <i class="bi bi-x-lg"></i> None
+                                    <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" data-sg-action="clearAllTypes" title="{{ _("Hide all") }}">
+                                        <i class="bi bi-x-lg"></i> {{ _("None") }}
                                     </button>
                                 </div>
                             </div>
                             <div class="filter-chips" id="sgEntityTypeFilters">
-                                <span class="text-muted small">No entities loaded</span>
+                                <span class="text-muted small">{{ _("No entities loaded") }}</span>
                             </div>
                             <div class="mt-3">
                                 <span class="small fw-semibold text-info"><i class="bi bi-arrow-left-right"></i> {{ _("Relationships") }}</span>
                             </div>
                             <div class="filter-chips mt-1" id="sgRelTypeFilters">
-                                <span class="text-muted small">No relationships loaded</span>
+                                <span class="text-muted small">{{ _("No relationships loaded") }}</span>
                             </div>
                         </div>
                     </div>
@@ -300,27 +304,27 @@
                     <div class="tab-pane fade sg-tab-pane" id="sgTabFilterPane" role="tabpanel">
                         <div class="sg-tab-inner p-3">
                             <span class="small fw-semibold"><i class="bi bi-search"></i> {{ _("Search") }}</span>
-                            <p class="text-muted small mt-1 mb-2">Search entities and load them onto the graph viewer.</p>
+                            <p class="text-muted small mt-1 mb-2">{{ _("Search entities and load them onto the graph viewer.") }}</p>
                             <label class="form-label small mb-1" for="sgFilterEntityType">{{ _("Entity") }}</label>
-                            <select class="form-select form-select-sm mb-2" id="sgFilterEntityType" title="Restrict the search to a single entity type (All searches every type)">
-                                <option value="">All</option>
+                            <select class="form-select form-select-sm mb-2" id="sgFilterEntityType" title="{{ _("Restrict the search to a single entity type (All searches every type)") }}">
+                                <option value="">{{ _("All") }}</option>
                             </select>
-                            <label class="form-label small mb-1" for="sgFilterMatchType">Match</label>
+                            <label class="form-label small mb-1" for="sgFilterMatchType">{{ _("Match") }}</label>
                             <select class="form-select form-select-sm mb-2" id="sgFilterMatchType">
-                                <option value="starts" selected>Starts with</option>
-                                <option value="contains">Contains</option>
-                                <option value="exact">Exact</option>
-                                <option value="ends">Ends with</option>
+                                <option value="starts" selected>{{ _("Starts with") }}</option>
+                                <option value="contains">{{ _("Contains") }}</option>
+                                <option value="exact">{{ _("Exact") }}</option>
+                                <option value="ends">{{ _("Ends with") }}</option>
                             </select>
-                            <label class="form-label small mb-1" for="sgFilterValue">Search Value</label>
+                            <label class="form-label small mb-1" for="sgFilterValue">{{ _("Search Value") }}</label>
                             <div class="input-group input-group-sm mb-2">
-                                <input type="text" class="form-control" id="sgFilterValue" placeholder="Enter search term..." data-sg-keyenter="executeGraphFilter">
-                                <button type="button" class="btn btn-outline-primary" data-sg-action="highlightFilterValue" title="Locate matching entities" aria-label="Locate matching entities">
+                                <input type="text" class="form-control" id="sgFilterValue" placeholder="{{ _("Enter search term...") }}" data-sg-keyenter="executeGraphFilter">
+                                <button type="button" class="btn btn-outline-primary" data-sg-action="highlightFilterValue" title="{{ _("Locate matching entities") }}" aria-label="{{ _("Locate matching entities") }}">
                                     <i class="bi bi-geo-alt" aria-hidden="true"></i>
                                 </button>
                             </div>
-                            <label class="form-label small mb-1" for="sgFilterDepth">Depth: <span id="sgFilterDepthValue">2</span></label>
-                            <input type="range" class="form-range form-range-sm mb-2" id="sgFilterDepth" min="1" max="10" value="2" title="Number of relationship levels to traverse" data-sg-input="updateFilterDepthLabel">
+                            <label class="form-label small mb-1" for="sgFilterDepth">{{ _("Depth:") }} <span id="sgFilterDepthValue">2</span></label>
+                            <input type="range" class="form-range form-range-sm mb-2" id="sgFilterDepth" min="1" max="10" value="2" title="{{ _("Number of relationship levels to traverse") }}" data-sg-input="updateFilterDepthLabel">
                             <div class="d-flex gap-1">
                                 <button type="button" class="btn btn-sm btn-primary flex-grow-1"
                                         id="sgGraphSearchBtn" data-sg-action="executeGraphSearch">
@@ -344,21 +348,21 @@
         <div class="modal-content">
             <div class="modal-header py-2">
                 <h6 class="modal-title mb-0">
-                    <i class="bi bi-search me-2"></i>Search Results — <span id="sgSeedCount">0</span> entities found
+                    <i class="bi bi-search me-2"></i>{{ _("Search Results —") }} <span id="sgSeedCount">0</span> {{ _("entities found") }}
                 </h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-0">
                 <div id="sgSeedCappedWarning" class="alert alert-warning small mb-0 rounded-0 d-none">
                     <i class="bi bi-exclamation-triangle me-1"></i>
-                    Too many results (<span id="sgSeedTotalCount">0</span> total). Showing the first 500 — refine your search for better results.
+                    {{ _("Too many results (") }}<span id="sgSeedTotalCount">0</span> {{ _("total). Showing the first 500 — refine your search for better results.") }}
                 </div>
                 <div class="px-3 py-2 border-bottom bg-light d-flex justify-content-between align-items-center">
                     <div class="form-check mb-0">
                         <input class="form-check-input" type="checkbox" id="sgSeedSelectAll" data-sg-change="toggleSeedSelectAll">
                         <label class="form-check-label small fw-semibold" for="sgSeedSelectAll">{{ _("Select all") }}</label>
                     </div>
-                    <input type="text" class="form-control form-control-sm sg-seed-quick-filter" id="sgSeedQuickFilter" placeholder="Quick filter..." data-sg-input="filterSeedTable">
+                    <input type="text" class="form-control form-control-sm sg-seed-quick-filter" id="sgSeedQuickFilter" placeholder="{{ _("Quick filter...") }}" data-sg-input="filterSeedTable">
                 </div>
                 <div class="sg-seed-table-wrap">
                     <table class="table table-sm table-hover mb-0 sg-seed-table">
@@ -366,7 +370,7 @@
                             <tr>
                                 <th class="sg-seed-table-check-col"></th>
                                 <th class="small">{{ _("Type") }}</th>
-                                <th class="small">Name / Label</th>
+                                <th class="small">{{ _("Name / Label") }}</th>
                                 <th class="small">URI</th>
                             </tr>
                         </thead>
@@ -376,10 +380,10 @@
                 </div>
             </div>
             <div class="modal-footer py-2">
-                <span class="me-auto small text-muted"><span id="sgSeedSelectedCount">0</span> selected</span>
+                <span class="me-auto small text-muted"><span id="sgSeedSelectedCount">0</span> {{ _("selected") }}</span>
                 <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
             <button type="button" class="btn btn-sm btn-primary" id="sgSeedExploreBtn" data-sg-action="expandSelectedSeeds">
-                <i class="bi bi-diagram-3 me-1"></i>Explore selected
+                <i class="bi bi-diagram-3 me-1"></i>{{ _("Explore selected") }}
             </button>
             </div>
         </div>
@@ -392,22 +396,22 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="sgFindPathModalLabel">
-                    <i class="bi bi-signpost-split me-2"></i>Find Path
+                    <i class="bi bi-signpost-split me-2"></i>{{ _("Find Path") }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body">
-                <p class="text-muted small mb-3">Highlight the shortest path(s) between two entities on the loaded graph. Edges are treated as undirected.</p>
+                <p class="text-muted small mb-3">{{ _("Highlight the shortest path(s) between two entities on the loaded graph. Edges are treated as undirected.") }}</p>
                 <label class="form-label" for="sgFindPathSource">{{ _("Source") }}</label>
                 <div class="sg-find-path-picker mb-3">
-                    <input type="text" class="form-control" id="sgFindPathSource" placeholder="Search loaded entities…" autocomplete="off" aria-autocomplete="list" aria-controls="sgFindPathSourceList" aria-expanded="false">
+                    <input type="text" class="form-control" id="sgFindPathSource" placeholder="{{ _("Search loaded entities…") }}" autocomplete="off" aria-autocomplete="list" aria-controls="sgFindPathSourceList" aria-expanded="false">
                     <input type="hidden" id="sgFindPathSourceId">
                     <div id="sgFindPathSourceList" class="sg-find-path-suggest d-none" role="listbox"></div>
                     <div id="sgFindPathSourcePicked" class="sg-find-path-picked d-none"></div>
                 </div>
-                <label class="form-label" for="sgFindPathTarget">Destination</label>
+                <label class="form-label" for="sgFindPathTarget">{{ _("Destination") }}</label>
                 <div class="sg-find-path-picker mb-3">
-                    <input type="text" class="form-control" id="sgFindPathTarget" placeholder="Search loaded entities…" autocomplete="off" aria-autocomplete="list" aria-controls="sgFindPathTargetList" aria-expanded="false">
+                    <input type="text" class="form-control" id="sgFindPathTarget" placeholder="{{ _("Search loaded entities…") }}" autocomplete="off" aria-autocomplete="list" aria-controls="sgFindPathTargetList" aria-expanded="false">
                     <input type="hidden" id="sgFindPathTargetId">
                     <div id="sgFindPathTargetList" class="sg-find-path-suggest d-none" role="listbox"></div>
                     <div id="sgFindPathTargetPicked" class="sg-find-path-picked d-none"></div>
@@ -416,7 +420,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" id="sgFindPathApplyBtn" data-sg-action="applyFindPath">
-                    <i class="bi bi-geo-alt me-1"></i>Highlight path
+                    <i class="bi bi-geo-alt me-1"></i>{{ _("Highlight path") }}
                 </button>
             </div>
         </div>

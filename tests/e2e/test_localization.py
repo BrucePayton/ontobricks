@@ -48,6 +48,95 @@ def _screenshot(page, name):
         page.screenshot(path=str(path / name), full_page=True, animations="disabled")
 
 
+def _load_workbench_session(context):
+    cookie_file = os.environ.get("ONTOBRICKS_UI_COOKIE_FILE")
+    if not cookie_file:
+        pytest.skip("Set ONTOBRICKS_UI_COOKIE_FILE to check an existing domain")
+    cookies = json.loads(Path(cookie_file).read_text())
+    context.add_cookies([
+        {"name": key, "value": value, "url": _base()} for key, value in cookies.items()
+    ] + [{"name": "ob_locale", "value": "zh-CN", "url": _base()}])
+
+
+@pytest.mark.parametrize("width", [1440, 390])
+@pytest.mark.parametrize("path,title", [
+    ("/domain/?section=documents", "知识文档库"),
+    ("/ontology/?section=pitfalls", "缺陷检测"),
+    ("/mapping/?section=design", "映射工作台"),
+    ("/dtwin/?section=chat", "图谱问答"),
+])
+def test_workbench_stage_copy_and_keyboard(language_context, width, path, title):
+    from playwright.sync_api import expect
+
+    _load_workbench_session(language_context)
+    page = language_context.new_page()
+    page.set_viewport_size({"width": width, "height": 1000 if width > 400 else 844})
+    errors, failed_assets = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("requestfailed", lambda request: failed_assets.append(request.url)
+            if request.resource_type in ("script", "stylesheet") else None)
+    response = page.goto(_base() + path, wait_until="domcontentloaded")
+    assert response.status == 200
+    expect(page.locator("html")).to_have_attribute("lang", "zh-CN")
+    heading = page.get_by_role("heading", name=re.compile(title)).first
+    heading.scroll_into_view_if_needed()
+    expect(heading).to_be_visible()
+    if path.startswith('/mapping/'):
+        expect(page.locator('#mappingDesignerLoading')).to_be_hidden(timeout=20000)
+        node = page.locator('g.mapping-map-node').first
+        expect(node).to_be_visible()
+        title_style = page.locator('#panelTitle').evaluate(
+            '(el) => ({transform: getComputedStyle(el).transform, orientation: getComputedStyle(el).textOrientation})')
+        assert title_style == {'transform': 'none', 'orientation': 'mixed'}
+        # D3 nodes move during the force simulation; exercise the selection handler directly.
+        node.dispatch_event('click')
+        expect(page.locator('#panelItemName')).not_to_have_text('选择项目')
+        expect(page.locator('#panelBody')).to_contain_text('已定义')
+    expect(page.locator('.ob-subnav-save-btn .ob-subnav-label')).to_have_text("保存")
+    link = page.locator('.sidebar-nav [data-section]').first
+    link.focus()
+    expect(link).to_be_focused()
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
+    assert 'window.OB.i18n.t(' not in page.locator('body').inner_text()
+    _screenshot(page, f"workbench-{path.split('/')[1]}-{width}-zh.png")
+    assert not errors
+    assert not failed_assets
+
+
+def test_pitfall_results_translate_chrome_and_preserve_business_labels(language_context):
+    from playwright.sync_api import expect
+
+    _load_workbench_session(language_context)
+    submitted = []
+    def analyze(route):
+        submitted.append(route.request.post_data_json)
+        route.fulfill(json={"success": True, "task_id": "localization-fixture"})
+    issue = {"count": 1, "items": [{"class_label": "Save <img src=x>"}]}
+    result = {
+        "metadata": {"classes": 1, "object_properties": 0, "datatype_properties": 0},
+        "selected_pitfalls": ["P4.7"], "precision_score": 95,
+        "results": {"P4.7": issue},
+        "grouped_results": {"Semantic Issues": {"P4.7": {"title": "Missing labels", "result": issue}}},
+    }
+    language_context.route("**/ontology/pitfalls/analyze", analyze)
+    language_context.route("**/ontology/pitfalls/results/localization-fixture",
+                           lambda route: route.fulfill(json={"status": "completed", "result": result}))
+    page = language_context.new_page()
+    page.goto(_base() + "/ontology/?section=pitfalls", wait_until="domcontentloaded")
+    expect(page.locator('#pitfallsSelectedCount')).to_have_text('已选择 19 项')
+    page.locator('#pitfallsRunBtn').click()
+    expect(page.locator('#pitfallsSummaryTitle')).to_have_text('发现 1 条警告')
+    expect(page.locator('#pitfallsAccordion')).to_contain_text('语义问题')
+    expect(page.locator('#pitfallsAccordion')).to_contain_text('Save <img src=x>')
+    assert page.locator('#pitfallsAccordion img').count() == 0
+    assert len(submitted[0]['patterns']) == 19
+    assert 'P4.7' in submitted[0]['patterns']
+    language_context.add_cookies([{"name": "ob_locale", "value": "en", "url": _base()}])
+    page.reload(wait_until="domcontentloaded")
+    expect(page.locator('#pitfallsRunBtn')).to_contain_text('Run Analysis')
+    expect(page.locator('#pitfallsSelectedCount')).to_have_text('19 selected')
+
+
 def test_language_switch_persists_and_supports_keyboard_and_mobile(language_context):
     from playwright.sync_api import expect
 

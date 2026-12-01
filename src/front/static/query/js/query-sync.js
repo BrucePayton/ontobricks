@@ -153,8 +153,8 @@ function _applyReadiness(data) {
     var badgeEl = document.getElementById('syncMappingReadyBadge');
     if (badgeEl) {
         badgeEl.innerHTML = assignmentReady
-            ? '<span class="badge bg-success bg-opacity-10 text-success border border-success"><i class="bi bi-check-circle-fill me-1"></i>Ready</span>'
-            : '<span class="badge bg-danger text-white border border-danger"><i class="bi bi-x-circle-fill me-1"></i>Not ready</span>';
+            ? ("<span class=\"badge bg-success bg-opacity-10 text-success border border-success\"><i class=\"bi bi-check-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Ready")) + "</span>")
+            : ("<span class=\"badge bg-danger text-white border border-danger\"><i class=\"bi bi-x-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not ready")) + "</span>");
     }
 
     var alertEl = document.getElementById('syncNotReadyAlert');
@@ -198,7 +198,7 @@ function _archSpinnerBadge(label) {
 
 /** Compact name-line spinner for unresolved Triple Store / Sync / Graph DB FQNs. */
 function _archSpinnerName() {
-    return '<span class="spinner-border spinner-border-sm text-muted" role="status" aria-label="Loading" ' +
+    return ("<span class=\"spinner-border spinner-border-sm text-muted\" role=\"status\" aria-label=\"" + escapeHtml(window.OB.i18n.t("Loading")) + "\" ") +
         'style="width:.7rem;height:.7rem;border-width:.12em;"></span>';
 }
 
@@ -350,13 +350,13 @@ function _applyBuildGraphEngineUi(dtExist) {
         var tblExistsEl = document.getElementById('dtLakebaseTableExists');
         if (tblExistsEl) {
             if (dt.lakebase_table_exists === true) {
-                tblExistsEl.innerHTML = '<span class="badge bg-success bg-opacity-10 text-success border border-success" style="font-size:.65rem;"><i class="bi bi-check-circle-fill me-1"></i>Exists</span>';
+                tblExistsEl.innerHTML = ("<span class=\"badge bg-success bg-opacity-10 text-success border border-success\" style=\"font-size:.65rem;\"><i class=\"bi bi-check-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Exists")) + "</span>");
             } else if (dt.lakebase_table_exists === false) {
-                tblExistsEl.innerHTML = '<span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size:.65rem;"><i class="bi bi-dash-circle me-1"></i>Not found</span>';
+                tblExistsEl.innerHTML = ("<span class=\"badge bg-secondary bg-opacity-10 text-secondary border\" style=\"font-size:.65rem;\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not found")) + "</span>");
             } else if (pending) {
                 tblExistsEl.innerHTML = _archSpinnerBadge('Loading');
             } else {
-                tblExistsEl.innerHTML = '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning" style="font-size:.65rem;"><i class="bi bi-question-circle me-1"></i>Unable to check</span>';
+                tblExistsEl.innerHTML = ("<span class=\"badge bg-warning bg-opacity-10 text-warning border border-warning\" style=\"font-size:.65rem;\"><i class=\"bi bi-question-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Unable to check")) + "</span>");
                 var sp = tblExistsEl.querySelector('span');
                 if (sp) sp.title = dt.lakebase_check_error
                     ? String(dt.lakebase_check_error)
@@ -366,15 +366,15 @@ function _applyBuildGraphEngineUi(dtExist) {
         var ucExistsEl = document.getElementById('dtLakebaseSyncedUcExists');
         if (ucExistsEl) {
             if (dt.lakebase_synced_uc_exists === true) {
-                ucExistsEl.innerHTML = '<span class="badge bg-success bg-opacity-10 text-success border border-success" style="font-size:.65rem;"><i class="bi bi-check-circle-fill me-1"></i>Exists</span>';
+                ucExistsEl.innerHTML = ("<span class=\"badge bg-success bg-opacity-10 text-success border border-success\" style=\"font-size:.65rem;\"><i class=\"bi bi-check-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Exists")) + "</span>");
             } else if (dt.lakebase_synced_uc_exists === false) {
-                ucExistsEl.innerHTML = '<span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size:.65rem;"><i class="bi bi-dash-circle me-1"></i>Not found</span>';
+                ucExistsEl.innerHTML = ("<span class=\"badge bg-secondary bg-opacity-10 text-secondary border\" style=\"font-size:.65rem;\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not found")) + "</span>");
             } else if (pending) {
                 ucExistsEl.innerHTML = _archSpinnerBadge('Loading');
             } else if (hasUcName) {
-                ucExistsEl.innerHTML = '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning" style="font-size:.65rem;" title="Could not verify whether the UC sync table exists."><i class="bi bi-question-circle me-1"></i>Unable to check</span>';
+                ucExistsEl.innerHTML = ("<span class=\"badge bg-warning bg-opacity-10 text-warning border border-warning\" style=\"font-size:.65rem;\" title=\"" + escapeHtml(window.OB.i18n.t("Could not verify whether the UC sync table exists.")) + "\"><i class=\"bi bi-question-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Unable to check")) + "</span>");
             } else {
-                ucExistsEl.innerHTML = '<span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size:.65rem;"><i class="bi bi-dash-circle me-1"></i>Not found</span>';
+                ucExistsEl.innerHTML = ("<span class=\"badge bg-secondary bg-opacity-10 text-secondary border\" style=\"font-size:.65rem;\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not found")) + "</span>");
             }
         }
 
@@ -415,7 +415,7 @@ function _applyDtExistence(data) {
             // The SQL VIEW is not part of the Neo4j build path (triples go
             // straight to the graph over Bolt) — show N/A, never a stuck spinner.
             viewEl.innerHTML = _badge(null, 'Exists', 'Not found', 'N/A');
-            viewEl.title = 'Not used on the Neo4j path — the graph is written directly over Bolt.';
+            viewEl.title = window.OB.i18n.t('Not used on the Neo4j path — the graph is written directly over Bolt.');
         } else if (pending || (data.view_exists == null && !data.view_check_error && data.view_table)) {
             viewEl.innerHTML = _archSpinnerBadge('Loading');
             viewEl.title = '';
@@ -431,7 +431,7 @@ function _applyDtExistence(data) {
     if (viewNameEl) {
         if (data.view_table) viewNameEl.textContent = data.view_table;
         else if (pending) viewNameEl.innerHTML = _archSpinnerName();
-        else viewNameEl.textContent = 'Not configured';
+        else viewNameEl.textContent = window.OB.i18n.t('Not configured');
     }
 
     var zcCard = document.getElementById('dtZeroCopyCard');
@@ -466,7 +466,7 @@ function _applyDtExistence(data) {
             } else if (graphExists === false) {
                 neoBadge.innerHTML = _badge(false, 'Exists', 'Not built', 'N/A');
             } else {
-                neoBadge.innerHTML = '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning" style="font-size:.65rem;"><i class="bi bi-question-circle me-1"></i>Unable to check</span>';
+                neoBadge.innerHTML = ("<span class=\"badge bg-warning bg-opacity-10 text-warning border border-warning\" style=\"font-size:.65rem;\"><i class=\"bi bi-question-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Unable to check")) + "</span>");
                 var nsp = neoBadge.querySelector('span');
                 if (nsp) nsp.title = data.neo4j_check_error
                     ? String(data.neo4j_check_error)
@@ -481,12 +481,12 @@ function _applyDtExistence(data) {
         if (data.last_update) {
             try {
                 var dtu = new Date(data.last_update);
-                var fmtU = dtu.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                var fmtU = window.OB.i18n.dateTime(dtu, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
                 lastUpdateEl.innerHTML = '<i class="bi bi-info-circle-fill text-info me-1"></i>' + fmtU;
                 lastUpdateEl.className = '';
             } catch (_) { lastUpdateEl.textContent = data.last_update; lastUpdateEl.className = ''; }
         } else {
-            lastUpdateEl.innerHTML = '<span class="text-muted">No changes yet</span>';
+            lastUpdateEl.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("No changes yet")) + "</span>");
         }
     }
 
@@ -495,12 +495,12 @@ function _applyDtExistence(data) {
         if (data.last_built) {
             try {
                 var dt = new Date(data.last_built);
-                var formatted = dt.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                var formatted = window.OB.i18n.dateTime(dt, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
                 lastBuiltEl.innerHTML = '<i class="bi bi-check-circle-fill text-success me-1"></i>' + formatted;
                 lastBuiltEl.className = '';
             } catch (_) { lastBuiltEl.textContent = data.last_built; lastBuiltEl.className = ''; }
         } else {
-            lastBuiltEl.innerHTML = '<span class="text-muted">Never built</span>';
+            lastBuiltEl.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Never built")) + "</span>");
         }
     }
 }
@@ -583,7 +583,7 @@ async function initSyncSection() {
 
         var targetLabel = document.getElementById('syncTargetLabel');
         if (targetLabel) {
-            targetLabel.innerHTML = '<i class="bi bi-lightning-charge me-1"></i>Knowledge Graph';
+            targetLabel.innerHTML = ("<i class=\"bi bi-lightning-charge me-1\"></i>" + escapeHtml(window.OB.i18n.t("Knowledge Graph")) + "");
         }
 
         if (typeof refreshNavbarIndicators === 'function') refreshNavbarIndicators();
@@ -689,17 +689,17 @@ function renderTripleStoreStatus(data) {
         const count = (data.count || 0).toLocaleString();
         area.innerHTML =
             '<div class="small mb-0 py-1 px-2">' +
-            '<i class="bi bi-check-circle text-success me-1"></i>Graph contains <strong>' + count + '</strong> triples' +
+            ("<i class=\"bi bi-check-circle text-success me-1\"></i>" + escapeHtml(window.OB.i18n.t("Graph contains")) + " <strong>") + count + ("</strong> " + escapeHtml(window.OB.i18n.t("triples")) + "") +
             '</div>';
     } else {
         const reason = data.reason || '';
         let msg;
         if (reason.toLowerCase().includes('does not exist')) {
-            msg = 'Knowledge Graph not built yet. Click <strong>Build</strong> to create the VIEW and graph.';
+            msg = ("Knowledge Graph not built yet. Click <strong>" + escapeHtml(window.OB.i18n.t("Build")) + ("</strong> " + escapeHtml(window.OB.i18n.t("to create the VIEW and graph.")) + ""));
         } else if (reason.toLowerCase().includes('not configured')) {
-            msg = 'Knowledge Graph is not configured. Set it in <a href="/domain/#information">Domain Settings</a>.';
+            msg = ("Knowledge Graph is not configured. Set it in <a href=\"/domain/#information\">" + escapeHtml(window.OB.i18n.t("Domain Settings")) + "</a>.");
         } else {
-            msg = 'Graph is empty. Run <strong>Synchronize</strong> to generate triples.';
+            msg = ("Graph is empty. Run <strong>" + escapeHtml(window.OB.i18n.t("Synchronize")) + ("</strong> " + escapeHtml(window.OB.i18n.t("to generate triples.")) + ""));
         }
         area.innerHTML =
             '<div class="alert alert-warning small mb-0 py-1 px-2">' +
@@ -754,15 +754,15 @@ function updateDataMenus() {
 
             // Set a tooltip explaining why the menu is disabled
             if (syncIsRunning) {
-                link.setAttribute('title', 'Synchronization in progress…');
+                link.setAttribute('title', window.OB.i18n.t('Synchronization in progress…'));
             } else if (adjacencyRefreshRunning) {
-                link.setAttribute('title', 'Adjacency refresh in progress…');
+                link.setAttribute('title', window.OB.i18n.t('Adjacency refresh in progress…'));
             } else if (!syncIsReady) {
-                link.setAttribute('title', 'Ontology and mapping assignments must be configured first');
+                link.setAttribute('title', window.OB.i18n.t('Ontology and mapping assignments must be configured first'));
             } else if (tripleStoreStatusPending) {
-                link.setAttribute('title', 'Checking graph status…');
+                link.setAttribute('title', window.OB.i18n.t('Checking graph status…'));
             } else if (!tripleStoreHasData) {
-                link.setAttribute('title', 'Triple store is empty — run Sync first');
+                link.setAttribute('title', window.OB.i18n.t('Triple store is empty — run Sync first'));
             }
         }
     });
@@ -823,16 +823,16 @@ function updateKgReadyIndicators() {
     var html;
     if (syncIsRunning) {
         html = '<span class="badge bg-warning-subtle text-warning border border-warning fw-normal">'
-            + '<span class="spinner-border spinner-border-sm me-1 kg-status-spinner"></span>Building…</span>';
+            + ("<span class=\"spinner-border spinner-border-sm me-1 kg-status-spinner\"></span>" + escapeHtml(window.OB.i18n.t("Building…")) + "</span>");
     } else if (tripleStoreStatusPending) {
         // Status probe deferred off the first paint; confirming in background.
         html = '<span class="badge bg-secondary-subtle text-secondary border fw-normal" '
-            + 'title="Confirming the graph status in the background…">'
-            + '<span class="spinner-border spinner-border-sm me-1 kg-status-spinner"></span>Checking…</span>';
+            + ("title=\"" + escapeHtml(window.OB.i18n.t("Confirming the graph status in the background…")) + "\">")
+            + ("<span class=\"spinner-border spinner-border-sm me-1 kg-status-spinner\"></span>" + escapeHtml(window.OB.i18n.t("Checking…")) + "</span>");
     } else if (tripleStoreHasData) {
         html = '<span class="badge bg-success bg-opacity-10 text-success border border-success fw-normal" '
             + 'title="The Knowledge Graph is built and ready to use (backend: ' + backend + ').">'
-            + '<i class="bi bi-check-circle-fill me-1"></i>Graph ready'
+            + ("<i class=\"bi bi-check-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Graph ready")) + "")
             + '<span class="opacity-75 ms-1">·' + _kgBackendIconMarkup() + backend + '</span></span>';
     } else if (tripleStoreStatusUnknown) {
         // The probe could not reach the engine, so we do not know either way.
@@ -840,14 +840,14 @@ function updateKgReadyIndicators() {
         html = '<span class="badge bg-warning-subtle text-warning border border-warning fw-normal" '
             + 'title="Could not reach the ' + backend + ' backend to check the graph. '
             + 'This is a connection problem, not a missing graph — retry in a moment.">'
-            + '<i class="bi bi-question-circle me-1"></i>Status unavailable'
+            + ("<i class=\"bi bi-question-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Status unavailable")) + "")
             + '<span class="opacity-75 ms-1">·' + _kgBackendIconMarkup() + backend + '</span></span>';
     } else {
         html = '<span class="kg-not-built d-inline-flex align-items-center gap-2">'
             + '<span class="badge bg-secondary-subtle text-secondary border fw-normal">'
-            + '<i class="bi bi-slash-circle me-1"></i>Graph not built</span>'
+            + ("<i class=\"bi bi-slash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Graph not built")) + "</span>")
             + '<button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 kg-go-build-btn">'
-            + '<i class="bi bi-fast-forward me-1"></i>Go to Build</button>'
+            + ("<i class=\"bi bi-fast-forward me-1\"></i>" + escapeHtml(window.OB.i18n.t("Go to Build")) + "</button>")
             + '</span>';
     }
 
@@ -980,7 +980,7 @@ async function monitorAdjacencyRefreshTask(taskId) {
                 sessionStorage.removeItem(ADJ_REFRESH_TASK_KEY);
                 adjacencyRefreshRunning = false;
                 hideSyncProgress();
-                showNotification('Adjacency refreshed successfully!', 'success');
+                showNotification(window.OB.i18n.t('Adjacency refreshed successfully!'), 'success');
                 checkTripleStoreStatus(true);
                 _loadDtExistence();
                 if (typeof refreshDigitalTwinStatus === 'function') refreshDigitalTwinStatus();
@@ -1003,7 +1003,7 @@ async function monitorAdjacencyRefreshTask(taskId) {
                 sessionStorage.removeItem(ADJ_REFRESH_TASK_KEY);
                 adjacencyRefreshRunning = false;
                 hideSyncProgress();
-                showNotification('Adjacency refresh was cancelled', 'warning');
+                showNotification(window.OB.i18n.t('Adjacency refresh was cancelled'), 'warning');
                 updateDataMenus();
                 break;
             }
@@ -1035,23 +1035,22 @@ function _showSaveBeforeBuildDialog() {
                     <div class="modal-content">
                         <div class="modal-header bg-primary text-white">
                             <h5 class="modal-title">
-                                <i class="bi bi-cloud-upload me-2"></i>Save &amp; Build
+                                <i class="bi bi-cloud-upload me-2"></i>${escapeHtml(window.OB.i18n.t("Save & Build"))}
                             </h5>
                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <p>The domain will be saved to the registry before building the Knowledge Graph.</p>
+                            <p>${escapeHtml(window.OB.i18n.t("The domain will be saved to the registry before building the Knowledge Graph."))}</p>
                             <p class="mb-0 text-muted">
-                                This ensures the triple store, GraphQL API, and other services
-                                use the latest ontology and mapping configuration.
+                                ${escapeHtml(window.OB.i18n.t("This ensures the triple store, GraphQL API, and other services use the latest ontology and mapping configuration."))}
                             </p>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                    id="${modalId}_cancel">Cancel</button>
+                                    id="${modalId}_cancel">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                             <button type="button" class="btn btn-primary"
                                     id="${modalId}_save">
-                                <i class="bi bi-cloud-upload me-1"></i>Save &amp; Build
+                                <i class="bi bi-cloud-upload me-1"></i>${escapeHtml(window.OB.i18n.t("Save & Build"))}
                             </button>
                         </div>
                     </div>
@@ -1089,13 +1088,13 @@ async function startTripleStoreSync() {
     if (window.OB && typeof window.OB.canRefreshGraph === 'function'
             && !window.OB.canRefreshGraph()) {
         showNotification(
-            'Build is unavailable — builder access and an unlocked domain are required.',
+            window.OB.i18n.t('Build is unavailable — builder access and an unlocked domain are required.'),
             'warning'
         );
         return;
     }
     if (adjacencyRefreshRunning) {
-        showNotification('Adjacency refresh is running. Wait for it to finish first.', 'warning');
+        showNotification(window.OB.i18n.t('Adjacency refresh is running. Wait for it to finish first.'), 'warning');
         return;
     }
 
@@ -1103,7 +1102,7 @@ async function startTripleStoreSync() {
     const triplestoreTable = tableEl ? tableEl.value.trim() : '';
 
     if (!triplestoreTable) {
-        showNotification('Triple store table not configured. Please set it in Domain Settings.', 'warning');
+        showNotification(window.OB.i18n.t('Triple store table not configured. Please set it in Domain Settings.'), 'warning');
         return;
     }
 
@@ -1196,7 +1195,7 @@ async function monitorSyncTask(taskId) {
                 sessionStorage.removeItem(SYNC_TASK_KEY);
                 hideSyncProgress();
                 showSyncResult(task.result);
-                showNotification('Triple store synchronized successfully!', 'success');
+                showNotification(window.OB.i18n.t('Triple store synchronized successfully!'), 'success');
 
                 // Build completed — hide the rebuild warning
                 var rebuildWarning = document.getElementById('syncRebuildWarning');
@@ -1234,7 +1233,7 @@ async function monitorSyncTask(taskId) {
             } else if (task.status === 'cancelled') {
                 sessionStorage.removeItem(SYNC_TASK_KEY);
                 hideSyncProgress();
-                showNotification('Sync was cancelled', 'warning');
+                showNotification(window.OB.i18n.t('Sync was cancelled'), 'warning');
 
                 syncIsRunning = false;
                 updateDataMenus();
@@ -1350,18 +1349,18 @@ function showSyncResult(result) {
         '  <div class="col-md-6">' +
         '    <div class="border rounded p-2 text-center">' +
         '      <div class="fs-4 fw-bold text-primary">' + tripleCount.toLocaleString() + '</div>' +
-        '      <small class="text-muted">Total triples</small>' +
+        ("      <small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Total triples")) + "</small>") +
         '    </div>' +
         '  </div>' +
         '  <div class="col-md-6">' +
         '    <div class="border rounded p-2 text-center">' +
         '      <div class="fs-6 fw-bold text-secondary">' + duration + 's</div>' +
-        '      <small class="text-muted">Duration</small>' +
+        ("      <small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Duration")) + "</small>") +
         '    </div>' +
         '  </div>' +
         '</div>' +
         '<div class="mt-2">' +
-        '  <small class="text-muted">View: <code>' + viewTable + '</code> | Graph: <code>' + graphName + '</code></small>' +
+        ("  <small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("View:")) + " <code>") + viewTable + ("</code> " + escapeHtml(window.OB.i18n.t("| Graph:")) + " <code>") + graphName + '</code></small>' +
         '</div>';
 
     card.classList.remove('d-none');
@@ -1389,13 +1388,13 @@ async function loadTripleStore(options = {}) {
     }
 
     if (!triplestoreTable) {
-        if (!silent) showNotification('Triple store table not configured. Please set it in Domain Settings.', 'warning');
+        if (!silent) showNotification(window.OB.i18n.t('Triple store table not configured. Please set it in Domain Settings.'), 'warning');
         return;
     }
 
     // Disable sync load button
     const syncBtn = document.getElementById('syncLoadBtn');
-    const loadingHtml = '<span class="spinner-border spinner-border-sm me-1"></span>Loading...';
+    const loadingHtml = ("<span class=\"spinner-border spinner-border-sm me-1\"></span>" + escapeHtml(window.OB.i18n.t("Loading...")) + "");
     if (syncBtn) { syncBtn.disabled = true; syncBtn.innerHTML = loadingHtml; }
 
     const includeInferred = document.getElementById('sgShowInferred')?.checked !== false;
@@ -1438,7 +1437,7 @@ async function loadTripleStore(options = {}) {
     } finally {
         if (syncBtn) {
             syncBtn.disabled = !syncIsReady;
-            syncBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i>Load Triple Store';
+            syncBtn.innerHTML = ("<i class=\"bi bi-box-arrow-in-right me-1\"></i>" + escapeHtml(window.OB.i18n.t("Load Triple Store")) + "");
         }
     }
 }
@@ -1493,7 +1492,7 @@ async function loadInsights() {
         console.error('[Insights] Error:', e);
         if (errorEl) {
             errorEl.innerHTML = '<div class="alert alert-danger small mb-0 py-1 px-2">' +
-                '<i class="bi bi-x-circle me-1"></i>Error loading insights: ' + e.message + '</div>';
+                ("<i class=\"bi bi-x-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Error loading insights:")) + " ") + e.message + '</div>';
             errorEl.classList.remove('d-none');
         }
     } finally {
@@ -1530,7 +1529,7 @@ function renderInsights(data) {
             '  <div class="ob-kpi-tile">' +
             '    <div class="ob-kpi-tile-icon text-' + c.color + '"><i class="bi ' + c.icon + '"></i></div>' +
             '    <div class="ob-kpi-tile-value">' + c.value + '</div>' +
-            '    <div class="ob-kpi-tile-label">' + c.label + '</div>' +
+            '    <div class="ob-kpi-tile-label">' + escapeHtml(window.OB.i18n.t(c.label)) + '</div>' +
             '  </div>' +
             '</div>'
         ).join('');
@@ -1553,7 +1552,7 @@ function _renderEntityPage() {
     if (!div) return;
     const items = _insightsEntityData;
     if (items.length === 0) {
-        div.innerHTML = '<span class="text-muted">No entity types found (no rdf:type assertions).</span>';
+        div.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("No entity types found (no rdf:type assertions).")) + "</span>");
         return;
     }
     const start = _insightsEntityPage * INSIGHTS_PAGE_SIZE;
@@ -1561,8 +1560,8 @@ function _renderEntityPage() {
     const totalPages = Math.ceil(items.length / INSIGHTS_PAGE_SIZE);
 
     let html = '<table class="table table-sm table-hover mb-0"><thead><tr>' +
-        '<th>Type</th><th class="text-end" style="width:80px;">Count</th>' +
-        '<th style="width:140px;">Distribution</th></tr></thead><tbody>';
+        ("<th>" + escapeHtml(window.OB.i18n.t("Type")) + "</th><th class=\"text-end\" style=\"width:80px;\">" + escapeHtml(window.OB.i18n.t("Count")) + "</th>") +
+        ("<th style=\"width:140px;\">" + escapeHtml(window.OB.i18n.t("Distribution")) + "</th></tr></thead><tbody>");
     page.forEach(t => {
         const label = _shortUri(t.uri);
         const pct = _insightsEntityTotal > 0 ? ((t.count / _insightsEntityTotal) * 100).toFixed(1) : 0;
@@ -1594,8 +1593,8 @@ function _renderPredTable(divId, items, currentPage, maxCount, section, barClass
     const totalPages = Math.ceil(items.length / INSIGHTS_PAGE_SIZE);
 
     let html = '<table class="table table-sm table-hover mb-0"><thead><tr>' +
-        '<th>Predicate</th><th class="text-end" style="width:80px;">Count</th>' +
-        '<th style="width:140px;">Relative</th></tr></thead><tbody>';
+        ("<th>" + escapeHtml(window.OB.i18n.t("Predicate")) + "</th><th class=\"text-end\" style=\"width:80px;\">" + escapeHtml(window.OB.i18n.t("Count")) + "</th>") +
+        ("<th style=\"width:140px;\">" + escapeHtml(window.OB.i18n.t("Relative")) + "</th></tr></thead><tbody>");
     page.forEach(function (p) {
         const label = _shortUri(p.uri);
         const pct = maxCount > 0 ? ((p.count / maxCount) * 100).toFixed(1) : 0;

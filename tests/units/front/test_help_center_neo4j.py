@@ -1,5 +1,7 @@
 """Help Center static copy must name all Graph DB backends, including Neo4j."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 import pytest
@@ -10,7 +12,7 @@ _HELP = Path("src/front/templates/partials/layout/help_modal.html")
 
 
 def _help_html() -> str:
-    return _HELP.read_text(encoding="utf-8")
+    return read_ui_source(_HELP)
 
 
 def test_faq_lists_neo4j_as_graph_backend():

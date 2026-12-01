@@ -447,6 +447,13 @@ class UnityCatalog:
                     cur.execute(f"DESCRIBE {fqn}")
                     columns = []
                     for row in cur.fetchall():
+                        # DESCRIBE appends clustering/partition sections, whose
+                        # headers and repeated keys are not source columns.
+                        name = str(row[0] or "").strip()
+                        if name.startswith("#") and (not row[1] or name == "# col_name"):
+                            break
+                        if not name or not row[1]:
+                            continue
                         columns.append(
                             {
                                 "name": row[0],

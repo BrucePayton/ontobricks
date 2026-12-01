@@ -134,7 +134,7 @@ function _shaclRenderProgressLog(task) {
     }
     const entries = (task && task.log_entries) || [];
     if (!entries.length) {
-        el.innerHTML = '<div class="small text-muted">Waiting for activity…</div>';
+        el.innerHTML = ("<div class=\"small text-muted\">" + escapeHtml(window.OB.i18n.t("Waiting for activity…")) + "</div>");
         return;
     }
     const active = task.status === 'running' || task.status === 'pending';
@@ -256,7 +256,7 @@ function _shaclRenderModal(entityUri) {
     const body = document.getElementById('shaclFacetsBody');
     if (!body) return;
     if (!entry) {
-        body.innerHTML = '<p class="text-muted small mb-0">The check did not complete. Use Re-check to try again.</p>';
+        body.innerHTML = ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("The check did not complete. Use Re-check to try again.")) + "</p>");
         return;
     }
 
@@ -332,7 +332,7 @@ function _shaclExpandSection(collapseId, scroll) {
 
 function _shaclChipsHtml(summary, total) {
     let html = '<button type="button" class="shacl-chip" data-shacl-filter="all" aria-pressed="false">' +
-        '<i class="bi bi-list-ul" aria-hidden="true"></i> All <span class="shacl-chip-count">' + total + '</span></button>';
+        ("<i class=\"bi bi-list-ul\" aria-hidden=\"true\"></i> " + escapeHtml(window.OB.i18n.t("All")) + " <span class=\"shacl-chip-count\">") + total + '</span></button>';
     Object.keys(SHACL_STATUS).forEach(function (status) {
         const count = summary[status] || 0;
         if (!count) return;
@@ -378,16 +378,16 @@ function _shaclFacetRowHtml(f) {
     const target = [f.property_path, f.constraint].filter(Boolean).join(' · ');
     if (target) html += '<div class="small text-muted"><code>' + _shaclEsc(target) + '</code></div>';
     if (f.inherited_from) {
-        html += '<div class="small text-muted"><i class="bi bi-diagram-2 me-1" aria-hidden="true"></i>inherited from ' +
+        html += ("<div class=\"small text-muted\"><i class=\"bi bi-diagram-2 me-1\" aria-hidden=\"true\"></i>" + escapeHtml(window.OB.i18n.t("inherited from")) + " ") +
             _shaclEsc(f.inherited_from) + '</div>';
     }
     if ((f.status === 'fail' || f.status === 'pass') && f.property_path) {
         const values = f.values || [];
         const found = values.length
             ? values.map(function (v) { return '<code>' + _shaclEsc(v) + '</code>'; }).join(', ')
-            : '<span class="text-muted">(none)</span>';
-        html += '<div class="small">Found: ' + found +
-            (f.values_truncated ? ' <span class="text-muted">+ more values not shown</span>' : '') + '</div>';
+            : ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("(none)")) + "</span>");
+        html += ("<div class=\"small\">" + escapeHtml(window.OB.i18n.t("Found:")) + " ") + found +
+            (f.values_truncated ? (" <span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("+ more values not shown")) + "</span>") : '') + '</div>';
     }
     if (f.message && f.status !== 'pass') {
         html += '<div class="small shacl-facet-message">' + _shaclEsc(f.message) + '</div>';
@@ -435,7 +435,7 @@ function _shaclPanelInner(entityUri, shapeCount) {
             (shapeCount === 1 ? '1 SHACL shape applies' : shapeCount + ' SHACL shapes apply') +
             ' to this entity.</p>' +
             '<button type="button" class="btn btn-sm btn-outline-primary w-100" data-shacl-action="check" data-uri="' + safeUri + '">' +
-            '<i class="bi bi-shield-check me-1" aria-hidden="true"></i>Check</button>';
+            ("<i class=\"bi bi-shield-check me-1\" aria-hidden=\"true\"></i>" + escapeHtml(window.OB.i18n.t("Check")) + "</button>");
     }
     const s = entry.data.summary || {};
     let chips = '';
@@ -445,13 +445,13 @@ function _shaclPanelInner(entityUri, shapeCount) {
         chips += '<span class="shacl-chip shacl-chip--static shacl-tone-' + meta.tone + '">' +
             '<i class="bi ' + meta.icon + '" aria-hidden="true"></i> ' + s[status] + ' ' + meta.label + '</span>';
     });
-    return '<div class="shacl-facets-summary mb-2">' + (chips || '<span class="small text-muted">No SHACL shape applies</span>') + '</div>' +
-        '<div class="small text-muted mb-2">Checked at ' + entry.checkedAt.toLocaleTimeString() + '</div>' +
+    return '<div class="shacl-facets-summary mb-2">' + (chips || ("<span class=\"small text-muted\">" + escapeHtml(window.OB.i18n.t("No SHACL shape applies")) + "</span>")) + '</div>' +
+        ("<div class=\"small text-muted mb-2\">" + escapeHtml(window.OB.i18n.t("Checked at")) + " ") + entry.checkedAt.toLocaleTimeString() + '</div>' +
         '<div class="d-flex gap-1">' +
         '<button type="button" class="btn btn-sm btn-outline-primary flex-grow-1" data-shacl-action="details" data-uri="' + safeUri + '">' +
-        '<i class="bi bi-list-check me-1" aria-hidden="true"></i>Details</button>' +
+        ("<i class=\"bi bi-list-check me-1\" aria-hidden=\"true\"></i>" + escapeHtml(window.OB.i18n.t("Details")) + "</button>") +
         '<button type="button" class="btn btn-sm btn-outline-secondary" data-shacl-action="recheck" data-uri="' + safeUri + '">' +
-        '<i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Re-check</button></div>';
+        ("<i class=\"bi bi-arrow-repeat me-1\" aria-hidden=\"true\"></i>" + escapeHtml(window.OB.i18n.t("Re-check")) + "</button></div>");
 }
 
 function _shaclRefreshPanels(entityUri) {
@@ -511,7 +511,7 @@ document.addEventListener('click', function (e) {
         openShaclFacetsModal(uri);
     } else {
         action.disabled = true;
-        action.innerHTML = '<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>Checking…';
+        action.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\" aria-hidden=\"true\"></span>" + escapeHtml(window.OB.i18n.t("Checking…")) + "");
         checkShaclFacets(uri).then(function (data) {
             if (!data) _shaclRefreshPanels(uri);
         });

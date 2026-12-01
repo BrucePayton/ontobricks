@@ -67,10 +67,10 @@ const EntityColumnMappingState = {
         const saveBtn = document.getElementById('saveEntityMapping');
         
         if (this.idColumn) {
-            statusEl.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> ID: ' + this.idColumn + '</span>';
+            statusEl.innerHTML = ("<span class=\"text-success\"><i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("ID:")) + " ") + this.idColumn + '</span>';
             saveBtn.disabled = false;
         } else {
-            statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> ID column required</span>';
+            statusEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("ID column required")) + "</span>");
             saveBtn.disabled = true;
         }
     },
@@ -89,12 +89,12 @@ const EntityColumnMappingState = {
                 if (mapping.type === 'id') {
                     badgeHtml = `<span class="badge bg-primary mapping-badge"><i class="bi bi-key"></i> ID</span>`;
                 } else if (mapping.type === 'label') {
-                    badgeHtml = `<span class="badge bg-info mapping-badge"><i class="bi bi-tag"></i> Label</span>`;
+                    badgeHtml = `<span class="badge bg-info mapping-badge"><i class="bi bi-tag"></i> ${escapeHtml(window.OB.i18n.t("Label"))}</span>`;
                 } else if (mapping.type === 'attribute') {
                     badgeHtml = `<span class="badge bg-secondary mapping-badge"><i class="bi bi-list"></i> ${mapping.label}</span>`;
                 }
             } else {
-                badgeHtml = `<span class="badge bg-light text-muted mapping-badge border">Click to map</span>`;
+                badgeHtml = `<span class="badge bg-light text-muted mapping-badge border">${escapeHtml(window.OB.i18n.t("Click to map"))}</span>`;
             }
             
             // Build dropdown menu
@@ -112,16 +112,16 @@ const EntityColumnMappingState = {
                     <div class="column-mapping">${badgeHtml}</div>
                     <div class="mapping-dropdown">
                         <div class="dropdown-item ${this.idColumn === col ? 'active' : ''}" data-action="id">
-                            <i class="bi bi-key text-primary"></i> Set as ID
+                            <i class="bi bi-key text-primary"></i> ${escapeHtml(window.OB.i18n.t("Set as ID"))}
                         </div>
                         <div class="dropdown-item ${this.labelColumn === col ? 'active' : ''}" data-action="label">
-                            <i class="bi bi-tag text-info"></i> Set as Label
+                            <i class="bi bi-tag text-info"></i> ${escapeHtml(window.OB.i18n.t("Set as Label"))}
                         </div>
                         <hr class="my-1">
-                        ${attrOptions.length > 0 ? attrOptions : '<div class="dropdown-item text-muted disabled">No attributes defined</div>'}
+                        ${attrOptions.length > 0 ? attrOptions : ("<div class=\"dropdown-item text-muted disabled\">" + escapeHtml(window.OB.i18n.t("No attributes defined")) + "</div>")}
                         <hr class="my-1">
                         <div class="dropdown-item text-danger" data-action="clear">
-                            <i class="bi bi-x-circle"></i> Clear mapping
+                            <i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Clear mapping"))}
                         </div>
                     </div>
                 </th>
@@ -133,11 +133,11 @@ const EntityColumnMappingState = {
             tbody.innerHTML = this.rows.map(row => {
                 return '<tr>' + this.columns.map(col => {
                     const val = row[col];
-                    return `<td>${val !== null && val !== undefined ? val : '<em class="text-muted">null</em>'}</td>`;
+                    return `<td>${val !== null && val !== undefined ? val : ("<em class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("null")) + "</em>")}</td>`;
                 }).join('') + '</tr>';
             }).join('');
         } else {
-            tbody.innerHTML = `<tr><td colspan="${this.columns.length}" class="text-center text-muted">No data</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="${this.columns.length}" class="text-center text-muted">${escapeHtml(window.OB.i18n.t("No data"))}</td></tr>`;
         }
         
         // Attach click handlers to headers
@@ -267,7 +267,7 @@ function openEntityMappingModal(classUri, className) {
             showMappingSummary();
             // Open Mapping tab for existing mappings
             switchToEntityTab('results-tab');
-            document.getElementById('entityQueryStatus').innerHTML = '<span class="text-muted"><i class="bi bi-info-circle"></i> Run query to see results & edit mappings</span>';
+            document.getElementById('entityQueryStatus').innerHTML = ("<span class=\"text-muted\"><i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("Run query to see results & edit mappings")) + "</span>");
         }
     } else {
         document.getElementById('modalEntitySqlQuery').value = '';
@@ -287,8 +287,8 @@ function resetEntityModal() {
     EntityColumnMappingState.reset();
     document.getElementById('entityResultsMappingHeader').innerHTML = '';
     document.getElementById('entityResultsMappingBody').innerHTML = '';
-    document.getElementById('entityQueryResultCount').textContent = '0 rows';
-    document.getElementById('idMappingStatus').innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> ID not set</span>';
+    document.getElementById('entityQueryResultCount').textContent = window.OB.i18n.t('0 rows');
+    document.getElementById('idMappingStatus').innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("ID not set")) + "</span>");
     document.getElementById('mappingSummaryView').style.display = 'block';
     document.getElementById('mappingGridView').style.display = 'none';
     const resultsTab = document.getElementById('results-tab');
@@ -337,7 +337,7 @@ function viewEntityMapping(classUri, className) {
         if (!modal) return;
         
         document.querySelector('#addEntityMappingModal .modal-title').innerHTML = 
-            '<i class="bi bi-eye"></i> View Entity Mapping: <span id="modalEntityName">' + className + '</span>';
+            ("<i class=\"bi bi-eye\"></i> " + escapeHtml(window.OB.i18n.t("View Entity Mapping:")) + " <span id=\"modalEntityName\">") + className + '</span>';
         
         modal.querySelectorAll('input, textarea, select').forEach(el => el.disabled = true);
         
@@ -355,7 +355,7 @@ function viewEntityMapping(classUri, className) {
         
         const summaryBtn = document.getElementById('goToSqlFromSummaryBtn');
         if (summaryBtn) {
-            summaryBtn.innerHTML = '<i class="bi bi-lock"></i> Read-only mode';
+            summaryBtn.innerHTML = ("<i class=\"bi bi-lock\"></i> " + escapeHtml(window.OB.i18n.t("Read-only mode")) + "");
             summaryBtn.className = 'btn btn-outline-secondary btn-sm';
             summaryBtn.disabled = true;
             summaryBtn.style.display = 'inline-block';
@@ -369,7 +369,7 @@ async function removeEntityMappingByClass(classUri) {
     
     const confirmed = await showConfirmDialog({
         title: 'Remove Mapping',
-        message: `Are you sure you want to remove the mapping for "<strong>${mapping.ontology_class_label}</strong>"?<br><br>The entity will move back to the unmapped list.`,
+        message: `Are you sure you want to remove the mapping for "<strong>${mapping.ontology_class_label}</strong>"?<br><br>${escapeHtml(window.OB.i18n.t("The entity will move back to the unmapped list."))}`,
         confirmText: 'Remove',
         confirmClass: 'btn-danger',
         icon: 'trash'
@@ -391,15 +391,15 @@ document.getElementById('testEntityQueryBtn')?.addEventListener('click', async f
     const sqlQuery = document.getElementById('modalEntitySqlQuery').value.trim();
     
     if (!sqlQuery) {
-        showNotification('Please enter a SQL query first', 'warning');
+        showNotification(window.OB.i18n.t('Please enter a SQL query first'), 'warning');
         return;
     }
     
     const btn = this;
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Running...';
+    btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Running...")) + "");
     btn.disabled = true;
-    document.getElementById('entityQueryStatus').textContent = 'Executing query...';
+    document.getElementById('entityQueryStatus').textContent = window.OB.i18n.t('Executing query...');
     
     try {
         const response = await fetch('/mapping/test-query', {
@@ -445,7 +445,7 @@ document.getElementById('testEntityQueryBtn')?.addEventListener('click', async f
             enableEntityTab('results-tab');
             switchToEntityTab('results-tab');
             
-            document.getElementById('entityQueryStatus').innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> Query successful</span>';
+            document.getElementById('entityQueryStatus').innerHTML = ("<span class=\"text-success\"><i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("Query successful")) + "</span>");
             showNotification(`Query returned ${result.row_count} row(s) with ${result.columns.length} column(s)`, 'success', 3000);
         } else {
             const reason = [result.message, result.detail].filter(Boolean).join(' — ');
@@ -453,7 +453,7 @@ document.getElementById('testEntityQueryBtn')?.addEventListener('click', async f
             showNotification('Query failed: ' + (reason || 'Unknown error'), 'error');
         }
     } catch (error) {
-        document.getElementById('entityQueryStatus').innerHTML = `<span class="text-danger"><i class="bi bi-x-circle"></i> Error: ${error.message}</span>`;
+        document.getElementById('entityQueryStatus').innerHTML = `<span class="text-danger"><i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Error:"))} ${error.message}</span>`;
         showNotification('Error testing query: ' + error.message, 'error');
     } finally {
         btn.innerHTML = originalText;
@@ -481,12 +481,12 @@ document.getElementById('saveEntityMapping')?.addEventListener('click', function
     const sqlQuery = stripLimitClause(sqlQueryRaw);
     
     if (!sqlQuery) {
-        showNotification('Please provide a SQL query', 'warning');
+        showNotification(window.OB.i18n.t('Please provide a SQL query'), 'warning');
         return;
     }
     
     if (!EntityColumnMappingState.idColumn) {
-        showNotification('Please select an ID column', 'warning');
+        showNotification(window.OB.i18n.t('Please select an ID column'), 'warning');
         switchToEntityTab('results-tab');
         return;
     }
@@ -536,13 +536,13 @@ document.getElementById('addEntityMappingModal')?.addEventListener('hidden.bs.mo
     
     const summaryBtn = document.getElementById('goToSqlFromSummaryBtn');
     if (summaryBtn) {
-        summaryBtn.innerHTML = '<i class="bi bi-play-fill"></i> Run Query to Edit Mappings';
+        summaryBtn.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("Run Query to Edit Mappings")) + "");
         summaryBtn.className = 'btn btn-dark btn-sm';
         summaryBtn.disabled = false;
     }
     
     document.querySelector('#addEntityMappingModal .modal-title').innerHTML = 
-        '<i class="bi bi-box"></i> Map Entity: <span id="modalEntityName"></span>';
+        ("<i class=\"bi bi-box\"></i> " + escapeHtml(window.OB.i18n.t("Map Entity:")) + " <span id=\"modalEntityName\"></span>");
 });
 
 // ==========================================================================

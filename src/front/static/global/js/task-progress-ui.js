@@ -82,7 +82,7 @@
         const isActive = task.status === 'running' || task.status === 'pending';
 
         if (!entries.length) {
-            containerEl.innerHTML = '<div class="small text-muted">Waiting for activity…</div>';
+            containerEl.innerHTML = ("<div class=\"small text-muted\">" + escapeHtml(window.OB.i18n.t("Waiting for activity…")) + "</div>");
             return;
         }
 
@@ -125,7 +125,7 @@
                 ? `<strong>${escHtml(s.tool)}</strong>(${escHtml(s.content || '')})`
                 : s.type === 'tool_result'
                     ? `<span class="text-muted">${escHtml(s.tool)} → ${escHtml(truncate(s.content, 80))}</span>`
-                    : '<em>Output produced</em>';
+                    : ("<em>" + escapeHtml(window.OB.i18n.t("Output produced")) + "</em>");
             const dur = s.ms ? `<span class="text-muted">${s.ms}ms</span>` : '';
             return `<div class="d-flex align-items-start gap-2 py-1" style="font-size:0.82rem;">` +
                 `<i class="bi ${icon}" style="margin-top:2px;"></i>` +
@@ -135,7 +135,7 @@
         return `
             <details class="mt-2">
                 <summary class="small text-muted" style="cursor:pointer;">
-                    <i class="bi bi-robot me-1"></i>Agent activity log (${steps.length} steps)
+                    <i class="bi bi-robot me-1"></i>${escapeHtml(window.OB.i18n.t("Agent activity log ("))}${steps.length} steps)
                 </summary>
                 <div class="border rounded p-2 mt-1" style="max-height:180px; overflow-y:auto; background:#ffffff;">
                     ${rows.join('')}
@@ -188,16 +188,16 @@
                 <p id="${c.messageId || ''}" class="text-muted mt-2 mb-2 small">${escHtml(window.OB.i18n.t(c.subtitle || ''))}</p>
                 ${c.detectedListId ? `
                 <div id="${c.detectedListId}" class="wizard-detect-live-list mb-3"
-                     aria-live="polite" aria-label="Detected entities"></div>` : ''}
+                     aria-live="polite" aria-label="${escapeHtml(window.OB.i18n.t("Detected entities"))}"></div>` : ''}
                 <div class="progress mb-3" style="height: 6px; max-width: 300px; margin: 0 auto;">
                     <div id="${c.progressBarId || ''}" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
                 </div>
                 <div class="task-step-log-panel text-start mb-3">
-                    <p class="small fw-semibold text-muted mb-1"><i class="bi bi-list-check me-1"></i>Progress</p>
+                    <p class="small fw-semibold text-muted mb-1"><i class="bi bi-list-check me-1"></i>${escapeHtml(window.OB.i18n.t("Progress"))}</p>
                     <ul id="${c.stepLogId || ''}" class="list-group list-group-flush small mb-0"></ul>
                 </div>
                 <div id="${c.activityPanelId || ''}" class="task-activity-log-panel text-start">
-                    <p class="small fw-semibold text-muted mb-1"><i class="bi bi-terminal me-1"></i>Activity</p>
+                    <p class="small fw-semibold text-muted mb-1"><i class="bi bi-terminal me-1"></i>${escapeHtml(window.OB.i18n.t("Activity"))}</p>
                     <div id="${c.activityLogId || ''}" class="task-activity-log"></div>
                 </div>
             </div>`;

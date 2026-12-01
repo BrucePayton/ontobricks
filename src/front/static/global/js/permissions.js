@@ -120,7 +120,7 @@
         event.stopPropagation();
         event.stopImmediatePropagation();
         showNotification(
-            'No LLM selected. Select one in Domain → General → AI.',
+            window.OB.i18n.t('No LLM selected. Select one in Domain → General → AI.'),
             'warning'
         );
     }

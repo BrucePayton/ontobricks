@@ -307,16 +307,16 @@ class GenerateWorkflow:
             c
             for c in result.candidate_entities
             if not (c.normalized_labels() & anchor_labels)
-            and _sanitize_pascal(c.canonical_label) not in anchor_ids
+            and _sanitize_pascal(c.local_name or c.canonical_label) not in anchor_ids
         ]
 
         draft = GenerateDraft.new(
             source_fingerprint=fingerprint,
             selected_source_config=selected_source_config,
-            existing_anchors=anchors,
-            candidate_entities=candidates,
+            existing_anchors=anchors, candidate_entities=candidates,
             stage=REVIEWING,
         )
+        draft.generation_context = {"guidelines": guidelines, "metadata": metadata or {}}
         store = domain.generate_draft_store
         store.reset()
         return store.save(draft)
@@ -623,7 +623,7 @@ class GenerateWorkflow:
                 # name rather than creating a duplicate class.
                 id_to_name[candidate.id] = already_merged_name
                 continue
-            name = _unique_name(_sanitize_pascal(candidate.canonical_label), existing_names)
+            name = _unique_name(_sanitize_pascal(candidate.local_name or candidate.canonical_label), existing_names)
             existing_names.add(name)
             id_to_name[candidate.id] = name
             new_class = Ontology.build_class_from_data(
@@ -681,12 +681,12 @@ class GenerateWorkflow:
                 # or an exact repeat in the same result).
                 continue
             semantic_key = RelationDeduplicator.semantic_key(
-                {"label": rel_label, "domain": domain_name, "range": range_name}
+                {"label": rel_label, "local_name": rel.get("local_name", ""), "domain": domain_name, "range": range_name}
             )
             if semantic_key in existing_semantic_keys:
                 logger.info("merge: dropping duplicate/inverse relation %s", rel)
                 continue
-            prop_name = _unique_name(_sanitize_camel(rel_label), existing_prop_names)
+            prop_name = _unique_name(_sanitize_camel(rel.get("local_name") or rel_label), existing_prop_names)
             existing_prop_names.add(prop_name)
             existing_relation_keys.add(rel_key)
             existing_semantic_keys.add(semantic_key)
@@ -715,7 +715,7 @@ class GenerateWorkflow:
                     "merge: dropping attribute with unresolved entity id: %s", attr
                 )
                 continue
-            dp_name = _sanitize_camel(attr.get("label", ""))
+            dp_name = _sanitize_camel(attr.get("local_name") or attr.get("label", ""))
             existing_dp_names = {dp.get("name") for dp in target.get("dataProperties", [])}
             if dp_name in existing_dp_names:
                 continue

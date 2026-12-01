@@ -85,14 +85,14 @@ function refreshSearchCacheStatusLine(state) {
     const enabled = enabledEl.checked;
     const resolved = state || enabledEl.dataset.cacheState || 'pending_refresh';
     if (!enabled) {
-        line.textContent = 'Off — live reads';
+        line.textContent = window.OB.i18n.t('Off — live reads');
         return;
     }
     if (resolved === 'ready') {
-        line.textContent = 'On — using cached indexes';
+        line.textContent = window.OB.i18n.t('On — using cached indexes');
         return;
     }
-    line.textContent = 'On — rebuild or Refresh cache required (live reads until then)';
+    line.textContent = window.OB.i18n.t('On — rebuild or Refresh cache required (live reads until then)');
 }
 
 // A "No Backend" domain is ontology-only: every graph MCP tool is unchecked
@@ -147,7 +147,7 @@ async function _loadNeo4jConnectionOptions() {
     const select = document.getElementById('domainNeo4jDatabase');
     const help = document.getElementById('neo4jDatabaseHelp');
     if (!select) return;
-    if (help) help.innerHTML = '<span class="text-muted">Loading connections…</span>';
+    if (help) help.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Loading connections…")) + "</span>");
     try {
         const resp = await fetch('/settings/graph-engine/neo4j-connections', { credentials: 'same-origin' });
         const data = await resp.json();
@@ -169,7 +169,7 @@ async function _loadNeo4jConnectionOptions() {
         if (help) {
             help.innerHTML = names.length
                 ? '<span class="text-success"><i class="bi bi-check-circle me-1"></i>' + names.length + ' connection(s) in Settings → Neo4j</span>'
-                : '<span class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>No Neo4j connections yet — add one under Settings → Neo4j.</span>';
+                : ("<span class=\"text-warning\"><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("No Neo4j connections yet — add one under Settings → Neo4j.")) + "</span>");
         }
     } catch (e) {
         if (help) help.innerHTML = '<span class="text-danger"><i class="bi bi-exclamation-triangle me-1"></i>' + (e.message || 'Could not list connections') + '</span>';
@@ -213,7 +213,7 @@ async function createNewVersion() {
         });
         if (!confirmed) return;
         
-        showNotification('Creating new version...', 'info', 2000);
+        showNotification(window.OB.i18n.t('Creating new version...'), 'info', 2000);
         
         const response = await fetch('/domain/create-version', {
             method: 'POST',
@@ -274,7 +274,7 @@ function updateVersionStatusUI(isActive, version, hasRegistry) {
         domainNameInput.readOnly = true;
         domainNameInput.style.backgroundColor = '#e9ecef';
         if (domainNameHint) {
-            domainNameHint.innerHTML = '<i class="bi bi-lock"></i> Locked (used as folder name in the registry)';
+            domainNameHint.innerHTML = ("<i class=\"bi bi-lock\"></i> " + escapeHtml(window.OB.i18n.t("Locked (used as folder name in the registry)")) + "");
         }
     }
     

@@ -37,7 +37,7 @@ window.AutoAssignModule = {
             link.classList.add('disabled');
             link.style.pointerEvents = 'none';
             link.style.opacity = '0.45';
-            link.setAttribute('title', 'Auto-Map is running…');
+            link.setAttribute('title', window.OB.i18n.t('Auto-Map is running…'));
         });
     },
     
@@ -146,10 +146,10 @@ window.AutoAssignModule = {
 
         const collapseId = 'metaQualityDetails';
         const tableRows = tablesNoDesc.map(t =>
-            `<li><i class="bi bi-table text-muted me-1"></i><code>${t}</code> — no table description</li>`
+            `<li><i class="bi bi-table text-muted me-1"></i><code>${t}</code> ${escapeHtml(window.OB.i18n.t("— no table description"))}</li>`
         ).join('');
         const colRows = columnsNoDesc.map(c =>
-            `<li><i class="bi bi-columns text-muted me-1"></i><code>${c.table}</code> › <strong>${c.column}</strong> — no column description</li>`
+            `<li><i class="bi bi-columns text-muted me-1"></i><code>${c.table}</code> › <strong>${c.column}</strong> ${escapeHtml(window.OB.i18n.t("— no column description"))}</li>`
         ).join('');
 
         warningEl.innerHTML = `
@@ -157,14 +157,14 @@ window.AutoAssignModule = {
                 <div class="d-flex align-items-start gap-2">
                     <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0"></i>
                     <div class="flex-grow-1">
-                        <strong>Incomplete data asset descriptions may reduce mapping accuracy.</strong>
-                        <span class="ms-1">${tablesNoDesc.length} table(s) and ${columnsNoDesc.length} column(s) are missing descriptions.</span>
+                        <strong>${escapeHtml(window.OB.i18n.t("Incomplete data asset descriptions may reduce mapping accuracy."))}</strong>
+                        <span class="ms-1">${escapeHtml(window.OB.i18n.t('{tables} table(s) and {columns} column(s) are missing descriptions.', {tables: tablesNoDesc.length, columns: columnsNoDesc.length}))}</span>
                         <button class="btn btn-link btn-sm py-0 px-1 ms-1 text-warning-emphasis text-decoration-none"
                                 type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}">
-                            <i class="bi bi-chevron-down" style="font-size:0.75rem;"></i> Show details
+                            <i class="bi bi-chevron-down" style="font-size:0.75rem;"></i> ${escapeHtml(window.OB.i18n.t("Show details"))}
                         </button>
                         <a href="/domain/?section=metadata" class="btn btn-link btn-sm py-0 px-1 ms-1 text-warning-emphasis text-decoration-none">
-                            <i class="bi bi-pencil-square"></i> Edit descriptions
+                            <i class="bi bi-pencil-square"></i> ${escapeHtml(window.OB.i18n.t("Edit descriptions"))}
                         </a>
                         <div class="collapse mt-2" id="${collapseId}">
                             <ul class="list-unstyled mb-0 small" style="max-height:180px;overflow-y:auto;">
@@ -772,8 +772,8 @@ window.AutoAssignModule = {
             
             const typeIcon = r.type === 'entity' ? 'bi-box' : 'bi-arrow-left-right';
             const typeBadge = r.type === 'entity' 
-                ? '<span class="badge bg-primary">Entity</span>'
-                : '<span class="badge bg-purple" style="background-color: #6f42c1;">Relationship</span>';
+                ? ("<span class=\"badge bg-primary\">" + escapeHtml(window.OB.i18n.t("Entity")) + "</span>")
+                : ("<span class=\"badge bg-purple\" style=\"background-color: #6f42c1;\">" + escapeHtml(window.OB.i18n.t("Relationship")) + "</span>");
             
             const details = r.status === 'success' 
                 ? `<span class="text-success">${r.details || ''}</span>`

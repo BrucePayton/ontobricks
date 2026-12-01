@@ -249,8 +249,8 @@ def _materialize(*, do_delta=True, do_graph=True, mat_table="c.s.inferred",
 
 
 class TestInferredMaterialize:
-    def test_uri_triples_drops_literal_objects(self):
-        assert TwinInferredMaterialize.uri_triples([_GOOD, _LITERAL, {}]) == [_GOOD]
+    def test_uri_triples_keeps_literal_objects(self):
+        assert TwinInferredMaterialize.uri_triples([_GOOD, _LITERAL, {}]) == [_GOOD, _LITERAL]
 
     def test_missing_task_id_is_rejected(self):
         with pytest.raises(ValidationError):
@@ -276,14 +276,15 @@ class TestInferredMaterialize:
         with pytest.raises(ValidationError, match="no inferred triples"):
             _materialize(triples=())
 
-    def test_graph_write_receives_only_uri_triples_with_provenance(self):
+    def test_graph_write_receives_uri_and_literal_triples_with_provenance(self):
         result, cls, svc, get_store, _gc, store, _c = _materialize(do_delta=False)
 
         assert result == {"success": True, "materialize_graph_count": 1}
         assert cls.call_args.args[1] is store
         rr = svc.materialize_inferred.call_args.args[0]
         assert [(t.subject, t.predicate, t.object, t.provenance) for t in rr.inferred_triples] == [
-            ("http://ex.org/s1", "http://ex.org/p", "http://ex.org/o1", "swrl:rule1")
+            ("http://ex.org/s1", "http://ex.org/p", "http://ex.org/o1", "swrl:rule1"),
+            (_LITERAL["subject"], _LITERAL["predicate"], _LITERAL["object"], _LITERAL.get("provenance", ""))
         ]
 
     def test_graph_write_opens_the_store_on_the_build_warehouse(self):
@@ -293,7 +294,7 @@ class TestInferredMaterialize:
     def test_delta_write_goes_to_the_named_table_with_uri_triples(self):
         result, cls, _svc, _gs, _gc, _s, client = _materialize(do_graph=False, delta_count=1)
 
-        cls.materialize_to_delta.assert_called_once_with(client, "c.s.inferred", [_GOOD])
+        cls.materialize_to_delta.assert_called_once_with(client, "c.s.inferred", [_GOOD, _LITERAL])
         assert result["materialize_count"] == 1
         assert result["materialize_table"] == "c.s.inferred"
         assert "materialize_graph_count" not in result
@@ -341,11 +342,13 @@ class TestInferredMaterialize:
             )
         assert result["materialize_graph_error"] == "Materialise to graph failed"
 
-    def test_only_literal_triples_writes_nothing(self):
+    def test_only_literal_triples_are_written_to_both_targets(self):
         result, cls, svc, get_store, get_client, *_ = _materialize(triples=(_LITERAL,))
-        get_store.assert_not_called()
-        get_client.assert_not_called()
-        assert result == {"success": True}
+        get_store.assert_called_once()
+        get_client.assert_called_once()
+        assert svc.materialize_inferred.call_args.args[0].inferred_triples[0].object == "42"
+        assert result == {"success": True, "materialize_count": 1,
+                          "materialize_table": "c.s.inferred", "materialize_graph_count": 1}
 
 
 # ---------------------------------------------------------------------------

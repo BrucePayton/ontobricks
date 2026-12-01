@@ -6,6 +6,24 @@ from back.core.w3c.r2rml.R2RMLGenerator import R2RMLGenerator
 generate_r2rml_from_config = R2RMLGenerator.generate_r2rml_from_config
 
 
+def test_chinese_labels_do_not_merge_distinct_triples_maps():
+    from rdflib import Graph, Namespace, RDF
+    rr = Namespace('http://www.w3.org/ns/r2rml#')
+    entities = [{
+        'ontology_class': 'https://example.org/#' + name,
+        'ontology_class_label': label, 'sql_query': 'SELECT id FROM ' + table,
+        'id_column': 'id', 'attribute_mappings': {},
+    } for name, label, table in [('Sale', '销售交易', 'sales'), ('Receipt', '现金收款', 'receipts')]]
+    graph = Graph().parse(data=R2RMLGenerator('https://example.org/').generate_mapping({'entities': entities}), format='turtle')
+    maps = list(graph.subjects(RDF.type, rr.TriplesMap))
+    assert len(maps) == 2
+    for mapping in maps:
+        table = graph.value(mapping, rr.logicalTable)
+        subject = graph.value(mapping, rr.subjectMap)
+        assert len(list(graph.objects(table, rr.sqlQuery))) == 1
+        assert len(list(graph.objects(subject, rr.template))) == 1
+
+
 class TestR2RMLGenerator:
     def test_init_normalizes_base_uri(self):
         gen = R2RMLGenerator("http://test.org/ontology#")

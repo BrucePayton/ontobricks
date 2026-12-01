@@ -97,7 +97,7 @@
 
     async function loadEndpoints() {
         const el = elements();
-        el.status.textContent = 'Loading available models…';
+        el.status.textContent = window.OB.i18n.t('Loading available models…');
         el.refresh.disabled = true;
         try {
             const response = await fetch('/mapping/wizard/llm-endpoints', {
@@ -114,7 +114,7 @@
             render();
         } catch (error) {
             endpoints = [];
-            el.status.textContent = 'Could not load available models.';
+            el.status.textContent = window.OB.i18n.t('Could not load available models.');
             render();
             console.error('LLM endpoint picker failed:', error);
         } finally {

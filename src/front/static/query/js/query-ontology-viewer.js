@@ -36,20 +36,20 @@ const OntologyViewer = (() => {
                 <div class="modal-content">
                     <div class="modal-header py-2">
                         <h5 class="modal-title" id="${MODAL_ID}Label">
-                            <i class="bi bi-diagram-3 me-2"></i>Ontology Studio
+                            <i class="bi bi-diagram-3 me-2"></i>${escapeHtml(window.OB.i18n.t("Ontology Studio"))}
                             <span id="ontologyViewerName" class="text-muted small ms-2"></span>
                         </h5>
                         <div class="d-flex align-items-center gap-2">
-                            <button class="btn btn-sm btn-outline-secondary" onclick="OntologyViewer.zoomIn()" title="Zoom in">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="OntologyViewer.zoomIn()" title="${escapeHtml(window.OB.i18n.t("Zoom in"))}">
                                 <i class="bi bi-zoom-in"></i>
                             </button>
-                            <button class="btn btn-sm btn-outline-secondary" onclick="OntologyViewer.zoomOut()" title="Zoom out">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="OntologyViewer.zoomOut()" title="${escapeHtml(window.OB.i18n.t("Zoom out"))}">
                                 <i class="bi bi-zoom-out"></i>
                             </button>
-                            <button class="btn btn-sm btn-outline-secondary" onclick="OntologyViewer.fitToView()" title="Fit to view">
-                                <i class="bi bi-arrows-fullscreen"></i> Fit
+                            <button class="btn btn-sm btn-outline-secondary" onclick="OntologyViewer.fitToView()" title="${escapeHtml(window.OB.i18n.t("Fit to view"))}">
+                                <i class="bi bi-arrows-fullscreen"></i> ${escapeHtml(window.OB.i18n.t("Fit"))}
                             </button>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="${escapeHtml(window.OB.i18n.t("Close"))}"></button>
                         </div>
                     </div>
                     <div class="modal-body p-0" style="overflow: hidden; background: #ffffff;">
@@ -241,9 +241,9 @@ const OntologyViewer = (() => {
         const legend = document.createElement('div');
         legend.className = 'map-legend';
         legend.innerHTML = `
-            <div class="map-legend-title">Legend</div>
-            <div class="map-legend-item"><div class="map-legend-line"></div><span>Relationship</span></div>
-            <div class="map-legend-item"><div class="map-legend-line inheritance"></div><span>Inheritance</span></div>`;
+            <div class="map-legend-title">${escapeHtml(window.OB.i18n.t("Legend"))}</div>
+            <div class="map-legend-item"><div class="map-legend-line"></div><span>${escapeHtml(window.OB.i18n.t("Relationship"))}</span></div>
+            <div class="map-legend-item"><div class="map-legend-line inheritance"></div><span>${escapeHtml(window.OB.i18n.t("Inheritance"))}</span></div>`;
         container.appendChild(legend);
 
         return { simulation, nodes, svg: _svg };
@@ -273,7 +273,7 @@ const OntologyViewer = (() => {
             <div class="d-flex justify-content-center align-items-center h-100">
                 <div class="text-center text-muted">
                     <div class="spinner-border spinner-border-sm text-primary mb-3" role="status"></div>
-                    <div>Loading ontology model...</div>
+                    <div>${escapeHtml(window.OB.i18n.t("Loading ontology model..."))}</div>
                 </div>
             </div>`;
 
@@ -298,8 +298,8 @@ const OntologyViewer = (() => {
                     <div class="d-flex justify-content-center align-items-center h-100">
                         <div class="text-center text-muted">
                             <i class="bi bi-diagram-3 fs-1 d-block mb-2"></i>
-                            <p>No ontology defined yet.<br>
-                            Create entities in the <strong>Ontology</strong> section first.</p>
+                            <p>${escapeHtml(window.OB.i18n.t("No ontology defined yet."))}<br>
+                            ${escapeHtml(window.OB.i18n.t("Create entities in the"))} <strong>${escapeHtml(window.OB.i18n.t("Ontology"))}</strong> ${escapeHtml(window.OB.i18n.t("section first."))}</p>
                         </div>
                     </div>`;
                 return;
@@ -330,7 +330,7 @@ const OntologyViewer = (() => {
                 <div class="d-flex justify-content-center align-items-center h-100">
                     <div class="text-center text-danger">
                         <i class="bi bi-exclamation-triangle fs-1 d-block mb-2"></i>
-                        <p>Failed to load ontology model.<br><small>${err.message}</small></p>
+                        <p>${escapeHtml(window.OB.i18n.t("Failed to load ontology model."))}<br><small>${err.message}</small></p>
                     </div>
                 </div>`;
         }

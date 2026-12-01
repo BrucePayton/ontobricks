@@ -135,10 +135,10 @@ function openDashboardModal(dashboardUrl, entityType, entityId) {
                             ${entityId ? `<span class="badge bg-info ms-2">${escapeHtml(entityId)}</span>` : ''}
                         </h5>
                         <div class="d-flex align-items-center gap-2">
-                            <a href="${escapeHtml(dashboardUrl)}" target="_blank" class="btn btn-sm btn-outline-light" title="Open in new tab">
+                            <a href="${escapeHtml(dashboardUrl)}" target="_blank" class="btn btn-sm btn-outline-light" title="${escapeHtml(window.OB.i18n.t("Open in new tab"))}">
                                 <i class="bi bi-box-arrow-up-right"></i>
                             </a>
-                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="${escapeHtml(window.OB.i18n.t("Close"))}"></button>
                         </div>
                     </div>
                     <div class="modal-body p-0" style="height: calc(90vh - 56px); overflow: hidden; background: #1a1a2e;">
@@ -199,17 +199,17 @@ function openDatasetPreviewModal(entityUri, entityType, entityId) {
                             ${safeType} Dataset
                             ${safeId ? `<span class="badge bg-info ms-2">${safeId}</span>` : ''}
                         </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="${escapeHtml(window.OB.i18n.t("Close"))}"></button>
                     </div>
                     <div class="modal-body" id="datasetPreviewModalBody">
                         <div class="text-center text-muted py-4">
                             <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
-                            Loading dataset rows…
+                            ${escapeHtml(window.OB.i18n.t("Loading dataset rows…"))}
                         </div>
                     </div>
                     <div class="modal-footer py-2">
-                        <small class="text-muted me-auto">Showing up to 10 rows</small>
-                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <small class="text-muted me-auto">${escapeHtml(window.OB.i18n.t("Showing up to 10 rows"))}</small>
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Close"))}</button>
                     </div>
                 </div>
             </div>
@@ -235,7 +235,7 @@ function openDatasetPreviewModal(entityUri, entityType, entityId) {
 
 async function _loadDatasetPreviewRows(entityUri) {
     if (!entityUri) {
-        return '<div class="alert alert-warning mb-0">Missing entity URI.</div>';
+        return ("<div class=\"alert alert-warning mb-0\">" + escapeHtml(window.OB.i18n.t("Missing entity URI.")) + "</div>");
     }
     try {
         const params = new URLSearchParams({
@@ -248,7 +248,7 @@ async function _loadDatasetPreviewRows(entityUri) {
             { credentials: 'same-origin' }
         );
         if (!resp.ok) {
-            return `<div class="alert alert-danger mb-0">Failed to load dataset preview (${resp.status}).</div>`;
+            return `<div class="alert alert-danger mb-0">${escapeHtml(window.OB.i18n.t("Failed to load dataset preview ("))}${resp.status}).</div>`;
         }
         const data = await resp.json();
         if (!data.success) {
@@ -259,9 +259,9 @@ async function _loadDatasetPreviewRows(entityUri) {
             : (data.dataset ? [data.dataset] : []);
         if (!datasets.length) {
             if (!data.class_name) {
-                return '<div class="alert alert-warning mb-0">Could not resolve the ontology class for this entity URI.</div>';
+                return ("<div class=\"alert alert-warning mb-0\">" + escapeHtml(window.OB.i18n.t("Could not resolve the ontology class for this entity URI.")) + "</div>");
             }
-            return '<div class="alert alert-info mb-0">No linked dataset for this entity type.</div>';
+            return ("<div class=\"alert alert-info mb-0\">" + escapeHtml(window.OB.i18n.t("No linked dataset for this entity type.")) + "</div>");
         }
 
         function renderOneDataset(dataset) {
@@ -269,23 +269,23 @@ async function _loadDatasetPreviewRows(entityUri) {
             const kindLabel = kind === 'METRIC_VIEW' ? 'Metric View'
                 : (kind === 'VIEW' ? 'View' : 'Table');
             if (dataset.key_column_missing) {
-                return `<div class="alert alert-warning mb-2">Key column is not configured on `
-                    + `<code>${escapeHtml(dataset.fullName || '')}</code> — row preview is unavailable.</div>`;
+                return `<div class="alert alert-warning mb-2">${escapeHtml(window.OB.i18n.t("Key column is not configured on"))} `
+                    + `<code>${escapeHtml(dataset.fullName || '')}</code> ${escapeHtml(window.OB.i18n.t("— row preview is unavailable."))}</div>`;
             }
             const metaParts = [];
             if (dataset.fullName) {
                 metaParts.push(`<div class="mb-1"><span class="text-muted">${kindLabel}</span> <code>${escapeHtml(dataset.fullName)}</code></div>`);
             }
             if (dataset.key_column) {
-                metaParts.push(`<div class="mb-1"><span class="text-muted">Key</span> <code>${escapeHtml(dataset.key_column)}</code></div>`);
+                metaParts.push(`<div class="mb-1"><span class="text-muted">${escapeHtml(window.OB.i18n.t("Key"))}</span> <code>${escapeHtml(dataset.key_column)}</code></div>`);
             }
             if (dataset.description) {
-                metaParts.push(`<div class="mb-2"><span class="text-muted">Description</span> ${escapeHtml(dataset.description)}</div>`);
+                metaParts.push(`<div class="mb-2"><span class="text-muted">${escapeHtml(window.OB.i18n.t("Description"))}</span> ${escapeHtml(dataset.description)}</div>`);
             }
             const rows = Array.isArray(dataset.rows) ? dataset.rows : [];
             if (rows.length === 0) {
                 return metaParts.join('') +
-                    '<div class="alert alert-info mb-2">No matching rows for this entity.</div>';
+                    ("<div class=\"alert alert-info mb-2\">" + escapeHtml(window.OB.i18n.t("No matching rows for this entity.")) + "</div>");
             }
             const columns = [];
             const seen = new Set();
@@ -314,12 +314,12 @@ async function _loadDatasetPreviewRows(entityUri) {
 
         let html = datasets.map(renderOneDataset).join('');
         if (data.message) {
-            html += `<div class="alert alert-warning mb-0">Partial fetch: ${escapeHtml(data.message)}</div>`;
+            html += `<div class="alert alert-warning mb-0">${escapeHtml(window.OB.i18n.t("Partial fetch:"))} ${escapeHtml(data.message)}</div>`;
         }
         return html;
     } catch (err) {
         console.error('[Dataset] Preview failed:', err);
-        return '<div class="alert alert-danger mb-0">Failed to load dataset preview.</div>';
+        return ("<div class=\"alert alert-danger mb-0\">" + escapeHtml(window.OB.i18n.t("Failed to load dataset preview.")) + "</div>");
     }
 }
 
@@ -358,12 +358,12 @@ function _showEntityActionModal(icon, label, fullName, bodyHtml) {
                         <h5 class="modal-title" id="entityActionResultModalLabel">
                             <i class="bi ${icon} me-2"></i>${escapeHtml(label)}
                         </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="${escapeHtml(window.OB.i18n.t("Close"))}"></button>
                     </div>
                     <div class="modal-body" id="entityActionResultModalBody">${bodyHtml}</div>
                     <div class="modal-footer py-2">
                         <small class="text-muted me-auto"><code>${escapeHtml(fullName)}</code></small>
-                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Close"))}</button>
                     </div>
                 </div>
             </div>
@@ -470,13 +470,13 @@ function _openJobActionModal(entityUri, actionFullName, label, descriptionBlock)
         body.innerHTML = descriptionBlock + `
             <div id="entityJobStatus">${_jobStatusHtml(_jobRunStatus('running', data.run_state), data.message)}</div>
             <dl class="row small mt-3 mb-0">
-                <dt class="col-sm-3 text-muted">Run ID</dt>
+                <dt class="col-sm-3 text-muted">${escapeHtml(window.OB.i18n.t("Run ID"))}</dt>
                 <dd class="col-sm-9 font-monospace">${escapeHtml(String(data.run_id || '—'))}</dd>
             </dl>
             <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-                ${runUrl ? `<a class="btn btn-sm btn-outline-primary" href="${escapeAttr(runUrl)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Open run in Databricks</a>` : ''}
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-entity-job-tasks><i class="bi bi-list-task me-1"></i>Show Background Tasks</button>
-                <small class="text-muted"><i class="bi bi-info-circle me-1"></i>Tracked in Background Tasks — you can close this window.</small>
+                ${runUrl ? `<a class="btn btn-sm btn-outline-primary" href="${escapeAttr(runUrl)}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>${escapeHtml(window.OB.i18n.t("Open run in Databricks"))}</a>` : ''}
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-entity-job-tasks><i class="bi bi-list-task me-1"></i>${escapeHtml(window.OB.i18n.t("Show Background Tasks"))}</button>
+                <small class="text-muted"><i class="bi bi-info-circle me-1"></i>${escapeHtml(window.OB.i18n.t("Tracked in Background Tasks — you can close this window."))}</small>
             </div>`;
         const tasksBtn = body.querySelector('[data-entity-job-tasks]');
         if (tasksBtn && typeof toggleTaskDropdown === 'function') {
@@ -529,7 +529,7 @@ async function _triggerEntityJob(entityUri, actionFullName) {
 
 async function _runEntityAction(entityUri, actionFullName) {
     if (!entityUri || !actionFullName) {
-        return '<div class="alert alert-warning mb-0">Missing entity URI or action name.</div>';
+        return ("<div class=\"alert alert-warning mb-0\">" + escapeHtml(window.OB.i18n.t("Missing entity URI or action name.")) + "</div>");
     }
     try {
         const resp = await fetch('/api/v1/digitaltwin/nodes/action', {
@@ -539,7 +539,7 @@ async function _runEntityAction(entityUri, actionFullName) {
             body: JSON.stringify({ entity_uri: entityUri, action_full_name: actionFullName }),
         });
         if (!resp.ok) {
-            return `<div class="alert alert-danger mb-0">Action failed (${resp.status}).</div>`;
+            return `<div class="alert alert-danger mb-0">${escapeHtml(window.OB.i18n.t("Action failed ("))}${resp.status}).</div>`;
         }
         const data = await resp.json();
         if (!data.success) {
@@ -548,9 +548,9 @@ async function _runEntityAction(entityUri, actionFullName) {
         }
 
         const rows = Array.isArray(data.rows) ? data.rows : [];
-        const header = '<div class="alert alert-success py-2 mb-3"><i class="bi bi-check-circle me-1"></i>Action completed.</div>';
+        const header = ("<div class=\"alert alert-success py-2 mb-3\"><i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Action completed.")) + "</div>");
         if (rows.length === 0) {
-            return header + '<div class="alert alert-info mb-0">No result returned.</div>';
+            return header + ("<div class=\"alert alert-info mb-0\">" + escapeHtml(window.OB.i18n.t("No result returned.")) + "</div>");
         }
 
         // Scalar functions come back as a single {result: ...} row.
@@ -586,7 +586,7 @@ async function _runEntityAction(entityUri, actionFullName) {
         return header + table;
     } catch (err) {
         console.error('[Action] Invocation failed:', err);
-        return '<div class="alert alert-danger mb-0">Failed to run the action.</div>';
+        return ("<div class=\"alert alert-danger mb-0\">" + escapeHtml(window.OB.i18n.t("Failed to run the action.")) + "</div>");
     }
 }
 

@@ -114,6 +114,31 @@ class GraphFilter:
         }
 
     @staticmethod
+    def overview(store, graph_name: str, max_entities: int = 5000) -> Dict[str, Any]:
+        """Load a bounded all-type overview, including disconnected instances.
+
+        The extra seed detects entity truncation; expansion at depth zero avoids
+        an expensive recursive traversal. Triple/time caps also make it partial.
+        """
+        limit = GraphFilter.clamp_max_entities(max_entities)
+        preview = GraphFilter.preview(
+            store, graph_name, "", "any", "contains", "", max_preview=limit
+        )
+        uris = list(dict.fromkeys(seed["uri"] for seed in preview["seeds"]))
+        payload = GraphFilter.expand(
+            store, graph_name, uris, depth=0, max_entities=limit,
+            max_fetch_seconds=40.0,
+        ) if uris else {
+            "results": [], "columns": ["subject", "predicate", "object"],
+            "count": 0, "capped": False,
+        }
+        capped = bool(preview["capped"] or payload.get("capped") or payload.get("timeout_capped"))
+        return {
+            **payload, "phase": "overview", "entity_count": len(uris),
+            "entity_limit": limit, "capped": capped, "complete": not capped,
+        }
+
+    @staticmethod
     def expand(
         store: Any,
         graph_name: str,

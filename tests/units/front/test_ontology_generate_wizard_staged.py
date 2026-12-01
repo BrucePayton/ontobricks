@@ -15,6 +15,8 @@ shapes.
 
 from __future__ import annotations
 
+from tests.units.front._source_helpers import read_ui_source
+
 import re
 from pathlib import Path
 
@@ -32,7 +34,7 @@ NO_LLM_GATE_TEST = REPO_ROOT / "tests/units/front/test_no_llm_ui_gate.py"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 # ---------------------------------------------------------------------------
@@ -60,7 +62,7 @@ def test_documents_tab_copy_reads_knowledge_store():
     assert "Domain Documents" not in html
     # The deep link into the domain page keeps its section id.
     assert 'href="/domain/?section=documents"' in html
-    assert '{{ _("Domain > Knowledge Store") }}' in html
+    assert 'Domain &gt; Knowledge Store' in html
 
 
 def test_docs_preview_pane_revealed_with_explicit_block():
@@ -92,7 +94,7 @@ def test_detection_note_aligns_with_the_padded_tab_content():
     note = re.search(
         r'<div class="([^"]+)">\s*'
         r'<i class="bi bi-info-circle me-1"></i>\s*'
-        r'\{\{ _\("Detection only identifies entities\.',
+        r'Detection only identifies entities\.',
         html,
     )
     assert note is not None

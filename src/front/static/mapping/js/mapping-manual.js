@@ -70,7 +70,7 @@ window.ManualModule = {
         });
         
         if (classes.length === 0 && properties.length === 0) {
-            container.innerHTML = '<div class="text-muted small">No ontology items found. Please ensure an ontology is loaded.</div>';
+            container.innerHTML = ("<div class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No ontology items found. Please ensure an ontology is loaded.")) + "</div>");
             return;
         }
         

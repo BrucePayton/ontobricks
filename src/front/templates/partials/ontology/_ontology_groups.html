@@ -5,29 +5,28 @@
 <div class="content-section">
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h4 class="mb-1"><i class="bi bi-collection me-2"></i>Entity Groups</h4>
+        <h4 class="mb-1"><i class="bi bi-collection me-2"></i>{{ _("Entity Groups") }}</h4>
         <p class="text-muted mb-0 small">
-            Group ontology entities for expand/collapse in the Graph Viewer.
-            Groups are modeled as OWL defined classes (<code>owl:equivalentClass</code> + <code>owl:unionOf</code>).
+            {{ _("Group ontology entities for expand/collapse in the Graph Viewer. Groups are modeled as OWL defined classes (") }}<code>owl:equivalentClass</code> + <code>owl:unionOf</code>).
         </p>
     </div>
     <button class="btn btn-sm btn-primary" id="newGroupBtn" onclick="OntologyGroups.showCreateModal()">
-        <i class="bi bi-plus-lg me-1"></i>New Group
+        <i class="bi bi-plus-lg me-1"></i>{{ _("New Group") }}
     </button>
 </div>
 
 <!-- Groups Loading Spinner -->
 <div id="groupsLoading" class="text-center text-muted py-5">
     <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-    <p class="mt-2 mb-0 small">Loading groups...</p>
+    <p class="mt-2 mb-0 small">{{ _("Loading groups...") }}</p>
 </div>
 
 <!-- Groups List -->
 <div id="groupsList" class="row g-3" style="display: none;">
     <div class="col-12 text-center text-muted py-5" id="groupsEmptyState">
         <i class="bi bi-collection fs-2"></i>
-        <p class="mt-2 mb-0">No groups defined yet.</p>
-        <p class="small">Create a group to organize related entities for visual clustering in the Knowledge Graph.</p>
+        <p class="mt-2 mb-0">{{ _("No groups defined yet.") }}</p>
+        <p class="small">{{ _("Create a group to organize related entities for visual clustering in the Knowledge Graph.") }}</p>
     </div>
 </div>
 </div>
@@ -38,7 +37,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="groupModalTitle">
-                    <i class="bi bi-collection me-2"></i>New Group
+                    <i class="bi bi-collection me-2"></i>{{ _("New Group") }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
@@ -46,35 +45,35 @@
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label">{{ _("Name") }} <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="groupName" placeholder="e.g. InfrastructureGroup">
-                        <div class="form-text">URI-safe identifier (no spaces).</div>
+                        <input type="text" class="form-control" id="groupName" placeholder="{{ _("e.g. InfrastructureGroup") }}">
+                        <div class="form-text">{{ _("URI-safe identifier (no spaces).") }}</div>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">{{ _("Label") }}</label>
-                        <input type="text" class="form-control" id="groupLabel" placeholder="e.g. Infrastructure Group">
+                        <input type="text" class="form-control" id="groupLabel" placeholder="{{ _("e.g. Infrastructure Group") }}">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">{{ _("Description") }}</label>
-                        <input type="text" class="form-control" id="groupDescription" placeholder="Optional description">
+                        <input type="text" class="form-control" id="groupDescription" placeholder="{{ _("Optional description") }}">
                     </div>
                     <div class="col-md-2">
-                        <label class="form-label">Color</label>
+                        <label class="form-label">{{ _("Color") }}</label>
                         <input type="color" class="form-control form-control-color" id="groupColor" value="#4A90D9">
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label">Icon</label>
+                        <label class="form-label">{{ _("Icon") }}</label>
                         <div class="input-group">
                             <span class="input-group-text group-icon-preview-sized" id="groupIconPreview">📁</span>
                             <input type="text" class="form-control" id="groupIcon" maxlength="2" placeholder="">
-                            <button type="button" class="btn btn-outline-secondary" id="groupIconPickerBtn" title="Pick icon">
+                            <button type="button" class="btn btn-outline-secondary" id="groupIconPickerBtn" title="{{ _("Pick icon") }}">
                                 <i class="bi bi-emoji-smile"></i>
                             </button>
                         </div>
                         <div id="groupIconPickerMount"></div>
                     </div>
                     <div class="col-12">
-                        <label class="form-label">Members</label>
-                        <p class="form-text mt-0 mb-2">Select entities to include in this group.</p>
+                        <label class="form-label">{{ _("Members") }}</label>
+                        <p class="form-text mt-0 mb-2">{{ _("Select entities to include in this group.") }}</p>
                         <div id="groupMembersList" class="group-members-grid border rounded p-2 group-members-list-scroll">
                         </div>
                     </div>
@@ -83,7 +82,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" onclick="OntologyGroups.saveGroup()">
-                    <i class="bi bi-check-lg me-1"></i>Save Group
+                    <i class="bi bi-check-lg me-1"></i>{{ _("Save Group") }}
                 </button>
             </div>
         </div>

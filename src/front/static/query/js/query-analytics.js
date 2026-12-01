@@ -33,47 +33,47 @@
         pagerank: {
             title: 'PageRank',
             icon: 'bi-diagram-3 text-primary',
-            what: 'PageRank measures the <strong>global importance</strong> of a node based on both the quantity and quality of its connections. A node is important if many other important nodes link to it — not just if it has many connections.',
+            what: ("PageRank measures the <strong>" + escapeHtml(window.OB.i18n.t("global importance")) + "</strong> " + escapeHtml(window.OB.i18n.t("of a node based on both the quantity and quality of its connections. A node is important if many other important nodes link to it — not just if it has many connections.")) + ""),
             formula: 'PR(u) = <sup>(1 − d)</sup>/<sub>N</sub> + d · Σ<sub>v → u</sub> <sup>PR(v)</sup>/<sub>deg(v)</sub>',
-            formulaDesc: '<ul class="mb-0"><li><code>d = 0.85</code> — damping factor (probability of following a link vs. jumping randomly)</li><li><code>N</code> — total number of nodes in the graph</li><li><code>PR(v)</code> — PageRank of each neighbour <em>v</em> pointing to <em>u</em></li><li><code>deg(v)</code> — number of edges of neighbour <em>v</em> (it "shares" its rank equally)</li></ul>',
-            example: '<strong>Scenario:</strong> In a supply-chain knowledge graph, a <em>Supplier</em> entity connected to 20 high-value <em>Product</em> entities (which themselves are connected to many <em>Order</em> entities) will accumulate a high PageRank — even if its raw degree is modest — because the rank flows from important downstream nodes.',
-            why: 'Use PageRank to find the <strong>most influential entities</strong> in your knowledge graph. High-PageRank nodes are the best candidates for data-quality checks, governance reviews, or impact analysis — changes to them ripple widely.',
+            formulaDesc: ("<ul class=\"mb-0\"><li><code>d = 0.85</code> " + escapeHtml(window.OB.i18n.t("— damping factor (probability of following a link vs. jumping randomly)")) + "</li><li><code>N</code> " + escapeHtml(window.OB.i18n.t("— total number of nodes in the graph")) + "</li><li><code>PR(v)</code> " + escapeHtml(window.OB.i18n.t("— PageRank of each neighbour")) + " <em>v</em> " + escapeHtml(window.OB.i18n.t("pointing to")) + " <em>u</em></li><li><code>deg(v)</code> " + escapeHtml(window.OB.i18n.t("— number of edges of neighbour")) + " <em>v</em> " + escapeHtml(window.OB.i18n.t("(it \"shares\" its rank equally)")) + "</li></ul>"),
+            example: (("<strong>" + escapeHtml(window.OB.i18n.t("Scenario:")) + "</strong> " + escapeHtml(window.OB.i18n.t("In a supply-chain knowledge graph, a")) + " <em>" + escapeHtml(window.OB.i18n.t("Supplier")) + "</em> " + escapeHtml(window.OB.i18n.t("entity connected to 20 high-value")) + " <em>" + escapeHtml(window.OB.i18n.t("Product")) + "</em> " + escapeHtml(window.OB.i18n.t("entities (which themselves are connected to many")) + " <em>") + escapeHtml(window.OB.i18n.t("Order")) + ("</em> " + escapeHtml(window.OB.i18n.t("entities) will accumulate a high PageRank — even if its raw degree is modest — because the rank flows from important downstream nodes.")) + "")),
+            why: ("Use PageRank to find the <strong>" + escapeHtml(window.OB.i18n.t("most influential entities")) + "</strong> " + escapeHtml(window.OB.i18n.t("in your knowledge graph. High-PageRank nodes are the best candidates for data-quality checks, governance reviews, or impact analysis — changes to them ripple widely.")) + ""),
         },
         betweenness: {
             title: 'Betweenness Centrality',
             icon: 'bi-share text-danger',
-            what: 'Betweenness centrality measures how often a node acts as a <strong>bridge</strong> on the shortest path between two other nodes. A node with high betweenness is a critical relay — information or relationships must pass through it.',
+            what: ("Betweenness centrality measures how often a node acts as a <strong>" + escapeHtml(window.OB.i18n.t("bridge")) + "</strong> " + escapeHtml(window.OB.i18n.t("on the shortest path between two other nodes. A node with high betweenness is a critical relay — information or relationships must pass through it.")) + ""),
             formula: 'BC(v) = Σ<sub>s ≠ v ≠ t</sub> <sup>σ(s, t | v)</sup>/<sub>σ(s, t)</sub>',
-            formulaDesc: '<ul class="mb-0"><li><code>σ(s, t)</code> — total number of shortest paths from node <em>s</em> to node <em>t</em></li><li><code>σ(s, t | v)</code> — those shortest paths that pass through <em>v</em></li><li>Result is normalised to [0, 1] by dividing by <code>(N−1)(N−2)/2</code></li></ul>',
-            example: '<strong>Scenario:</strong> A <em>Department</em> entity that connects multiple <em>Employee</em> clusters to <em>Project</em> entities lies on many shortest paths. Its betweenness is high — removing it would disconnect large parts of the graph.',
-            why: 'High-betweenness nodes are <strong>bottlenecks and single points of failure</strong>. They are the most critical entities for connectivity. In a knowledge graph, they often represent integration points, shared reference data, or cross-domain hubs.',
+            formulaDesc: ("<ul class=\"mb-0\"><li><code>σ(s, t)</code> " + escapeHtml(window.OB.i18n.t("— total number of shortest paths from node")) + " <em>s</em> " + escapeHtml(window.OB.i18n.t("to node")) + " <em>t</em></li><li><code>σ(s, t | v)</code> " + escapeHtml(window.OB.i18n.t("— those shortest paths that pass through")) + " <em>v</em></li><li>" + escapeHtml(window.OB.i18n.t("Result is normalised to [0, 1] by dividing by")) + " <code>(N−1)(N−2)/2</code></li></ul>"),
+            example: ("<strong>" + escapeHtml(window.OB.i18n.t("Scenario:")) + "</strong> A <em>" + escapeHtml(window.OB.i18n.t("Department")) + "</em> " + escapeHtml(window.OB.i18n.t("entity that connects multiple")) + " <em>" + escapeHtml(window.OB.i18n.t("Employee")) + "</em> " + escapeHtml(window.OB.i18n.t("clusters to")) + " <em>" + escapeHtml(window.OB.i18n.t("Project")) + "</em> " + escapeHtml(window.OB.i18n.t("entities lies on many shortest paths. Its betweenness is high — removing it would disconnect large parts of the graph.")) + ""),
+            why: ("High-betweenness nodes are <strong>" + escapeHtml(window.OB.i18n.t("bottlenecks and single points of failure")) + "</strong>" + escapeHtml(window.OB.i18n.t(". They are the most critical entities for connectivity. In a knowledge graph, they often represent integration points, shared reference data, or cross-domain hubs.")) + ""),
         },
         degree: {
             title: 'Degree Centrality',
             icon: 'bi-node-plus text-success',
-            what: 'Degree centrality is the simplest measure: the <strong>fraction of other nodes a node is directly connected to</strong>. It captures raw activity and visibility in the local neighbourhood.',
+            what: ("Degree centrality is the simplest measure: the <strong>" + escapeHtml(window.OB.i18n.t("fraction of other nodes a node is directly connected to")) + "</strong>" + escapeHtml(window.OB.i18n.t(". It captures raw activity and visibility in the local neighbourhood.")) + ""),
             formula: 'DC(v) = <sup>deg(v)</sup>/<sub>(N − 1)</sub>',
-            formulaDesc: '<ul class="mb-0"><li><code>deg(v)</code> — number of edges incident to node <em>v</em> (in an undirected graph)</li><li><code>N − 1</code> — maximum possible connections (normalisation factor)</li><li>Result is in [0, 1]: 1.0 means the node is connected to every other node</li></ul>',
-            example: '<strong>Scenario:</strong> A <em>Customer</em> entity linked to 80 <em>Order</em>, 5 <em>Contact</em>, and 3 <em>Address</em> entities has a much higher degree than a customer with only 2 orders — it is a more active entity in the graph.',
-            why: 'Use degree centrality as a quick <strong>activity indicator</strong>. High-degree nodes are likely to be the most referenced entities. In data-quality reviews, unusually high degree can flag over-linked reference records; unusually low degree may flag orphaned data.',
+            formulaDesc: ("<ul class=\"mb-0\"><li><code>deg(v)</code> " + escapeHtml(window.OB.i18n.t("— number of edges incident to node")) + " <em>v</em> " + escapeHtml(window.OB.i18n.t("(in an undirected graph)")) + "</li><li><code>N − 1</code> " + escapeHtml(window.OB.i18n.t("— maximum possible connections (normalisation factor)")) + "</li><li>" + escapeHtml(window.OB.i18n.t("Result is in [0, 1]: 1.0 means the node is connected to every other node")) + "</li></ul>"),
+            example: (("<strong>" + escapeHtml(window.OB.i18n.t("Scenario:")) + "</strong> A <em>") + escapeHtml(window.OB.i18n.t("Customer")) + (("</em> " + escapeHtml(window.OB.i18n.t("entity linked to 80")) + " <em>") + escapeHtml(window.OB.i18n.t("Order")) + ("</em>, 5 <em>" + escapeHtml(window.OB.i18n.t("Contact")) + "</em>" + escapeHtml(window.OB.i18n.t(", and 3")) + " <em>" + escapeHtml(window.OB.i18n.t("Address")) + "</em> " + escapeHtml(window.OB.i18n.t("entities has a much higher degree than a customer with only 2 orders — it is a more active entity in the graph.")) + ""))),
+            why: ("Use degree centrality as a quick <strong>" + escapeHtml(window.OB.i18n.t("activity indicator")) + "</strong>" + escapeHtml(window.OB.i18n.t(". High-degree nodes are likely to be the most referenced entities. In data-quality reviews, unusually high degree can flag over-linked reference records; unusually low degree may flag orphaned data.")) + ""),
         },
         closeness: {
             title: 'Closeness Centrality',
             icon: 'bi-arrows-fullscreen text-info',
-            what: 'Closeness centrality measures how <strong>quickly a node can reach all other nodes</strong> in the graph — the inverse of the average shortest path length to every other node.',
+            what: ("Closeness centrality measures how <strong>" + escapeHtml(window.OB.i18n.t("quickly a node can reach all other nodes")) + "</strong> " + escapeHtml(window.OB.i18n.t("in the graph — the inverse of the average shortest path length to every other node.")) + ""),
             formula: 'CC(v) = <sup>(N − 1)</sup>/<sub>Σ<sub>u ≠ v</sub> d(v, u)</sub>',
-            formulaDesc: '<ul class="mb-0"><li><code>d(v, u)</code> — length of the shortest path between nodes <em>v</em> and <em>u</em></li><li><code>N − 1</code> — normalisation so the maximum value is 1.0</li><li>A node at the <em>centre</em> of the graph (short paths to everyone) scores close to 1.0</li></ul>',
-            example: '<strong>Scenario:</strong> A <em>Product Category</em> entity that sits at the center of the graph — connected to both upstream <em>Suppliers</em> and downstream <em>Orders</em> — can reach any entity in few hops and thus has high closeness centrality.',
-            why: 'High-closeness nodes are the best <strong>information brokers and coordinators</strong>. They can propagate updates, constraints, or alerts to the rest of the graph fastest. Use them to prioritise entities in synchronisation or notification workflows.',
+            formulaDesc: (("<ul class=\"mb-0\"><li><code>d(v, u)</code> " + escapeHtml(window.OB.i18n.t("— length of the shortest path between nodes")) + " <em>v</em> ") + escapeHtml(window.OB.i18n.t("and")) + (" <em>u</em></li><li><code>N − 1</code> " + escapeHtml(window.OB.i18n.t("— normalisation so the maximum value is 1.0")) + "</li><li>" + escapeHtml(window.OB.i18n.t("A node at the")) + " <em>" + escapeHtml(window.OB.i18n.t("centre")) + "</em> " + escapeHtml(window.OB.i18n.t("of the graph (short paths to everyone) scores close to 1.0")) + "</li></ul>")),
+            example: ("<strong>" + escapeHtml(window.OB.i18n.t("Scenario:")) + "</strong> A <em>" + escapeHtml(window.OB.i18n.t("Product Category")) + "</em> " + escapeHtml(window.OB.i18n.t("entity that sits at the center of the graph — connected to both upstream")) + " <em>" + escapeHtml(window.OB.i18n.t("Suppliers")) + "</em> " + escapeHtml(window.OB.i18n.t("and downstream")) + " <em>" + escapeHtml(window.OB.i18n.t("Orders")) + "</em> " + escapeHtml(window.OB.i18n.t("— can reach any entity in few hops and thus has high closeness centrality.")) + ""),
+            why: ("High-closeness nodes are the best <strong>" + escapeHtml(window.OB.i18n.t("information brokers and coordinators")) + "</strong>" + escapeHtml(window.OB.i18n.t(". They can propagate updates, constraints, or alerts to the rest of the graph fastest. Use them to prioritise entities in synchronisation or notification workflows.")) + ""),
         },
         clustering: {
             title: 'Clustering Coefficient',
             icon: 'bi-hexagon text-warning',
-            what: 'The clustering coefficient measures how <strong>tightly interconnected a node\'s neighbours are</strong> — i.e. the fraction of the node\'s neighbourhood that forms triangles (closed triplets).',
+            what: ("The clustering coefficient measures how <strong>" + escapeHtml(window.OB.i18n.t("tightly interconnected a node's neighbours are")) + "</strong> " + escapeHtml(window.OB.i18n.t("— i.e. the fraction of the node's neighbourhood that forms triangles (closed triplets).")) + ""),
             formula: 'C(v) = <sup>2 · T(v)</sup>/<sub>deg(v) · (deg(v) − 1)</sub>',
-            formulaDesc: '<ul class="mb-0"><li><code>T(v)</code> — number of triangles (closed triplets) that include node <em>v</em></li><li><code>deg(v) · (deg(v) − 1) / 2</code> — maximum possible triangles for <em>v</em></li><li>Result is in [0, 1]: 1.0 means every pair of neighbours is also connected to each other</li></ul>',
-            example: '<strong>Scenario:</strong> An <em>Employee</em> who works with 3 colleagues that all know each other forms a tight triangle — clustering coefficient = 1.0. An employee who works with 3 people who don\'t interact = 0.0.',
-            why: 'High clustering indicates the node is embedded in a <strong>tight community or cluster</strong>. Combined with low betweenness, this identifies nodes inside silos. A node with high betweenness <em>and</em> low clustering is a classic bridge between communities — a critical integration point.',
+            formulaDesc: ("<ul class=\"mb-0\"><li><code>T(v)</code> " + escapeHtml(window.OB.i18n.t("— number of triangles (closed triplets) that include node")) + " <em>v</em></li><li><code>deg(v) · (deg(v) − 1) / 2</code> " + escapeHtml(window.OB.i18n.t("— maximum possible triangles for")) + " <em>v</em></li><li>" + escapeHtml(window.OB.i18n.t("Result is in [0, 1]: 1.0 means every pair of neighbours is also connected to each other")) + "</li></ul>"),
+            example: ("<strong>" + escapeHtml(window.OB.i18n.t("Scenario:")) + "</strong> " + escapeHtml(window.OB.i18n.t("An")) + " <em>" + escapeHtml(window.OB.i18n.t("Employee")) + "</em> " + escapeHtml(window.OB.i18n.t("who works with 3 colleagues that all know each other forms a tight triangle — clustering coefficient = 1.0. An employee who works with 3 people who don't interact = 0.0.")) + ""),
+            why: (("High clustering indicates the node is embedded in a <strong>" + escapeHtml(window.OB.i18n.t("tight community or cluster")) + "</strong>" + escapeHtml(window.OB.i18n.t(". Combined with low betweenness, this identifies nodes inside silos. A node with high betweenness")) + " <em>") + escapeHtml(window.OB.i18n.t("and")) + ("</em> " + escapeHtml(window.OB.i18n.t("low clustering is a classic bridge between communities — a critical integration point.")) + "")),
         },
     };
 
@@ -84,14 +84,14 @@
         var body  = document.getElementById('analyticsMetricModalBody');
         if (title) title.innerHTML = '<i class="bi ' + info.icon + ' me-2"></i>' + info.title;
         if (body) body.innerHTML = [
-            '<h6 class="fw-semibold text-secondary text-uppercase" style="font-size:0.7rem;letter-spacing:.05em">What is it?</h6>',
+            ("<h6 class=\"fw-semibold text-secondary text-uppercase\" style=\"font-size:0.7rem;letter-spacing:.05em\">" + escapeHtml(window.OB.i18n.t("What is it?")) + "</h6>"),
             '<p>' + info.what + '</p>',
-            '<h6 class="fw-semibold text-secondary text-uppercase mt-3" style="font-size:0.7rem;letter-spacing:.05em">Formula</h6>',
+            ("<h6 class=\"fw-semibold text-secondary text-uppercase mt-3\" style=\"font-size:0.7rem;letter-spacing:.05em\">" + escapeHtml(window.OB.i18n.t("Formula")) + "</h6>"),
             '<div class="bg-light border rounded p-3 mb-2 text-center" style="font-size:1.05rem">' + info.formula + '</div>',
             info.formulaDesc,
-            '<h6 class="fw-semibold text-secondary text-uppercase mt-3" style="font-size:0.7rem;letter-spacing:.05em">Example</h6>',
+            ("<h6 class=\"fw-semibold text-secondary text-uppercase mt-3\" style=\"font-size:0.7rem;letter-spacing:.05em\">" + escapeHtml(window.OB.i18n.t("Example")) + "</h6>"),
             '<div class="alert alert-light border mb-2"><i class="bi bi-lightbulb me-1 text-warning"></i>' + info.example + '</div>',
-            '<h6 class="fw-semibold text-secondary text-uppercase mt-3" style="font-size:0.7rem;letter-spacing:.05em">Why does it matter?</h6>',
+            ("<h6 class=\"fw-semibold text-secondary text-uppercase mt-3\" style=\"font-size:0.7rem;letter-spacing:.05em\">" + escapeHtml(window.OB.i18n.t("Why does it matter?")) + "</h6>"),
             '<p class="mb-0">' + info.why + '</p>',
         ].join('\n');
         var modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('analyticsMetricModal'));
@@ -154,11 +154,11 @@
             // before would otherwise read the empty dashboard as a broken page
             // and go looking for the numbers rather than rebuilding.
             banner.innerHTML = '<i class="bi bi-exclamation-triangle-fill flex-shrink-0 mt-1"></i>'
-                + '<span>No Knowledge Graph has been built yet. Go to <strong>KG → Sync</strong> '
+                + ("<span>" + escapeHtml(window.OB.i18n.t("No Knowledge Graph has been built yet. Go to")) + " <strong>" + escapeHtml(window.OB.i18n.t("KG → Sync")) + "</strong> ")
                 + 'to build one before running analysis.'
-                + '<span class="d-block mt-1">Results from an earlier analysis are '
+                + ("<span class=\"d-block mt-1\">" + escapeHtml(window.OB.i18n.t("Results from an earlier analysis are")) + " ")
                 + 'no longer shown, because the graph they describe does not exist. '
-                + 'The run history is kept under <strong>KG → Management → Runs</strong>.</span></span>';
+                + ("The run history is kept under <strong>" + escapeHtml(window.OB.i18n.t("KG → Management → Runs")) + "</strong>.</span></span>");
             var section = document.getElementById('analyticsSection');
             var header = section && section.querySelector('.section-header');
             if (header) header.insertAdjacentElement('afterend', banner);
@@ -182,15 +182,15 @@
         if (_jobBlockedReason) {
             cls  = 'alert-warning';
             icon = 'bi-exclamation-triangle-fill';
-            body = '<strong>Compute large-graph metrics on Databricks</strong> is enabled, '
+            body = ("<strong>" + escapeHtml(window.OB.i18n.t("Compute large-graph metrics on Databricks")) + ("</strong> " + escapeHtml(window.OB.i18n.t("is enabled,")) + " "))
                 + 'but the job cannot run: ' + _jobBlockedReason;
         } else {
             cls  = 'alert-info';
             icon = 'bi-info-circle-fill';
             body = 'Graph Analytics runs on a Databricks job. '
-                + 'Run <strong>Knowledge Graph &rarr; Build</strong> first if the graph has not been built yet, '
-                + 'or enable <strong>Compute large-graph metrics on Databricks</strong> in '
-                + '<strong>Settings &rarr; Global</strong> (admin only) to enable Run Analysis.';
+                + ("Run <strong>" + escapeHtml(window.OB.i18n.t("Knowledge Graph → Build")) + "</strong> " + escapeHtml(window.OB.i18n.t("first if the graph has not been built yet,")) + " ")
+                + ("or enable <strong>" + escapeHtml(window.OB.i18n.t("Compute large-graph metrics on Databricks")) + ("</strong> " + escapeHtml(window.OB.i18n.t("in")) + " "))
+                + ("<strong>" + escapeHtml(window.OB.i18n.t("Settings → Global")) + "</strong> " + escapeHtml(window.OB.i18n.t("(admin only) to enable Run Analysis.")) + "");
         }
         var html = '<i class="bi ' + icon + ' flex-shrink-0 mt-1"></i><span>' + body + '</span>';
         if (existing) {
@@ -219,7 +219,7 @@
             _setComputeBtnState(false, 'Build the Knowledge Graph first (KG → Sync)');
             _showNoGraphBanner(true);
             _showLimitInfo(false);
-            sel.innerHTML = '<option value="">All types (full graph)</option>';
+            sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All types (full graph)")) + "</option>");
             return;
         }
 
@@ -238,7 +238,7 @@
                 _setComputeBtnState(false, 'Build the Knowledge Graph first (KG → Sync)');
                 _showNoGraphBanner(true);
                 _showLimitInfo(false);
-                sel.innerHTML = '<option value="">All types (full graph)</option>';
+                sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All types (full graph)")) + "</option>");
                 return;
             }
             _graphMissing = false;
@@ -257,7 +257,7 @@
                 _setComputeBtnState(true);
             }
         } catch (e) {
-            sel.innerHTML = '<option value="">All types (full graph)</option>';
+            sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All types (full graph)")) + "</option>");
         }
     }
 
@@ -276,7 +276,7 @@
 
     function _populateTypeSelect(sel) {
         var prev = sel.value;   // remember current selection across reloads
-        sel.innerHTML = '<option value="">All types (full graph)</option>';
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All types (full graph)")) + "</option>");
         _allTypes.forEach(function (t) {
             var uri   = t.uri || t.name;
             var opt   = document.createElement('option');
@@ -306,7 +306,7 @@
         var _ib = document.getElementById('analyticsInsightsBody');
         if (_ib) _ib.innerHTML = '<div class="text-center text-muted small py-5">'
             + '<i class="bi bi-stars fs-3 d-block mb-2 text-warning-emphasis"></i>'
-            + 'Click <strong>Interpret</strong> in the toolbar to generate AI insights.</div>';
+            + ("Click <strong>" + escapeHtml(window.OB.i18n.t("Interpret")) + "</strong> " + escapeHtml(window.OB.i18n.t("in the toolbar to generate AI insights.")) + "</div>");
         var _is = document.getElementById('analyticsInsightsSpinner');
         if (_is) _is.classList.add('d-none');
         var _ias = document.getElementById('analyticsInsightsStatus');
@@ -452,7 +452,7 @@
         var spinner = document.getElementById('analyticsSpinner');
         var spinnerMsg = spinner ? spinner.querySelector('p') : null;
         var prevMsg = spinnerMsg ? spinnerMsg.textContent : '';
-        if (spinnerMsg) spinnerMsg.textContent = 'Loading the last analysis…';
+        if (spinnerMsg) spinnerMsg.textContent = window.OB.i18n.t('Loading the last analysis…');
         if (spinner) spinner.classList.remove('d-none');
         try {
             var resp = await fetch('/dtwin/metrics/latest', { credentials: 'same-origin' });
@@ -875,7 +875,7 @@
             + '<div class="card mt-2">'
             + '  <div class="card-header py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">'
             + '    <span class="small fw-semibold">'
-            + '      <i class="bi ' + meta.icon + ' me-1"></i>Nodes by ' + meta.label
+            + '      <i class="bi ' + meta.icon + (" me-1\"></i>" + escapeHtml(window.OB.i18n.t("Nodes by")) + " ") + meta.label
             + '      <button class="btn btn-link btn-sm p-0 text-muted ms-1"'
             + '              onclick="_showMetricInfo(\'' + meta.key + '\')"'
             + '              title="What is ' + meta.label + '?">'
@@ -905,7 +905,7 @@
 
         notice.innerHTML = approximate.indexOf(meta.key) !== -1
             ? '<div class="alert alert-warning border small py-1 px-2 mb-2">'
-              + '<i class="bi bi-exclamation-triangle me-1"></i><strong>Estimate.</strong> '
+              + ("<i class=\"bi bi-exclamation-triangle me-1\"></i><strong>" + escapeHtml(window.OB.i18n.t("Estimate.")) + "</strong> ")
               + meta.label + ' is sampled from ' + pivotCount + ' source node'
               + (pivotCount === 1 ? '' : 's') + ' rather than all of them, because the '
               + 'exact computation is quadratic in the graph size. Use it to rank nodes, '
@@ -913,12 +913,12 @@
               + 'wrongly. Analyse a single Entity Type for exact values.</div>'
             : '';
         canvas.classList.add('d-none');
-        status.textContent = 'Loading metric series…';
+        status.textContent = window.OB.i18n.t('Loading metric series…');
         notice.insertAdjacentHTML(
             'beforeend',
             '<div class="analytics-rank-loading">'
             + '<div class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></div>'
-            + '<span class="small text-muted">Loading ranked node scores…</span>'
+            + ("<span class=\"small text-muted\">" + escapeHtml(window.OB.i18n.t("Loading ranked node scores…")) + "</span>")
             + '</div>'
         );
 
@@ -943,7 +943,7 @@
             canvas.classList.remove('d-none');
             notice.innerHTML = approximate.indexOf(meta.key) !== -1
                 ? '<div class="alert alert-warning border small py-1 px-2 mb-2">'
-                  + '<i class="bi bi-exclamation-triangle me-1"></i><strong>Estimate.</strong> '
+                  + ("<i class=\"bi bi-exclamation-triangle me-1\"></i><strong>" + escapeHtml(window.OB.i18n.t("Estimate.")) + "</strong> ")
                   + meta.label + ' is sampled from ' + pivotCount + ' source node'
                   + (pivotCount === 1 ? '' : 's') + ' rather than all of them, because the '
                   + 'exact computation is quadratic in the graph size. Use it to rank nodes, '
@@ -967,7 +967,7 @@
                 + 'Unable to load metric series.</div>';
             status.textContent = '';
             if (typeof showNotification === 'function') {
-                showNotification("Unable to load metric series", "error");
+                showNotification(window.OB.i18n.t("Unable to load metric series"), "error");
             }
         });
     }
@@ -977,20 +977,20 @@
     function _zeroReason(key, unavailable) {
         var label = key.charAt(0).toUpperCase() + key.slice(1);
         if (unavailable.indexOf(key) !== -1) {
-            return '<strong>Not computed for this graph.</strong> ' + label
+            return ("<strong>" + escapeHtml(window.OB.i18n.t("Not computed for this graph.")) + "</strong> ") + label
                 + ' is estimated from a sample of source nodes, and this run could '
                 + 'not produce a sample it can stand behind — either no pivots were '
                 + 'sampled or the breadth-first search hit its depth cap. '
                 + 'Raise the analytics job\'s max depth in Settings and re-run.';
         }
         if (key === 'clustering') {
-            return '<strong>All values are 0.</strong> Clustering coefficient is 0 '
+            return ("<strong>" + escapeHtml(window.OB.i18n.t("All values are 0.")) + "</strong> " + escapeHtml(window.OB.i18n.t("Clustering coefficient is 0")) + " ")
                 + 'when none of a node\'s neighbors are connected to each other — '
                 + 'typical for KGs with a bipartite structure (e.g. Customer → Order '
                 + '→ Product). Triangles are rare unless entities of the same type '
                 + 'link directly.';
         }
-        return '<strong>All values are 0.</strong> No ' + key + ' scores could be '
+        return (("<strong>" + escapeHtml(window.OB.i18n.t("All values are 0.")) + "</strong> ") + escapeHtml(window.OB.i18n.t("No")) + " ") + key + ' scores could be '
             + 'computed for the current graph / filter.';
     }
 
@@ -1001,15 +1001,15 @@
         if (!note) return;
         var parts = [];
         if (rankBy !== 'pagerank') {
-            parts.push('Ranked by <strong>degree</strong>, because PageRank was not '
+            parts.push(("Ranked by <strong>" + escapeHtml(window.OB.i18n.t("degree")) + "</strong>" + escapeHtml(window.OB.i18n.t(", because PageRank was not")) + " ")
                 + 'computed in this mode.');
         }
         if (unavailable.length) {
-            parts.push('<strong>&mdash;</strong> marks a metric this run did not compute ('
+            parts.push(("<strong>&mdash;</strong> " + escapeHtml(window.OB.i18n.t("marks a metric this run did not compute (")) + "")
                 + unavailable.join(', ') + ').');
         }
         if (approximate.length) {
-            parts.push('<strong>&asymp;</strong> marks a sampled estimate ('
+            parts.push(("<strong>&asymp;</strong> " + escapeHtml(window.OB.i18n.t("marks a sampled estimate (")) + "")
                 + approximate.join(', ') + ') &mdash; reliable for ranking the '
                 + 'clear leaders, not as an absolute value.');
         }
@@ -1067,7 +1067,7 @@
                 // instead — the charts already explain why it is missing.
                 if (unavailable.indexOf(key) !== -1) {
                     return '<td class="text-end text-muted" style="min-width:90px"'
-                        + ' title="Not computed in this mode — see the chart above">'
+                        + (" title=\"" + escapeHtml(window.OB.i18n.t("Not computed in this mode — see the chart above")) + "\">")
                         + '<div style="font-size:0.78rem">&mdash;</div></td>';
                 }
                 var v   = nm[key] || 0;
@@ -1082,7 +1082,7 @@
                     + '</td>';
             }
 
-            var row = '<tr style="cursor:pointer" onclick="_analyticsDrillURI(\'' + uri.replace(/'/g, "\\'") + '\')" title="Open in Graph Viewer">'
+            var row = '<tr style="cursor:pointer" onclick="_analyticsDrillURI(\'' + uri.replace(/'/g, "\\'") + ("')\" title=\"" + escapeHtml(window.OB.i18n.t("Open in Graph Viewer")) + "\">")
                 + '<td class="text-center text-muted small">' + (rank + 1) + '</td>'
                 + '<td><span class="fw-semibold small">' + displayName + '</span>' + typeSuffix + '</td>'
                 + cell('pagerank')
@@ -1129,7 +1129,7 @@
         host.innerHTML = _ALL_METRICS.map(function (m) {
             var isApprox = approximate.indexOf(m.key) !== -1;
             var badge = isApprox
-                ? '<span class="analytics-dist-badge" title="Sampled estimate">&asymp;</span>'
+                ? ("<span class=\"analytics-dist-badge\" title=\"" + escapeHtml(window.OB.i18n.t("Sampled estimate")) + "\">&asymp;</span>")
                 : '';
             return ''
                 + '<button type="button" class="analytics-dist-tile'
@@ -1166,15 +1166,15 @@
             if (!dist || !dist.bins || !dist.bins.length) {
                 canvas.style.display = 'none';
                 caption.innerHTML = unavailable.indexOf(m.key) !== -1
-                    ? '<i class="bi bi-dash-circle me-1"></i>Not computed for this run'
-                    : '<i class="bi bi-info-circle me-1"></i>Re-run the analysis to see the distribution';
+                    ? ("<i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not computed for this run")) + "")
+                    : ("<i class=\"bi bi-info-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Re-run the analysis to see the distribution")) + "");
                 return;
             }
             canvas.style.display = '';
 
             caption.innerHTML = 'median &asymp; ' + _fmtMetric(dist.median)
                 + ' &middot; max ' + _fmtMetric(dist.hi)
-                + (_logScale ? ' &middot; <em>log</em>' : '');
+                + (_logScale ? (" &middot; <em>" + escapeHtml(window.OB.i18n.t("log")) + "</em>") : '');
 
             var width = (dist.hi - dist.lo) / dist.bins.length;
             _distCharts[m.key] = new Chart(canvas, {
@@ -1261,10 +1261,10 @@
             var predStr  = String(p.distinct_predicates || 0);
 
             var statusBadge = p.is_flat
-                ? '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning me-1" title="This entity type has structural patterns typical of a flat dataset or time series">'
-                  + '<i class="bi bi-exclamation-triangle me-1"></i>flat</span>'
+                ? ("<span class=\"badge bg-warning-subtle text-warning-emphasis border border-warning me-1\" title=\"" + escapeHtml(window.OB.i18n.t("This entity type has structural patterns typical of a flat dataset or time series")) + "\">")
+                  + ("<i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("flat")) + "</span>")
                 : '<span class="badge bg-success-subtle text-success-emphasis border border-success me-1">'
-                  + '<i class="bi bi-check-circle me-1"></i>graph</span>';
+                  + ("<i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("graph")) + "</span>");
 
             var reasonsBadges = '';
             if (p.is_flat && p.flat_reasons && p.flat_reasons.length) {
@@ -1275,7 +1275,7 @@
 
             if (p.has_temporal_predicates && !p.is_flat) {
                 reasonsBadges += '<span class="badge bg-info-subtle text-info-emphasis border border-info ms-1" style="font-size:0.7rem">'
-                    + '<i class="bi bi-clock me-1"></i>temporal</span>';
+                    + ("<i class=\"bi bi-clock me-1\"></i>" + escapeHtml(window.OB.i18n.t("temporal")) + "</span>");
             }
 
             tbody.insertAdjacentHTML('beforeend',
@@ -1427,8 +1427,8 @@
             html += '</div>';
 
             if (spinner) spinner.classList.add('d-none');
-            if (body) body.innerHTML = html || '<p class="text-muted small mb-0">No insights returned.</p>';
-            if (status) status.textContent = 'Generated just now';
+            if (body) body.innerHTML = html || ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("No insights returned.")) + "</p>");
+            if (status) status.textContent = window.OB.i18n.t('Generated just now');
             _analyticsLastSections = result.sections;
 
             var auditBtn = document.getElementById('analyticsAuditBtn');
@@ -1475,7 +1475,7 @@
         var sections = _analyticsLastSections;
         if (!sections || !sections.length) {
             if (typeof showNotification === 'function')
-                showNotification('Run Interpret first to generate insights.', 'warning');
+                showNotification(window.OB.i18n.t('Run Interpret first to generate insights.'), 'warning');
             return;
         }
 
@@ -1493,7 +1493,7 @@
         ].join('\n');
         var markdown = header + '\n' + _sectionsToMarkdown(sections);
 
-        if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving…'; }
+        if (btn) { btn.disabled = true; btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span>" + escapeHtml(window.OB.i18n.t("Saving…")) + ""); }
 
         try {
             // Resolve domain context directly — no dependency on the panel's
@@ -1520,10 +1520,10 @@
             }
 
             if (typeof showNotification === 'function')
-                showNotification('Insights saved to audit trail.', 'success');
-            if (btn) { btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Saved'; }
+                showNotification(window.OB.i18n.t('Insights saved to audit trail.'), 'success');
+            if (btn) { btn.innerHTML = ("<i class=\"bi bi-check2 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Saved")) + ""); }
             setTimeout(function () {
-                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-journal-plus me-1"></i>Add to audit trail'; }
+                if (btn) { btn.disabled = false; btn.innerHTML = ("<i class=\"bi bi-journal-plus me-1\"></i>" + escapeHtml(window.OB.i18n.t("Add to audit trail")) + ""); }
             }, 3000);
 
             // Open the discussion panel so the user can see the new comment
@@ -1532,7 +1532,7 @@
         } catch (e) {
             if (typeof showNotification === 'function')
                 showNotification('Could not save to audit trail: ' + e.message, 'danger');
-            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-journal-plus me-1"></i>Add to audit trail'; }
+            if (btn) { btn.disabled = false; btn.innerHTML = ("<i class=\"bi bi-journal-plus me-1\"></i>" + escapeHtml(window.OB.i18n.t("Add to audit trail")) + ""); }
         }
     };
 

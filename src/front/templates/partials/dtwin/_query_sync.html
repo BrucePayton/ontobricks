@@ -99,11 +99,11 @@
                 <div id="syncReadinessStaleIndicators" class="d-flex flex-wrap align-items-center gap-2 mb-2 d-none">
                     <span class="text-muted small">{{ _("Out of sync with last build:") }}</span>
                     <span id="syncBadgeOntologyChanged" class="badge bg-warning bg-opacity-10 text-warning border border-warning d-none"
-                          title="Ontology was modified in this session; run Build to refresh the triple store.">
+                          title="{{ _("Ontology was modified in this session; run Build to refresh the triple store.") }}">
                         <i class="bi bi-journal-bookmark me-1"></i>{{ _("Ontology") }}
                     </span>
                     <span id="syncBadgeAssignmentChanged" class="badge bg-info bg-opacity-10 text-info border border-info d-none"
-                          title="Mapping assignments were modified in this session; run Build to refresh the triple store.">
+                          title="{{ _("Mapping assignments were modified in this session; run Build to refresh the triple store.") }}">
                         <i class="bi bi-diagram-2 me-1"></i>{{ _("Mapping") }}
                     </span>
                 </div>
@@ -182,8 +182,8 @@
                                 <div class="dt-arch-node d-none" id="dtNeo4jBoltCard">
                                     <div class="dt-arch-header">
                                         <i class="bi bi-lightning-charge-fill fs-4 dt-arch-icon-sync-lg flex-shrink-0" style="color:#018BFF;"></i>
-                                        <span class="dt-arch-title">Bolt</span>
-                                        <span class="dt-arch-badge"><span class="badge bg-info bg-opacity-10 text-info border border-info" style="font-size:.65rem;"><i class="bi bi-broadcast me-1"></i>UNWIND · MERGE</span></span>
+                                        <span class="dt-arch-title">{{ _("Bolt") }}</span>
+                                        <span class="dt-arch-badge"><span class="badge bg-info bg-opacity-10 text-info border border-info" style="font-size:.65rem;"><i class="bi bi-broadcast me-1"></i>{{ _("UNWIND · MERGE") }}</span></span>
                                     </div>
                                     <code class="dt-arch-name">Cypher write at build time</code>
                                 </div>
@@ -197,7 +197,7 @@
                                 <div class="dt-arch-node" id="dtGraphCard">
                                     <div class="dt-arch-header">
                                         <i id="dtGraphBackendIcon" class="ob-brand-icon ob-icon-postgresql dt-arch-icon-lakebase-img flex-shrink-0" aria-hidden="true"></i>
-                                        <span class="dt-arch-title" id="dtGraphBackendTitle">Graph DB (Lakebase)</span>
+                                        <span class="dt-arch-title" id="dtGraphBackendTitle">{{ _("Graph DB (Lakebase)") }}</span>
                                         <span class="dt-arch-badge" id="dtLakebaseTableExists"></span>
                                     </div>
                                     <code class="dt-arch-name" id="dtLakebaseFullName">—</code>
@@ -208,17 +208,14 @@
                             <!-- Build note: spans full width below ALL arch cards -->
                             <div class="dt-arch-build-note w-100 d-none" id="dtLakebaseBuildNote">
                                 <i class="bi bi-info-circle me-1"></i>
-                                Build writes graph triples to Lakebase
-                                (<code id="fnLkDatabase2">…</code>.<code id="fnLkSchema2">…</code>.<code id="fnLkTable2">…</code>)<span id="fnLkSyncNote" class="d-none"> and registers a Lakeflow synced table as <code id="fnLkSyncedUc2"></code></span>.
+                                {{ _("Build writes graph triples to Lakebase (") }}<code id="fnLkDatabase2">…</code>.<code id="fnLkSchema2">…</code>.<code id="fnLkTable2">…</code>)<span id="fnLkSyncNote" class="d-none"> {{ _("and registers a Lakeflow synced table as") }} <code id="fnLkSyncedUc2"></code></span>.
                             </div>
 
                             <!-- Neo4j build note (engine=neo4j; JS toggles vs the Lakebase one) -->
                             <div class="dt-arch-build-note w-100 d-none" id="dtNeo4jBuildNote">
                                 <i class="bi bi-info-circle me-1"></i>
-                                Build writes a typed property graph to Neo4j over Bolt — nodes
-                                (keyed on entity URI), <code>rdf:type</code> labels, and relationships —
-                                into database <code id="fnNeo4jDatabase">neo4j</code> under marker label
-                                <code id="fnNeo4jLabel">…</code>. No SQL view or UC-synced table is used on this path.
+                                {{ _("Build writes a typed property graph to Neo4j over Bolt — nodes (keyed on entity URI),") }} <code>rdf:type</code> {{ _("labels, and relationships — into database") }} <code id="fnNeo4jDatabase">neo4j</code> {{ _("under marker label") }}
+                                <code id="fnNeo4jLabel">…</code>{{ _(". No SQL view or UC-synced table is used on this path.") }}
                             </div>
 
                             <!-- Hidden: individual fields + compat elements -->
@@ -246,11 +243,11 @@
                         <div class="d-flex align-items-center gap-2">
                             <small class="text-muted" id="syncBuildLogTotal"></small>
                             <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2"
-                                    id="syncBuildLogExport" title="Download the build log as a text file" disabled>
+                                    id="syncBuildLogExport" title="{{ _("Download the build log as a text file") }}" disabled>
                                 <i class="bi bi-download me-1"></i>{{ _("Export") }}
                             </button>
                             <button type="button" class="btn btn-link btn-sm p-0 text-muted"
-                                    id="syncBuildLogHide" title="Hide log">
+                                    id="syncBuildLogHide" title="{{ _("Hide log") }}">
                                 <i class="bi bi-x-lg"></i>
                             </button>
                         </div>

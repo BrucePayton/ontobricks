@@ -105,7 +105,7 @@
         a.classList.add('graph-chat-entity-link');
         a.setAttribute(
             'title',
-            'Open in the Graph Viewer viewer'
+            window.OB.i18n.t('Open in the Graph Viewer viewer')
         );
         a.setAttribute('target', '_self');
         a.setAttribute('rel', 'noopener');
@@ -247,7 +247,7 @@
 
         const title = document.createElement('span');
         title.className = 'graph-chat-tools-title';
-        title.innerHTML = '<i class="bi bi-tools"></i> Tools used (' + tools.length + ')';
+        title.innerHTML = ("<i class=\"bi bi-tools\"></i> " + escapeHtml(window.OB.i18n.t("Tools used (")) + "") + tools.length + ')';
         title.addEventListener('click', function () { wrap.classList.toggle('open'); });
 
         const ul = document.createElement('ul');
@@ -386,7 +386,7 @@
 
         const header = document.createElement('div');
         header.className = 'graph-chat-pending-action-header';
-        header.innerHTML = '<i class="bi bi-exclamation-diamond-fill"></i><span>Confirm action</span>';
+        header.innerHTML = ("<i class=\"bi bi-exclamation-diamond-fill\"></i><span>" + escapeHtml(window.OB.i18n.t("Confirm action")) + "</span>");
         card.appendChild(header);
 
         const body = document.createElement('div');
@@ -413,13 +413,13 @@
         const confirmBtn = document.createElement('button');
         confirmBtn.type = 'button';
         confirmBtn.className = 'graph-chat-pending-action-confirm';
-        confirmBtn.textContent = 'Confirm';
+        confirmBtn.textContent = window.OB.i18n.t('Confirm');
         confirmBtn.addEventListener('click', function () { confirmPendingAction(card, model); });
 
         const cancelBtn = document.createElement('button');
         cancelBtn.type = 'button';
         cancelBtn.className = 'graph-chat-pending-action-cancel';
-        cancelBtn.textContent = 'Cancel';
+        cancelBtn.textContent = window.OB.i18n.t('Cancel');
         cancelBtn.addEventListener('click', function () { cancelPendingAction(card, model); });
 
         actions.appendChild(confirmBtn);
@@ -499,7 +499,7 @@
         div.id = 'chatThinking';
         div.innerHTML =
             '<div class="assistant-thinking-dots"><span></span><span></span><span></span></div>' +
-            '<span>Thinking…</span>';
+            ("<span>" + escapeHtml(window.OB.i18n.t("Thinking…")) + "</span>");
         container.appendChild(div);
         container.scrollTop = container.scrollHeight;
     }
@@ -538,7 +538,7 @@
         stepsEl.className = 'graph-chat-stream-steps';
         stepsEl.innerHTML =
             '<div class="assistant-thinking-dots"><span></span><span></span><span></span></div>' +
-            '<span class="graph-chat-stream-status">Starting…</span>';
+            ("<span class=\"graph-chat-stream-status\">" + escapeHtml(window.OB.i18n.t("Starting…")) + "</span>");
         body.appendChild(stepsEl);
 
         div.appendChild(avatar);

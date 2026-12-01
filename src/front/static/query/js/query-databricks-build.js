@@ -169,8 +169,8 @@ function _applyDbxStorageKind(isViewMode) {
             ? 'bg-info bg-opacity-10 text-info border border-info'
             : 'bg-secondary bg-opacity-10 text-secondary border');
         badge.innerHTML = isViewMode
-            ? '<i class="bi bi-eye me-1"></i>VIEW · no data copy'
-            : '<i class="bi bi-table me-1"></i>TABLE · materialized copy';
+            ? ("<i class=\"bi bi-eye me-1\"></i>" + escapeHtml(window.OB.i18n.t("VIEW · no data copy")) + "")
+            : ("<i class=\"bi bi-table me-1\"></i>" + escapeHtml(window.OB.i18n.t("TABLE · materialized copy")) + "");
         badge.title = isViewMode
             ? 'Views only: ..._data is a SELECT over the gateway view, so it '
               + 'always reflects the current source data.'
@@ -230,8 +230,8 @@ async function loadDatabricksBuildInfo() {
         const readinessCard = document.getElementById('dbxBuildReadinessCard');
         if (readinessCard) {
             readinessCard.innerHTML =
-                '<h6 class="fw-semibold mb-2"><i class="bi bi-clipboard-check me-1"></i>Readiness</h6>' +
-                '<div class="small">Mapping: ' + (r.mapping_valid ? '<span class="text-success">Ready</span>' : '<span class="text-warning">Not ready</span>') +
+                ("<h6 class=\"fw-semibold mb-2\"><i class=\"bi bi-clipboard-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Readiness")) + "</h6>") +
+                ("<div class=\"small\">" + escapeHtml(window.OB.i18n.t("Mapping:")) + " ") + (r.mapping_valid ? ("<span class=\"text-success\">" + escapeHtml(window.OB.i18n.t("Ready")) + "</span>") : ("<span class=\"text-warning\">" + escapeHtml(window.OB.i18n.t("Not ready")) + "</span>")) +
                 '</div>';
         }
 
@@ -245,9 +245,9 @@ async function loadDatabricksBuildInfo() {
             const title = isViewMode ? 'View status' : 'Delta table status';
             statusCard.innerHTML =
                 '<h6 class="fw-semibold mb-2"><i class="bi ' + icon + ' me-1"></i>' + title + '</h6>' +
-                '<div class="small">Exists: ' + exists + ' · Triples: <strong>' + count + '</strong></div>' +
+                ("<div class=\"small\">" + escapeHtml(window.OB.i18n.t("Exists:")) + " ") + exists + ' · Triples: <strong>' + count + '</strong></div>' +
                 (isViewMode
-                    ? '<div class="small text-muted mt-1">No triples are copied — this count is a live query.</div>'
+                    ? ("<div class=\"small text-muted mt-1\">" + escapeHtml(window.OB.i18n.t("No triples are copied — this count is a live query.")) + "</div>")
                     : '');
         }
 
@@ -306,7 +306,7 @@ async function startDatabricksBuild() {
         if (btn) btn.disabled = !dbxBuildReady;
         _updateDbxAdjacencyButton();
         const msg = e.message || String(e);
-        _showDbxBuildResult('error', '<strong>Build could not start.</strong> ' + _dbxEscape(msg));
+        _showDbxBuildResult('error', ("<strong>" + escapeHtml(window.OB.i18n.t("Build could not start.")) + "</strong> ") + _dbxEscape(msg));
         _dbxNotify('Build failed to start: ' + msg, 'error');
     }
 }
@@ -324,7 +324,7 @@ async function startDatabricksAdjacencyRefresh() {
     const progressArea = document.getElementById('dbxBuildProgressArea');
     const step = document.getElementById('dbxBuildProgressStep');
     if (progressArea) progressArea.classList.remove('d-none');
-    if (step) step.textContent = 'Starting adjacency refresh...';
+    if (step) step.textContent = window.OB.i18n.t('Starting adjacency refresh...');
 
     try {
         const resp = await fetch('/dtwin/adjacency/refresh', {
@@ -345,7 +345,7 @@ async function startDatabricksAdjacencyRefresh() {
         const msg = e.message || String(e);
         _showDbxBuildResult(
             'error',
-            '<strong>Adjacency refresh could not start.</strong><div class="mt-1">' + _dbxEscape(msg) + '</div>'
+            ("<strong>" + escapeHtml(window.OB.i18n.t("Adjacency refresh could not start.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(msg) + '</div>'
         );
         _dbxNotify('Adjacency refresh failed to start: ' + msg, 'error');
         _updateDbxAdjacencyButton();
@@ -380,18 +380,18 @@ function pollDatabricksAdjacencyTask(taskId) {
                 if (task.status === 'completed') {
                     _showDbxBuildResult(
                         'success',
-                        '<strong>Adjacency refresh succeeded.</strong><div class="mt-1">' + _dbxEscape(task.message || '') + '</div>'
+                        ("<strong>" + escapeHtml(window.OB.i18n.t("Adjacency refresh succeeded.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(task.message || '') + '</div>'
                     );
                     _dbxNotify('Adjacency refreshed successfully', 'success');
                 } else if (task.status === 'failed') {
                     const err = task.error || task.message || 'Unknown error';
                     _showDbxBuildResult(
                         'error',
-                        '<strong>Adjacency refresh failed.</strong><div class="mt-1">' + _dbxEscape(err) + '</div>'
+                        ("<strong>" + escapeHtml(window.OB.i18n.t("Adjacency refresh failed.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(err) + '</div>'
                     );
                     _dbxNotify('Adjacency refresh failed: ' + err, 'error');
                 } else {
-                    _showDbxBuildResult('warning', '<strong>Adjacency refresh cancelled.</strong>');
+                    _showDbxBuildResult('warning', ("<strong>" + escapeHtml(window.OB.i18n.t("Adjacency refresh cancelled.")) + "</strong>"));
                     _dbxNotify('Adjacency refresh cancelled', 'warning');
                 }
                 if (typeof refreshTasks === 'function') refreshTasks();
@@ -406,7 +406,7 @@ function pollDatabricksAdjacencyTask(taskId) {
             const msg = e.message || String(e);
             _showDbxBuildResult(
                 'error',
-                '<strong>Could not monitor adjacency refresh.</strong><div class="mt-1">' + _dbxEscape(msg) + '</div>'
+                ("<strong>" + escapeHtml(window.OB.i18n.t("Could not monitor adjacency refresh.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(msg) + '</div>'
             );
             _dbxNotify('Adjacency refresh monitoring failed: ' + msg, 'error');
             _updateDbxAdjacencyButton();
@@ -429,14 +429,14 @@ function _finishDbxBuild(task) {
         const err = task.error || task.message || 'Unknown error';
         _showDbxBuildResult(
             'error',
-            '<strong>Build failed.</strong><div class="mt-1">' + _dbxEscape(err) + '</div>'
+            ("<strong>" + escapeHtml(window.OB.i18n.t("Build failed.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(err) + '</div>'
         );
         _dbxNotify('Delta build failed: ' + err, 'error');
         return;
     }
 
     if (task.status === 'cancelled') {
-        _showDbxBuildResult('warning', '<strong>Build cancelled.</strong>');
+        _showDbxBuildResult('warning', ("<strong>" + escapeHtml(window.OB.i18n.t("Build cancelled.")) + "</strong>"));
         _dbxNotify('Build cancelled', 'warning');
         return;
     }
@@ -446,13 +446,13 @@ function _finishDbxBuild(task) {
     if (triples === 0) {
         _showDbxBuildResult(
             'warning',
-            '<strong>Build finished with warnings.</strong><div class="mt-1">' + _dbxEscape(msg) + '</div>'
+            ("<strong>" + escapeHtml(window.OB.i18n.t("Build finished with warnings.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(msg) + '</div>'
         );
         _dbxNotify(msg, 'warning');
     } else {
         _showDbxBuildResult(
             'success',
-            '<strong>Build succeeded.</strong><div class="mt-1">' + _dbxEscape(msg) + '</div>'
+            ("<strong>" + escapeHtml(window.OB.i18n.t("Build succeeded.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(msg) + '</div>'
         );
         _dbxNotify(msg, 'success');
     }
@@ -499,7 +499,7 @@ function pollDatabricksBuildTask(taskId) {
             const msg = e.message || String(e);
             _showDbxBuildResult(
                 'error',
-                '<strong>Could not monitor build.</strong><div class="mt-1">' + _dbxEscape(msg) + '</div>'
+                ("<strong>" + escapeHtml(window.OB.i18n.t("Could not monitor build.")) + "</strong><div class=\"mt-1\">") + _dbxEscape(msg) + '</div>'
             );
             _dbxNotify('Build monitoring failed: ' + msg, 'error');
             console.warn('[DatabricksBuild] poll error', e);

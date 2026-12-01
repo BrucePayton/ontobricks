@@ -139,7 +139,7 @@
                                 <i class="bi bi-card-text"></i> {{ _("Description") }}
                             </label>
                             <textarea class="form-control domain-editable" id="domainDescription" rows="4" 
-                                      placeholder="Describe your domain, its purpose, and scope...">{{ domain.description or '' }}</textarea>
+                                      placeholder="{{ _("Describe your domain, its purpose, and scope...") }}">{{ domain.description or '' }}</textarea>
                         </div>
                         
                         <div class="row">
@@ -148,7 +148,7 @@
                                     <i class="bi bi-person"></i> {{ _("Author") }}
                                 </label>
                                 <input type="text" class="form-control domain-editable" id="domainAuthor" 
-                                       placeholder="Your name or organization" 
+                                       placeholder="{{ _("Your name or organization") }}"
                                        value="{{ domain.author or '' }}">
                             </div>
                             <div class="col-md-4 mb-3">
@@ -178,7 +178,7 @@
                                        data-saved-value="{{ domain.llm_endpoint_kind or '' }}">
                                 <input type="text" class="form-control" id="domainLlmEndpointDisplay"
                                        value="{{ domain.llm_endpoint or '' }}" readonly
-                                       placeholder="No LLM selected">
+                                       placeholder="{{ _("No LLM selected") }}">
                                 <button type="button" class="btn btn-outline-secondary domain-editable"
                                         id="domainLlmBrowse">
                                     <i class="bi bi-search me-1"></i>{{ _("Browse") }}
@@ -188,9 +188,7 @@
                         </div>
                         <div class="alert alert-light border small mt-4">
                             <i class="bi bi-info-circle me-1"></i>
-                            OntoBricks agents (OWL generation, auto-mapping, icon mapping) use this endpoint
-                            to interact with a Foundation Model. AI Gateway services are listed first and
-                            require <code>USE CATALOG</code>, <code>USE SCHEMA</code>, and <code>EXECUTE</code>.
+                            {{ _("OntoBricks agents (OWL generation, auto-mapping, icon mapping) use this endpoint to interact with a Foundation Model. AI Gateway services are listed first and require") }} <code>USE CATALOG</code>, <code>USE SCHEMA</code>{{ _(", and") }} <code>EXECUTE</code>.
                         </div>
                     </div>
 
@@ -281,10 +279,8 @@
                             <!-- Shown only when backend = No Backend (JS toggles d-none) -->
                             <div class="alert alert-info border small mt-2 py-2 mb-0 {% if domain.graph_backend != 'none' %}d-none{% endif %}" id="noBackendNotice">
                                 <i class="bi bi-diagram-2 me-1"></i>
-                                <strong>{{ _("Ontology-only domain.") }}</strong> No graph is built: the
-                                <strong>{{ _("Mapping") }}</strong> and <strong>{{ _("Knowledge Graph") }}</strong> features are disabled,
-                                the graph MCP tools are turned off (only <code>describe_ontology</code> is exposed),
-                                and the domain can be submitted for review and published on its ontology alone.
+                                <strong>{{ _("Ontology-only domain.") }}</strong> {{ _("No graph is built: the") }}
+                                <strong>{{ _("Mapping") }}</strong> {{ _("and") }} <strong>{{ _("Knowledge Graph") }}</strong> {{ _("features are disabled, the graph MCP tools are turned off (only") }} <code>describe_ontology</code> {{ _("is exposed), and the domain can be submitted for review and published on its ontology alone.") }}
                             </div>
                         </fieldset>
 
@@ -300,9 +296,7 @@
                             </select>
                             <small class="text-muted d-block">
                                 <i class="bi bi-info-circle me-1"></i>
-                                <strong>{{ _("Per hierarchy") }}</strong> builds instance URIs from the root class, so a
-                                parent and a subclass mapped with the same ID become one node carrying both
-                                types and all their relationships. Sibling subclasses must then use distinct IDs.
+                                <strong>{{ _("Per hierarchy") }}</strong> {{ _("builds instance URIs from the root class, so a parent and a subclass mapped with the same ID become one node carrying both types and all their relationships. Sibling subclasses must then use distinct IDs.") }}
                             </small>
                             <div class="alert alert-warning border small mt-2 py-2 mb-0">
                                 <i class="bi bi-exclamation-triangle me-1"></i>
@@ -321,18 +315,11 @@
                                 <option value="table" {% if domain.lakehouse_materialization == 'table' %}selected{% endif %}>{{ _("Materialized - Faster but needs refresh") }}</option>
                             </select>
                             <small class="text-muted">
-                                <i class="bi bi-info-circle me-1"></i>How the mapped triples
-                                (<code>&hellip;_data</code>) are stored. <strong>{{ _("Materialized") }}</strong> copies them
-                                into a clustered Delta table at build time. <strong>{{ _("Views only") }}</strong> creates a
-                                pass-through view over the Triple-Store Gateway instead &mdash; nothing is
-                                duplicated and queries always read live source data.
+                                <i class="bi bi-info-circle me-1"></i>{{ _("How the mapped triples (") }}<code>&hellip;_data</code>{{ _(") are stored.") }} <strong>{{ _("Materialized") }}</strong> {{ _("copies them into a clustered Delta table at build time.") }} <strong>{{ _("Views only") }}</strong> {{ _("creates a pass-through view over the Triple-Store Gateway instead — nothing is duplicated and queries always read live source data.") }}
                             </small>
                             <div class="alert alert-light border small mt-2 py-2 mb-0">
                                 <i class="bi bi-lightbulb me-1"></i>
-                                In <strong>{{ _("Views only") }}</strong> mode, builds are near-instant and no storage is
-                                consumed, but every graph query re-runs the mapping SQL against your source
-                                tables. Inferred triples (reasoning, cohorts) always keep their own Delta table,
-                                and Graph Analytics materializes a temporary snapshot for the duration of a run.
+                                {{ _("In") }} <strong>{{ _("Views only") }}</strong> {{ _("mode, builds are near-instant and no storage is consumed, but every graph query re-runs the mapping SQL against your source tables. Inferred triples (reasoning, cohorts) always keep their own Delta table, and Graph Analytics materializes a temporary snapshot for the duration of a run.") }}
                             </div>
                         </div>
 
@@ -353,10 +340,8 @@
                             </div>
                             <small class="text-muted d-block">
                                 <i class="bi bi-info-circle me-1"></i>
-                                Materialized indexes (adjacency, entity-search, properties) speed
-                                Explorer Preview, expansion, GraphQL lists, and MCP
-                                <code>describe_entity</code>. Turn off to always read the live
-                                triple relation — Lakehouse Views only then hits source mapping SQL.
+                                {{ _("Materialized indexes (adjacency, entity-search, properties) speed Explorer Preview, expansion, GraphQL lists, and MCP") }}
+                                <code>describe_entity</code>{{ _(". Turn off to always read the live triple relation — Lakehouse Views only then hits source mapping SQL.") }}
                             </small>
                             <div class="small mt-2" id="searchCacheStatusLine"></div>
                         </div>
@@ -376,7 +361,7 @@
                                     {% endif %}
                                 </select>
                                 <button class="btn btn-outline-secondary" type="button" id="btnRefreshNeo4jDatabases"
-                                        title="Refresh Settings → Neo4j connections">
+                                        title="{{ _("Refresh Settings → Neo4j connections") }}">
                                     <i class="bi bi-arrow-clockwise"></i>
                                 </button>
                             </div>
@@ -393,8 +378,8 @@
                             <h6 class="alert-heading mb-2"><i class="bi bi-lightning-charge me-1"></i> {{ _("Dual Knowledge Graph") }}</h6>
                             <p class="small mb-2">{{ _("When you build the Knowledge Graph, OntoBricks creates two complementary representations:") }}</p>
                             <ul class="small mb-0">
-                                <li><strong>{{ _("Triple-Store Gateway") }}</strong> &mdash; a SQL VIEW in Unity Catalog that maps directly to your source data with no duplication. Used for <em>{{ _("Quality") }}</em> checks.</li>
-                                <li><strong>{{ _("Graph Database") }}</strong> &mdash; a Graph DB embedded graph for <em>{{ _("Graph Viewer") }}</em> exploration, <em>GraphQL</em> queries, and <em>API</em> access.</li>
+                                <li><strong>{{ _("Triple-Store Gateway") }}</strong> {{ _("— a SQL VIEW in Unity Catalog that maps directly to your source data with no duplication. Used for") }} <em>{{ _("Quality") }}</em> {{ _("checks.") }}</li>
+                                <li><strong>{{ _("Graph Database") }}</strong> {{ _("— a Graph DB embedded graph for") }} <em>{{ _("Graph Viewer") }}</em> {{ _("exploration,") }} <em>GraphQL</em> {{ _("queries, and") }} <em>API</em> {{ _("access.") }}</li>
                             </ul>
                         </div>
 
@@ -408,12 +393,10 @@
                                 <span class="input-group-text bg-light"><i class="bi bi-database"></i></span>
                                 <input type="text" class="form-control font-monospace ob-form-readonly-muted" id="domainTriplestoreFullName"
                                        value="{% if domain.delta.catalog and domain.delta.schema and domain.delta.table_name %}{{ domain.delta.catalog }}.{{ domain.delta.schema }}.{{ domain.delta.table_name }}{% endif %}"
-                                       readonly placeholder="Configure the registry in Settings to enable the Triple-Store Gateway">
+                                       readonly placeholder="{{ _("Configure the registry in Settings to enable the Triple-Store Gateway") }}">
                             </div>
                             <small class="text-muted">
-                                <i class="bi bi-info-circle me-1"></i>The Triple-Store Gateway VIEW is always created in the
-                                registry's <strong>catalog.schema</strong>.  Its name is derived from the domain
-                                name and version (<code>triplestore_&lt;domain&gt;_V&lt;version&gt;</code>).
+                                <i class="bi bi-info-circle me-1"></i>{{ _("The Triple-Store Gateway VIEW is always created in the registry's") }} <strong>catalog.schema</strong>{{ _(". Its name is derived from the domain name and version (") }}<code>triplestore_&lt;domain&gt;_V&lt;version&gt;</code>).
                             </small>
                         </div>
 
@@ -422,10 +405,8 @@
                              id="graphAccessInfoSection">
                             <h6 class="alert-heading mb-2"><i class="bi bi-shield-lock me-1"></i> {{ _("Data Access & Permissions") }}</h6>
                             <p class="small mb-3">
-                                Whose identity a graph read runs under depends on the backend selected above.
-                                In Databricks Apps every graph read also requires <strong>{{ _("Team membership") }}</strong>
-                                on this domain (<em>{{ _("Viewer") }}</em> role or higher); App administrators bypass, and
-                                these checks are disabled in local development.
+                                {{ _("Whose identity a graph read runs under depends on the backend selected above. In Databricks Apps every graph read also requires") }} <strong>{{ _("Team membership") }}</strong>
+                                {{ _("on this domain (") }}<em>{{ _("Viewer") }}</em> {{ _("role or higher); App administrators bypass, and these checks are disabled in local development.") }}
                             </p>
 
                             {% set _backend = domain.graph_backend or 'lakebase' %}
@@ -437,15 +418,11 @@
                                     <i class="bi bi-hdd-network me-1"></i>Lakehouse <span class="text-muted">(Unity Catalog)</span>
                                 </div>
                                 <ul class="small mb-0">
-                                    <li><strong>Reads run as</strong> the signed-in user &mdash;
-                                        <i class="bi bi-check-circle-fill text-success me-1"></i>on-behalf-of (OBO).</li>
-                                    <li><strong>Read requires</strong> the caller's own Unity Catalog grants on the
-                                        data (<code>USE CATALOG</code> / <code>USE SCHEMA</code> / <code>SELECT</code>,
-                                        and <code>EXECUTE</code> for functions) <em>and</em> Team Viewer+.</li>
-                                    <li>A user who lacks the required UC grants is <strong>denied</strong> &mdash; the
-                                        read never silently falls back to the service principal.</li>
-                                    <li>The <strong>build</strong> (materialising the graph) runs as the app service
-                                        principal, not the user.</li>
+                                    <li><strong>{{ _("Reads run as") }}</strong> {{ _("the signed-in user —") }}
+                                        <i class="bi bi-check-circle-fill text-success me-1"></i>{{ _("on-behalf-of (OBO).") }}</li>
+                                    <li><strong>{{ _("Read requires") }}</strong> {{ _("the caller's own Unity Catalog grants on the data (") }}<code>USE CATALOG</code> / <code>USE SCHEMA</code> / <code>SELECT</code>{{ _(", and") }} <code>EXECUTE</code> {{ _("for functions)") }} <em>{{ _("and") }}</em> {{ _("Team Viewer+.") }}</li>
+                                    <li>{{ _("A user who lacks the required UC grants is") }} <strong>{{ _("denied") }}</strong> {{ _("— the read never silently falls back to the service principal.") }}</li>
+                                    <li>{{ _("The") }} <strong>{{ _("build") }}</strong> {{ _("(materialising the graph) runs as the app service principal, not the user.") }}</li>
                                 </ul>
                             </div>
 
@@ -453,15 +430,13 @@
                             <div class="graph-access-detail {% if _backend != 'lakebase' %}d-none{% endif %}"
                                  data-backend="lakebase">
                                 <div class="fw-semibold mb-1">
-                                    <i class="bi bi-database me-1"></i>Lakebase <span class="text-muted">(Postgres)</span>
+                                    <i class="bi bi-database me-1"></i>Lakebase <span class="text-muted">{{ _("(Postgres)") }}</span>
                                 </div>
                                 <ul class="small mb-0">
-                                    <li><strong>Reads run as</strong> the app service principal &mdash;
-                                        <i class="bi bi-dash-circle text-muted me-1"></i>no OBO (Postgres carries no
-                                        Unity Catalog identity).</li>
-                                    <li><strong>Read requires</strong> Team membership on this domain
-                                        (Viewer role or higher); the query is pinned to this domain's graph table.</li>
-                                    <li>Both reads and the build use the same service-principal identity.</li>
+                                    <li><strong>{{ _("Reads run as") }}</strong> {{ _("the app service principal —") }}
+                                        <i class="bi bi-dash-circle text-muted me-1"></i>{{ _("no OBO (Postgres carries no Unity Catalog identity).") }}</li>
+                                    <li><strong>{{ _("Read requires") }}</strong> {{ _("Team membership on this domain (Viewer role or higher); the query is pinned to this domain's graph table.") }}</li>
+                                    <li>{{ _("Both reads and the build use the same service-principal identity.") }}</li>
                                 </ul>
                             </div>
 
@@ -472,12 +447,10 @@
                                     <i class="bi bi-diagram-3 me-1"></i>Neo4j
                                 </div>
                                 <ul class="small mb-0">
-                                    <li><strong>Reads run as</strong> the stored Bolt profile
-                                        (<a href="/settings?section=neo4j">{{ _("Settings → Neo4j") }}</a>) &mdash;
-                                        <i class="bi bi-dash-circle text-muted me-1"></i>no OBO.</li>
-                                    <li><strong>Read requires</strong> Team membership on this domain
-                                        (Viewer role or higher); queries are pinned to this domain's Neo4j database.</li>
-                                    <li>Both reads and the build use the same Bolt profile identity.</li>
+                                    <li><strong>{{ _("Reads run as") }}</strong> {{ _("the stored Bolt profile (") }}<a href="/settings?section=neo4j">{{ _("Settings → Neo4j") }}</a>) &mdash;
+                                        <i class="bi bi-dash-circle text-muted me-1"></i>{{ _("no OBO.") }}</li>
+                                    <li><strong>{{ _("Read requires") }}</strong> {{ _("Team membership on this domain (Viewer role or higher); queries are pinned to this domain's Neo4j database.") }}</li>
+                                    <li>{{ _("Both reads and the build use the same Bolt profile identity.") }}</li>
                                 </ul>
                             </div>
                         </div>
@@ -488,10 +461,8 @@
 
                         <div class="alert alert-light border small mb-4">
                             <i class="bi bi-info-circle me-1"></i>
-                            Controls what an MCP client (Databricks Playground, Claude, an agent) sees
-                            when it selects this domain. Settings apply as soon as the client calls
-                            <code>select_domain</code> &mdash; no MCP server restart. They have no effect
-                            on this authoring UI, which always shows the full ontology.
+                            {{ _("Controls what an MCP client (Databricks Playground, Claude, an agent) sees when it selects this domain. Settings apply as soon as the client calls") }}
+                            <code>select_domain</code> {{ _("— no MCP server restart. They have no effect on this authoring UI, which always shows the full ontology.") }}
                         </div>
 
                         <!-- Exposed tools -->
@@ -523,8 +494,7 @@
                                 {% endfor %}
                             </div>
                             <small class="text-muted d-block mt-2">
-                                <i class="bi bi-shield-lock me-1"></i>Always exposed (they run before a domain
-                                is selected, so no per-domain policy can hide them):
+                                <i class="bi bi-shield-lock me-1"></i>{{ _("Always exposed (they run before a domain is selected, so no per-domain policy can hide them):") }}
                                 {% for name in domain.mcp_registry_tools %}<code>{{ name }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.
                             </small>
                         </div>
@@ -536,8 +506,8 @@
                             </label>
                             <p class="small text-muted">
                                 {{ _("How the ontology attachments are surfaced to the model.") }}
-                                <strong>{{ _("Preferred") }}</strong> turns the hint into a directive instruction;
-                                <strong>{{ _("Disabled") }}</strong> withholds the element from every MCP response.
+                                <strong>{{ _("Preferred") }}</strong> {{ _("turns the hint into a directive instruction;") }}
+                                <strong>{{ _("Disabled") }}</strong> {{ _("withholds the element from every MCP response.") }}
                             </p>
                             {% for feature in domain.mcp_context_features %}
                             <div class="row align-items-center mb-2">
@@ -560,8 +530,8 @@
 
                         <div class="alert alert-warning border small mt-3 py-2 mb-0">
                             <i class="bi bi-exclamation-triangle me-1"></i>
-                            Disabling <strong>{{ _("Actions") }}</strong> also refuses <code>invoke_entity_action</code>
-                            calls, even when that tool stays checked above.
+                            {{ _("Disabling") }} <strong>{{ _("Actions") }}</strong> {{ _("also refuses") }} <code>invoke_entity_action</code>
+                            {{ _("calls, even when that tool stays checked above.") }}
                         </div>
                     </div>
 

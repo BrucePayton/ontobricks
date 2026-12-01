@@ -276,10 +276,10 @@ function applyWarehouseIcon(warehouse) {
     if (!icon) return;
     if (warehouse.warehouse_id) {
         icon.style.color = 'var(--bs-success)';
-        if (link) link.title = 'SQL Warehouse configured – click to change';
+        if (link) link.title = window.OB.i18n.t('SQL Warehouse configured – click to change');
     } else {
         icon.style.color = 'var(--bs-danger)';
-        if (link) link.title = 'No SQL Warehouse selected – click to configure';
+        if (link) link.title = window.OB.i18n.t('No SQL Warehouse selected – click to configure');
     }
 }
 
@@ -310,7 +310,7 @@ function applyDomainStatusBadge(el, status) {
         el.parentNode.insertBefore(badge, el.nextSibling);
     }
     badge.className = 'domain-status-badge badge border ms-2 ' + cfg.cls;
-    badge.textContent = cfg.label;
+    badge.textContent = window.OB.i18n.t(cfg.label);
 }
 
 /**
@@ -352,7 +352,7 @@ function applyDomainInfo(data) {
             currentDomainNameEl.textContent = domainName;
             applyDomainStatusBadge(currentDomainNameEl, status);
         } else {
-            currentDomainNameEl.textContent = 'Domain';
+            currentDomainNameEl.textContent = window.OB.i18n.t('Domain');
             applyDomainStatusBadge(currentDomainNameEl, null);
         }
     }
@@ -373,7 +373,7 @@ function applyDomainInfo(data) {
                 `Open workspace map for ${domainName}, version ${version}, ${statusLabel(status)}`
             );
         } else {
-            contextTrigger.setAttribute('aria-label', 'Open workspace map for Domain');
+            contextTrigger.setAttribute('aria-label', window.OB.i18n.t('Open workspace map for Domain'));
         }
     }
     const settingsReturnLink = document.getElementById('settingsDomainReturnLink');
@@ -383,8 +383,8 @@ function applyDomainInfo(data) {
             settingsReturnLink.setAttribute('aria-label', label);
             settingsReturnLink.setAttribute('title', label);
         } else {
-            settingsReturnLink.setAttribute('aria-label', 'Back to domain');
-            settingsReturnLink.setAttribute('title', 'Back to domain');
+            settingsReturnLink.setAttribute('aria-label', window.OB.i18n.t('Back to domain'));
+            settingsReturnLink.setAttribute('title', window.OB.i18n.t('Back to domain'));
         }
     }
 
@@ -460,7 +460,7 @@ function updateMenusForDomainStatus(isSaved) {
             link.removeAttribute('title');
         } else {
             link.classList.add('nav-disabled');
-            link.setAttribute('title', 'Save domain to Unity Catalog first');
+            link.setAttribute('title', window.OB.i18n.t('Save domain to Unity Catalog first'));
         }
     });
     
@@ -476,7 +476,7 @@ function updateMenusForDomainStatus(isSaved) {
             item.classList.add('disabled');
             item.style.pointerEvents = 'none';
             item.style.opacity = '0.5';
-            item.setAttribute('title', 'Save domain to Unity Catalog first');
+            item.setAttribute('title', window.OB.i18n.t('Save domain to Unity Catalog first'));
         }
     });
     
@@ -488,7 +488,7 @@ function updateMenusForDomainStatus(isSaved) {
             link.removeAttribute('title');
         } else {
             link.classList.add('sidebar-disabled');
-            link.setAttribute('title', 'Save domain to Unity Catalog first');
+            link.setAttribute('title', window.OB.i18n.t('Save domain to Unity Catalog first'));
         }
     });
     
@@ -502,7 +502,7 @@ function updateMenusForDomainStatus(isSaved) {
         } else {
             btn.disabled = true;
             btn.classList.add('disabled');
-            btn.setAttribute('title', 'Save domain to Unity Catalog first');
+            btn.setAttribute('title', window.OB.i18n.t('Save domain to Unity Catalog first'));
         }
     });
     
@@ -530,8 +530,7 @@ function updateNewDomainMessage(showMessage) {
                 <div id="newDomainMessage" class="alert alert-info d-flex align-items-center mt-3" role="alert">
                     <i class="bi bi-info-circle-fill me-2 fs-5"></i>
                     <div>
-                        <strong>New Domain</strong> - Please fill in the <strong>Domain Name</strong> and <strong>Base URI</strong>, 
-                        then click <strong>Save Domain to Unity Catalog</strong> to enable all features.
+                        <strong>${escapeHtml(window.OB.i18n.t("New Domain"))}</strong> ${escapeHtml(window.OB.i18n.t("- Please fill in the"))} <strong>${escapeHtml(window.OB.i18n.t("Domain Name"))}</strong> ${escapeHtml(window.OB.i18n.t("and"))} <strong>${escapeHtml(window.OB.i18n.t("Base URI"))}</strong>${escapeHtml(window.OB.i18n.t(", then click"))} <strong>${escapeHtml(window.OB.i18n.t("Save Domain to Unity Catalog"))}</strong> ${escapeHtml(window.OB.i18n.t("to enable all features."))}
                     </div>
                 </div>
             `;
@@ -838,7 +837,7 @@ function validateDomainInfoForm() {
     if (neo4jConnEl && neo4jConnEl.value) return true;
     if (typeof showNotification === 'function') {
         showNotification(
-            'Select a Neo4j connection (managed in Settings → Neo4j) before saving.',
+            window.OB.i18n.t('Select a Neo4j connection (managed in Settings → Neo4j) before saving.'),
             'warning'
         );
     }
@@ -920,7 +919,7 @@ async function doDomainSave(opts = {}) {
             try { _nameEl.focus(); } catch (e) {}
             return false;
         }
-        showNotification('Saving domain to registry...', 'info', 5000);
+        showNotification(window.OB.i18n.t('Saving domain to registry...'), 'info', 5000);
         const response = await fetch('/domain/save-to-uc', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -973,7 +972,7 @@ async function closeCurrentDomain(options = {}) {
     try {
         loaded = await hasLoadedDomain();
     } catch (error) {
-        showNotification('Could not determine whether a domain is open.', 'error');
+        showNotification(window.OB.i18n.t('Could not determine whether a domain is open.'), 'error');
         return false;
     }
     if (!loaded) return true;
@@ -1040,7 +1039,7 @@ function showCloseDomainDialog(options = {}) {
             ? 'Do you want to save your changes before closing?'
             : 'This domain is open in read-only mode and cannot be saved from this session.';
         const saveAction = allowSave ? `<button type="button" class="btn btn-primary" id="closeSaveBtn">
-                   <i class="bi bi-cloud-upload"></i> Save &amp; Close
+                   <i class="bi bi-cloud-upload"></i> ${escapeHtml(window.OB.i18n.t("Save & Close"))}
                </button>`
             : '';
         const modalHtml = `
@@ -1048,17 +1047,17 @@ function showCloseDomainDialog(options = {}) {
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h5 class="modal-title"><i class="bi bi-x-circle me-2"></i>Close Domain</h5>
+                            <h5 class="modal-title"><i class="bi bi-x-circle me-2"></i>${escapeHtml(window.OB.i18n.t("Close Domain"))}</h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <p class="mb-2">Closing releases the edit lock so another user can edit this domain.</p>
+                            <p class="mb-2">${escapeHtml(window.OB.i18n.t("Closing releases the edit lock so another user can edit this domain."))}</p>
                             <p class="text-muted mb-0">${closeHint}</p>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" id="closeCancelBtn">Cancel</button>
+                            <button type="button" class="btn btn-secondary" id="closeCancelBtn">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                             <button type="button" class="btn btn-outline-danger" id="closeDiscardBtn">
-                                <i class="bi bi-x-lg"></i> Close without saving
+                                <i class="bi bi-x-lg"></i> ${escapeHtml(window.OB.i18n.t("Close without saving"))}
                             </button>
                             ${saveAction}
                         </div>
@@ -1115,7 +1114,7 @@ async function createNewDomainVersion(options = {}) {
     showDomainLoading('Creating and loading new version…');
 
     try {
-        showNotification('Creating new version…', 'info', 2000);
+        showNotification(window.OB.i18n.t('Creating new version…'), 'info', 2000);
 
         const response = await fetch('/domain/create-version', {
             method: 'POST',
@@ -1160,7 +1159,7 @@ async function domainSwitch() {
         const resp = await fetch('/domain/info', { credentials: 'same-origin' });
         info = await resp.json();
     } catch (e) {
-        showNotification('Could not read the current domain', 'error');
+        showNotification(window.OB.i18n.t('Could not read the current domain'), 'error');
         return;
     }
 
@@ -1169,7 +1168,7 @@ async function domainSwitch() {
     const currentVersion = (info && (info.info && info.info.version)) || (info && info.version) || '';
 
     if (!domainSlug) {
-        showNotification('Save the domain to the registry first before switching versions', 'warning');
+        showNotification(window.OB.i18n.t('Save the domain to the registry first before switching versions'), 'warning');
         return;
     }
 
@@ -1199,37 +1198,37 @@ function showSwitchDomainDialog(domainSlug, domainName, currentVersion) {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-arrow-repeat me-2"></i>Switch Version</h5>
+                        <h5 class="modal-title"><i class="bi bi-arrow-repeat me-2"></i>${escapeHtml(window.OB.i18n.t("Switch Version"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <p class="mb-2 small text-muted">
-                            <i class="bi bi-diagram-3 me-1"></i>Domain: <strong>${escapeHtmlAttr(domainName)}</strong>
+                            <i class="bi bi-diagram-3 me-1"></i>${escapeHtml(window.OB.i18n.t("Domain:"))} <strong>${escapeHtmlAttr(domainName)}</strong>
                         </p>
                         <div class="mb-3">
-                            <label class="form-label" for="switchVersionSelect">Version to load</label>
+                            <label class="form-label" for="switchVersionSelect">${escapeHtml(window.OB.i18n.t("Version to load"))}</label>
                             <select class="form-select" id="switchVersionSelect" disabled>
-                                <option value="">Loading versions…</option>
+                                <option value="">${escapeHtml(window.OB.i18n.t("Loading versions…"))}</option>
                             </select>
-                            <div class="form-text">Pick the current version to reload it from the Registry, or another version to switch.</div>
+                            <div class="form-text">${escapeHtml(window.OB.i18n.t("Pick the current version to reload it from the Registry, or another version to switch."))}</div>
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="switchSaveFirst" checked>
                             <label class="form-check-label" for="switchSaveFirst">
-                                Save my changes before switching
+                                ${escapeHtml(window.OB.i18n.t("Save my changes before switching"))}
                             </label>
                             <div class="form-text text-warning-emphasis" id="switchSaveFirstHint">
-                                <i class="bi bi-exclamation-triangle me-1"></i>Unchecking discards any unsaved changes.
+                                <i class="bi bi-exclamation-triangle me-1"></i>${escapeHtml(window.OB.i18n.t("Unchecking discards any unsaved changes."))}
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary" id="btnCreateVersionFromSwitch">
-                            <i class="bi bi-plus-circle me-1"></i> New Version
+                            <i class="bi bi-plus-circle me-1"></i> ${escapeHtml(window.OB.i18n.t("New Version"))}
                         </button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                         <button type="button" class="btn btn-primary" id="btnConfirmSwitch" disabled>
-                            <i class="bi bi-arrow-repeat"></i> Switch
+                            <i class="bi bi-arrow-repeat"></i> ${escapeHtml(window.OB.i18n.t("Switch"))}
                         </button>
                     </div>
                 </div>
@@ -1254,7 +1253,7 @@ function showSwitchDomainDialog(domainSlug, domainName, currentVersion) {
         const select = document.getElementById('switchVersionSelect');
         const version = select.value;
         if (!version) {
-            showNotification('Please select a version', 'warning');
+            showNotification(window.OB.i18n.t('Please select a version'), 'warning');
             return;
         }
         const saveCheckbox = document.getElementById('switchSaveFirst');
@@ -1294,7 +1293,7 @@ function configureSwitchSaveOption() {
         saveHint.classList.remove('text-warning-emphasis');
         saveHint.classList.add('text-muted');
         saveHint.innerHTML =
-            '<i class="bi bi-lock me-1"></i>This version is read-only; switching will not save changes.';
+            ("<i class=\"bi bi-lock me-1\"></i>" + escapeHtml(window.OB.i18n.t("This version is read-only; switching will not save changes.")) + "");
     }
 }
 
@@ -1310,7 +1309,7 @@ async function populateSwitchVersions(currentVersion) {
         const data = await resp.json();
 
         if (!data.success || !data.versions || data.versions.length === 0) {
-            select.innerHTML = '<option value="">No versions found</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No versions found")) + "</option>");
             return;
         }
 
@@ -1318,7 +1317,7 @@ async function populateSwitchVersions(currentVersion) {
         data.versions.forEach((v) => {
             const ver = String(v.version);
             const isCurrent = v.is_current || ver === String(currentVersion);
-            const label = `v${ver} — ${statusLabel(v.status)}` + (isCurrent ? ' (current — reload)' : '');
+            const label = `v${ver} — ${statusLabel(v.status)}` + (isCurrent ? window.OB.i18n.t(' (current — reload)') : '');
             const opt = document.createElement('option');
             opt.value = ver;
             opt.textContent = label;
@@ -1328,7 +1327,7 @@ async function populateSwitchVersions(currentVersion) {
         select.disabled = false;
         confirmBtn.disabled = false;
     } catch (e) {
-        select.innerHTML = '<option value="">Error loading versions</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading versions")) + "</option>");
     }
 }
 
@@ -1368,17 +1367,17 @@ function showWarehouseRequiredDialog() {
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header bg-warning">
-                        <h5 class="modal-title"><i class="bi bi-exclamation-triangle"></i> SQL Warehouse Required</h5>
+                        <h5 class="modal-title"><i class="bi bi-exclamation-triangle"></i> ${escapeHtml(window.OB.i18n.t("SQL Warehouse Required"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <p>To load a domain from Unity Catalog, you need to select a SQL Warehouse first.</p>
-                        <p class="text-muted mb-0">Go to <strong>Settings</strong> to select an available SQL Warehouse.</p>
+                        <p>${escapeHtml(window.OB.i18n.t("To load a domain from Unity Catalog, you need to select a SQL Warehouse first."))}</p>
+                        <p class="text-muted mb-0">${escapeHtml(window.OB.i18n.t("Go to"))} <strong>${escapeHtml(window.OB.i18n.t("Settings"))}</strong> ${escapeHtml(window.OB.i18n.t("to select an available SQL Warehouse."))}</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Close"))}</button>
                         <a href="/settings" class="btn btn-primary">
-                            <i class="bi bi-gear"></i> Go to Settings
+                            <i class="bi bi-gear"></i> ${escapeHtml(window.OB.i18n.t("Go to Settings"))}
                         </a>
                     </div>
                 </div>
@@ -1410,30 +1409,30 @@ function showDomainLoadDialog() {
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-cloud-download"></i> Load Domain from Registry</h5>
+                        <h5 class="modal-title"><i class="bi bi-cloud-download"></i> ${escapeHtml(window.OB.i18n.t("Load Domain from Registry"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div id="loadRegistryInfo" class="mb-3">
-                            <span class="spinner-border spinner-border-sm me-1"></span> Checking registry...
+                            <span class="spinner-border spinner-border-sm me-1"></span> ${escapeHtml(window.OB.i18n.t("Checking registry..."))}
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Domain</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Domain"))}</label>
                             <select class="form-select" id="loadDomainSelect" disabled>
-                                <option value="">Loading domains...</option>
+                                <option value="">${escapeHtml(window.OB.i18n.t("Loading domains..."))}</option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Version</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Version"))}</label>
                             <select class="form-select" id="loadVersionSelect" disabled>
-                                <option value="">Select domain first</option>
+                                <option value="">${escapeHtml(window.OB.i18n.t("Select domain first"))}</option>
                             </select>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                         <button type="button" class="btn btn-success" id="btnConfirmLoad" disabled>
-                            <i class="bi bi-cloud-download"></i> Load
+                            <i class="bi bi-cloud-download"></i> ${escapeHtml(window.OB.i18n.t("Load"))}
                         </button>
                     </div>
                 </div>
@@ -1453,7 +1452,7 @@ function showDomainLoadDialog() {
         const domainSlug = document.getElementById('loadDomainSelect').value;
         const version = document.getElementById('loadVersionSelect').value;
         if (!domainSlug || !version) {
-            showNotification('Please select a domain and version', 'warning');
+            showNotification(window.OB.i18n.t('Please select a domain and version'), 'warning');
             return;
         }
         modal.hide();
@@ -1469,16 +1468,16 @@ async function loadDomainsFromRegistry() {
         const regResp = await fetch('/settings/registry', { credentials: 'same-origin' });
         const reg = await regResp.json();
         if (!reg.configured) {
-            infoDiv.innerHTML = '<div class="alert alert-warning small mb-0"><i class="bi bi-exclamation-triangle me-1"></i> Registry not configured. <a href="/settings">Go to Settings</a></div>';
+            infoDiv.innerHTML = ("<div class=\"alert alert-warning small mb-0\"><i class=\"bi bi-exclamation-triangle me-1\"></i> " + escapeHtml(window.OB.i18n.t("Registry not configured.")) + " <a href=\"/settings\">" + escapeHtml(window.OB.i18n.t("Go to Settings")) + "</a></div>");
             return;
         }
-        infoDiv.innerHTML = '<div class="alert alert-success small mb-0"><i class="bi bi-check-circle-fill text-success me-1"></i> Registry</div>';
+        infoDiv.innerHTML = ("<div class=\"alert alert-success small mb-0\"><i class=\"bi bi-check-circle-fill text-success me-1\"></i> " + escapeHtml(window.OB.i18n.t("Registry")) + "</div>");
 
-        domainSelect.innerHTML = '<option value="">Loading domains...</option>';
+        domainSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading domains...")) + "</option>");
         const domainListResp = await fetch('/domain/list-projects', { credentials: 'same-origin' });
         const domainListData = await domainListResp.json();
 
-        domainSelect.innerHTML = '<option value="">Select domain...</option>';
+        domainSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select domain...")) + "</option>");
         domainSelect.disabled = false;
 
         const _domainList = domainListData.domains || domainListData.projects || [];
@@ -1487,12 +1486,12 @@ async function loadDomainsFromRegistry() {
                 domainSelect.innerHTML += `<option value="${d}">${d}</option>`;
             });
         } else {
-            domainSelect.innerHTML = '<option value="">No domains found</option>';
+            domainSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No domains found")) + "</option>");
         }
 
         domainSelect.onchange = () => loadVersionsForDomainFromRegistry(domainSelect.value);
     } catch (e) {
-        infoDiv.innerHTML = '<div class="alert alert-danger small mb-0">Error loading registry</div>';
+        infoDiv.innerHTML = ("<div class=\"alert alert-danger small mb-0\">" + escapeHtml(window.OB.i18n.t("Error loading registry")) + "</div>");
     }
 }
 
@@ -1502,16 +1501,16 @@ async function loadVersionsForDomainFromRegistry(domainName) {
 
     if (!domainName) {
         versionSelect.disabled = true;
-        versionSelect.innerHTML = '<option value="">Select domain first</option>';
+        versionSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select domain first")) + "</option>");
         return;
     }
 
     try {
-        versionSelect.innerHTML = '<option value="">Loading versions...</option>';
+        versionSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading versions...")) + "</option>");
         const resp = await fetch(`/domain/list-versions?domain_name=${encodeURIComponent(domainName)}`, { credentials: 'same-origin' });
         const data = await resp.json();
 
-        versionSelect.innerHTML = '<option value="">Select version...</option>';
+        versionSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select version...")) + "</option>");
         versionSelect.disabled = false;
 
         if (data.success && data.versions && data.versions.length > 0) {
@@ -1525,27 +1524,27 @@ async function loadVersionsForDomainFromRegistry(domainName) {
             versionSelect.value = sorted[0];
             document.getElementById('btnConfirmLoad').disabled = false;
         } else {
-            versionSelect.innerHTML = '<option value="">No versions found</option>';
+            versionSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No versions found")) + "</option>");
         }
 
         versionSelect.onchange = () => {
             document.getElementById('btnConfirmLoad').disabled = !versionSelect.value;
         };
     } catch (e) {
-        versionSelect.innerHTML = '<option value="">Error loading versions</option>';
+        versionSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading versions")) + "</option>");
     }
 }
 
 function statusLabel(status) {
     switch ((status || 'DRAFT').toUpperCase()) {
-        case 'PUBLISHED': return 'Published';
-        case 'IN-REVIEW': return 'In Review';
-        default: return 'Draft';
+        case 'PUBLISHED': return window.OB.i18n.t('Published');
+        case 'IN-REVIEW': return window.OB.i18n.t('In Review');
+        default: return window.OB.i18n.t('Draft');
     }
 }
 
 async function doDomainLoad(domainSlug, version) {
-    showDomainLoading(`Loading ${domainSlug}...`);
+    showDomainLoading(window.OB.i18n.t('Loading {name}...', {name: domainSlug}));
     try {
         const response = await fetch('/domain/load-from-uc', {
             method: 'POST',
@@ -1589,15 +1588,15 @@ function showVersionSelectionDialog(versions, importedDomain, onSelect) {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-clock-history me-2"></i>Select Version</h5>
+                        <h5 class="modal-title"><i class="bi bi-clock-history me-2"></i>${escapeHtml(window.OB.i18n.t("Select Version"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <p class="text-muted mb-3">This domain contains multiple versions. Select the version to load:</p>
+                        <p class="text-muted mb-3">${escapeHtml(window.OB.i18n.t("This domain contains multiple versions. Select the version to load:"))}</p>
                         <div id="versionSelectList" class="list-group"></div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                     </div>
                 </div>
             </div>
@@ -1622,7 +1621,7 @@ function showVersionSelectionDialog(versions, importedDomain, onSelect) {
         
         item.innerHTML = `
             <div>
-                <strong>Version ${version}</strong>
+                <strong>${escapeHtml(window.OB.i18n.t("Version"))} ${version}</strong>
                 <small class="text-muted d-block">${classCount} entities, ${propCount} relationships, ${mappingCount} assignments</small>
             </div>
             <i class="bi bi-chevron-right"></i>

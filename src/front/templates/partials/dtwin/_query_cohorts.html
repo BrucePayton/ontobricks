@@ -8,10 +8,9 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="mb-1"><i class="bi bi-people-fill me-2"></i>Cohort Discovery{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
+            <h4 class="mb-1"><i class="bi bi-people-fill me-2"></i>{{ _("Cohort Discovery") }}{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
             <p class="text-muted mb-0 small">
-                Run a saved cohort rule and inspect its preview.
-                Design rules in <em>Ontology → Advanced → Cohorts</em>
+                {{ _("Run a saved cohort rule and inspect its preview. Design rules in") }} <em>{{ _("Ontology → Advanced → Cohorts") }}</em>
             </p>
         </div>
         <div class="d-flex align-items-center gap-2">
@@ -19,23 +18,23 @@
             <button class="btn btn-sm btn-outline-secondary"
                     id="cohortOutputsBtn"
                     onclick="CohortModule.openOutputsModal()"
-                    title="Configure outputs (graph triples, UC table)">
-                <i class="bi bi-sliders me-1"></i>Outputs
+                    title="{{ _("Configure outputs (graph triples, UC table)") }}">
+                <i class="bi bi-sliders me-1"></i>{{ _("Outputs") }}
             </button>
             <button type="button" class="btn btn-sm btn-outline-secondary onto-discuss-btn"
-                    title="Open the Knowledge Graph discussion" aria-label="Open the Knowledge Graph discussion"
+                    title="{{ _("Open the Knowledge Graph discussion") }}" aria-label="{{ _("Open the Knowledge Graph discussion") }}"
                     onclick="openTwinDiscussion()">
                 <i class="bi bi-chat-dots"></i>
             </button>
             <button class="btn btn-sm btn-outline-secondary"
                     id="cohortPreviewBtn"
                     onclick="CohortModule.preview()" disabled>
-                <i class="bi bi-eye me-1"></i>Preview cohorts
+                <i class="bi bi-eye me-1"></i>{{ _("Preview cohorts") }}
             </button>
             <button class="btn btn-sm btn-primary"
                     id="cohortMaterializeBtn"
                     onclick="CohortModule.openMaterializeModal()" disabled>
-                <i class="bi bi-cloud-upload me-1"></i>Materialise
+                <i class="bi bi-cloud-upload me-1"></i>{{ _("Materialise") }}
             </button>
         </div>
     </div>
@@ -47,7 +46,7 @@
             <div class="card cohort-rail-card">
                 <div class="card-header d-flex justify-content-between align-items-center py-2 px-3 bg-transparent">
                     <span class="small fw-semibold text-muted">
-                        <i class="bi bi-list-ul me-1"></i>Saved rules
+                        <i class="bi bi-list-ul me-1"></i>{{ _("Saved rules") }}
                     </span>
                     <span class="badge bg-secondary bg-opacity-50" id="cohortRulesCount">
                         {{ reasoning_ctx.cohort_rules_count|default(0) }}
@@ -55,8 +54,8 @@
                 </div>
                 <div class="cohort-rail-body" id="cohortRulesList">
                     <div class="text-center py-4 text-muted small" id="cohortRulesEmpty">
-                        No rules yet. Design one in
-                        <em>Ontology → Advanced → Cohorts</em>.
+                        {{ _("No rules yet. Design one in") }}
+                        <em>{{ _("Ontology → Advanced → Cohorts") }}</em>.
                     </div>
                 </div>
             </div>
@@ -72,7 +71,7 @@
                 <!-- Preview results -->
                 <div id="cohortPreviewBody">
                     <div class="text-muted small fst-italic py-3">
-                        Pick a rule from the left pane and click <em>Preview cohorts</em>.
+                        {{ _("Pick a rule from the left pane and click") }} <em>{{ _("Preview cohorts") }}</em>.
                     </div>
                 </div>
 
@@ -81,14 +80,14 @@
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <label class="form-label small fw-semibold mb-0">
                             <i class="bi bi-bug me-1"></i>
-                            Path trace
+                            {{ _("Path trace") }}
                             <span class="text-muted fw-normal ms-1">
-                                — see which hop empties the walk
+                                {{ _("— see which hop empties the walk") }}
                             </span>
                         </label>
                         <button class="btn btn-sm btn-outline-secondary"
                                 onclick="CohortModule.tracePaths()">
-                            <i class="bi bi-activity me-1"></i>Trace path
+                            <i class="bi bi-activity me-1"></i>{{ _("Trace path") }}
                         </button>
                     </div>
                     <div id="cohortTraceResult" class="small"></div>
@@ -97,13 +96,13 @@
                 <div class="cohort-preview-explain mt-3 pt-3 border-top">
                     <label class="form-label small fw-semibold mb-1">
                         <i class="bi bi-question-circle me-1"></i>
-                        Why didn't a member end up in a cohort?
+                        {{ _("Why didn't a member end up in a cohort?") }}
                     </label>
                     <div class="input-group input-group-sm">
                         <input type="text" class="form-control" id="cohortExplainTarget"
-                               placeholder="Paste an entity URI…">
+                               placeholder="{{ _("Paste an entity URI…") }}">
                         <button class="btn btn-outline-secondary" onclick="CohortModule.explain()">
-                            Explain
+                            {{ _("Explain") }}
                         </button>
                     </div>
                     <div id="cohortExplainResult" class="mt-2 small"></div>

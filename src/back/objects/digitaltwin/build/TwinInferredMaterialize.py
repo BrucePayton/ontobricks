@@ -21,12 +21,13 @@ class TwinInferredMaterialize:
 
     @staticmethod
     def uri_triples(raw_triples: list) -> List[dict]:
+        """Validate IRI subjects/predicates; retain URI and literal objects."""
         return [
             t
             for t in raw_triples
             if is_uri(t.get("subject", ""))
             and is_uri(t.get("predicate", ""))
-            and is_uri(t.get("object", ""))
+            and isinstance(t.get("object"), str)
         ]
 
     @staticmethod

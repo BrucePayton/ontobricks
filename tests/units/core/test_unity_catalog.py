@@ -776,3 +776,15 @@ class TestCheckTableSelectPermission:
         assert "SELECT *" not in sql
         assert "MEASURE(`revenue`)" in sql
         assert "LIMIT 0" in sql
+
+
+def test_describe_sections_are_not_business_columns(auth_with_warehouse):
+    with patch("databricks.sql.connect") as connect:
+        _make_sql_mocks(connect, fetchall=[
+            ('party_id', 'string', 'Stable party identifier'),
+            ('# Clustering Information', '', ''),
+            ('# col_name', 'data_type', 'comment'),
+            ('party_id', 'string', None),
+        ])
+        columns = UnityCatalog(auth_with_warehouse).get_table_columns('cat', 'sch', 'company')
+        assert columns == [{'name': 'party_id', 'type': 'string', 'comment': 'Stable party identifier'}]

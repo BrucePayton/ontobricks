@@ -13,7 +13,7 @@
 document.getElementById('resetOntology')?.addEventListener('click', async function() {
     const confirmed = await showConfirmDialog({
         title: 'Reset Ontology',
-        message: 'Are you sure you want to reset the ontology? All entities and relationships will be cleared. <strong>This action cannot be undone.</strong>',
+        message: ("Are you sure you want to reset the ontology? All entities and relationships will be cleared. <strong>" + escapeHtml(window.OB.i18n.t("This action cannot be undone.")) + "</strong>"),
         confirmText: 'Reset',
         confirmClass: 'btn-danger',
         icon: 'exclamation-triangle'
@@ -67,7 +67,7 @@ document.getElementById('resetOntology')?.addEventListener('click', async functi
             OntologyState.network.setData({ nodes: [], edges: [] });
         }
         
-        showNotification('Ontology has been reset. All entities and relationships cleared.', 'success', 3000);
+        showNotification(window.OB.i18n.t('Ontology has been reset. All entities and relationships cleared.'), 'success', 3000);
         
         if (typeof window.refreshOntologyStatus === 'function') {
             window.refreshOntologyStatus();
@@ -97,24 +97,24 @@ async function autoValidateOntology() {
             };
             statusEl.innerHTML = `
                 <span class="badge bg-success">
-                    <i class="bi bi-check-circle-fill"></i> Valid
+                    <i class="bi bi-check-circle-fill"></i> ${escapeHtml(window.OB.i18n.t("Valid"))}
                 </span>
-                <small class="text-muted ms-2">${stats.classes} entities, ${stats.properties} relationships</small>
+                <small class="text-muted ms-2">${escapeHtml(window.OB.i18n.t('{entities} entities, {relationships} relationships', {entities: stats.classes, relationships: stats.properties}))}</small>
             `;
         } else if (result.issues && result.issues.length > 0) {
             const issueText = result.issues[0];
             statusEl.innerHTML = `
                 <span class="badge bg-danger">
-                    <i class="bi bi-x-circle-fill"></i> Invalid
+                    <i class="bi bi-x-circle-fill"></i> ${escapeHtml(window.OB.i18n.t("Invalid"))}
                 </span>
                 <small class="text-danger ms-2">${issueText}</small>
             `;
         } else {
             statusEl.innerHTML = `
                 <span class="badge bg-warning text-dark">
-                    <i class="bi bi-exclamation-triangle-fill"></i> Incomplete
+                    <i class="bi bi-exclamation-triangle-fill"></i> ${escapeHtml(window.OB.i18n.t("Incomplete"))}
                 </span>
-                <small class="text-muted ms-2">Add entities to create a valid ontology</small>
+                <small class="text-muted ms-2">${escapeHtml(window.OB.i18n.t("Add entities to create a valid ontology"))}</small>
             `;
         }
         
@@ -128,7 +128,7 @@ async function autoValidateOntology() {
         console.error('Auto-validation error:', error);
         statusEl.innerHTML = `
             <span class="badge bg-secondary">
-                <i class="bi bi-question-circle"></i> Unknown
+                <i class="bi bi-question-circle"></i> ${escapeHtml(window.OB.i18n.t("Unknown"))}
             </span>
         `;
         return null;
@@ -154,10 +154,10 @@ document.getElementById('importOwlBtn')?.addEventListener('click', function(e) {
         dropdown.style.cssText = 'position: absolute; z-index: 1050;';
         dropdown.innerHTML = `
             <a class="dropdown-item" href="#" id="importOwlLocal">
-                <i class="bi bi-hdd"></i> Import from Local File
+                <i class="bi bi-hdd"></i> ${escapeHtml(window.OB.i18n.t("Import from Local File"))}
             </a>
             <a class="dropdown-item" href="#" id="importOwlUC">
-                <i class="bi bi-cloud-download"></i> Import from Unity Catalog
+                <i class="bi bi-cloud-download"></i> ${escapeHtml(window.OB.i18n.t("Import from Unity Catalog"))}
             </a>
         `;
         this.parentElement.appendChild(dropdown);
@@ -200,7 +200,7 @@ document.getElementById('owlFileInput')?.addEventListener('change', async functi
     if (!file) return;
     
     try {
-        showNotification('Importing OWL file...', 'info', 2000);
+        showNotification(window.OB.i18n.t('Importing OWL file...'), 'info', 2000);
         const content = await file.text();
         await parseAndLoadOwl(content, file.name);
     } catch (error) {
@@ -380,7 +380,7 @@ function showOwlImportReport(filename, onto, details) {
                 <td><strong>${escapeHtml(cls.name)}</strong></td>
                 <td>${escapeHtml(cls.label || cls.name)}</td>
                 <td>${cls.parent ? escapeHtml(cls.parent) : '<span class="text-muted">-</span>'}</td>
-                <td>${attrs.length > 0 ? attrs.map(a => `<span class="badge bg-secondary me-1">${escapeHtml(a.name)}</span>`).join('') : '<span class="text-muted">none</span>'}</td>
+                <td>${attrs.length > 0 ? attrs.map(a => `<span class="badge bg-secondary me-1">${escapeHtml(a.name)}</span>`).join('') : ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("none")) + "</span>")}</td>
             </tr>
         `;
     });
@@ -398,7 +398,7 @@ function showOwlImportReport(filename, onto, details) {
             `;
         });
     } else {
-        relationshipsHtml = '<tr><td colspan="3" class="text-muted text-center">No relationships found</td></tr>';
+        relationshipsHtml = ("<tr><td colspan=\"3\" class=\"text-muted text-center\">" + escapeHtml(window.OB.i18n.t("No relationships found")) + "</td></tr>");
     }
     
     // Build orphan attributes HTML (if any)
@@ -420,15 +420,15 @@ function showOwlImportReport(filename, onto, details) {
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content">
                     <div class="modal-header bg-primary text-white">
-                        <h5 class="modal-title"><i class="bi bi-check-circle me-2"></i>OWL Import Report</h5>
+                        <h5 class="modal-title"><i class="bi bi-check-circle me-2"></i>${escapeHtml(window.OB.i18n.t("OWL Import Report"))}</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-info">
                             <i class="bi bi-file-earmark-text me-2"></i>
-                            <strong>File:</strong> ${escapeHtml(filename)}
+                            <strong>${escapeHtml(window.OB.i18n.t("File:"))}</strong> ${escapeHtml(filename)}
                             <br>
-                            <strong>Ontology:</strong> ${escapeHtml(onto.info.label || 'Unnamed')} 
+                            <strong>${escapeHtml(window.OB.i18n.t("Ontology:"))}</strong> ${escapeHtml(onto.info.label || 'Unnamed')}
                             <small class="text-muted">(${escapeHtml(onto.info.namespace || onto.info.uri || 'no namespace')})</small>
                         </div>
                         
@@ -438,7 +438,7 @@ function showOwlImportReport(filename, onto, details) {
                                 <div class="card bg-primary text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${details.classes.length}</h3>
-                                        <small>Entities</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Entities"))}</small>
                                     </div>
                                 </div>
                             </div>
@@ -446,7 +446,7 @@ function showOwlImportReport(filename, onto, details) {
                                 <div class="card bg-info text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${details.objectProperties.length}</h3>
-                                        <small>Relationships</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Relationships"))}</small>
                                     </div>
                                 </div>
                             </div>
@@ -454,7 +454,7 @@ function showOwlImportReport(filename, onto, details) {
                                 <div class="card bg-secondary text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${totalAttributesAssigned}</h3>
-                                        <small>Attributes</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Attributes"))}</small>
                                     </div>
                                 </div>
                             </div>
@@ -462,39 +462,39 @@ function showOwlImportReport(filename, onto, details) {
                                 <div class="card ${details.orphanAttributes.length > 0 ? 'bg-warning' : 'bg-success'} text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${details.orphanAttributes.length}</h3>
-                                        <small>Warnings</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Warnings"))}</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Entities Table -->
-                        <h6><i class="bi bi-diagram-3 me-2"></i>Imported Entities</h6>
+                        <h6><i class="bi bi-diagram-3 me-2"></i>${escapeHtml(window.OB.i18n.t("Imported Entities"))}</h6>
                         <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
                             <table class="table table-sm table-striped">
                                 <thead class="table-light sticky-top">
                                     <tr>
-                                        <th>Name</th>
-                                        <th>Label</th>
-                                        <th>Parent</th>
-                                        <th>Attributes</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Name"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Label"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Parent"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Attributes"))}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${classDetailsHtml || '<tr><td colspan="4" class="text-muted text-center">No entities found</td></tr>'}
+                                    ${classDetailsHtml || ("<tr><td colspan=\"4\" class=\"text-muted text-center\">" + escapeHtml(window.OB.i18n.t("No entities found")) + "</td></tr>")}
                                 </tbody>
                             </table>
                         </div>
                         
                         <!-- Relationships Table -->
-                        <h6 class="mt-4"><i class="bi bi-arrow-left-right me-2"></i>Imported Relationships</h6>
+                        <h6 class="mt-4"><i class="bi bi-arrow-left-right me-2"></i>${escapeHtml(window.OB.i18n.t("Imported Relationships"))}</h6>
                         <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
                             <table class="table table-sm table-striped">
                                 <thead class="table-light sticky-top">
                                     <tr>
-                                        <th>Name</th>
-                                        <th>Domain (From)</th>
-                                        <th>Range (To)</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Name"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Domain (From)"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Range (To)"))}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -506,7 +506,7 @@ function showOwlImportReport(filename, onto, details) {
                         ${orphanHtml}
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Close"))}</button>
                     </div>
                 </div>
             </div>
@@ -533,10 +533,10 @@ document.getElementById('importRdfsBtn')?.addEventListener('click', function(e) 
         dropdown.style.cssText = 'position: absolute; z-index: 1050;';
         dropdown.innerHTML = `
             <a class="dropdown-item" href="#" id="importRdfsLocal">
-                <i class="bi bi-hdd"></i> Import from Local File
+                <i class="bi bi-hdd"></i> ${escapeHtml(window.OB.i18n.t("Import from Local File"))}
             </a>
             <a class="dropdown-item" href="#" id="importRdfsUC">
-                <i class="bi bi-cloud-download"></i> Import from Unity Catalog
+                <i class="bi bi-cloud-download"></i> ${escapeHtml(window.OB.i18n.t("Import from Unity Catalog"))}
             </a>
         `;
         this.parentElement.appendChild(dropdown);
@@ -579,7 +579,7 @@ document.getElementById('rdfsFileInput')?.addEventListener('change', async funct
     if (!file) return;
     
     try {
-        showNotification('Importing RDFS file...', 'info', 2000);
+        showNotification(window.OB.i18n.t('Importing RDFS file...'), 'info', 2000);
         const content = await file.text();
         await parseAndLoadRdfs(content, file.name);
     } catch (error) {
@@ -759,7 +759,7 @@ function showRdfsImportReport(filename, onto, details) {
                 <td><strong>${escapeHtml(cls.name)}</strong></td>
                 <td>${escapeHtml(cls.label || cls.name)}</td>
                 <td>${cls.parent ? escapeHtml(cls.parent) : '<span class="text-muted">-</span>'}</td>
-                <td>${attrs.length > 0 ? attrs.map(a => `<span class="badge bg-secondary me-1">${escapeHtml(a.name)}</span>`).join('') : '<span class="text-muted">none</span>'}</td>
+                <td>${attrs.length > 0 ? attrs.map(a => `<span class="badge bg-secondary me-1">${escapeHtml(a.name)}</span>`).join('') : ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("none")) + "</span>")}</td>
             </tr>
         `;
     });
@@ -777,7 +777,7 @@ function showRdfsImportReport(filename, onto, details) {
             `;
         });
     } else {
-        relationshipsHtml = '<tr><td colspan="3" class="text-muted text-center">No relationships found</td></tr>';
+        relationshipsHtml = ("<tr><td colspan=\"3\" class=\"text-muted text-center\">" + escapeHtml(window.OB.i18n.t("No relationships found")) + "</td></tr>");
     }
     
     // Build orphan attributes HTML (if any)
@@ -799,15 +799,15 @@ function showRdfsImportReport(filename, onto, details) {
             <div class="modal-dialog modal-lg modal-dialog-scrollable">
                 <div class="modal-content">
                     <div class="modal-header bg-success text-white">
-                        <h5 class="modal-title"><i class="bi bi-check-circle me-2"></i>RDFS Import Report</h5>
+                        <h5 class="modal-title"><i class="bi bi-check-circle me-2"></i>${escapeHtml(window.OB.i18n.t("RDFS Import Report"))}</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-info">
                             <i class="bi bi-file-earmark-text me-2"></i>
-                            <strong>File:</strong> ${escapeHtml(filename)}
+                            <strong>${escapeHtml(window.OB.i18n.t("File:"))}</strong> ${escapeHtml(filename)}
                             <br>
-                            <strong>Ontology:</strong> ${escapeHtml(onto.info.label || 'Unnamed')} 
+                            <strong>${escapeHtml(window.OB.i18n.t("Ontology:"))}</strong> ${escapeHtml(onto.info.label || 'Unnamed')}
                             <small class="text-muted">(${escapeHtml(onto.info.namespace || onto.info.uri || 'no namespace')})</small>
                         </div>
                         
@@ -817,7 +817,7 @@ function showRdfsImportReport(filename, onto, details) {
                                 <div class="card bg-primary text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${details.classes.length}</h3>
-                                        <small>Entities</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Entities"))}</small>
                                     </div>
                                 </div>
                             </div>
@@ -825,7 +825,7 @@ function showRdfsImportReport(filename, onto, details) {
                                 <div class="card bg-info text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${details.objectProperties.length}</h3>
-                                        <small>Relationships</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Relationships"))}</small>
                                     </div>
                                 </div>
                             </div>
@@ -833,7 +833,7 @@ function showRdfsImportReport(filename, onto, details) {
                                 <div class="card bg-secondary text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${totalAttributesAssigned}</h3>
-                                        <small>Attributes</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Attributes"))}</small>
                                     </div>
                                 </div>
                             </div>
@@ -841,39 +841,39 @@ function showRdfsImportReport(filename, onto, details) {
                                 <div class="card ${details.orphanAttributes.length > 0 ? 'bg-warning' : 'bg-success'} text-white">
                                     <div class="card-body py-2">
                                         <h3 class="mb-0">${details.orphanAttributes.length}</h3>
-                                        <small>Warnings</small>
+                                        <small>${escapeHtml(window.OB.i18n.t("Warnings"))}</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         
                         <!-- Entities Table -->
-                        <h6><i class="bi bi-diagram-3 me-2"></i>Imported Entities</h6>
+                        <h6><i class="bi bi-diagram-3 me-2"></i>${escapeHtml(window.OB.i18n.t("Imported Entities"))}</h6>
                         <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
                             <table class="table table-sm table-striped">
                                 <thead class="table-light sticky-top">
                                     <tr>
-                                        <th>Name</th>
-                                        <th>Label</th>
-                                        <th>Parent</th>
-                                        <th>Attributes</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Name"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Label"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Parent"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Attributes"))}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    ${classDetailsHtml || '<tr><td colspan="4" class="text-muted text-center">No entities found</td></tr>'}
+                                    ${classDetailsHtml || ("<tr><td colspan=\"4\" class=\"text-muted text-center\">" + escapeHtml(window.OB.i18n.t("No entities found")) + "</td></tr>")}
                                 </tbody>
                             </table>
                         </div>
                         
                         <!-- Relationships Table -->
-                        <h6 class="mt-4"><i class="bi bi-arrow-left-right me-2"></i>Imported Relationships</h6>
+                        <h6 class="mt-4"><i class="bi bi-arrow-left-right me-2"></i>${escapeHtml(window.OB.i18n.t("Imported Relationships"))}</h6>
                         <div class="table-responsive" style="max-height: 200px; overflow-y: auto;">
                             <table class="table table-sm table-striped">
                                 <thead class="table-light sticky-top">
                                     <tr>
-                                        <th>Name</th>
-                                        <th>Domain (From)</th>
-                                        <th>Range (To)</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Name"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Domain (From)"))}</th>
+                                        <th>${escapeHtml(window.OB.i18n.t("Range (To)"))}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -885,7 +885,7 @@ function showRdfsImportReport(filename, onto, details) {
                         ${orphanHtml}
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Close"))}</button>
                     </div>
                 </div>
             </div>
@@ -908,10 +908,10 @@ document.getElementById('exportOwlBtn')?.addEventListener('click', function(e) {
         dropdown.style.cssText = 'position: absolute; z-index: 1050;';
         dropdown.innerHTML = `
             <a class="dropdown-item" href="#" id="exportOwlLocal">
-                <i class="bi bi-hdd"></i> Export to Local File
+                <i class="bi bi-hdd"></i> ${escapeHtml(window.OB.i18n.t("Export to Local File"))}
             </a>
             <a class="dropdown-item" href="#" id="exportOwlUC">
-                <i class="bi bi-cloud-upload"></i> Export to Unity Catalog
+                <i class="bi bi-cloud-upload"></i> ${escapeHtml(window.OB.i18n.t("Export to Unity Catalog"))}
             </a>
         `;
         this.parentElement.appendChild(dropdown);
@@ -951,7 +951,7 @@ document.getElementById('exportOwlBtn')?.addEventListener('click', function(e) {
 function exportOwlToLocal() {
     const owlContent = document.getElementById('owlPreview').value;
     if (!owlContent) {
-        showNotification('No OWL content to export. Please create an ontology first.', 'warning');
+        showNotification(window.OB.i18n.t('No OWL content to export. Please create an ontology first.'), 'warning');
         return;
     }
     
@@ -975,7 +975,7 @@ function exportOwlToLocal() {
 function exportOwlToUC() {
     const owlContent = document.getElementById('owlPreview').value;
     if (!owlContent) {
-        showNotification('No OWL content to export. Please create an ontology first.', 'warning');
+        showNotification(window.OB.i18n.t('No OWL content to export. Please create an ontology first.'), 'warning');
         return;
     }
     

@@ -6,6 +6,8 @@ a metric view apart from a plain table before mapping it — a metric view is
 queried with ``MEASURE()`` + ``GROUP BY``, never ``SELECT *``.
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 import pytest
@@ -18,7 +20,7 @@ METADATA_HTML = REPO_ROOT / "src/front/templates/partials/domain/_domain_metadat
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 class TestTheObjectKindHelperExists:
@@ -71,7 +73,7 @@ def test_no_ui_label_still_says_data_source():
     for path in FRONT_ROOT.rglob("*"):
         if path.suffix not in {".html", ".js", ".json"} or not path.is_file():
             continue
-        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        for lineno, line in enumerate(read_ui_source(path).splitlines(), 1):
             if line.lstrip().startswith(_COMMENT_PREFIXES):
                 continue
             lowered = line.lower()

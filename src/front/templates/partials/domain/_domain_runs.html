@@ -9,11 +9,11 @@
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div>
             <h4 class="mb-1"><i class="bi bi-list-check me-2"></i>{{ _("Runs") }}</h4>
-            <p class="text-muted mb-0 small">Build and analytics history for this domain (newest first)</p>
+            <p class="text-muted mb-0 small">{{ _("Build and analytics history for this domain (newest first)") }}</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReloadRuns"
-                    onclick="loadDomainRuns()" title="Reload runs from the registry">
+                    onclick="loadDomainRuns()" title="{{ _("Reload runs from the registry") }}">
                 <i class="bi bi-arrow-counterclockwise me-1"></i> {{ _("Refresh") }}
             </button>
         </div>
@@ -26,14 +26,14 @@
             <button class="nav-link active" id="rtab-btn-build" data-bs-toggle="tab"
                     data-bs-target="#rtab-build" type="button" role="tab"
                     aria-controls="rtab-build" aria-selected="true">
-                <i class="bi bi-hammer me-1 text-primary"></i>Build runs
+                <i class="bi bi-hammer me-1 text-primary"></i>{{ _("Build runs") }}
             </button>
         </li>
         <li class="nav-item" role="presentation">
             <button class="nav-link" id="rtab-btn-analytics" data-bs-toggle="tab"
                     data-bs-target="#rtab-analytics" type="button" role="tab"
                     aria-controls="rtab-analytics" aria-selected="false">
-                <i class="bi bi-graph-up-arrow me-1 text-success"></i>Analytics runs
+                <i class="bi bi-graph-up-arrow me-1 text-success"></i>{{ _("Analytics runs") }}
             </button>
         </li>
     </ul>
@@ -48,13 +48,13 @@
                 <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">{{ _("Loading...") }}</span>
                 </div>
-                <p class="text-muted mt-2 small">Loading build runs from registry&hellip;</p>
+                <p class="text-muted mt-2 small">{{ _("Loading build runs from registry…") }}</p>
             </div>
 
             <div id="runsEmpty" class="text-center py-5" style="display:none;">
                 <i class="bi bi-list-check text-muted fs-1"></i>
-                <p class="text-muted mt-2 mb-1">No build runs found</p>
-                <p class="text-muted small">Build the domain (Management &rarr; Build) to start recording runs.</p>
+                <p class="text-muted mt-2 mb-1">{{ _("No build runs found") }}</p>
+                <p class="text-muted small">{{ _("Build the domain (Management → Build) to start recording runs.") }}</p>
             </div>
 
             <div id="runsError" class="alert alert-warning m-3" role="alert" style="display:none;">
@@ -68,10 +68,10 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="text-end" style="width:8%;">ID</th>
-                                <th style="width:24%;">Date &amp; Time</th>
+                                <th style="width:24%;">{{ _("Date & Time") }}</th>
                                 <th class="text-center" style="width:16%;">{{ _("Version") }}</th>
                                 <th class="text-center" style="width:18%;">{{ _("Status") }}</th>
-                                <th class="text-end" style="width:18%;">Triples</th>
+                                <th class="text-end" style="width:18%;">{{ _("Triples") }}</th>
                                 <th class="text-center" style="width:16%;">{{ _("Details") }}</th>
                             </tr>
                         </thead>
@@ -91,13 +91,13 @@
                 <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">{{ _("Loading...") }}</span>
                 </div>
-                <p class="text-muted mt-2 small">Loading analytics runs from registry&hellip;</p>
+                <p class="text-muted mt-2 small">{{ _("Loading analytics runs from registry…") }}</p>
             </div>
 
             <div id="analyticsRunsEmpty" class="text-center py-5" style="display:none;">
                 <i class="bi bi-graph-up-arrow text-muted fs-1"></i>
-                <p class="text-muted mt-2 mb-1">No analytics runs found</p>
-                <p class="text-muted small">Run an analysis (Insight &rarr; Analytics) to start recording runs.</p>
+                <p class="text-muted mt-2 mb-1">{{ _("No analytics runs found") }}</p>
+                <p class="text-muted small">{{ _("Run an analysis (Insight → Analytics) to start recording runs.") }}</p>
             </div>
 
             <div id="analyticsRunsError" class="alert alert-warning m-3" role="alert" style="display:none;">
@@ -110,16 +110,16 @@
                     <table class="table table-hover align-middle mb-0" style="font-size:0.85rem">
                         <thead class="table-light">
                             <tr>
-                                <th>Date &amp; Time</th>
-                                <th>Scope</th>
+                                <th>{{ _("Date & Time") }}</th>
+                                <th>{{ _("Scope") }}</th>
                                 <th class="text-center">{{ _("Version") }}</th>
                                 <th class="text-center">{{ _("Status") }}</th>
                                 <th class="text-end">{{ _("Nodes") }}</th>
                                 <th class="text-end">{{ _("Edges") }}</th>
-                                <th class="text-end">Components</th>
-                                <th class="text-end">Avg Degree</th>
-                                <th class="text-end">Density</th>
-                                <th class="text-end">Duration</th>
+                                <th class="text-end">{{ _("Components") }}</th>
+                                <th class="text-end">{{ _("Avg Degree") }}</th>
+                                <th class="text-end">{{ _("Density") }}</th>
+                                <th class="text-end">{{ _("Duration") }}</th>
                                 <th class="text-center">{{ _("Details") }}</th>
                             </tr>
                         </thead>

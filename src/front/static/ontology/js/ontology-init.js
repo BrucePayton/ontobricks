@@ -133,7 +133,7 @@ function injectOntologyDiscussButtons() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn btn-sm btn-outline-primary onto-discuss-btn';
-        btn.title = 'Open the ontology discussion';
+        btn.title = window.OB.i18n.t('Open the ontology discussion');
         btn.innerHTML = '<i class="bi bi-chat-dots"></i>';
         btn.addEventListener('click', function () {
             if (typeof openOntologyDiscussion === 'function') openOntologyDiscussion();

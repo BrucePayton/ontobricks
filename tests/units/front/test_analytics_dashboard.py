@@ -7,6 +7,8 @@ both forbidden by .cursor/11-frontend-design.mdc. Everything else in this area
 
 from __future__ import annotations
 
+from tests.units.front._source_helpers import read_ui_source
+
 import re
 from pathlib import Path
 
@@ -37,17 +39,17 @@ JS = REPO_ROOT / "src/front/static/query/js/query-analytics.js"
 
 @pytest.fixture(scope="module")
 def panel() -> str:
-    return PANEL.read_text(encoding="utf-8")
+    return read_ui_source(PANEL)
 
 
 @pytest.fixture(scope="module")
 def js() -> str:
-    return JS.read_text(encoding="utf-8")
+    return read_ui_source(JS)
 
 
 @pytest.fixture(scope="module")
 def css() -> str:
-    return CSS.read_text(encoding="utf-8")
+    return read_ui_source(CSS)
 
 
 class TestAssetsAreSplitOut:
@@ -63,7 +65,7 @@ class TestAssetsAreSplitOut:
         assert "<script>" not in panel
 
     def test_dtwin_loads_both_assets_cache_busted(self):
-        html = DTWIN.read_text(encoding="utf-8")
+        html = read_ui_source(DTWIN)
         # Asserted as whole literals: a window around the tag also spans the
         # neighbouring <script>s, which carry their own ?v={{ asset_version }}.
         for literal in (
@@ -184,9 +186,7 @@ class TestTheKpiStripLinesUpWithTheTabs:
 
     def test_the_inset_matches_what_ob_tab_content_uses(self):
         """If the shared 12px ever changes, this pairing has to change with it."""
-        main_css = (
-            REPO_ROOT / "src/front/static/global/css/main.css"
-        ).read_text(encoding="utf-8")
+        main_css = read_ui_source(REPO_ROOT / "src/front/static/global/css/main.css")
         block = main_css[main_css.index(".ob-tab-content {"):]
         block = block[: block.index("}")]
         assert "margin-right: 12px" in block
@@ -617,17 +617,13 @@ class TestElapsedIsHumanReadable:
     def test_the_shared_formatter_is_exported(self):
         """_fmtElapsed depends on this global, and task-tracker.js previously
         marked the function 'Internal' and did not export it."""
-        tracker = (REPO_ROOT / "src/front/static/global/js/task-tracker.js").read_text(
-            encoding="utf-8"
-        )
+        tracker = read_ui_source(REPO_ROOT / "src/front/static/global/js/task-tracker.js")
         assert "window.formatTaskSeconds = formatSeconds" in tracker
 
     def test_the_shared_scale_reaches_minutes_and_hours(self):
         """The whole point of the change: durations past 60s must not stay in
         seconds."""
-        tracker = (REPO_ROOT / "src/front/static/global/js/task-tracker.js").read_text(
-            encoding="utf-8"
-        )
+        tracker = read_ui_source(REPO_ROOT / "src/front/static/global/js/task-tracker.js")
         body = tracker[tracker.index("function formatSeconds"):]
         body = body[: body.index("\nfunction ")]
         assert "m ${remSec}s" in body

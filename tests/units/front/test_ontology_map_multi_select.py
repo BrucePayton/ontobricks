@@ -1,5 +1,7 @@
 """Contracts for Ontology Studio multi-select gestures on the D3 map."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 
@@ -8,7 +10,7 @@ MAP_JS = REPO_ROOT / "src/front/static/ontology/js/ontology-map.js"
 
 
 def _map_init_block():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     start = js.index("async function initOntologyMap()")
     end = js.index("function initMapSearch(nodes)", start)
     return js[start:end]
@@ -28,7 +30,7 @@ def test_modifier_marquee_replaces_selection():
 
 
 def test_escape_clears_multi_selection():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     assert "function handleMapSelectionKeyDown(event)" in js
     assert "if (event.key !== 'Escape'" in js
 
@@ -65,7 +67,7 @@ def test_relationship_selection_clears_entity_set():
 
 
 def test_selection_helpers_support_close_panel_option():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     start = js.index("function _setMapSelection(names, options)")
     end = js.index("function handleMapSelectionKeyDown(event)", start)
     helpers = js[start:end]
@@ -101,7 +103,7 @@ def test_selected_drag_translates_whole_group():
 
 
 def test_multi_context_menu_limits_actions():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "function showMapMultiSelectContextMenu(")
     assert "Create Business View" in block
     assert "Delete ${names.length} entities" in block
@@ -111,7 +113,7 @@ def test_multi_context_menu_limits_actions():
 
 
 def test_multi_delete_mutates_and_saves_once():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "async function deleteEntitiesFromMap(")
     assert "const namesSet = new Set(names)" in block
     assert "await saveConfigToSession()" in block
@@ -127,7 +129,7 @@ def test_multi_delete_mutates_and_saves_once():
 
 
 def test_multi_business_view_keeps_only_internal_links():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "async function createBusinessViewFromSelection(")
     assert "const visibleNames = new Set(names)" in block
     assert "visibleNames.has(source) && visibleNames.has(target)" in block
@@ -146,7 +148,7 @@ def test_multi_business_view_keeps_only_internal_links():
 
 
 def test_single_entity_business_view_stays_one_hop():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "async function createBusinessViewFromEntity(")
     assert "baseName: `Auto_${selectedName}`" in block
     assert "const neighbourNames = new Set()" in block
@@ -232,7 +234,7 @@ def test_marquee_cleans_up_on_pointercancel_and_blur():
 
 
 def test_suppression_helpers_are_time_boxed():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     assert "function _suppressNextMapCanvasClick()" in js
     block = _function_block(js, "function _consumeMapCanvasClickSuppression()")
     # One-shot: consumed on first click, and expires if no click follows.
@@ -241,13 +243,13 @@ def test_suppression_helpers_are_time_boxed():
 
 
 def test_selection_change_closes_context_menu():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "function _setMapSelection(")
     assert "hideMapContextMenu()" in block
 
 
 def test_escape_closes_menu_and_respects_modal_and_inactive_studio():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "function handleMapSelectionKeyDown(")
     assert "hideMapContextMenu()" in block
     assert ".modal.show" in block
@@ -257,7 +259,7 @@ def test_escape_closes_menu_and_respects_modal_and_inactive_studio():
 
 
 def test_multi_menu_actions_reread_live_selection():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "function showMapMultiSelectContextMenu(")
     assert "_liveMapSelectionNames()" in block
     assert "deleteEntitiesFromMap(live)" in block
@@ -276,7 +278,7 @@ def test_map_rebuild_does_not_close_the_panel():
 
 
 def test_business_view_builders_share_one_helper():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     assert js.count("/domain/design-views/create") == 1
     assert js.count("/domain/design-views/switch") == 1
     assert js.count("/domain/design-views/save-current") == 1
@@ -298,7 +300,7 @@ def test_new_pointerdown_resets_leftover_click_suppression():
 
 
 def test_escape_ignores_events_from_modal_even_after_show_class_removed():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "function handleMapSelectionKeyDown(")
     assert "event.target.closest('.modal')" in block
     assert "document.body.classList.contains('modal-open')" in block
@@ -307,14 +309,14 @@ def test_escape_ignores_events_from_modal_even_after_show_class_removed():
 
 
 def test_select_mode_helper_treats_toolbar_and_modifiers_as_equivalent():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     block = _function_block(js, "function _isMapSelectGesture(")
     assert "mapSelectMode" in block
     assert "event.ctrlKey || event.metaKey" in block
 
 
 def test_select_mode_toggle_is_bound_on_map_init():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     assert "function initMapSelectToggle()" in js
     assert "getElementById('mapToggleSelect')" in js
     init = _map_init_block()
@@ -333,7 +335,7 @@ def test_select_mode_click_and_marquee_reuse_the_shared_gesture_helper():
 
 
 def test_business_view_position_callback_documents_all_arguments():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     assert (
         "@param {function(number, number, number, number): {x: number, y: number}} spec.positionFor"
         in js

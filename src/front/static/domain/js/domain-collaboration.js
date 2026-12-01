@@ -126,7 +126,7 @@
     async function loadTasks() {
         const c = document.getElementById('domainMyTasksContainer');
         if (!c) return;
-        c.innerHTML = spinner('Loading your tasks...');
+        c.innerHTML = spinner(window.OB.i18n.t('Loading your tasks...'));
         try {
             const resp = await fetch('/review/my-tasks', { credentials: 'same-origin' });
             const data = await resp.json();
@@ -174,10 +174,10 @@
             '</tr>'
         ).join('');
         return '<div class="mb-2 fw-medium small text-uppercase text-muted">' +
-            '<i class="bi bi-person-check me-1"></i>Assigned to me</div>' +
+            ("<i class=\"bi bi-person-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Assigned to me")) + "</div>") +
             '<div class="table-responsive mb-4"><table class="table table-sm align-middle mb-0">' +
-            '<thead><tr><th>Task</th><th>Domain</th><th>From</th><th>Status</th>' +
-            '<th>Due</th><th class="text-end">Action</th></tr></thead>' +
+            ("<thead><tr><th>" + escapeHtml(window.OB.i18n.t("Task")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Domain")) + "</th><th>" + escapeHtml(window.OB.i18n.t("From")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Status")) + "</th>") +
+            (("<th>" + escapeHtml(window.OB.i18n.t("Due")) + "</th><th class=\"text-end\">") + escapeHtml(window.OB.i18n.t("Action")) + "</th></tr></thead>") +
             '<tbody>' + rows + '</tbody></table></div>';
     }
 
@@ -193,14 +193,14 @@
             '<td class="text-end">' +
             '<button type="button" class="btn btn-sm btn-primary" data-open-review="1" ' +
             'data-domain="' + escAttr(t.domain) + '" data-version="' + escAttr(t.version) + '">' +
-            '<i class="bi bi-patch-check me-1"></i>Review</button></td>' +
+            ("<i class=\"bi bi-patch-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Review")) + "</button></td>") +
             '</tr>'
         ).join('');
         return '<div class="mb-2 fw-medium small text-uppercase text-muted">' +
-            '<i class="bi bi-ui-checks me-1"></i>Review worklist</div>' +
+            ("<i class=\"bi bi-ui-checks me-1\"></i>" + escapeHtml(window.OB.i18n.t("Review worklist")) + "</div>") +
             '<div class="table-responsive mb-2"><table class="table table-sm align-middle mb-0">' +
-            '<thead><tr><th>Domain</th><th>Version</th><th>Status</th>' +
-            '<th>Approvals</th><th>Last activity</th><th class="text-end">Your action</th></tr></thead>' +
+            ("<thead><tr><th>" + escapeHtml(window.OB.i18n.t("Domain")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Version")) + "</th><th>" + escapeHtml(window.OB.i18n.t("Status")) + "</th>") +
+            ("<th>" + escapeHtml(window.OB.i18n.t("Approvals")) + ("</th><th>" + escapeHtml(window.OB.i18n.t("Last activity")) + "</th><th class=\"text-end\">" + escapeHtml(window.OB.i18n.t("Your action")) + "</th></tr></thead>")) +
             '<tbody>' + rows + '</tbody></table></div>';
     }
 
@@ -209,13 +209,13 @@
             ? '<button type="button" class="btn btn-sm btn-outline-secondary ms-1" ' +
               'data-task-status="in_progress" data-folder="' + escAttr(t.folder) + '" ' +
               'data-version="' + escAttr(t.version) + '" data-task-id="' + escAttr(t.id) + '">' +
-              '<i class="bi bi-play me-1"></i>Start</button>'
+              ("<i class=\"bi bi-play me-1\"></i>" + escapeHtml(window.OB.i18n.t("Start")) + "</button>")
             : '';
         const done = (t.status !== 'done' && t.status !== 'cancelled')
             ? '<button type="button" class="btn btn-sm btn-success ms-1" ' +
               'data-task-status="done" data-folder="' + escAttr(t.folder) + '" ' +
               'data-version="' + escAttr(t.version) + '" data-task-id="' + escAttr(t.id) + '">' +
-              '<i class="bi bi-check2 me-1"></i>Done</button>'
+              ("<i class=\"bi bi-check2 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Done")) + "</button>")
             : '';
         return start + ' ' + done;
     }
@@ -298,7 +298,7 @@
     async function loadDiscussions() {
         const c = document.getElementById('domainDiscussionsContainer');
         if (!c) return;
-        c.innerHTML = spinner('Loading discussions...');
+        c.innerHTML = spinner(window.OB.i18n.t('Loading discussions...'));
         const dc = await resolveDomainCtx();
         if (!dc.folder || !dc.hasRegistry) {
             c.innerHTML =
@@ -348,7 +348,7 @@
                 : '<div class="text-center text-muted py-5">' +
                   '<i class="bi bi-chat-square-dots d-block mb-2" style="font-size:1.8rem;"></i>' +
                   'No discussions yet. Open any ontology, mapping or twin page and ' +
-                  'click <i class="bi bi-chat-dots"></i> to start one.</div>';
+                  ("click <i class=\"bi bi-chat-dots\"></i> " + escapeHtml(window.OB.i18n.t("to start one.")) + "</div>");
             return;
         }
 
@@ -402,9 +402,9 @@
         let html =
             '<li class="d-flex justify-content-between align-items-center ' +
             'px-1 pb-1 mb-1 border-bottom">' +
-            '<span class="small fw-medium text-muted">Filter by tag</span>' +
+            ("<span class=\"small fw-medium text-muted\">" + escapeHtml(window.OB.i18n.t("Filter by tag")) + "</span>") +
             '<button type="button" class="btn btn-link btn-sm p-0 ' +
-            'text-decoration-none" id="domainDiscTagClear">Clear</button></li>';
+            ("text-decoration-none\" id=\"domainDiscTagClear\">" + escapeHtml(window.OB.i18n.t("Clear")) + "</button></li>");
         entries.forEach((e) => {
             const k = e[0];
             const checked = selectedTags.has(k) ? ' checked' : '';
@@ -462,13 +462,13 @@
             esc(t.label || t.ref) + '</span>').join('');
 
         return '<div class="oc-tl-item" data-open-thread="1" ' +
-            'title="Open this thread">' +
+            ("title=\"" + escapeHtml(window.OB.i18n.t("Open this thread")) + "\">") +
             '<div class="oc-tl-marker"><span class="oc-avatar">' + esc(initials) + '</span></div>' +
             '<div class="oc-tl-body">' +
             '<div class="oc-tl-head">' +
             '<span class="oc-author">' + esc(author) + '</span>' +
-            (isReply ? '<span class="badge bg-light text-muted border ms-2"><i class="bi bi-reply me-1"></i>reply</span>' : '') +
-            (cm.resolved ? '<span class="badge bg-success-subtle text-success border ms-2">Resolved</span>' : '') +
+            (isReply ? ("<span class=\"badge bg-light text-muted border ms-2\"><i class=\"bi bi-reply me-1\"></i>" + escapeHtml(window.OB.i18n.t("reply")) + "</span>") : '') +
+            (cm.resolved ? ("<span class=\"badge bg-success-subtle text-success border ms-2\">" + escapeHtml(window.OB.i18n.t("Resolved")) + "</span>") : '') +
             '<span class="oc-time ms-auto">' + esc(relativeTime(cm.created_at)) + '</span>' +
             '</div>' +
             '<div class="oc-tl-text oc-md">' + renderMarkdown(parsed.text) + '</div>' +

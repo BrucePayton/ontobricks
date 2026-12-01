@@ -1,5 +1,7 @@
 """Contracts for the Explorer Filter-tab highlight control next to Search Value."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 import re
 
@@ -10,7 +12,7 @@ SIGMA_JS = REPO_ROOT / "src/front/static/query/js/query-sigmagraph.js"
 
 
 def test_search_value_has_icon_highlight_button() -> None:
-    html = SIGMA_HTML.read_text(encoding="utf-8")
+    html = read_ui_source(SIGMA_HTML)
     value_idx = html.index('id="sgFilterValue"')
     snippet = html[value_idx : value_idx + 800]
     assert 'data-sg-action="highlightFilterValue"' in snippet
@@ -29,7 +31,7 @@ def test_search_value_has_icon_highlight_button() -> None:
 
 
 def test_find_in_graph_context_menu_uses_location_icon() -> None:
-    html = SIGMA_HTML.read_text(encoding="utf-8")
+    html = read_ui_source(SIGMA_HTML)
     ctx_start = html.index('data-sg-ctx="openFindPopup"')
     ctx = html[ctx_start : ctx_start + 200]
     assert "bi-geo-alt" in ctx
@@ -43,7 +45,7 @@ def test_find_in_graph_context_menu_uses_location_icon() -> None:
 
 
 def test_highlight_filter_value_reads_search_value_input() -> None:
-    js = SIGMA_JS.read_text(encoding="utf-8")
+    js = read_ui_source(SIGMA_JS)
     assert "highlightFilterValue:" in js
     start = js.index("highlightFilterValue:")
     body = js[start : start + 400]
@@ -53,10 +55,10 @@ def test_highlight_filter_value_reads_search_value_input() -> None:
 
 
 def test_explorer_right_panel_tab_is_named_search() -> None:
-    html = SIGMA_HTML.read_text(encoding="utf-8")
+    html = read_ui_source(SIGMA_HTML)
     tab = html[html.index('id="sgTabFilter"') : html.index('id="sgTabFilterPane"')]
     assert "bi-search" in tab
-    assert '</i> {{ _("Search") }}' in tab
+    assert '</i> Search' in tab
     assert "</i> Filter" not in tab
     pane_head = html[html.index('id="sgTabFilterPane"') : html.index('id="sgFilterEntityType"')]
     assert "Filter Graph" not in pane_head

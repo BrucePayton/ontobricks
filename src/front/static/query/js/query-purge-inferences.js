@@ -9,7 +9,7 @@ const InferencePurgeModule = {
         if (window.OB && typeof window.OB.canRefreshGraph === 'function'
                 && !window.OB.canRefreshGraph()) {
             showNotification(
-                'Purge is unavailable — builder access and graph refresh permission are required.',
+                window.OB.i18n.t('Purge is unavailable — builder access and graph refresh permission are required.'),
                 'warning'
             );
             return;
@@ -20,7 +20,7 @@ const InferencePurgeModule = {
             const status = await this._loadStatus();
             if (!status.purge_supported) {
                 showNotification(
-                    'The active graph backend cannot safely purge materialized inferences.',
+                    window.OB.i18n.t('The active graph backend cannot safely purge materialized inferences.'),
                     'warning'
                 );
                 return;

@@ -3,15 +3,13 @@
         <div>
             <h4 class="mb-1"><i class="bi bi-patch-check me-2"></i>{{ _("Domain Publication Workflow") }}</h4>
             <p class="text-muted mb-0 small">
-                Review and sign off this version before it goes live.
-                Run consistency checks, collect reviewer approvals, then
-                publish. Every decision is recorded in the audit trail.
+                {{ _("Review and sign off this version before it goes live. Run consistency checks, collect reviewer approvals, then publish. Every decision is recorded in the audit trail.") }}
             </p>
         </div>
         <button type="button"
                 class="btn btn-sm btn-outline-secondary"
                 id="btnRefreshReview"
-                title="Reload review status">
+                title="{{ _("Reload review status") }}">
             <i class="bi bi-arrow-clockwise"></i>
         </button>
     </div>

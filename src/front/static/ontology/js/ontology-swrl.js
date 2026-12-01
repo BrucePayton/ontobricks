@@ -131,7 +131,7 @@ window.SwrlModule = {
         let html = '';
         this.rules.forEach((rule, i) => {
             const enabled = rule.enabled !== false;
-            const disabledBadge = enabled ? '' : '<span class="badge bg-secondary me-1" style="font-size:.6rem">disabled</span>';
+            const disabledBadge = enabled ? '' : ("<span class=\"badge bg-secondary me-1\" style=\"font-size:.6rem\">" + escapeHtml(window.OB.i18n.t("disabled")) + "</span>");
             const toggleIcon = enabled ? 'bi-toggle-on text-success' : 'bi-toggle-off text-danger';
             const toggleTitle = enabled ? 'Disable' : 'Enable';
             const cardOpacity = enabled ? '' : ' style="opacity:0.55"';
@@ -141,15 +141,15 @@ window.SwrlModule = {
                     <button class="btn btn-outline-secondary" onclick="SwrlModule.toggleEnabled(${i})" title="${toggleTitle}">
                         <i class="bi ${toggleIcon}"></i>
                     </button>
-                    <button class="btn btn-outline-secondary" onclick="SwrlModule.editRule(${i})" title="Edit">
+                    <button class="btn btn-outline-secondary" onclick="SwrlModule.editRule(${i})" title="${escapeHtml(window.OB.i18n.t("Edit"))}">
                         <i class="bi bi-pencil"></i>
                     </button>
-                    <button class="btn btn-outline-danger" onclick="SwrlModule.deleteRule(${i})" title="Delete">
+                    <button class="btn btn-outline-danger" onclick="SwrlModule.deleteRule(${i})" title="${escapeHtml(window.OB.i18n.t("Delete"))}">
                         <i class="bi bi-trash"></i>
                     </button>
                 </div>` : `
-                <button class="btn btn-sm btn-outline-secondary" onclick="SwrlModule.viewRule(${i})" title="View">
-                    <i class="bi bi-eye"></i> View
+                <button class="btn btn-sm btn-outline-secondary" onclick="SwrlModule.viewRule(${i})" title="${escapeHtml(window.OB.i18n.t("View"))}">
+                    <i class="bi bi-eye"></i> ${escapeHtml(window.OB.i18n.t("View"))}
                 </button>`;
 
             html += `
@@ -243,7 +243,7 @@ window.SwrlModule = {
         container.insertAdjacentHTML('afterbegin',
             '<div class="d-flex justify-content-center align-items-center h-100 swrl-graph-loading">' +
             '<div class="text-center text-muted"><div class="spinner-border spinner-border-sm text-primary mb-3"></div>' +
-            '<div>Loading ontology graph...</div></div></div>');
+            ("<div>" + escapeHtml(window.OB.i18n.t("Loading ontology graph...")) + "</div></div></div>"));
 
         try {
             await this._ensureD3();
@@ -264,7 +264,7 @@ window.SwrlModule = {
                 container.insertAdjacentHTML('afterbegin',
                     '<div class="d-flex justify-content-center align-items-center h-100">' +
                     '<div class="text-center text-muted"><i class="bi bi-diagram-3 fs-1 d-block mb-2"></i>' +
-                    '<p>No ontology defined yet.<br>Create entities first.</p></div></div>');
+                    ("<p>" + escapeHtml(window.OB.i18n.t("No ontology defined yet.")) + "<br>" + escapeHtml(window.OB.i18n.t("Create entities first.")) + "</p></div></div>"));
                 return;
             }
 
@@ -287,7 +287,7 @@ window.SwrlModule = {
             container.insertAdjacentHTML('afterbegin',
                 `<div class="d-flex justify-content-center align-items-center h-100">` +
                 `<div class="text-center text-danger"><i class="bi bi-exclamation-triangle fs-1 d-block mb-2"></i>` +
-                `<p>Failed to load graph.<br><small>${this._esc(err.message)}</small></p></div></div>`);
+                `<p>${escapeHtml(window.OB.i18n.t("Failed to load graph."))}<br><small>${this._esc(err.message)}</small></p></div></div>`);
         }
 
         this._updateRulePane();
@@ -613,10 +613,10 @@ window.SwrlModule = {
         const legend = document.createElement('div');
         legend.className = 'swrl-legend';
         legend.innerHTML =
-            '<div class="swrl-legend-item"><div class="swrl-legend-swatch" style="background:#6c757d"></div><span>Relationship</span></div>' +
-            '<div class="swrl-legend-item"><div class="swrl-legend-swatch" style="background:#adb5bd;border:1px dashed #adb5bd"></div><span>Inheritance</span></div>' +
-            '<div class="swrl-legend-item"><div class="swrl-legend-swatch" style="background:#0d6efd"></div><span>IF (condition)</span></div>' +
-            '<div class="swrl-legend-item"><div class="swrl-legend-swatch" style="background:#dc3545"></div><span>THEN (conclusion)</span></div>';
+            ("<div class=\"swrl-legend-item\"><div class=\"swrl-legend-swatch\" style=\"background:#6c757d\"></div><span>" + escapeHtml(window.OB.i18n.t("Relationship")) + "</span></div>") +
+            ("<div class=\"swrl-legend-item\"><div class=\"swrl-legend-swatch\" style=\"background:#adb5bd;border:1px dashed #adb5bd\"></div><span>" + escapeHtml(window.OB.i18n.t("Inheritance")) + "</span></div>") +
+            ("<div class=\"swrl-legend-item\"><div class=\"swrl-legend-swatch\" style=\"background:#0d6efd\"></div><span>" + escapeHtml(window.OB.i18n.t("IF (condition)")) + "</span></div>") +
+            ("<div class=\"swrl-legend-item\"><div class=\"swrl-legend-swatch\" style=\"background:#dc3545\"></div><span>" + escapeHtml(window.OB.i18n.t("THEN (conclusion)")) + "</span></div>");
         container.appendChild(legend);
     },
 
@@ -871,7 +871,7 @@ window.SwrlModule = {
                     html += `<div class="swrl-atom-badge if-atom">` +
                         `<span class="swrl-atom-type">${a.kind === 'class' ? 'CLS' : 'REL'}</span>` +
                         `<span>${display}</span>` +
-                        (this._readOnly ? '' : `<span class="swrl-atom-remove" onclick="SwrlModule._removeAtomByIndex('if',${i})" title="Remove"><i class="bi bi-x-lg"></i></span>`) +
+                        (this._readOnly ? '' : `<span class="swrl-atom-remove" onclick="SwrlModule._removeAtomByIndex('if',${i})" title="${escapeHtml(window.OB.i18n.t("Remove"))}"><i class="bi bi-x-lg"></i></span>`) +
                         `</div>`;
                 });
                 ifContainer.innerHTML = html;
@@ -896,7 +896,7 @@ window.SwrlModule = {
                     html += `<div class="swrl-atom-badge then-atom">` +
                         `<span class="swrl-atom-type">${a.kind === 'class' ? 'CLS' : 'REL'}</span>` +
                         `<span>${display}</span>` +
-                        (this._readOnly ? '' : `<span class="swrl-atom-remove" onclick="SwrlModule._removeAtomByIndex('then',${i})" title="Remove"><i class="bi bi-x-lg"></i></span>`) +
+                        (this._readOnly ? '' : `<span class="swrl-atom-remove" onclick="SwrlModule._removeAtomByIndex('then',${i})" title="${escapeHtml(window.OB.i18n.t("Remove"))}"><i class="bi bi-x-lg"></i></span>`) +
                         `</div>`;
                 });
                 thenContainer.innerHTML = html;
@@ -910,7 +910,7 @@ window.SwrlModule = {
         const preview = document.getElementById('swrlPreview');
         if (preview) {
             if (!antStr && !conStr) {
-                preview.innerHTML = '<span class="text-muted fst-italic">Select elements to build the rule</span>';
+                preview.innerHTML = ("<span class=\"text-muted fst-italic\">" + escapeHtml(window.OB.i18n.t("Select elements to build the rule")) + "</span>");
             } else {
                 preview.innerHTML = `${this._esc(antStr)} <span class="swrl-arrow">&rarr;</span> ${this._esc(conStr)}`;
             }
@@ -1106,14 +1106,14 @@ window.SwrlModule = {
 
         if (!this.conditions.length) {
             wrap.innerHTML = entIds.length
-                ? '<div class="text-muted small fst-italic">No attribute conditions</div>'
-                : '<div class="text-muted small fst-italic">Select an IF entity to define conditions</div>';
+                ? ("<div class=\"text-muted small fst-italic\">" + escapeHtml(window.OB.i18n.t("No attribute conditions")) + "</div>")
+                : ("<div class=\"text-muted small fst-italic\">" + escapeHtml(window.OB.i18n.t("Select an IF entity to define conditions")) + "</div>");
             return;
         }
 
         let html = '';
         this.conditions.forEach((c, i) => {
-            const entOpts = ['<option value="">entity\u2026</option>'].concat(
+            const entOpts = [("<option value=\"\">" + escapeHtml(window.OB.i18n.t("entity…")) + "</option>")].concat(
                 entIds.map(id => {
                     const v = this.nodeVars.get(id) || '';
                     const sel = id === c.subjectNodeId ? ' selected' : '';
@@ -1140,8 +1140,8 @@ window.SwrlModule = {
                 `<select class="form-select form-select-sm"${dis} onchange="SwrlModule._onConditionChange(${i},'subject',this.value)">${entOpts}</select>` +
                 `<select class="form-select form-select-sm"${dis} onchange="SwrlModule._onConditionChange(${i},'property',this.value)">${propOpts}</select>` +
                 `<select class="form-select form-select-sm" style="max-width:5.5rem"${dis} onchange="SwrlModule._onConditionChange(${i},'op',this.value)">${opOpts}</select>` +
-                `<input type="text" class="form-control form-control-sm" style="max-width:6rem" placeholder="value" value="${this._esc(c.value)}"${dis} onchange="SwrlModule._onConditionChange(${i},'value',this.value)">` +
-                (ro ? '' : `<button type="button" class="btn btn-sm btn-link text-danger p-0 px-1" onclick="SwrlModule._removeCondition(${i})" title="Remove"><i class="bi bi-x-lg"></i></button>`) +
+                `<input type="text" class="form-control form-control-sm" style="max-width:6rem" placeholder="${escapeHtml(window.OB.i18n.t("value"))}" value="${this._esc(c.value)}"${dis} onchange="SwrlModule._onConditionChange(${i},'value',this.value)">` +
+                (ro ? '' : `<button type="button" class="btn btn-sm btn-link text-danger p-0 px-1" onclick="SwrlModule._removeCondition(${i})" title="${escapeHtml(window.OB.i18n.t("Remove"))}"><i class="bi bi-x-lg"></i></button>`) +
                 `</div>`;
         });
         wrap.innerHTML = html;
@@ -1331,7 +1331,7 @@ window.SwrlModule = {
 
         if (!rule.name || !rule.antecedent || !rule.consequent) {
             if (typeof showNotification === 'function')
-                showNotification('Rule name, IF conditions, and THEN conclusions are all required.', 'warning');
+                showNotification(window.OB.i18n.t('Rule name, IF conditions, and THEN conclusions are all required.'), 'warning');
             return;
         }
 
@@ -1456,7 +1456,7 @@ window.SwrlModule = {
         }
         if (!text) {
             if (typeof showNotification === 'function')
-                showNotification('Please provide SWRL text', 'warning');
+                showNotification(window.OB.i18n.t('Please provide SWRL text'), 'warning');
             return;
         }
         try {

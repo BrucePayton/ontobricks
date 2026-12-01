@@ -454,7 +454,7 @@ async function loadWizardMetadata() {
                 <div class="d-flex align-items-center">
                     <i class="bi bi-check-circle-fill text-success me-2 fs-5"></i>
                     <div>
-                        <strong>${tableCount} tables</strong> available with <strong>${totalColumns} columns</strong>
+                        <strong>${escapeHtml(window.OB.i18n.t('{count} tables', {count: tableCount}))}</strong> ${escapeHtml(window.OB.i18n.t("available with"))} <strong>${escapeHtml(window.OB.i18n.t('{count} columns', {count: totalColumns}))}</strong>
                     </div>
                 </div>
             `;
@@ -467,9 +467,9 @@ async function loadWizardMetadata() {
                 const displayName = tableName.split('.').pop();
                 const kind = table.object_kind || 'table';
                 const kindBadge = kind === 'metric_view'
-                    ? '<span class="badge bg-info ms-1">Metric View</span>'
+                    ? ("<span class=\"badge bg-info ms-1\">" + escapeHtml(window.OB.i18n.t("Metric View")) + "</span>")
                     : (kind === 'view'
-                        ? '<span class="badge bg-secondary ms-1">View</span>'
+                        ? ("<span class=\"badge bg-secondary ms-1\">" + escapeHtml(window.OB.i18n.t("View")) + "</span>")
                         : '');
                 // Table names/comments come straight from the connected
                 // catalog (server-controlled today, but this rendering path
@@ -513,7 +513,7 @@ async function loadWizardMetadata() {
             statusEl.innerHTML = `
                 <div class="d-flex align-items-center text-muted">
                     <i class="bi bi-info-circle me-2 fs-5"></i>
-                    <span>No data assets loaded — you can still detect entities from documents or guidelines</span>
+                    <span>${escapeHtml(window.OB.i18n.t("No data assets loaded — you can still detect entities from documents or guidelines"))}</span>
                 </div>
             `;
             previewEl.style.display = 'none';
@@ -524,7 +524,7 @@ async function loadWizardMetadata() {
         statusEl.innerHTML = `
             <div class="d-flex align-items-center text-danger">
                 <i class="bi bi-x-circle-fill me-2 fs-5"></i>
-                <span>Error loading data assets: ${error.message}</span>
+                <span>${escapeHtml(window.OB.i18n.t("Error loading data assets:"))} ${error.message}</span>
             </div>
         `;
         noMetadataEl.style.display = 'block';
@@ -589,7 +589,7 @@ function updateWizardSelectionCount() {
     const selected = wizardSelectedTables.size;
 
     if (countEl) {
-        countEl.innerHTML = `<i class="bi bi-check2-square me-1"></i><strong>${selected}</strong> of ${total} tables selected for generation`;
+        countEl.innerHTML = `<i class="bi bi-check2-square me-1"></i>${escapeHtml(window.OB.i18n.t('{selected} of {total} tables selected for generation', {selected, total}))}`;
     }
 }
 
@@ -1067,7 +1067,7 @@ async function loadWizardDocuments() {
             statusEl.innerHTML = `
                 <div class="d-flex align-items-center">
                     <i class="bi bi-check-circle-fill text-success me-2 fs-5"></i>
-                    <div><strong>${readyCount} of ${wizardDocsCache.length} documents</strong> ready</div>
+                    <div><strong>${readyCount} of ${wizardDocsCache.length} documents</strong> ${escapeHtml(window.OB.i18n.t("ready"))}</div>
                 </div>`;
             renderWizardDocsList();
             // Use an explicit block (not '') — the panes carry the
@@ -1113,7 +1113,7 @@ function renderWizardDocsList() {
         const disabled = isReady ? '' : 'disabled';
         const unavailableIcon = file.parse_status === 'pending' ? 'bi-hourglass-split' : 'bi-exclamation-triangle';
         const statusLabel = isReady
-            ? '<span class="badge text-bg-success ms-2"><i class="bi bi-check-circle me-1"></i>Ready</span>'
+            ? ("<span class=\"badge text-bg-success ms-2\"><i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Ready")) + "</span>")
             : `<span class="badge ${file.parse_status === 'pending' ? 'text-bg-warning' : 'text-bg-danger'} ms-2">
                    <i class="bi ${unavailableIcon} me-1"></i>${file.parse_status === 'pending' ? 'Parsing' : 'Parse failed'}
                </span>`;
@@ -1138,7 +1138,7 @@ function renderWizardDocsList() {
                 ${size ? `<span class="small text-muted ms-2">${size}</span>` : ''}
                 ${statusLabel}
                 <button class="btn btn-sm btn-outline-primary py-0 px-1 ms-2" type="button"
-                        data-action="wizard-doc-preview" data-doc-name="${docNameAttr}" title="Preview"
+                        data-action="wizard-doc-preview" data-doc-name="${docNameAttr}" title="${escapeHtml(window.OB.i18n.t("Preview"))}"
                         ${disabled}>
                     <i class="bi bi-eye"></i>
                 </button>

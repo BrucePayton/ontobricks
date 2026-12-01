@@ -34,7 +34,7 @@ async function loadValidationDetails() {
         if (banner) {
             banner.style.display = '';
             banner.className = 'validation-health-banner health-error mb-4';
-            banner.innerHTML = '<i class="bi bi-exclamation-triangle health-icon"></i><div>Error loading validation status: ' + error.message + '</div>';
+            banner.innerHTML = ("<i class=\"bi bi-exclamation-triangle health-icon\"></i><div>" + escapeHtml(window.OB.i18n.t("Error loading validation status:")) + " ") + error.message + '</div>';
         }
     } finally {
         hideValidationLoadingOverlay();
@@ -87,13 +87,13 @@ async function loadGraphMetricsSummary() {
         if (data.success && data.has_result === false) {
             if (spinner) spinner.classList.add('d-none');
             if (emptyEl) emptyEl.classList.remove('d-none');
-            if (badge) { badge.textContent = 'Not computed'; badge.className = 'badge bg-secondary'; }
+            if (badge) { badge.textContent = window.OB.i18n.t('Not computed'); badge.className = 'badge bg-secondary'; }
             return;
         }
         if (!data.success || !data.stats) {
             if (spinner) spinner.classList.add('d-none');
             if (errorEl) errorEl.classList.remove('d-none');
-            if (badge) { badge.textContent = 'Unavailable'; badge.className = 'badge bg-secondary'; }
+            if (badge) { badge.textContent = window.OB.i18n.t('Unavailable'); badge.className = 'badge bg-secondary'; }
             return;
         }
         const s = data.stats;
@@ -119,7 +119,7 @@ async function loadGraphMetricsSummary() {
     } catch (e) {
         if (spinner) spinner.classList.add('d-none');
         if (errorEl) errorEl.classList.remove('d-none');
-        if (badge) { badge.textContent = 'Error'; badge.className = 'badge bg-danger'; }
+        if (badge) { badge.textContent = window.OB.i18n.t('Error'); badge.className = 'badge bg-danger'; }
         console.warn('[GraphStructure] Could not load metrics summary:', e);
     }
 }
@@ -134,11 +134,11 @@ function renderPrecisionScore(score) {
         bar.style.width = '0%';
         bar.setAttribute('aria-valuenow', 0);
         bar.className = 'progress-bar bg-secondary';
-        label.textContent = 'Not analyzed';
+        label.textContent = window.OB.i18n.t('Not analyzed');
         label.style.color = '';
         if (hint) {
-            hint.innerHTML = '<i class="bi bi-info-circle me-1"></i>No precision ' +
-                'score yet — run a <strong>Pitfalls</strong> analysis to compute it.';
+            hint.innerHTML = ("<i class=\"bi bi-info-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("No precision")) + " ") +
+                ("score yet — run a <strong>" + escapeHtml(window.OB.i18n.t("Pitfalls")) + ("</strong> " + escapeHtml(window.OB.i18n.t("analysis to compute it.")) + ""));
         }
         return;
     }
@@ -155,8 +155,8 @@ function renderPrecisionScore(score) {
     label.textContent = pct + ' / 100';
     label.style.color = pct < 50 ? '#dc3545' : pct < 80 ? '#fd7e14' : '#198754';
     if (hint) {
-        hint.innerHTML = '<i class="bi bi-info-circle me-1"></i>Last score from the ' +
-            '<strong>Pitfalls</strong> analysis. Run an analysis to refresh.';
+        hint.innerHTML = ("<i class=\"bi bi-info-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Last score from the")) + " ") +
+            ("<strong>" + escapeHtml(window.OB.i18n.t("Pitfalls")) + "</strong> " + escapeHtml(window.OB.i18n.t("analysis. Run an analysis to refresh.")) + "");
     }
 }
 
@@ -174,7 +174,7 @@ function updateHealthBanner(data) {
     if (ready && dtwin.indicator === 'green' && hasWarehouse) {
         banner.className = 'validation-health-banner health-ready mb-4';
         banner.innerHTML = '<i class="bi bi-check-circle-fill health-icon"></i>' +
-            '<div><strong>Domain fully operational</strong> — Ontology, Mapping, Warehouse and Knowledge Graph are all healthy.</div>';
+            ("<div><strong>" + escapeHtml(window.OB.i18n.t("Domain fully operational")) + "</strong> " + escapeHtml(window.OB.i18n.t("— Ontology, Mapping, Warehouse and Knowledge Graph are all healthy.")) + "</div>");
         return;
     }
 
@@ -188,11 +188,11 @@ function updateHealthBanner(data) {
     if (!data.ontology_valid || !data.mapping_valid || !hasWarehouse) {
         banner.className = 'validation-health-banner health-error mb-4';
         banner.innerHTML = '<i class="bi bi-exclamation-triangle-fill health-icon"></i>' +
-            '<div><strong>Action needed</strong> — ' + issues.join(' · ') + '</div>';
+            ("<div><strong>" + escapeHtml(window.OB.i18n.t("Action needed")) + "</strong> — ") + issues.join(' · ') + '</div>';
     } else {
         banner.className = 'validation-health-banner health-warning mb-4';
         banner.innerHTML = '<i class="bi bi-exclamation-circle health-icon"></i>' +
-            '<div><strong>Almost ready</strong> — ' + issues.join(' · ') + '</div>';
+            ("<div><strong>" + escapeHtml(window.OB.i18n.t("Almost ready")) + "</strong> — ") + issues.join(' · ') + '</div>';
     }
 }
 
@@ -326,12 +326,12 @@ function updateOntologyCard(data) {
 
     const issues = data.ontology_issues || [];
     issuesDiv.innerHTML = issues.length > 0
-        ? '<div class="alert alert-danger py-2 mb-2 small"><strong><i class="bi bi-exclamation-circle me-1"></i>Issues:</strong><ul class="mb-0 ps-3 mt-1">' + issues.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>'
+        ? ("<div class=\"alert alert-danger py-2 mb-2 small\"><strong><i class=\"bi bi-exclamation-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Issues:")) + "</strong><ul class=\"mb-0 ps-3 mt-1\">") + issues.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>'
         : '';
 
     const warnings = data.ontology_warnings || [];
     warningsDiv.innerHTML = warnings.length > 0
-        ? '<div class="alert alert-warning py-2 mb-0 small"><strong><i class="bi bi-exclamation-triangle me-1"></i>Warnings:</strong><ul class="mb-0 ps-3 mt-1">' + warnings.map(function(w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
+        ? ("<div class=\"alert alert-warning py-2 mb-0 small\"><strong><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Warnings:")) + "</strong><ul class=\"mb-0 ps-3 mt-1\">") + warnings.map(function(w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
         : '';
 }
 
@@ -462,12 +462,12 @@ function updateMappingCard(data) {
 
     var issues = data.mapping_issues || [];
     issuesDiv.innerHTML = issues.length > 0
-        ? '<div class="alert alert-danger py-2 mb-2 small"><strong><i class="bi bi-exclamation-circle me-1"></i>Issues:</strong><ul class="mb-0 ps-3 mt-1">' + issues.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>'
+        ? ("<div class=\"alert alert-danger py-2 mb-2 small\"><strong><i class=\"bi bi-exclamation-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Issues:")) + "</strong><ul class=\"mb-0 ps-3 mt-1\">") + issues.map(function(i) { return '<li>' + i + '</li>'; }).join('') + '</ul></div>'
         : '';
 
     var warnings = data.mapping_warnings || [];
     warningsDiv.innerHTML = warnings.length > 0
-        ? '<div class="alert alert-warning py-2 mb-0 small"><strong><i class="bi bi-exclamation-triangle me-1"></i>Warnings:</strong><ul class="mb-0 ps-3 mt-1">' + warnings.map(function(w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
+        ? ("<div class=\"alert alert-warning py-2 mb-0 small\"><strong><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Warnings:")) + "</strong><ul class=\"mb-0 ps-3 mt-1\">") + warnings.map(function(w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>'
         : '';
 }
 
@@ -500,15 +500,15 @@ function updateDtwinCard(data) {
     if (dt.indicator === 'green') {
         card.className = 'card validation-detail-card mb-4 validation-card-valid';
         badge.className = 'badge bg-success';
-        badge.textContent = 'Active';
+        badge.textContent = window.OB.i18n.t('Active');
     } else if (dt.indicator === 'orange') {
         card.className = 'card validation-detail-card mb-4 validation-card-warning';
         badge.className = 'badge bg-warning text-dark';
-        badge.textContent = 'Partial';
+        badge.textContent = window.OB.i18n.t('Partial');
     } else {
         card.className = 'card validation-detail-card mb-4 validation-card-invalid';
         badge.className = 'badge bg-danger';
-        badge.textContent = 'Not Built';
+        badge.textContent = window.OB.i18n.t('Not Built');
     }
 
     // Rebuild warning
@@ -530,7 +530,7 @@ function updateDtwinCard(data) {
         if (fmtBuilt) {
             lastBuiltEl.innerHTML = '<i class="bi bi-check-circle-fill text-success me-1"></i>' + fmtBuilt;
         } else {
-            lastBuiltEl.innerHTML = '<span class="text-muted">Never built</span>';
+            lastBuiltEl.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Never built")) + "</span>");
         }
     }
     var lastUpdateEl = document.getElementById('psDtLastUpdate');
@@ -539,7 +539,7 @@ function updateDtwinCard(data) {
         if (fmtUpdate) {
             lastUpdateEl.innerHTML = '<i class="bi bi-info-circle-fill text-info me-1"></i>' + fmtUpdate;
         } else {
-            lastUpdateEl.innerHTML = '<span class="text-muted">No changes yet</span>';
+            lastUpdateEl.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("No changes yet")) + "</span>");
         }
     }
 
@@ -661,12 +661,12 @@ function updateDtwinCard(data) {
         var psTblExistsEl = document.getElementById('psDtLakebaseTableExists');
         if (psTblExistsEl) {
             if (dt.lakebase_table_exists === true) {
-                psTblExistsEl.innerHTML = '<span class="badge bg-success bg-opacity-10 text-success border border-success" style="font-size:.65rem;"><i class="bi bi-check-circle-fill me-1"></i>Exists</span>';
+                psTblExistsEl.innerHTML = ("<span class=\"badge bg-success bg-opacity-10 text-success border border-success\" style=\"font-size:.65rem;\"><i class=\"bi bi-check-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Exists")) + "</span>");
             } else if (dt.lakebase_table_exists === false) {
-                psTblExistsEl.innerHTML = '<span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size:.65rem;"><i class="bi bi-dash-circle me-1"></i>Not found</span>';
+                psTblExistsEl.innerHTML = ("<span class=\"badge bg-secondary bg-opacity-10 text-secondary border\" style=\"font-size:.65rem;\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not found")) + "</span>");
             } else {
                 // null/undefined → live probe could not reach Lakebase
-                psTblExistsEl.innerHTML = '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning" style="font-size:.65rem;"><i class="bi bi-question-circle me-1"></i>Unable to check</span>';
+                psTblExistsEl.innerHTML = ("<span class=\"badge bg-warning bg-opacity-10 text-warning border border-warning\" style=\"font-size:.65rem;\"><i class=\"bi bi-question-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Unable to check")) + "</span>");
                 var psSp = psTblExistsEl.querySelector('span');
                 if (psSp) psSp.title = dt.lakebase_check_error
                     ? String(dt.lakebase_check_error)
@@ -676,14 +676,14 @@ function updateDtwinCard(data) {
         var psUcExistsEl = document.getElementById('psDtLakebaseSyncedUcExists');
         if (psUcExistsEl) {
             if (dt.lakebase_synced_uc_exists === true) {
-                psUcExistsEl.innerHTML = '<span class="badge bg-success bg-opacity-10 text-success border border-success" style="font-size:.65rem;"><i class="bi bi-check-circle-fill me-1"></i>Exists</span>';
+                psUcExistsEl.innerHTML = ("<span class=\"badge bg-success bg-opacity-10 text-success border border-success\" style=\"font-size:.65rem;\"><i class=\"bi bi-check-circle-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Exists")) + "</span>");
             } else if (dt.lakebase_synced_uc_exists === false) {
-                psUcExistsEl.innerHTML = '<span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size:.65rem;"><i class="bi bi-dash-circle me-1"></i>Not found</span>';
+                psUcExistsEl.innerHTML = ("<span class=\"badge bg-secondary bg-opacity-10 text-secondary border\" style=\"font-size:.65rem;\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not found")) + "</span>");
             } else if (hasUcName) {
                 // name is configured but existence probe didn't return yet / failed
-                psUcExistsEl.innerHTML = '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning" style="font-size:.65rem;" title="Could not verify whether the UC sync table exists."><i class="bi bi-question-circle me-1"></i>Unable to check</span>';
+                psUcExistsEl.innerHTML = ("<span class=\"badge bg-warning bg-opacity-10 text-warning border border-warning\" style=\"font-size:.65rem;\" title=\"" + escapeHtml(window.OB.i18n.t("Could not verify whether the UC sync table exists.")) + "\"><i class=\"bi bi-question-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Unable to check")) + "</span>");
             } else {
-                psUcExistsEl.innerHTML = '<span class="badge bg-secondary bg-opacity-10 text-secondary border" style="font-size:.65rem;"><i class="bi bi-dash-circle me-1"></i>Not found</span>';
+                psUcExistsEl.innerHTML = ("<span class=\"badge bg-secondary bg-opacity-10 text-secondary border\" style=\"font-size:.65rem;\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not found")) + "</span>");
             }
         }
     }
@@ -720,15 +720,15 @@ function updateMissingItems(data) {
 
     entitiesList.innerHTML = unmappedEntities.length > 0
         ? unmappedEntities.map(function(e) {
-            return '<li class="list-group-item d-flex justify-content-between align-items-center py-1"><span><i class="bi bi-box text-muted me-1"></i> ' + (e.label || e.name) + '</span><a href="/mapping/" class="btn btn-outline-primary btn-sm py-0">Assign</a></li>';
+            return '<li class="list-group-item d-flex justify-content-between align-items-center py-1"><span><i class="bi bi-box text-muted me-1"></i> ' + (e.label || e.name) + ("</span><a href=\"/mapping/\" class=\"btn btn-outline-primary btn-sm py-0\">" + escapeHtml(window.OB.i18n.t("Assign")) + "</a></li>");
         }).join('')
-        : '<li class="list-group-item text-success py-1"><i class="bi bi-check me-1"></i> All entities assigned</li>';
+        : ("<li class=\"list-group-item text-success py-1\"><i class=\"bi bi-check me-1\"></i> " + escapeHtml(window.OB.i18n.t("All entities assigned")) + "</li>");
 
     relationshipsList.innerHTML = unmappedRelationships.length > 0
         ? unmappedRelationships.map(function(r) {
-            return '<li class="list-group-item d-flex justify-content-between align-items-center py-1"><span><i class="bi bi-arrow-left-right text-muted me-1"></i> ' + (r.label || r.name) + '</span><a href="/mapping/" class="btn btn-outline-primary btn-sm py-0">Assign</a></li>';
+            return '<li class="list-group-item d-flex justify-content-between align-items-center py-1"><span><i class="bi bi-arrow-left-right text-muted me-1"></i> ' + (r.label || r.name) + ("</span><a href=\"/mapping/\" class=\"btn btn-outline-primary btn-sm py-0\">" + escapeHtml(window.OB.i18n.t("Assign")) + "</a></li>");
         }).join('')
-        : '<li class="list-group-item text-success py-1"><i class="bi bi-check me-1"></i> All relationships assigned</li>';
+        : ("<li class=\"list-group-item text-success py-1\"><i class=\"bi bi-check me-1\"></i> " + escapeHtml(window.OB.i18n.t("All relationships assigned")) + "</li>");
 }
 
 /* ── Bootstrap on section activation ──────────── */

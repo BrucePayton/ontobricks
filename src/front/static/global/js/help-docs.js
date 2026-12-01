@@ -61,8 +61,8 @@
         _setBody(
             '<div class="help-docs-placeholder text-center text-muted py-5">' +
                 '<i class="bi bi-journal-text fs-1 d-block mb-3"></i>' +
-                '<h5>Browse the full documentation</h5>' +
-                '<p class="mb-0">Pick a document on the left to start reading.</p>' +
+                ("<h5>" + escapeHtml(window.OB.i18n.t("Browse the full documentation")) + "</h5>") +
+                ("<p class=\"mb-0\">" + escapeHtml(window.OB.i18n.t("Pick a document on the left to start reading.")) + "</p>") +
             '</div>'
         );
     }
@@ -93,7 +93,7 @@
         if (!nav) return;
         if (!state.categories.length) {
             nav.innerHTML =
-                '<div class="text-muted small p-2">No documentation available.</div>';
+                ("<div class=\"text-muted small p-2\">" + escapeHtml(window.OB.i18n.t("No documentation available.")) + "</div>");
             return;
         }
         var html = '';
@@ -211,7 +211,7 @@
             })
             .catch(function (err) {
                 _showError(
-                    'Failed to load "' + doc.title + '" (' + err.message + ')'
+                    window.OB.i18n.t('Failed to load "') + doc.title + '" (' + err.message + ')'
                 );
             });
     }

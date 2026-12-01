@@ -32,7 +32,7 @@ async function generateR2RMLPreview() {
     
     if (!MappingState.config.entities || MappingState.config.entities.length === 0) {
         r2rmlPreview.value = '';
-        r2rmlPreview.placeholder = 'No entity mappings configured yet. Go to "Entities" section to create mappings first.';
+        r2rmlPreview.placeholder = window.OB.i18n.t('No entity mappings configured yet. Go to "Entities" section to create mappings first.');
         hideR2RMLLoadingOverlay();
         return;
     }
@@ -112,23 +112,23 @@ function _initR2RMLButtons() {
     document.getElementById('regenerateR2RMLBtn')?.addEventListener('click', async function() {
         const btn = this;
         btn.disabled = true;
-        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Generating...';
+        btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Generating...")) + "");
 
         try {
             const r2rmlPreview = document.getElementById('r2rmlPreview');
             r2rmlPreview.value = '';
-            r2rmlPreview.placeholder = 'Regenerating R2RML...';
+            r2rmlPreview.placeholder = window.OB.i18n.t('Regenerating R2RML...');
 
             await forceRegenerateR2RML();
 
             if (r2rmlPreview.value) {
-                showNotification('R2RML regenerated successfully', 'success', 3000);
+                showNotification(window.OB.i18n.t('R2RML regenerated successfully'), 'success', 3000);
             }
         } catch (error) {
             showNotification('Error regenerating R2RML: ' + error.message, 'error');
         } finally {
             btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Regenerate';
+            btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Regenerate")) + "");
         }
     });
 
@@ -136,11 +136,11 @@ function _initR2RMLButtons() {
     document.getElementById('copyR2RMLBtn')?.addEventListener('click', function() {
         const r2rmlText = document.getElementById('r2rmlPreview').value;
         if (!r2rmlText) {
-            showNotification('No R2RML content to copy', 'warning');
+            showNotification(window.OB.i18n.t('No R2RML content to copy'), 'warning');
             return;
         }
         navigator.clipboard.writeText(r2rmlText).then(() => {
-            showNotification('R2RML copied to clipboard', 'success', 2000);
+            showNotification(window.OB.i18n.t('R2RML copied to clipboard'), 'success', 2000);
         }).catch(err => {
             showNotification('Failed to copy: ' + err.message, 'error');
         });
@@ -148,7 +148,7 @@ function _initR2RMLButtons() {
 
     async function _exportR2RMLText(r2rmlText) {
         if (!r2rmlText) {
-            showNotification('No R2RML content to download', 'warning');
+            showNotification(window.OB.i18n.t('No R2RML content to download'), 'warning');
             return;
         }
 
@@ -182,12 +182,12 @@ function _initR2RMLButtons() {
         const btn = this;
         btn.disabled = true;
         const original = btn.innerHTML;
-        btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Exporting...';
+        btn.innerHTML = ("<i class=\"bi bi-hourglass-split me-1\"></i> " + escapeHtml(window.OB.i18n.t("Exporting...")) + "");
         try {
             const r2rmlPreview = document.getElementById('r2rmlPreview');
             if (r2rmlPreview) {
                 r2rmlPreview.value = '';
-                r2rmlPreview.placeholder = 'Regenerating R2RML...';
+                r2rmlPreview.placeholder = window.OB.i18n.t('Regenerating R2RML...');
             }
             const generated = await forceRegenerateR2RML();
             const r2rmlText = generated

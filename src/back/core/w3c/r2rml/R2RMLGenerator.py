@@ -234,8 +234,8 @@ class R2RMLGenerator:
         if not sql_query and not table:
             return
 
-        # Create unique identifier for this TriplesMap
-        map_name = self._sanitize_name(class_label or table or f"Entity_{idx}")
+        # Technical IDs keep equally sanitized display labels in separate maps.
+        map_name = f"{self._sanitize_name(self._extract_local_name(class_uri) or table or 'Entity')}_{idx}"
 
         # Create TriplesMap
         triples_map = self._uriref(f"{self.base_uri}TriplesMap_{map_name}")
@@ -433,7 +433,7 @@ class R2RMLGenerator:
 
         # Create unique identifier for this TriplesMap
         prop_name = self._sanitize_name(
-            property_label or self._extract_local_name(property_uri)
+            self._extract_local_name(property_uri) or property_label
         )
         map_name = f"Rel_{prop_name}_{idx}"
 

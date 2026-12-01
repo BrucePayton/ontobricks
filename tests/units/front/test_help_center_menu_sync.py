@@ -8,6 +8,8 @@ missed newer sections entirely (Chat, Cohorts, Analytics, Build/Runs,
 Pitfalls). These tests lock in the current, correct labels.
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 import html
 import json
 from pathlib import Path
@@ -32,11 +34,11 @@ _ONTOLOGY_ENTITIES = Path("src/front/templates/partials/ontology/_ontology_entit
 
 
 def _help_html() -> str:
-    return _HELP.read_text(encoding="utf-8")
+    return read_ui_source(_HELP)
 
 
 def _menus():
-    return {m["id"]: m for m in json.loads(_MENU.read_text(encoding="utf-8"))["menus"]}
+    return {m["id"]: m for m in json.loads(read_ui_source(_MENU))["menus"]}
 
 
 def test_registry_workflow_step_matches_menu_icon():
@@ -77,9 +79,7 @@ def test_explorer_uses_share_icon_consistently():
     explorer = next(item for item in navigation["items"] if item["id"] == "sigmagraph")
 
     assert explorer["icon"] == "bi-share"
-    assert '<i class="bi bi-share me-2"></i>Graph Explorer' in _EXPLORER.read_text(
-        encoding="utf-8"
-    )
+    assert '<i class="bi bi-share me-2"></i>Graph Explorer' in read_ui_source(_EXPLORER)
     assert '<div class="help-feature-icon"><i class="bi bi-share"></i></div>' in _help_html()
 
 
@@ -88,23 +88,23 @@ def test_kg_viewer_buttons_use_menu_icons():
     explorer_icon = "bi-share"
     ontology_icon = _menus()["ontology"]["icon"]
 
-    sigma_js = _SIGMA_JS.read_text(encoding="utf-8")
+    sigma_js = read_ui_source(_SIGMA_JS)
     assert f'<i class="bi {explorer_icon}' in sigma_js
     assert "Graph Viewer" in sigma_js
 
-    explorer_html = _EXPLORER.read_text(encoding="utf-8")
+    explorer_html = read_ui_source(_EXPLORER)
     assert (
         'data-sg-action="openOntologyViewer"' in explorer_html
-        and (f'<i class="bi {ontology_icon}"></i> ' + '{{ _("Ontology") }}') in explorer_html
+        and (f'<i class="bi {ontology_icon}"></i> ' + 'Ontology') in explorer_html
     )
 
-    query_shell_html = _QUERY_SHELL.read_text(encoding="utf-8")
+    query_shell_html = read_ui_source(_QUERY_SHELL)
     assert (
         'data-query-action="ontology"' in query_shell_html
-        and (f'<i class="bi {ontology_icon}"></i> ' + '{{ _("Ontology") }}') in query_shell_html
+        and (f'<i class="bi {ontology_icon}"></i> ' + 'Ontology') in query_shell_html
     )
 
-    graphql_html = _GRAPHQL.read_text(encoding="utf-8")
+    graphql_html = read_ui_source(_GRAPHQL)
     assert 'id="graphqlOpenNewTab"' in graphql_html
     assert "data-query-action=\"ontology\"" not in graphql_html
 
@@ -118,12 +118,10 @@ def test_build_uses_fast_forward_icon_consistently():
 
     assert build["icon"] == "bi-fast-forward"
     for template_path in (_BUILD_LAKEBASE, _BUILD_LAKEHOUSE):
-        template = template_path.read_text(encoding="utf-8")
+        template = read_ui_source(template_path)
         assert '<i class="bi bi-fast-forward me-2"></i>' in template
-        assert '<i class="bi bi-fast-forward me-1"></i>{{ _("Build") }}' in template
-    assert '<i class="bi bi-fast-forward me-1"></i>Go to Build' in _SYNC_JS.read_text(
-        encoding="utf-8"
-    )
+        assert '<i class="bi bi-fast-forward me-1"></i>Build' in template
+    assert '<i class="bi bi-fast-forward me-1"></i>Go to Build' in read_ui_source(_SYNC_JS)
 
 
 def test_ontology_and_mapping_designers_use_pencil_icon():
@@ -145,12 +143,10 @@ def test_ontology_and_mapping_designers_use_pencil_icon():
     assert mapping_designer["label"] == "Studio"
     assert ontology_designer["icon"] == "bi-pencil"
     assert mapping_designer["icon"] == "bi-pencil"
-    assert '<i class="bi bi-pencil me-2"></i>Ontology Studio' in _ONTOLOGY_DESIGNER.read_text(
-        encoding="utf-8"
-    )
+    assert '<i class="bi bi-pencil me-2"></i>Ontology Studio' in read_ui_source(_ONTOLOGY_DESIGNER)
     assert (
         '<i class="bi bi-pencil me-2"></i>Mapping Studio'
-        in _MAPPING_DESIGNER.read_text(encoding="utf-8")
+        in read_ui_source(_MAPPING_DESIGNER)
     )
 
 
@@ -165,7 +161,7 @@ def test_business_views_uses_yelp_icon():
     assert business_views["icon"] == "bi-yelp"
     assert (
         '<i class="bi bi-yelp me-2"></i>Visual Ontology Designer - Business Views'
-        in _BUSINESS_VIEWS.read_text(encoding="utf-8")
+        in read_ui_source(_BUSINESS_VIEWS)
     )
 
 
@@ -179,8 +175,8 @@ def test_ontology_entities_uses_list_nested_icon():
     assert entities["label"] == "Entities"
     assert entities["icon"] == "bi-list-nested"
     assert (
-        '<i class="bi bi-list-nested me-2"></i>{{ _("Entities (Hierarchy)") }}'
-        in _ONTOLOGY_ENTITIES.read_text(encoding="utf-8")
+        '<i class="bi bi-list-nested me-2"></i>Entities (Hierarchy)'
+        in read_ui_source(_ONTOLOGY_ENTITIES)
     )
 
 
@@ -221,8 +217,8 @@ def test_owl_and_r2rml_are_designer_exports_not_sidebar_items():
     assert "r2rml" not in mapping_ids
     assert "sparksql" in mapping_ids
 
-    ontology_designer = _ONTOLOGY_DESIGNER.read_text(encoding="utf-8")
-    mapping_designer = _MAPPING_DESIGNER.read_text(encoding="utf-8")
+    ontology_designer = read_ui_source(_ONTOLOGY_DESIGNER)
+    mapping_designer = read_ui_source(_MAPPING_DESIGNER)
     assert 'id="mapDownloadOwl"' in ontology_designer
     assert "aria-label=\"Export OWL\"" in ontology_designer
     assert 'id="mappingExportR2RMLBtn"' in mapping_designer

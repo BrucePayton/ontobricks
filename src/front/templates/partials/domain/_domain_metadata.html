@@ -5,10 +5,10 @@
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div>
         <h4 class="mb-1"><i class="bi bi-database me-2"></i>{{ _("Data Assets") }}</h4>
-        <p class="text-muted mb-0 small">Load and manage data assets (tables, views, metric views) from Unity Catalog</p>
+        <p class="text-muted mb-0 small">{{ _("Load and manage data assets (tables, views, metric views) from Unity Catalog") }}</p>
     </div>
     <div class="d-flex align-items-center gap-2">
-        <button type="button" class="btn btn-sm btn-outline-danger" data-meta-action="clear-metadata" title="Clear all data assets">
+        <button type="button" class="btn btn-sm btn-outline-danger" data-meta-action="clear-metadata" title="{{ _("Clear all data assets") }}">
             <i class="bi bi-trash me-1"></i> {{ _("Reset") }}
         </button>
         <button type="button" class="btn btn-sm btn-outline-secondary onto-discuss-btn"
@@ -17,21 +17,19 @@
             <i class="bi bi-chat-dots"></i>
         </button>
         <button type="button" class="btn btn-sm btn-primary" id="loadMetadataBtn" data-meta-action="show-load-modal">
-            <i class="bi bi-download me-1"></i> Add Data Asset
+            <i class="bi bi-download me-1"></i> {{ _("Add Data Asset") }}
         </button>
     </div>
 </div>
 <div class="card">
     <div class="card-body">
         <p class="text-muted mb-4">
-            Load data assets from Unity Catalog by selecting a catalog and schema. This loads table structures, 
-            column information, and descriptions. New tables are added to existing data assets (duplicates are skipped).
-            You can deselect tables you don't need and edit table/column descriptions.
+            {{ _("Load data assets from Unity Catalog by selecting a catalog and schema. This loads table structures, column information, and descriptions. New tables are added to existing data assets (duplicates are skipped). You can deselect tables you don't need and edit table/column descriptions.") }}
         </p>
         
         <!-- Current Data Sources Status -->
         <div id="metadataStatus" class="alert alert-secondary mb-4">
-            <span id="metadataStatusText">No data assets loaded</span>
+            <span id="metadataStatusText">{{ _("No data assets loaded") }}</span>
         </div>
 
         <!-- Description quality warning (rendered dynamically by checkMetadataQuality) -->
@@ -46,7 +44,7 @@
             <div class="progress dm-progress-tall">
                 <div class="progress-bar progress-bar-striped progress-bar-animated dm-progress-bar-full" 
                      role="progressbar">
-                    Loading data assets...
+                    {{ _("Loading data assets...") }}
                 </div>
             </div>
         </div>
@@ -59,7 +57,7 @@
                     <div class="card text-center py-2">
                         <div class="card-body p-2">
                             <canvas id="gaugeTableDesc" class="dm-gauge" width="120" height="70"></canvas>
-                            <div class="fw-semibold small mt-1">Table Descriptions</div>
+                            <div class="fw-semibold small mt-1">{{ _("Table Descriptions") }}</div>
                             <div class="text-muted small" id="gaugeTableDescDetail">-</div>
                         </div>
                     </div>
@@ -68,25 +66,25 @@
                     <div class="card text-center py-2">
                         <div class="card-body p-2">
                             <canvas id="gaugeColumnDesc" class="dm-gauge" width="120" height="70"></canvas>
-                            <div class="fw-semibold small mt-1">Column Descriptions</div>
+                            <div class="fw-semibold small mt-1">{{ _("Column Descriptions") }}</div>
                             <div class="text-muted small" id="gaugeColumnDescDetail">-</div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h6 class="mb-0"><i class="bi bi-table"></i> Loaded Tables</h6>
+                <h6 class="mb-0"><i class="bi bi-table"></i> {{ _("Loaded Tables") }}</h6>
                 <div class="d-flex align-items-center gap-2">
-                    <span class="text-muted small" id="tableSelectionCount">0 tables</span>
+                    <span class="text-muted small" id="tableSelectionCount">{{ _("0 tables") }}</span>
                     <button type="button" class="btn btn-sm btn-outline-danger d-none" data-meta-action="remove-selected-tables" id="removeTablesBtn">
-                        <i class="bi bi-trash"></i> Remove Selected Tables
+                        <i class="bi bi-trash"></i> {{ _("Remove Selected Tables") }}
                     </button>
                     <button type="button" class="btn btn-sm btn-outline-success d-none" data-meta-action="update-mappings" id="updateMappingsBtn"
-                            title="Push catalog.schema from data assets into entity/relationship mappings">
-                        <i class="bi bi-arrow-right-circle me-1"></i> Update Mappings
+                            title="{{ _("Push catalog.schema from data assets into entity/relationship mappings") }}">
+                        <i class="bi bi-arrow-right-circle me-1"></i> {{ _("Update Mappings") }}
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-primary" data-meta-action="update-from-uc" id="updateMetadataBtn" title="Refresh column information from Unity Catalog (selected tables only, or all tables if none are checked)">
-                        <i class="bi bi-arrow-repeat"></i> Update from UC
+                    <button type="button" class="btn btn-sm btn-outline-primary" data-meta-action="update-from-uc" id="updateMetadataBtn" title="{{ _("Refresh column information from Unity Catalog (selected tables only, or all tables if none are checked)") }}">
+                        <i class="bi bi-arrow-repeat"></i> {{ _("Update from UC") }}
                     </button>
                 </div>
             </div>
@@ -94,15 +92,15 @@
                 <table class="table table-sm table-bordered table-hover" id="metadataTablesTable">
                     <thead class="table-light sticky-top">
                         <tr>
-                            <th class="dm-th-select" title="Select tables for Update from UC or Remove">
+                            <th class="dm-th-select" title="{{ _("Select tables for Update from UC or Remove") }}">
                                 <input type="checkbox" class="form-check-input" id="selectAllTablesCheckbox" 
-                                       title="Select/Deselect all">
+                                       title="{{ _("Select/Deselect all") }}">
                             </th>
                             <th class="dm-th-table">{{ _("Table") }}</th>
-                            <th class="dm-th-datasource">Data Asset <small class="text-muted">(click to change)</small></th>
-                            <th class="dm-th-cols">Cols</th>
-                            <th class="dm-th-select-perm" title="Whether the service principal can SELECT this table">Rights</th>
-                            <th class="dm-th-desc">{{ _("Description") }} <small class="text-muted">(click to view/edit)</small></th>
+                            <th class="dm-th-datasource">{{ _("Data Asset") }} <small class="text-muted">{{ _("(click to change)") }}</small></th>
+                            <th class="dm-th-cols">{{ _("Cols") }}</th>
+                            <th class="dm-th-select-perm" title="{{ _("Whether the service principal can SELECT this table") }}">{{ _("Rights") }}</th>
+                            <th class="dm-th-desc">{{ _("Description") }} <small class="text-muted">{{ _("(click to view/edit)") }}</small></th>
                         </tr>
                     </thead>
                     <tbody id="metadataTablesBody">
@@ -111,10 +109,7 @@
                 </table>
             </div>
             <div class="mt-2 text-muted small">
-                <i class="bi bi-info-circle"></i> Check tables to target them with "Update from UC" (refresh columns) or "Remove Selected Tables".
-                If no tables are checked, "Update from UC" refreshes all loaded tables.
-                Click on a table name to view/edit column details. Click on "Data Asset" to change catalog.schema per table.
-                Use "Update Mappings" to push catalog.schema into entity/relationship mappings.
+                <i class="bi bi-info-circle"></i> {{ _("Check tables to target them with \"Update from UC\" (refresh columns) or \"Remove Selected Tables\". If no tables are checked, \"Update from UC\" refreshes all loaded tables. Click on a table name to view/edit column details. Click on \"Data Asset\" to change catalog.schema per table. Use \"Update Mappings\" to push catalog.schema into entity/relationship mappings.") }}
 
             </div>
         </div>
@@ -127,7 +122,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-database me-2"></i>Select Tables to Import</h5>
+                <h5 class="modal-title"><i class="bi bi-database me-2"></i>{{ _("Select Tables to Import") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -141,7 +136,7 @@
                             <i class="bi bi-check-all"></i> {{ _("Select All") }}
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-secondary me-1" data-meta-action="import-select-all" data-meta-checked="0">
-                            <i class="bi bi-x-lg"></i> Deselect All
+                            <i class="bi bi-x-lg"></i> {{ _("Deselect All") }}
                         </button>
                         <button type="button" class="btn btn-sm btn-outline-info" data-meta-action="import-new-only">
                             <i class="bi bi-plus-circle"></i> Select New Only
@@ -150,7 +145,7 @@
                 </div>
                 <div class="mb-3">
                     <input type="text" class="form-control form-control-sm" id="tableSearchFilter" 
-                           placeholder="Filter tables...">
+                           placeholder="{{ _("Filter tables...") }}">
                 </div>
                 <div class="table-responsive dm-table-scroll">
                     <table class="table table-sm table-bordered table-hover" id="tableSelectionTable">
@@ -159,7 +154,7 @@
                                 <th class="dm-th-select">
                                     <input type="checkbox" class="form-check-input" id="selectAllImportCheckbox" checked>
                                 </th>
-                                <th class="dm-th-import-name">Table Name</th>
+                                <th class="dm-th-import-name">{{ _("Table Name") }}</th>
                                 <th class="dm-th-import-status">{{ _("Status") }}</th>
                             </tr>
                         </thead>
@@ -169,13 +164,13 @@
                     </table>
                 </div>
                 <div class="mt-2">
-                    <span class="text-muted small" id="selectedCountInfo">0 tables selected</span>
+                    <span class="text-muted small" id="selectedCountInfo">{{ _("0 tables selected") }}</span>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" id="importSelectedBtn" data-meta-action="import-selected">
-                    <i class="bi bi-download"></i> Import Selected
+                    <i class="bi bi-download"></i> {{ _("Import Selected") }}
                 </button>
             </div>
         </div>
@@ -193,9 +188,9 @@
             <div class="modal-body">
                 <!-- Table Description -->
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Table Description</label>
+                    <label class="form-label fw-bold">{{ _("Table Description") }}</label>
                     <textarea class="form-control" id="tableDescriptionInput" rows="2" 
-                              placeholder="Enter table description..."></textarea>
+                              placeholder="{{ _("Enter table description...") }}"></textarea>
                 </div>
                 
                 <hr>
@@ -206,9 +201,9 @@
                     <table class="table table-sm table-bordered">
                         <thead class="table-light sticky-top">
                             <tr>
-                                <th class="dm-th-col-name">Column Name</th>
-                                <th class="dm-th-col-type">Data Type</th>
-                                <th class="dm-th-col-comment">{{ _("Comment") }} <small class="text-muted">(editable)</small></th>
+                                <th class="dm-th-col-name">{{ _("Column Name") }}</th>
+                                <th class="dm-th-col-type">{{ _("Data Type") }}</th>
+                                <th class="dm-th-col-comment">{{ _("Comment") }} <small class="text-muted">{{ _("(editable)") }}</small></th>
                             </tr>
                         </thead>
                         <tbody id="tableDetailsBody">
@@ -220,7 +215,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" data-meta-action="save-table-details">
-                    <i class="bi bi-check-lg"></i> Save Changes
+                    <i class="bi bi-check-lg"></i> {{ _("Save Changes") }}
                 </button>
             </div>
         </div>
@@ -232,19 +227,19 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-database me-2"></i>Select Unity Catalog Location</h5>
+                <h5 class="modal-title"><i class="bi bi-database me-2"></i>{{ _("Select Unity Catalog Location") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <p class="text-muted small mb-3">
-                    Select the catalog and schema from which to load table data.
+                    {{ _("Select the catalog and schema from which to load table data.") }}
                 </p>
                 <div id="loadMetadataLocationWidget"></div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary" id="loadMetadataConfirmBtn" data-meta-action="load-from-uc">
-                    <i class="bi bi-download"></i> Add assets
+                    <i class="bi bi-download"></i> {{ _("Add assets") }}
                 </button>
             </div>
         </div>
@@ -256,7 +251,7 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-database-gear me-2"></i>Change Data Asset</h5>
+                <h5 class="modal-title"><i class="bi bi-database-gear me-2"></i>{{ _("Change Data Asset") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -265,13 +260,13 @@
                     <div class="form-control-plaintext bg-light p-2 rounded border small" id="dsModalTableName">-</div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">New Data Asset (Catalog.Schema)</label>
+                    <label class="form-label fw-semibold">{{ _("New Data Asset (Catalog.Schema)") }}</label>
                     <div id="changeDataSourceWidget"></div>
                 </div>
                 <div class="form-check mt-3">
                     <input class="form-check-input" type="checkbox" id="dsApplyToAll">
                     <label class="form-check-label small" for="dsApplyToAll">
-                        Apply to <strong>all tables</strong> in data assets
+                        {{ _("Apply to") }} <strong>{{ _("all tables") }}</strong> {{ _("in data assets") }}
                     </label>
                 </div>
             </div>

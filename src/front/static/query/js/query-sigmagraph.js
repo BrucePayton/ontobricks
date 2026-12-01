@@ -229,7 +229,7 @@ var SigmaGraph = (function () {
         var container = document.getElementById('sgGroupsChips');
         if (!container) return;
         if (!_groupsDefs || _groupsDefs.length === 0) {
-            container.innerHTML = '<span class="text-muted small">No groups defined.</span>';
+            container.innerHTML = ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No groups defined.")) + "</span>");
             return;
         }
         var html = '';
@@ -365,7 +365,7 @@ var SigmaGraph = (function () {
 
         var stats = _getClusterStats();
         if (stats.length === 0) {
-            container.innerHTML = '<span class="text-muted small">No clusters detected yet.</span>';
+            container.innerHTML = ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No clusters detected yet.")) + "</span>");
             var countEl = document.getElementById('sgClusterCount');
             if (countEl) countEl.textContent = '';
             return;
@@ -387,7 +387,7 @@ var SigmaGraph = (function () {
             html += '<div class="sg-cluster-chip d-flex align-items-center gap-1 mb-1">' +
                 '<span class="sg-cluster-dot" style="background:' + color + '"></span>' +
                 '<span class="small flex-grow-1">' +
-                '<strong>Cluster #' + cl.id + '</strong> <span class="text-muted">(' + cl.size + ')</span>' +
+                ("<strong>" + escapeHtml(window.OB.i18n.t("Cluster #")) + "") + cl.id + '</strong> <span class="text-muted">(' + cl.size + ')</span>' +
                 '<br><span class="text-muted" style="font-size:.7rem">' + typeStr + '</span>' +
                 '</span>' +
                 '<button class="btn btn-sm py-0 px-1 ' + (collapsed ? 'btn-outline-secondary' : 'btn-outline-primary') + '" ' +
@@ -1067,7 +1067,7 @@ var SigmaGraph = (function () {
             details.id = 'sgSearchTimingDetails';
             details.className = 'sg-search-timing-details';
             details.setAttribute('role', 'region');
-            details.setAttribute('aria-label', 'Latest search timing details');
+            details.setAttribute('aria-label', window.OB.i18n.t('Latest search timing details'));
             details.hidden = true;
             container.appendChild(details);
 
@@ -1105,12 +1105,12 @@ var SigmaGraph = (function () {
             'aria-label',
             'Latest search total ' + totalText + '. Show timing details'
         );
-        el.title = 'Show latest search timing details';
+        el.title = window.OB.i18n.t('Show latest search timing details');
 
         details.replaceChildren();
         var heading = document.createElement('div');
         heading.className = 'sg-search-timing-heading';
-        heading.textContent = 'Latest search';
+        heading.textContent = window.OB.i18n.t('Latest search');
         details.appendChild(heading);
         var list = document.createElement('dl');
         _appendSearchTimingRow(list, 'Preview request', timing.previewMs);
@@ -1380,7 +1380,7 @@ var SigmaGraph = (function () {
     function _showPlaceholder() {
         var el = document.getElementById('sgDetailsContent');
         if (!el) return;
-        el.innerHTML = '<div class="entity-details-placeholder"><i class="bi bi-cursor"></i><p class="small mb-0">Click on an entity or<br>relationship to view details</p></div>';
+        el.innerHTML = ("<div class=\"entity-details-placeholder\"><i class=\"bi bi-cursor\"></i><p class=\"small mb-0\">" + escapeHtml(window.OB.i18n.t("Click on an entity or")) + "<br>" + escapeHtml(window.OB.i18n.t("relationship to view details")) + "</p></div>");
     }
 
     async function _showNodeDetails(nodeId) {
@@ -1404,13 +1404,13 @@ var SigmaGraph = (function () {
                 '<span class="entity-detail-icon" style="font-size:1.6rem;">' + gIcon + '</span>' +
                 '<div class="entity-detail-title">' +
                 '<h6>' + esc(gLabel) + '</h6>' +
-                '<small class="text-muted">Group &mdash; ' + memberIds.length + ' entities</small>' +
+                ("<small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Group —")) + " ") + memberIds.length + ' entities</small>' +
                 '</div></div>';
 
             html += '<div class="entity-detail-section">' +
-                '<h6><i class="bi bi-collection" style="color:' + esc(gColor) + '"></i> Included Entities</h6>';
+                '<h6><i class="bi bi-collection" style="color:' + esc(gColor) + ("\"></i> " + escapeHtml(window.OB.i18n.t("Included Entities")) + "</h6>");
             if (memberIds.length === 0) {
-                html += '<p class="small text-muted mb-0">No entities in this cluster.</p>';
+                html += ("<p class=\"small text-muted mb-0\">" + escapeHtml(window.OB.i18n.t("No entities in this cluster.")) + "</p>");
             } else {
                 memberIds.forEach(function (mid) {
                     var n = nodeMap[mid];
@@ -1428,7 +1428,7 @@ var SigmaGraph = (function () {
             var escapedNodeId = esc(nodeId).replace(/'/g, "\\'");
             html += '<div class="entity-detail-section">' +
                 '<button class="btn btn-sm btn-outline-warning w-100" onclick="SigmaGraph.expandInstance(\'' + escapedNodeId + '\')">' +
-                '<i class="bi bi-arrows-expand me-1"></i>Expand this cluster</button></div>';
+                ("<i class=\"bi bi-arrows-expand me-1\"></i>" + escapeHtml(window.OB.i18n.t("Expand this cluster")) + "</button></div>");
 
             el.innerHTML = html;
             return;
@@ -1447,12 +1447,12 @@ var SigmaGraph = (function () {
             var html = '<div class="entity-detail-header">' +
                 '<span class="entity-detail-icon" style="font-size:1.6rem;">🔵</span>' +
                 '<div class="entity-detail-title">' +
-                '<h6>Cluster #' + clusterId + '</h6>' +
-                '<small class="text-muted">Data cluster &mdash; ' + memberIds.length + ' entities</small>' +
+                ("<h6>" + escapeHtml(window.OB.i18n.t("Cluster #")) + "") + clusterId + '</h6>' +
+                ("<small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Data cluster —")) + " ") + memberIds.length + ' entities</small>' +
                 '</div></div>';
 
             html += '<div class="entity-detail-section">' +
-                '<h6><i class="bi bi-people" style="color:' + esc(clColor) + '"></i> Members (' + memberIds.length + ')</h6>' +
+                '<h6><i class="bi bi-people" style="color:' + esc(clColor) + ("\"></i> " + escapeHtml(window.OB.i18n.t("Members (")) + "") + memberIds.length + ')</h6>' +
                 '<div style="max-height:300px; overflow-y:auto;">';
             memberIds.forEach(function (mid) {
                 var n = nodeMap[mid];
@@ -1470,7 +1470,7 @@ var SigmaGraph = (function () {
             var escapedNodeId = esc(nodeId).replace(/'/g, "\\'");
             html += '<div class="entity-detail-section">' +
                 '<button class="btn btn-sm btn-outline-warning w-100" onclick="SigmaGraph.expandCluster(' + clusterId + ')">' +
-                '<i class="bi bi-arrows-expand me-1"></i>Expand this cluster</button></div>';
+                ("<i class=\"bi bi-arrows-expand me-1\"></i>" + escapeHtml(window.OB.i18n.t("Expand this cluster")) + "</button></div>");
 
             el.innerHTML = html;
             return;
@@ -1599,15 +1599,15 @@ var SigmaGraph = (function () {
                 '<div class="entity-detail-body">' + body + '</div></div>';
         }
 
-        var infoBody = '<div class="entity-detail-item"><span class="detail-key"><i class="bi bi-box text-primary"></i> Type</span>' +
+        var infoBody = ("<div class=\"entity-detail-item\"><span class=\"detail-key\"><i class=\"bi bi-box text-primary\"></i> " + escapeHtml(window.OB.i18n.t("Type")) + "</span>") +
             '<span class="detail-value">' + esc(ontologyTypeName) + '</span></div>' +
             '<div class="entity-detail-item"><span class="detail-key"><i class="bi bi-key-fill text-warning"></i> ID</span>' +
             '<span class="detail-value">' + esc(actualIdValue || 'N/A') + '</span></div>' +
-            (actualLabelValue ? '<div class="entity-detail-item"><span class="detail-key"><i class="bi bi-tag text-info"></i> Label</span>' +
+            (actualLabelValue ? ("<div class=\"entity-detail-item\"><span class=\"detail-key\"><i class=\"bi bi-tag text-info\"></i> " + escapeHtml(window.OB.i18n.t("Label")) + "</span>") +
             '<span class="detail-value">' + esc(actualLabelValue) + '</span></div>' : '');
         if (_clusterAssignments && _clusterAssignments[nodeId] !== undefined) {
             var _cid = _clusterAssignments[nodeId];
-            infoBody += '<div class="entity-detail-item"><span class="detail-key"><i class="bi bi-bezier2 text-success"></i> Cluster</span>' +
+            infoBody += ("<div class=\"entity-detail-item\"><span class=\"detail-key\"><i class=\"bi bi-bezier2 text-success\"></i> " + escapeHtml(window.OB.i18n.t("Cluster")) + "</span>") +
                 '<span class="detail-value"><span class="sg-cluster-dot" style="background:' + _clusterColor(_cid) + ';width:10px;height:10px;display:inline-block;border-radius:50%;vertical-align:middle;margin-right:4px;"></span>' +
                 'Cluster #' + _cid + '</span></div>';
         }
@@ -1636,7 +1636,7 @@ var SigmaGraph = (function () {
                     '<span class="detail-value">' + esc(kv[1]) + '</span></div>';
             });
         } else {
-            attrBody = '<p class="small text-muted mb-0">No custom attributes found for this entity.</p>';
+            attrBody = ("<p class=\"small text-muted mb-0\">" + escapeHtml(window.OB.i18n.t("No custom attributes found for this entity.")) + "</p>");
         }
         html += _sec('bi bi-tags', 'Attributes', attrBody);
 
@@ -1669,7 +1669,7 @@ var SigmaGraph = (function () {
             });
             var dashUrl = buildDashboardUrl(dashboardUrl, actualIdValue, paramValues);
             var dashBody = '<div class="entity-detail-item"><button onclick="openDashboardModal(\'' + esc(dashUrl) + '\', \'' + esc(ontologyTypeName) + '\', \'' + esc(actualIdValue || '') + '\')" ' +
-                'class="btn btn-sm btn-outline-info w-100" title="Open dashboard"><i class="bi bi-speedometer2 me-1"></i>View Dashboard</button></div>';
+                ("class=\"btn btn-sm btn-outline-info w-100\" title=\"" + escapeHtml(window.OB.i18n.t("Open dashboard")) + "\"><i class=\"bi bi-speedometer2 me-1\"></i>" + escapeHtml(window.OB.i18n.t("View Dashboard")) + "</button></div>");
             html += _sec('bi bi-speedometer2', 'Dashboard', dashBody);
         }
 
@@ -1692,11 +1692,11 @@ var SigmaGraph = (function () {
                 var block = '<div class="entity-detail-item"><span class="detail-key">' + esc(kindLabel) + '</span>' +
                     '<span class="detail-value"><code>' + esc(dsFullName) + '</code></span></div>';
                 if (dataset.key_column) {
-                    block += '<div class="entity-detail-item"><span class="detail-key">Key</span>' +
+                    block += ("<div class=\"entity-detail-item\"><span class=\"detail-key\">" + escapeHtml(window.OB.i18n.t("Key")) + "</span>") +
                         '<span class="detail-value"><code>' + esc(dataset.key_column) + '</code></span></div>';
                 }
                 if (dataset.description) {
-                    block += '<div class="entity-detail-item"><span class="detail-key">Description</span>' +
+                    block += ("<div class=\"entity-detail-item\"><span class=\"detail-key\">" + escapeHtml(window.OB.i18n.t("Description")) + "</span>") +
                         '<span class="detail-value">' + esc(dataset.description) + '</span></div>';
                 }
                 return block;
@@ -1704,12 +1704,12 @@ var SigmaGraph = (function () {
             if (hasKeyCol) {
                 dsBody += '<div class="entity-detail-item"><button type="button" onclick="openDatasetPreviewModal(\'' +
                     esc(entity.id) + '\', \'' + esc(ontologyTypeName) + '\', \'' + esc(actualIdValue || '') +
-                    '\')" class="btn btn-sm btn-outline-info w-100" title="Preview up to 10 matching rows">' +
-                    '<i class="bi bi-table me-1"></i>Preview rows</button></div>';
+                    ("')\" class=\"btn btn-sm btn-outline-info w-100\" title=\"" + escapeHtml(window.OB.i18n.t("Preview up to 10 matching rows")) + "\">") +
+                    ("<i class=\"bi bi-table me-1\"></i>" + escapeHtml(window.OB.i18n.t("Preview rows")) + "</button></div>");
             } else {
                 dsBody += '<div class="entity-detail-item"><button type="button" disabled ' +
-                    'class="btn btn-sm btn-outline-info w-100" title="Key column is not configured — preview unavailable">' +
-                    '<i class="bi bi-table me-1"></i>Preview rows</button></div>';
+                    ("class=\"btn btn-sm btn-outline-info w-100\" title=\"" + escapeHtml(window.OB.i18n.t("Key column is not configured — preview unavailable")) + "\">") +
+                    ("<i class=\"bi bi-table me-1\"></i>" + escapeHtml(window.OB.i18n.t("Preview rows")) + "</button></div>");
             }
             html += _sec('bi bi-table', 'Datasets', dsBody);
         }
@@ -1817,7 +1817,7 @@ var SigmaGraph = (function () {
         var _dNlbl = esc(displayLabel).replace(/'/g, "\\'");
         html += '<div class="entity-detail-section">' +
             '<button class="btn btn-sm btn-outline-primary w-100" onclick="SigmaGraph.discussNode(\'' + _dNid + '\', \'' + _dNlbl + '\')">' +
-            '<i class="bi bi-chat-dots me-1"></i>Discuss this entity</button></div>';
+            ("<i class=\"bi bi-chat-dots me-1\"></i>" + escapeHtml(window.OB.i18n.t("Discuss this entity")) + "</button></div>");
 
         el.innerHTML = html;
     }
@@ -1848,10 +1848,10 @@ var SigmaGraph = (function () {
 
         var html = '<div class="entity-detail-header">' +
             '<span class="entity-detail-icon">🔗</span>' +
-            '<div class="entity-detail-title"><h6>' + esc(predicateLabel) + '</h6><small>Relationship</small></div></div>';
+            '<div class="entity-detail-title"><h6>' + esc(predicateLabel) + ("</h6><small>" + escapeHtml(window.OB.i18n.t("Relationship")) + "</small></div></div>");
 
-        html += '<div class="entity-detail-section"><h6><i class="bi bi-card-list"></i> Relationship Info</h6>' +
-            '<div class="entity-detail-item"><span class="detail-key">Name</span><span class="detail-value">' + esc(predicateLabel) + '</span></div>' +
+        html += ("<div class=\"entity-detail-section\"><h6><i class=\"bi bi-card-list\"></i> " + escapeHtml(window.OB.i18n.t("Relationship Info")) + "</h6>") +
+            ("<div class=\"entity-detail-item\"><span class=\"detail-key\">" + escapeHtml(window.OB.i18n.t("Name")) + "</span><span class=\"detail-value\">") + esc(predicateLabel) + '</span></div>' +
             '<div class="entity-detail-item"><span class="detail-key">URI</span><span class="detail-value small" style="word-break: break-all;">' + esc(predicateUri) + '</span></div></div>';
 
         if (typeof relationshipMappings !== 'undefined' && relationshipMappings) {
@@ -1866,7 +1866,7 @@ var SigmaGraph = (function () {
                 if (relMapping.sourceColumn) mappingAttrs.push({ key: 'Source Column', value: relMapping.sourceColumn });
                 if (relMapping.targetColumn) mappingAttrs.push({ key: 'Target Column', value: relMapping.targetColumn });
                 if (mappingAttrs.length > 0) {
-                    html += '<div class="entity-detail-section"><h6><i class="bi bi-database"></i> Mapping Info</h6>';
+                    html += ("<div class=\"entity-detail-section\"><h6><i class=\"bi bi-database\"></i> " + escapeHtml(window.OB.i18n.t("Mapping Info")) + "</h6>");
                     mappingAttrs.forEach(function (attr) {
                         html += '<div class="entity-detail-item"><span class="detail-key">' + esc(attr.key) + '</span><span class="detail-value">' + esc(attr.value) + '</span></div>';
                     });
@@ -1875,15 +1875,15 @@ var SigmaGraph = (function () {
             }
         }
 
-        html += '<div class="entity-detail-section"><h6><i class="bi bi-box-arrow-right"></i> Source Entity</h6>' +
+        html += ("<div class=\"entity-detail-section\"><h6><i class=\"bi bi-box-arrow-right\"></i> " + escapeHtml(window.OB.i18n.t("Source Entity")) + "</h6>") +
             '<div class="entity-relationship-item" style="cursor:pointer;" onclick="SigmaGraph.selectEntity(\'' + esc(source) + '\')">' +
             '<span class="me-2">' + sourceIcon + '</span><span class="rel-target">' + esc(sourceLabel) + '</span></div></div>';
 
-        html += '<div class="entity-detail-section"><h6><i class="bi bi-box-arrow-in-right"></i> Target Entity</h6>' +
+        html += ("<div class=\"entity-detail-section\"><h6><i class=\"bi bi-box-arrow-in-right\"></i> " + escapeHtml(window.OB.i18n.t("Target Entity")) + "</h6>") +
             '<div class="entity-relationship-item" style="cursor:pointer;" onclick="SigmaGraph.selectEntity(\'' + esc(target) + '\')">' +
             '<span class="me-2">' + targetIcon + '</span><span class="rel-target">' + esc(targetLabel) + '</span></div></div>';
 
-        html += '<div class="entity-detail-section"><h6><i class="bi bi-diagram-3"></i> Triple Pattern</h6>' +
+        html += ("<div class=\"entity-detail-section\"><h6><i class=\"bi bi-diagram-3\"></i> " + escapeHtml(window.OB.i18n.t("Triple Pattern")) + "</h6>") +
             '<div class="p-2 bg-light rounded small"><div class="d-flex align-items-center justify-content-between flex-wrap gap-1">' +
             '<span class="badge bg-success">' + sourceIcon + ' ' + esc(sourceLabel) + '</span>' +
             ' <i class="bi bi-arrow-right text-muted"></i> ' +
@@ -1898,7 +1898,7 @@ var SigmaGraph = (function () {
         var _dPlbl = esc(predicateLabel).replace(/'/g, "\\'");
         html += '<div class="entity-detail-section">' +
             '<button class="btn btn-sm btn-outline-primary w-100" onclick="SigmaGraph.discussEdge(\'' + _dSrc + '\', \'' + _dPred + '\', \'' + _dTgt + '\', \'' + _dPlbl + '\')">' +
-            '<i class="bi bi-chat-dots me-1"></i>Discuss this relationship</button></div>';
+            ("<i class=\"bi bi-chat-dots me-1\"></i>" + escapeHtml(window.OB.i18n.t("Discuss this relationship")) + "</button></div>");
 
         el.innerHTML = html;
     }
@@ -1929,8 +1929,8 @@ var SigmaGraph = (function () {
         var nodeEl = document.getElementById('sgNodeCount');
         var edgeEl = document.getElementById('sgEdgeCount');
         var statsEl = document.getElementById('sgStats');
-        if (nodeEl) nodeEl.textContent = _graph.order + ' entities';
-        if (edgeEl) edgeEl.textContent = _graph.size + ' relationships';
+        if (nodeEl) nodeEl.textContent = window.OB.i18n.t('{count} entities', { count: _graph.order });
+        if (edgeEl) edgeEl.textContent = window.OB.i18n.t('{count} relationships', { count: _graph.size });
         if (statsEl) {
             statsEl.classList.remove('d-none');
             statsEl.classList.add('d-flex');
@@ -1956,9 +1956,9 @@ var SigmaGraph = (function () {
             eHtml += '<button class="btn btn-sm me-1 mb-1 ' + (active ? '' : 'btn-outline-secondary') + '" '
                 + 'style="' + (active ? 'background:' + color + ';color:#fff;border-color:' + color : '') + '" '
                 + 'onclick="SigmaGraph.toggleType(\'' + _esc(t) + '\')">'
-                + icon + ' ' + _esc(t) + ' <span class="badge bg-light text-dark">' + types[t] + '</span></button>';
+                + icon + ' ' + _esc(_entityDisplayLabels[t] || t) + ' <span class="badge bg-light text-dark">' + types[t] + '</span></button>';
         });
-        entityCont.innerHTML = eHtml || '<span class="text-muted small">No entities loaded</span>';
+        entityCont.innerHTML = eHtml || ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No entities loaded")) + "</span>");
 
         // Edge types
         var rels = {};
@@ -1971,35 +1971,20 @@ var SigmaGraph = (function () {
             var active = _visibleEdgeTypes.has(r);
             rHtml += '<button class="btn btn-sm me-1 mb-1 ' + (active ? 'btn-outline-info' : 'btn-outline-secondary') + '" '
                 + 'onclick="SigmaGraph.toggleEdgeType(\'' + _esc(r) + '\')">'
-                + _esc(r) + ' <span class="badge bg-light text-dark">' + rels[r] + '</span></button>';
+                + _esc(_propertyDisplayLabels[r] || r) + ' <span class="badge bg-light text-dark">' + rels[r] + '</span></button>';
         });
-        relCont.innerHTML = rHtml || '<span class="text-muted small">No relationships loaded</span>';
+        relCont.innerHTML = rHtml || ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No relationships loaded")) + "</span>");
     }
 
     async function _populateFilterEntityTypes() {
         var sel = document.getElementById('sgFilterEntityType');
         if (!sel) return;
 
-        // If the graph filter is active and we have loaded nodes, use those
-        if (_graphFilterActive) {
-            var nodes = (typeof d3NodesData !== 'undefined' && d3NodesData) ? d3NodesData : [];
-            if (nodes.length > 0) {
-                var types = {};
-                nodes.forEach(function (n) { var t = n.type || 'Unknown'; types[t] = (types[t] || 0) + 1; });
-                var html = '<option value="">All</option>';
-                Object.keys(types).sort().forEach(function (t) {
-                    html += '<option value="' + _esc(t) + '">' + _iconForType(t) + ' ' + _esc(t) + '</option>';
-                });
-                sel.innerHTML = html;
-                return;
-            }
-        }
-
         // Fill from the ontology first: instant, no graph query. Then narrow to
         // the types that have instances from the server's cached stats. The
         // cache is cleared by every build, so it matches the current graph;
         // forcing a refresh here recounted the whole store on every open.
-        sel.innerHTML = '<option value="">Loading types...</option>';
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading types...")) + "</option>");
         var ontologyTypes = await _ontologyEntityTypes();
         if (ontologyTypes.length > 0) _renderStatsDropdown(sel, ontologyTypes);
         try {
@@ -2009,13 +1994,16 @@ var SigmaGraph = (function () {
                 _cachedStats = stats.entity_types;
                 _renderStatsDropdown(sel, _cachedStats);
             } else if (ontologyTypes.length === 0) {
-                sel.innerHTML = '<option value="">All</option>';
+                sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All")) + "</option>");
             }
         } catch (err) {
             console.warn('[SigmaGraph] Failed to load stats for entity types:', err);
-            if (ontologyTypes.length === 0) sel.innerHTML = '<option value="">All</option>';
+            if (ontologyTypes.length === 0) sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All")) + "</option>");
         }
     }
+
+    var _entityDisplayLabels = {};
+    var _propertyDisplayLabels = {};
 
     async function _ontologyEntityTypes() {
         try {
@@ -2023,6 +2011,16 @@ var SigmaGraph = (function () {
             if (!resp.ok) return [];
             var data = await resp.json();
             var classes = (data.ontology && data.ontology.classes) || [];
+            ((data.ontology && data.ontology.properties) || []).forEach(function (p) {
+                if (!p) return;
+                _propertyDisplayLabels[p.name] = p.label || p.name;
+                _propertyDisplayLabels[p.uri] = p.label || p.name;
+            });
+            classes.forEach(function (c) {
+                if (!c || !c.uri) return;
+                _entityDisplayLabels[c.uri] = c.label || c.name || c.uri;
+                _entityDisplayLabels[c.name || c.uri.split(/[#/]/).pop()] = c.label || c.name;
+            });
             return classes
                 .filter(function (c) { return c && c.uri; })
                 .map(function (c) { return { uri: c.uri }; })
@@ -2035,12 +2033,12 @@ var SigmaGraph = (function () {
     function _renderStatsDropdown(sel, entityTypes) {
         // Re-rendered when the stats arrive: keep what the user already picked.
         var previous = sel.value;
-        var html = '<option value="">All</option>';
+        var html = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All")) + "</option>");
         entityTypes.forEach(function (et) {
             var uri = et.uri || '';
             var shortName = uri.indexOf('#') >= 0 ? uri.split('#').pop() :
                             uri.indexOf('/') >= 0 ? uri.split('/').pop() : uri;
-            html += '<option value="' + _esc(uri) + '">' + _iconForType(uri) + ' ' + _esc(shortName) + '</option>';
+            html += '<option value="' + _esc(uri) + '">' + _iconForType(uri) + ' ' + _esc(_entityDisplayLabels[uri] || shortName) + '</option>';
         });
         sel.innerHTML = html;
         if (previous && Array.prototype.some.call(sel.options, function (o) { return o.value === previous; })) {
@@ -2093,12 +2091,12 @@ var SigmaGraph = (function () {
             var shortUri = s.uri.length > 60 ? '...' + s.uri.slice(-57) : s.uri;
             html += '<tr style="cursor:pointer;">'
                 + '<td><input class="form-check-input sg-seed-check" type="checkbox" data-uri="' + _esc(s.uri) + '" onchange="SigmaGraph.updateSeedSelection()"></td>'
-                + '<td><span class="badge sg-type-badge" style="background:' + color + ';">' + _esc(s.type) + '</span></td>'
+                + '<td><span class="badge sg-type-badge" style="background:' + color + ';">' + _esc(_entityDisplayLabels[s.type_uri] || _entityDisplayLabels[s.type] || s.type) + '</span></td>'
                 + '<td class="small">' + _esc(s.label) + '</td>'
                 + '<td class="small text-muted text-truncate" style="max-width:200px;" title="' + _esc(s.uri) + '">' + _esc(shortUri) + '</td>'
                 + '</tr>';
         }
-        tbody.innerHTML = html || '<tr><td colspan="4" class="text-center text-muted small py-3">No matches</td></tr>';
+        tbody.innerHTML = html || ("<tr><td colspan=\"4\" class=\"text-center text-muted small py-3\">" + escapeHtml(window.OB.i18n.t("No matches")) + "</td></tr>");
 
         if (!tbody._rowClickBound) {
             tbody.addEventListener('click', function (e) {
@@ -2212,7 +2210,7 @@ var SigmaGraph = (function () {
         var matchType = document.getElementById('sgFilterMatchType')?.value || 'starts';
         var searchValue = (document.getElementById('sgFilterValue')?.value || '').trim();
 
-        if (!searchValue && !entityType) return;
+        if (!searchValue && !entityType) return _browseGraph();
 
         // Start at Search; the seed-selection modal lifecycle pauses this timer.
         _resetSearchTiming();
@@ -2312,13 +2310,38 @@ var SigmaGraph = (function () {
         }
     }
 
+    var _overviewLoading = false;
+    var _overviewActive = false;
+    async function _browseGraph() {
+        if (_overviewLoading) return;
+        _overviewLoading = true;
+        var overviewButton = document.getElementById('sgBrowseGraphBtn');
+        if (overviewButton) overviewButton.disabled = true;
+        _resetSearchTiming();
+        _searchTimerStart();
+        _clearPathHighlight(false);
+        var hideOrphans = document.getElementById('sgHideOrphans');
+        if (hideOrphans) hideOrphans.checked = false;
+        try {
+            await _ontologyEntityTypes();
+            await _expandAndRenderGraph([], { overview: true });
+        } catch (err) {
+            _hideGraphLoading();
+            if (typeof showNotification === 'function') showNotification(err.message, 'error');
+        } finally {
+            _overviewLoading = false;
+            if (overviewButton) overviewButton.disabled = false;
+        }
+    }
+
     // -- Shared expand + render pipeline ----------------------------------
     async function _expandAndRenderGraph(uris, opts) {
         opts = opts || {};
+        _overviewActive = !!opts.overview;
         _lastExpandedSeedUris = uris && uris.length ? uris.slice() : null;
         var maxDepth = parseInt(document.getElementById('sgFilterDepth')?.value || '3');
         var maxEntities = parseInt(document.getElementById('sgMaxEntities')?.value || '5000');
-        var highlightTerm = opts.highlightTerm || (document.getElementById('sgFilterValue')?.value || '').trim();
+        var highlightTerm = opts.overview ? '' : opts.highlightTerm || (document.getElementById('sgFilterValue')?.value || '').trim();
 
         _showGraphLoading('Expanding ' + uris.length + ' entities…');
         _hideEmptyState();
@@ -2329,7 +2352,7 @@ var SigmaGraph = (function () {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                phase: 'expand',
+                phase: opts.overview ? 'overview' : 'expand',
                 selected_uris: uris,
                 include_rels: true,
                 depth: maxDepth,
@@ -2350,13 +2373,30 @@ var SigmaGraph = (function () {
         }
 
         if (!data.results || data.results.length === 0) {
+            if (opts.overview) {
+                _clearGraphFilter();
+                var emptyCoverage = document.getElementById('sgOverviewStatus');
+                if (emptyCoverage) {
+                    emptyCoverage.classList.remove('d-none');
+                    emptyCoverage.textContent = window.OB.i18n.t('The graph has no entities yet. Build the graph first.');
+                }
+            }
             _hideGraphLoading();
             if (typeof showNotification === 'function') {
-                showNotification('No triples found for the selected entities.', 'info');
+                showNotification(window.OB.i18n.t('No triples found for the selected entities.'), 'info');
             }
             return null;
         }
 
+        var coverage = document.getElementById('sgOverviewStatus');
+        if (coverage) {
+            coverage.classList.toggle('d-none', !opts.overview);
+            coverage.textContent = opts.overview ? window.OB.i18n.t(
+                data.complete ? 'Complete graph: {count} entities across all types.' :
+                    'Partial graph: up to {count} entities loaded. A size or time limit was reached; use search to explore further.',
+                { count: data.entity_count }
+            ) : '';
+        }
         var displayStartedAt = performance.now();
         lastQueryResults = { results: data.results, columns: data.columns };
 
@@ -2364,7 +2404,7 @@ var SigmaGraph = (function () {
         if (!libsOk) {
             _hideGraphLoading();
             if (typeof showNotification === 'function') {
-                showNotification('Graph libraries failed to load. Check your network and reload.', 'error');
+                showNotification(window.OB.i18n.t('Graph libraries failed to load. Check your network and reload.'), 'error');
             }
             return null;
         }
@@ -2436,6 +2476,7 @@ var SigmaGraph = (function () {
     }
 
     function _clearGraphFilter() {
+        _overviewActive = false;
         _graphFilterActive = false;
         _searchMatched = null;
         _searchNeighbors = null;
@@ -2470,6 +2511,8 @@ var SigmaGraph = (function () {
             statsEl.classList.remove('d-flex');
         }
 
+        var coverage = document.getElementById('sgOverviewStatus');
+        if (coverage) coverage.classList.add('d-none');
         _showPlaceholder();
         _showEmptyState();
     }
@@ -2538,16 +2581,16 @@ var SigmaGraph = (function () {
         var isVirtualNode = !!(nodeAttrs && (nodeAttrs._isGroup || nodeAttrs._isClusterNode));
         if (!isVirtualNode) {
             items += '<div class="ctx-item" data-sg-node-action="find-path-from" data-uri="' + esc(nodeId) + '">' +
-                '<i class="bi bi-signpost-split"></i> Find path (From)</div>';
+                ("<i class=\"bi bi-signpost-split\"></i> " + escapeHtml(window.OB.i18n.t("Find path (From)")) + "</div>");
             items += '<div class="ctx-item" data-sg-node-action="find-path-to" data-uri="' + esc(nodeId) + '">' +
-                '<i class="bi bi-signpost-2"></i> Find path (To)</div>';
+                ("<i class=\"bi bi-signpost-2\"></i> " + escapeHtml(window.OB.i18n.t("Find path (To)")) + "</div>");
             var menuDepth = 1;
             var hopLabel = menuDepth + ' hop' + (menuDepth > 1 ? 's' : '');
             items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Graph</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Graph")) + "</div>");
             items += '<div class="ctx-item" data-sg-node-action="expandHop" ' +
                 'data-uri="' + esc(nodeId) + '" data-depth="' + menuDepth + '">' +
-                '<i class="bi bi-diagram-3"></i> Expand neighbours (' + hopLabel + ')</div>';
+                ("<i class=\"bi bi-diagram-3\"></i> " + escapeHtml(window.OB.i18n.t("Expand neighbours (")) + "") + hopLabel + ')</div>';
         }
 
         if (meta.dashboardUrl) {
@@ -2565,9 +2608,9 @@ var SigmaGraph = (function () {
             var dashUrl = (typeof buildDashboardUrl === 'function') ? buildDashboardUrl(meta.dashboardUrl, meta.actualIdValue, paramValues) : meta.dashboardUrl;
             var className = (meta.classInfo && (meta.classInfo.label || meta.classInfo.name)) || (meta.entityMapping && meta.entityMapping.className) || '';
             if (items) items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Dashboard</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Dashboard")) + "</div>");
             items += '<div class="ctx-item" data-sg-node-action="dashboard" data-url="' + esc(dashUrl) + '" data-class="' + esc(className) + '" data-id="' + esc(meta.actualIdValue || '') + '">' +
-                '<i class="bi bi-speedometer2"></i> View Dashboard</div>';
+                ("<i class=\"bi bi-speedometer2\"></i> " + escapeHtml(window.OB.i18n.t("View Dashboard")) + "</div>");
         }
 
         var menuDatasets = (meta.datasets || []).filter(function (d) {
@@ -2579,10 +2622,10 @@ var SigmaGraph = (function () {
         if (menuDatasets.length && meta.entity && meta.entity.id) {
             var dsClassName = (meta.classInfo && (meta.classInfo.label || meta.classInfo.name)) || (meta.entityMapping && meta.entityMapping.className) || '';
             if (items) items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Datasets</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Datasets")) + "</div>");
             items += '<div class="ctx-item" data-sg-node-action="dataset-preview" data-uri="' + esc(meta.entity.id) +
                 '" data-class="' + esc(dsClassName) + '" data-id="' + esc(meta.actualIdValue || '') + '">' +
-                '<i class="bi bi-table"></i> Dataset preview</div>';
+                ("<i class=\"bi bi-table\"></i> " + escapeHtml(window.OB.i18n.t("Dataset preview")) + "</div>");
         }
 
         var ctxActions = meta.actions || [];
@@ -2603,7 +2646,7 @@ var SigmaGraph = (function () {
             });
             if (actionItems) {
                 if (items) items += '<div class="ctx-divider"></div>';
-                items += '<div class="ctx-header">Actions</div>' + actionItems;
+                items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Actions")) + "</div>") + actionItems;
             }
         }
 
@@ -2611,7 +2654,7 @@ var SigmaGraph = (function () {
         if (ctxRules.length > 0 && meta.entity && meta.entity.id
             && (typeof canRunBusinessRules !== 'function' || canRunBusinessRules())) {
             if (items) items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Inference rules</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Inference rules")) + "</div>");
             ctxRules.forEach(function (rule) {
                 if (!rule || !rule.name) return;
                 items += '<div class="ctx-item" data-sg-node-action="business-rule" data-uri="' + esc(meta.entity.id) +
@@ -2626,21 +2669,21 @@ var SigmaGraph = (function () {
         if (ctxVirtual.length > 0 && meta.entity && meta.entity.id) {
             var vaCount = ctxVirtual.reduce(function (n, g) { return n + ((g.attributes || []).length); }, 0);
             if (items) items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Virtual attributes</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Virtual attributes")) + "</div>");
             items += '<div class="ctx-item" data-sg-node-action="virtual-attributes" data-uri="' + esc(meta.entity.id) + '">' +
-                '<i class="bi bi-magic"></i> Compute virtual attributes (' + vaCount + ')</div>';
+                ("<i class=\"bi bi-magic\"></i> " + escapeHtml(window.OB.i18n.t("Compute virtual attributes (")) + "") + vaCount + ')</div>';
         }
 
         if (meta.shaclShapeCount > 0 && meta.entity && meta.entity.id) {
             if (items) items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Data quality</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Data quality")) + "</div>");
             items += '<div class="ctx-item" data-sg-node-action="shacl-facets" data-uri="' + esc(meta.entity.id) + '">' +
-                '<i class="bi bi-shield-check"></i> Data Quality Checks (' + meta.shaclShapeCount + ')</div>';
+                ("<i class=\"bi bi-shield-check\"></i> " + escapeHtml(window.OB.i18n.t("Data Quality Checks (")) + "") + meta.shaclShapeCount + ')</div>';
         }
 
         if (meta.bridges.length > 0) {
             if (items) items += '<div class="ctx-divider"></div>';
-            items += '<div class="ctx-header">Bridges</div>';
+            items += ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("Bridges")) + "</div>");
             meta.bridges.forEach(function (bridge) {
                 var tgtDom = bridge.target_domain || bridge.target_project || '';
                 var targetEntityUri = meta.actualIdValue
@@ -2654,7 +2697,7 @@ var SigmaGraph = (function () {
         }
 
         if (!items) {
-            items = '<div class="ctx-header">No actions available</div>';
+            items = ("<div class=\"ctx-header\">" + escapeHtml(window.OB.i18n.t("No actions available")) + "</div>");
         }
 
         nodeMenu.innerHTML = items;
@@ -2895,8 +2938,8 @@ var SigmaGraph = (function () {
                 placeholder.innerHTML =
                     '<div class="text-muted">' +
                     '<i class="bi bi-share" style="font-size:2.5rem;"></i>' +
-                    '<p class="mt-2 mb-1 fw-semibold">Graph Viewer</p>' +
-                    '<p class="small">Use the Search tab to search and explore entities.</p>' +
+                    ("<p class=\"mt-2 mb-1 fw-semibold\">" + escapeHtml(window.OB.i18n.t("Graph Viewer")) + "</p>") +
+                    ("<p class=\"small\">" + escapeHtml(window.OB.i18n.t("Use the Search tab to search and explore entities.")) + "</p>") +
                     '</div>';
                 container.appendChild(placeholder);
             }
@@ -3299,6 +3342,7 @@ var SigmaGraph = (function () {
 
         populateFilterEntityTypes: function () { _populateFilterEntityTypes(); },
         executeGraphFilter: function () { _executeGraphSearch(); },
+        browseGraph: function () { _browseGraph(); },
         executeGraphSearch: function () { _executeGraphSearch(); },
         updateFilterDepthLabel: function () {
             var depthEl = document.getElementById('sgFilterDepth');
@@ -3348,7 +3392,9 @@ var SigmaGraph = (function () {
             // the graph reflects the real data state rather than client-side hiding.
             _showGraphLoading('Loading graph data…');
             try {
-                if (_graphFilterActive && _lastExpandedSeedUris && _lastExpandedSeedUris.length) {
+                if (_overviewActive) {
+                    await _browseGraph();
+                } else if (_graphFilterActive && _lastExpandedSeedUris && _lastExpandedSeedUris.length) {
                     await _expandAndRenderGraph(_lastExpandedSeedUris);
                 } else if (_hasData() && typeof loadTripleStore === 'function') {
                     await loadTripleStore({ silent: true, navigate: false });
@@ -3371,7 +3417,7 @@ var SigmaGraph = (function () {
             if (!seedUri) return;
             if (typeof lastQueryResults === 'undefined' || !lastQueryResults || !lastQueryResults.results) {
                 if (typeof showNotification === 'function') {
-                    showNotification('No graph loaded yet — run a query first.', 'warning');
+                    showNotification(window.OB.i18n.t('No graph loaded yet — run a query first.'), 'warning');
                 }
                 return;
             }
@@ -3577,7 +3623,7 @@ var SigmaGraph = (function () {
 
         detectClusters: function (resolution) {
             if (!_graph || _graph.order === 0) {
-                if (typeof showNotification === 'function') showNotification('No graph data loaded.', 'warning');
+                if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('No graph data loaded.'), 'warning');
                 return;
             }
             _clusterResolution = resolution || parseFloat(document.getElementById('sgClusterResolution')?.value) || 1.0;
@@ -3588,7 +3634,7 @@ var SigmaGraph = (function () {
                 }
                 if (_renderer) _renderer.refresh();
             } else {
-                if (typeof showNotification === 'function') showNotification('No clusters detected.', 'warning');
+                if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('No clusters detected.'), 'warning');
             }
         },
 
@@ -3596,7 +3642,7 @@ var SigmaGraph = (function () {
             _clearClusters();
             var colorCheck = document.getElementById('sgClusterColorBy');
             if (colorCheck) colorCheck.checked = false;
-            if (typeof showNotification === 'function') showNotification('Clusters cleared.', 'info');
+            if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('Clusters cleared.'), 'info');
         },
 
         toggleQualityRings: function () {
@@ -3648,7 +3694,7 @@ var SigmaGraph = (function () {
         },
 
         detectClustersBackend: async function () {
-            if (typeof showNotification === 'function') showNotification('Detecting clusters on full graph...', 'info');
+            if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('Detecting clusters on full graph...'), 'info');
             var algorithm = document.getElementById('sgClusterAlgorithm')?.value || 'louvain';
             var resolution = parseFloat(document.getElementById('sgClusterResolution')?.value) || 1.0;
             try {
@@ -3793,7 +3839,7 @@ var SigmaGraph = (function () {
         var el = document.getElementById('sgMetricRanking');
         if (!el) return;
         if (!uris || uris.length === 0) {
-            el.innerHTML = '<span class="text-muted small">No data.</span>';
+            el.innerHTML = ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No data.")) + "</span>");
             return;
         }
         var html = '';
@@ -3828,17 +3874,17 @@ async function _openGraphSwitcherModal() {
         '<div class="modal-dialog modal-lg modal-dialog-centered" style="max-height:50vh;">' +
         '<div class="modal-content" style="max-height:50vh;">' +
         '<div class="modal-header flex-shrink-0">' +
-        '<h5 class="modal-title"><i class="bi bi-arrow-left-right me-2"></i>Switch Domain</h5>' +
+        ("<h5 class=\"modal-title\"><i class=\"bi bi-arrow-left-right me-2\"></i>" + escapeHtml(window.OB.i18n.t("Switch Domain")) + "</h5>") +
         '<button type="button" class="btn-close" data-bs-dismiss="modal"></button>' +
         '</div>' +
         '<div class="modal-body" style="overflow-y:auto;">' +
         '<div class="mb-3 p-2 bg-light rounded border">' +
-        '<small class="text-muted">Current graph:</small> ' +
+        ("<small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Current graph:")) + "</small> ") +
         '<code class="text-primary fw-semibold">' + esc(currentGraph) + '</code>' +
         '</div>' +
         '<div id="graphSwitcherLoading" class="text-center py-4">' +
         '<div class="spinner-border spinner-border-sm text-primary"></div>' +
-        '<span class="ms-2">Loading registry domains...</span>' +
+        ("<span class=\"ms-2\">" + escapeHtml(window.OB.i18n.t("Loading registry domains...")) + "</span>") +
         '</div>' +
         '<div id="graphSwitcherContent" style="display:none;">' +
         '<div id="graphSwitcherList"></div>' +
@@ -3859,7 +3905,7 @@ async function _openGraphSwitcherModal() {
         var list = document.getElementById('graphSwitcherList');
         var rows = data.domains || data.projects || [];
         if (!data.success || !rows.length) {
-            list.innerHTML = '<div class="text-muted text-center p-3">No domains found in the registry</div>';
+            list.innerHTML = ("<div class=\"text-muted text-center p-3\">" + escapeHtml(window.OB.i18n.t("No domains found in the registry")) + "</div>");
             return;
         }
 
@@ -3874,8 +3920,8 @@ async function _openGraphSwitcherModal() {
                 var graphName = p.name + '_V' + ver;
                 var isCurrent = graphName === currentGraph;
                 var btnClass = isCurrent ? 'btn-primary disabled' : (isActive ? 'btn-outline-success' : 'btn-outline-primary');
-                var badge = isCurrent ? ' <span class="badge bg-success ms-1">current</span>'
-                    : (isActive ? ' <span class="badge bg-success-subtle text-success ms-1" style="font-size:.6rem">Active</span>' : '');
+                var badge = isCurrent ? (" <span class=\"badge bg-success ms-1\">" + escapeHtml(window.OB.i18n.t("current")) + "</span>")
+                    : (isActive ? (" <span class=\"badge bg-success-subtle text-success ms-1\" style=\"font-size:.6rem\">" + escapeHtml(window.OB.i18n.t("Active")) + "</span>") : '');
                 return '<button type="button" class="btn btn-sm ' + btnClass + ' me-1 mb-1" ' +
                     'onclick="_graphSwitcherSelect(\'' + esc(p.name) + '\', \'' + esc(ver) + '\')" ' +
                     'title="Graph: ' + esc(graphName) + '">' +
@@ -3888,16 +3934,16 @@ async function _openGraphSwitcherModal() {
                 '<span class="fw-semibold">' + esc(p.name) + '</span>' +
                 '</div>' +
                 (p.description ? '<div class="ms-4 mb-1"><small class="text-muted" style="font-size:.8rem">' + esc(p.description) + '</small></div>' : '') +
-                (p.base_uri ? '<div class="ms-4 mb-1"><small class="text-muted"><i class="bi bi-link-45deg me-1"></i>URI: <code>' + esc(p.base_uri) + '</code></small></div>' : '') +
+                (p.base_uri ? ("<div class=\"ms-4 mb-1\"><small class=\"text-muted\"><i class=\"bi bi-link-45deg me-1\"></i>" + escapeHtml(window.OB.i18n.t("URI:")) + " <code>") + esc(p.base_uri) + '</code></small></div>' : '') +
                 '<div class="ms-4">' + versionsHtml + '</div>' +
                 '</div>';
         });
 
-        list.innerHTML = domainsHtml || '<div class="text-muted text-center p-3">No domains with versions found</div>';
+        list.innerHTML = domainsHtml || ("<div class=\"text-muted text-center p-3\">" + escapeHtml(window.OB.i18n.t("No domains with versions found")) + "</div>");
     } catch (err) {
         console.error('[GraphSwitcher] Error:', err);
         document.getElementById('graphSwitcherLoading').innerHTML =
-            '<div class="text-danger"><i class="bi bi-exclamation-triangle"></i> Failed to load domains</div>';
+            ("<div class=\"text-danger\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Failed to load domains")) + "</div>");
     }
 }
 
@@ -3916,7 +3962,7 @@ async function _graphSwitcherSelect(domainName, version) {
     if (list) {
         list.innerHTML = '<div class="text-center py-4">' +
             '<div class="spinner-border spinner-border-sm text-primary"></div>' +
-            '<span class="ms-2">Loading <strong>' + esc(domainName) + '</strong> v' + esc(version) + '...</span>' +
+            ("<span class=\"ms-2\">" + escapeHtml(window.OB.i18n.t("Loading")) + " <strong>") + esc(domainName) + '</strong> v' + esc(version) + '...</span>' +
             '</div>';
     }
     if (typeof showDomainLoading === 'function') showDomainLoading('Loading ' + domainName + '...');
@@ -3941,7 +3987,7 @@ async function _graphSwitcherSelect(domainName, version) {
     } catch (err) {
         if (typeof hideDomainLoading === 'function') hideDomainLoading();
         console.error('[GraphSwitcher] Load error:', err);
-        if (list) list.innerHTML = '<div class="text-danger p-3"><i class="bi bi-exclamation-triangle me-1"></i>Failed to load domain</div>';
+        if (list) list.innerHTML = ("<div class=\"text-danger p-3\"><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Failed to load domain")) + "</div>");
     }
 }
 
@@ -4044,7 +4090,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (seedUri && typeof SigmaGraph !== 'undefined' && typeof SigmaGraph.expandHop === 'function') {
                     SigmaGraph.expandHop(seedUri, depth);
                 } else if (typeof showNotification === 'function') {
-                    showNotification('No graph entity selected for expansion.', 'warning');
+                    showNotification(window.OB.i18n.t('No graph entity selected for expansion.'), 'warning');
                 }
             } else if (action === 'dashboard') {
                 var url = nodeItem.getAttribute('data-url');
@@ -4058,7 +4104,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (dsUri && typeof openDatasetPreviewModal === 'function') {
                     openDatasetPreviewModal(dsUri, dsCls, dsId);
                 } else if (typeof showNotification === 'function') {
-                    showNotification('Dataset preview is unavailable.', 'warning');
+                    showNotification(window.OB.i18n.t('Dataset preview is unavailable.'), 'warning');
                 }
             } else if (action === 'action-invoke') {
                 var actUri = nodeItem.getAttribute('data-uri');
@@ -4068,7 +4114,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (actUri && actName && typeof openEntityActionModal === 'function') {
                     openEntityActionModal(actUri, actName, actLbl, actDesc);
                 } else if (typeof showNotification === 'function') {
-                    showNotification('Action execution is unavailable.', 'warning');
+                    showNotification(window.OB.i18n.t('Action execution is unavailable.'), 'warning');
                 }
             } else if (action === 'business-rule') {
                 var brUri = nodeItem.getAttribute('data-uri');
@@ -4076,21 +4122,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (brUri && brName && typeof openEntityBusinessRuleModal === 'function') {
                     openEntityBusinessRuleModal(brUri, brName);
                 } else if (typeof showNotification === 'function') {
-                    showNotification('Business rule execution is unavailable.', 'warning');
+                    showNotification(window.OB.i18n.t('Business rule execution is unavailable.'), 'warning');
                 }
             } else if (action === 'virtual-attributes') {
                 var vaUri = nodeItem.getAttribute('data-uri');
                 if (vaUri && typeof computeVirtualAttributesForNode === 'function') {
                     computeVirtualAttributesForNode(vaUri);
                 } else if (typeof showNotification === 'function') {
-                    showNotification('Virtual attribute computation is unavailable.', 'warning');
+                    showNotification(window.OB.i18n.t('Virtual attribute computation is unavailable.'), 'warning');
                 }
             } else if (action === 'shacl-facets') {
                 var shUri = nodeItem.getAttribute('data-uri');
                 if (shUri && typeof openShaclFacetsModal === 'function') {
                     openShaclFacetsModal(shUri);
                 } else if (typeof showNotification === 'function') {
-                    showNotification('Data quality checks are unavailable.', 'warning');
+                    showNotification(window.OB.i18n.t('Data quality checks are unavailable.'), 'warning');
                 }
             } else if (action === 'bridge') {
                 var url = nodeItem.getAttribute('data-url');

@@ -70,6 +70,29 @@ def _sql(dt):
     return engine.build_violation_sql(resolved, "triples", BASE)
 
 
+def test_postgres_numeric_conditions_use_safe_casts_including_zero():
+    engine = DecisionTableEngine()
+    dt = _table(rows=[{'conditions': [_cond('eq', 0), _cond('any')]}])
+    resolved = engine._resolve_dt(dt, engine._build_uri_map(ONTOLOGY), BASE)
+    sql = engine.build_violation_sql(resolved, 'triples', BASE, dialect='postgres')
+    assert 'TRY_CAST' not in sql
+    assert 'CASE WHEN' in sql and 'AS NUMERIC' in sql and '= 0' in sql
+
+
+def test_explicit_any_row_matches_instances_with_missing_inputs():
+    sql = _sql(_table(rows=[{'conditions': [_cond('any'), _cond('any')], 'action_value': 'unknown'}]))
+    assert sql is not None and 'TRUE' in sql and 'LEFT JOIN' not in sql
+
+
+def test_query_errors_are_reported_as_execution_failures():
+    class Broken(_Store):
+        def execute_query(self, query):
+            raise RuntimeError('query failed')
+    result = DecisionTableEngine().execute_tables([_table()], Broken(), 'triples', ONTOLOGY)
+    assert any('Execution error' in v.message for v in result.violations)
+    assert 'query failed' in result.stats['error']
+
+
 class TestOptionalColumns:
     def test_columns_are_left_joined(self):
         sql = _sql(_table())

@@ -107,6 +107,10 @@ const elements = {
     dqPropertyLabel: { textContent: '' },
 };
 global.document = { getElementById: (id) => elements[id] || null };
+document.addEventListener = () => {};
+document.documentElement = {dataset: {}};
+eval(fs.readFileSync('src/front/static/global/js/i18n.js', 'utf8'));
+eval(fs.readFileSync('src/front/static/global/js/utils.js', 'utf8'));
 eval(fs.readFileSync(__SOURCE__, 'utf8'));
 const dq = window.DataQualityModule;
 dq.ontologyClasses = __CLASSES__;

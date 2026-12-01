@@ -16,6 +16,8 @@ tests:
    mode from whoever chose it.
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 import pytest
@@ -37,7 +39,7 @@ FIELD = "lakehouse_materialization"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def _function_body(source: str, signature: str, span: int = 2500) -> str:
@@ -247,9 +249,7 @@ class TestTheBuildPageNamesTheStorageKind:
     def test_the_badge_uses_a_stylesheet_class_not_an_inline_size(self):
         """`.cursor/11-frontend-design` forbids inline style on templates."""
         html = _read(BUILD_HTML)
-        css = (REPO_ROOT / "src/front/static/query/css/query-sync.css").read_text(
-            encoding="utf-8"
-        )
+        css = read_ui_source(REPO_ROOT / "src/front/static/query/css/query-sync.css")
         assert "dbx-storage-badge" in html
         assert ".dbx-storage-badge" in css
         badge_line = next(

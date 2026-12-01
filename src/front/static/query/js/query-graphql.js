@@ -105,7 +105,7 @@ const GraphQLPlayground = (() => {
             _hideAll();
             const msg = _el('graphqlErrorMsg');
             if (msg) msg.textContent =
-                'GraphiQL library failed to load. Check your network connection and reload.';
+                window.OB.i18n.t('GraphiQL library failed to load. Check your network connection and reload.');
             _show('graphqlError');
             return;
         }
@@ -115,7 +115,7 @@ const GraphQLPlayground = (() => {
             _hideAll();
             const msg = _el('graphqlErrorMsg');
             if (msg) msg.textContent =
-                'Could not resolve the domain name. Make sure a domain is loaded.';
+                window.OB.i18n.t('Could not resolve the domain name. Make sure a domain is loaded.');
             _show('graphqlError');
             return;
         }

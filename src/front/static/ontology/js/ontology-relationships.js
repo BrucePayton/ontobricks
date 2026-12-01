@@ -36,7 +36,7 @@ function updatePropertiesList() {
     });
     
     if (properties.length === 0) {
-        list.innerHTML = '<div class="text-muted small">No relationships defined yet</div>';
+        list.innerHTML = ("<div class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No relationships defined yet")) + "</div>");
         return;
     }
     
@@ -55,9 +55,9 @@ function updatePropertiesList() {
         if (prop.domain && prop.range) {
             const dir = prop.direction || 'forward';
             if (dir === 'reverse') {
-                directionBadge = `<span class="badge bg-secondary badge-sm ms-2" title="Reverse direction">←</span>`;
+                directionBadge = `<span class="badge bg-secondary badge-sm ms-2" title="${escapeHtml(window.OB.i18n.t("Reverse direction"))}">←</span>`;
             } else {
-                directionBadge = `<span class="badge bg-secondary badge-sm ms-2" title="Forward direction">→</span>`;
+                directionBadge = `<span class="badge bg-secondary badge-sm ms-2" title="${escapeHtml(window.OB.i18n.t("Forward direction"))}">→</span>`;
             }
         }
         
@@ -73,7 +73,7 @@ function updatePropertiesList() {
         
         const toggleBtn = canEdit ? 
             `<button type="button" class="btn btn-sm btn-link text-secondary p-0 ms-2 tree-action-btn" 
-                     onclick="event.stopPropagation(); togglePropertyDirection(${idx})" title="Toggle Direction">
+                     onclick="event.stopPropagation(); togglePropertyDirection(${idx})" title="${escapeHtml(window.OB.i18n.t("Toggle Direction"))}">
                 <i class="bi bi-arrow-left-right"></i>
             </button>` : '';
         
@@ -87,7 +87,7 @@ function updatePropertiesList() {
             <li class="tree-node" data-property-name="${prop.name}">
                 <div class="tree-node-content">
                     <span class="tree-spacer"></span>
-                    <span class="tree-node-label" onclick="editPropertyByName('${prop.name}')" title="Click to edit">
+                    <span class="tree-node-label" onclick="editPropertyByName('${prop.name}')" title="${escapeHtml(window.OB.i18n.t("Click to edit"))}">
                         <i class="bi bi-arrow-left-right text-primary"></i>
                         <strong>${prop.name}</strong>
                         ${directionBadge}
@@ -140,7 +140,7 @@ async function removeProperty(idx) {
     await window.saveConfigToSession();
     await autoGenerateOwl();
     
-    showNotification('Relationship deleted successfully', 'success', 2000);
+    showNotification(window.OB.i18n.t('Relationship deleted successfully'), 'success', 2000);
 }
 
 /**

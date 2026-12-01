@@ -291,9 +291,9 @@ async function showEntityDetails(entity) {
         </div>
         
         <div class="entity-detail-section">
-            <h6><i class="bi bi-card-list"></i> Entity Info</h6>
+            <h6><i class="bi bi-card-list"></i> ${escapeHtml(window.OB.i18n.t("Entity Info"))}</h6>
             <div class="entity-detail-item">
-                <span class="detail-key"><i class="bi bi-box text-primary"></i> Type</span>
+                <span class="detail-key"><i class="bi bi-box text-primary"></i> ${escapeHtml(window.OB.i18n.t("Type"))}</span>
                 <span class="detail-value">${escapeHtml(ontologyTypeName)}</span>
             </div>
             <div class="entity-detail-item">
@@ -342,7 +342,7 @@ async function showEntityDetails(entity) {
     if (customAttributes.size > 0) {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-tags"></i> Attributes</h6>
+                <h6><i class="bi bi-tags"></i> ${escapeHtml(window.OB.i18n.t("Attributes"))}</h6>
         `;
         
         for (const [key, value] of customAttributes.entries()) {
@@ -357,8 +357,8 @@ async function showEntityDetails(entity) {
     } else {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-tags"></i> Attributes</h6>
-                <p class="small text-muted mb-0">No custom attributes found for this entity.</p>
+                <h6><i class="bi bi-tags"></i> ${escapeHtml(window.OB.i18n.t("Attributes"))}</h6>
+                <p class="small text-muted mb-0">${escapeHtml(window.OB.i18n.t("No custom attributes found for this entity."))}</p>
             </div>
         `;
     }
@@ -369,7 +369,7 @@ async function showEntityDetails(entity) {
         const vaCount = virtualGroups.reduce((n, g) => n + ((g.attributes || []).length), 0);
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-magic"></i> Virtual Attributes (${vaCount})</h6>
+                <h6><i class="bi bi-magic"></i> ${escapeHtml(window.OB.i18n.t("Virtual Attributes ("))}${vaCount})</h6>
                 ${renderVirtualAttributeSection(entity.id, virtualGroups)}
             </div>
         `;
@@ -414,11 +414,11 @@ async function showEntityDetails(entity) {
         
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-speedometer2"></i> Dashboard</h6>
+                <h6><i class="bi bi-speedometer2"></i> ${escapeHtml(window.OB.i18n.t("Dashboard"))}</h6>
                 <div class="entity-detail-item">
                     <button onclick="openDashboardModal('${escapeHtml(dashboardUrlWithParams)}', '${escapeHtml(ontologyTypeName)}', '${escapeHtml(actualIdValue || '')}')" 
-                            class="btn btn-sm btn-outline-info w-100" title="Open dashboard">
-                        <i class="bi bi-speedometer2 me-1"></i>View Dashboard
+                            class="btn btn-sm btn-outline-info w-100" title="${escapeHtml(window.OB.i18n.t("Open dashboard"))}">
+                        <i class="bi bi-speedometer2 me-1"></i>${escapeHtml(window.OB.i18n.t("View Dashboard"))}
                     </button>
                 </div>
             </div>
@@ -454,24 +454,24 @@ async function showEntityDetails(entity) {
                 </div>
                 ${dataset.key_column ? `
                 <div class="entity-detail-item">
-                    <span class="detail-key">Key</span>
+                    <span class="detail-key">${escapeHtml(window.OB.i18n.t("Key"))}</span>
                     <span class="detail-value"><code>${escapeHtml(dataset.key_column)}</code></span>
                 </div>` : ''}
                 ${dataset.description ? `
                 <div class="entity-detail-item">
-                    <span class="detail-key">Description</span>
+                    <span class="detail-key">${escapeHtml(window.OB.i18n.t("Description"))}</span>
                     <span class="detail-value">${escapeHtml(dataset.description)}</span>
                 </div>` : ''}`;
         }).join('');
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-table"></i> Datasets</h6>
+                <h6><i class="bi bi-table"></i> ${escapeHtml(window.OB.i18n.t("Datasets"))}</h6>
                 ${rowsHtml}
                 <div class="entity-detail-item">
                     <button type="button" onclick="${previewOnClick}"
                             class="btn btn-sm btn-outline-info w-100" ${previewDisabled}
                             title="${escapeHtml(previewTitle)}">
-                        <i class="bi bi-table me-1"></i>Preview rows
+                        <i class="bi bi-table me-1"></i>${escapeHtml(window.OB.i18n.t("Preview rows"))}
                     </button>
                 </div>
             </div>
@@ -503,7 +503,7 @@ async function showEntityDetails(entity) {
         }).join('');
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-lightning-charge"></i> Actions</h6>
+                <h6><i class="bi bi-lightning-charge"></i> ${escapeHtml(window.OB.i18n.t("Actions"))}</h6>
                 ${buttons}
             </div>
         `;
@@ -514,7 +514,7 @@ async function showEntityDetails(entity) {
     if (businessRules.length > 0 && typeof renderBusinessRuleSection === 'function') {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-diagram-3"></i> Inference rules</h6>
+                <h6><i class="bi bi-diagram-3"></i> ${escapeHtml(window.OB.i18n.t("Inference rules"))}</h6>
                 ${renderBusinessRuleSection(entity.id, businessRules)}
             </div>
         `;
@@ -525,7 +525,7 @@ async function showEntityDetails(entity) {
     if (bridges.length > 0) {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-signpost-2"></i> Bridges (${bridges.length})</h6>
+                <h6><i class="bi bi-signpost-2"></i> ${escapeHtml(window.OB.i18n.t("Bridges ("))}${bridges.length})</h6>
         `;
         for (const bridge of bridges) {
             const tgtDom = bridge.target_domain || bridge.target_project || '';
@@ -554,7 +554,7 @@ async function showEntityDetails(entity) {
     if (outgoingRels.length > 0) {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-arrow-right-circle"></i> Outgoing (${outgoingRels.length})</h6>
+                <h6><i class="bi bi-arrow-right-circle"></i> ${escapeHtml(window.OB.i18n.t("Outgoing ("))}${outgoingRels.length})</h6>
         `;
         for (const rel of outgoingRels) {
             const targetId = typeof rel.target === 'object' ? rel.target.id : rel.target;
@@ -578,7 +578,7 @@ async function showEntityDetails(entity) {
     if (incomingRels.length > 0) {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-arrow-left-circle"></i> Incoming (${incomingRels.length})</h6>
+                <h6><i class="bi bi-arrow-left-circle"></i> ${escapeHtml(window.OB.i18n.t("Incoming ("))}${incomingRels.length})</h6>
         `;
         for (const rel of incomingRels) {
             const sourceId = typeof rel.source === 'object' ? rel.source.id : rel.source;
@@ -601,7 +601,7 @@ async function showEntityDetails(entity) {
     // Full URI section
     html += `
         <div class="entity-detail-section">
-            <h6><i class="bi bi-link-45deg"></i> Full URI</h6>
+            <h6><i class="bi bi-link-45deg"></i> ${escapeHtml(window.OB.i18n.t("Full URI"))}</h6>
             <div class="small text-muted" style="word-break: break-all;">${escapeHtml(entity.id)}</div>
         </div>
     `;
@@ -615,7 +615,7 @@ function clearEntityDetails() {
         container.innerHTML = `
             <div class="entity-details-placeholder">
                 <i class="bi bi-cursor"></i>
-                <p class="small mb-0">Click on an entity or<br>relationship to view details</p>
+                <p class="small mb-0">${escapeHtml(window.OB.i18n.t("Click on an entity or"))}<br>${escapeHtml(window.OB.i18n.t("relationship to view details"))}</p>
             </div>
         `;
     }
@@ -649,7 +649,7 @@ function showRelationshipDetails(relationship) {
             <span class="entity-detail-icon">🔗</span>
             <div class="entity-detail-title">
                 <h6>${escapeHtml(predicateLabel)}</h6>
-                <small>Relationship</small>
+                <small>${escapeHtml(window.OB.i18n.t("Relationship"))}</small>
             </div>
         </div>
     `;
@@ -657,9 +657,9 @@ function showRelationshipDetails(relationship) {
     // Relationship info section (same styling as entity info)
     html += `
         <div class="entity-detail-section">
-            <h6><i class="bi bi-card-list"></i> Relationship Info</h6>
+            <h6><i class="bi bi-card-list"></i> ${escapeHtml(window.OB.i18n.t("Relationship Info"))}</h6>
             <div class="entity-detail-item">
-                <span class="detail-key">Name</span>
+                <span class="detail-key">${escapeHtml(window.OB.i18n.t("Name"))}</span>
                 <span class="detail-value">${escapeHtml(predicateLabel)}</span>
             </div>
             <div class="entity-detail-item">
@@ -690,7 +690,7 @@ function showRelationshipDetails(relationship) {
     if (mappingAttrs.length > 0) {
         html += `
             <div class="entity-detail-section">
-                <h6><i class="bi bi-database"></i> Mapping Info</h6>
+                <h6><i class="bi bi-database"></i> ${escapeHtml(window.OB.i18n.t("Mapping Info"))}</h6>
         `;
         for (const attr of mappingAttrs) {
             html += `
@@ -706,7 +706,7 @@ function showRelationshipDetails(relationship) {
     // Source entity section
     html += `
         <div class="entity-detail-section">
-            <h6><i class="bi bi-box-arrow-right"></i> Source Entity</h6>
+            <h6><i class="bi bi-box-arrow-right"></i> ${escapeHtml(window.OB.i18n.t("Source Entity"))}</h6>
             <div class="entity-relationship-item" style="cursor: pointer;" onclick="selectEntityById('${escapeHtml(sourceNode?.id || '')}')">
                 <span class="me-2">${sourceIcon}</span>
                 <span class="rel-target">${escapeHtml(sourceLabel)}</span>
@@ -717,7 +717,7 @@ function showRelationshipDetails(relationship) {
     // Target entity section
     html += `
         <div class="entity-detail-section">
-            <h6><i class="bi bi-box-arrow-in-right"></i> Target Entity</h6>
+            <h6><i class="bi bi-box-arrow-in-right"></i> ${escapeHtml(window.OB.i18n.t("Target Entity"))}</h6>
             <div class="entity-relationship-item" style="cursor: pointer;" onclick="selectEntityById('${escapeHtml(targetNode?.id || '')}')">
                 <span class="me-2">${targetIcon}</span>
                 <span class="rel-target">${escapeHtml(targetLabel)}</span>
@@ -728,7 +728,7 @@ function showRelationshipDetails(relationship) {
     // Visual representation
     html += `
         <div class="entity-detail-section">
-            <h6><i class="bi bi-diagram-3"></i> Triple Pattern</h6>
+            <h6><i class="bi bi-diagram-3"></i> ${escapeHtml(window.OB.i18n.t("Triple Pattern"))}</h6>
             <div class="p-2 bg-light rounded small">
                 <div class="d-flex align-items-center justify-content-between flex-wrap gap-1">
                     <span class="badge bg-success">${sourceIcon} ${escapeHtml(sourceLabel)}</span>

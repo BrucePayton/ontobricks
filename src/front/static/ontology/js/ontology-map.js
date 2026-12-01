@@ -350,8 +350,8 @@ async function initOntologyMap() {
         container.innerHTML += `
             <div class="map-empty-message text-center text-muted py-5">
                 <i class="bi bi-diagram-3 fs-1 d-block mb-3 opacity-50"></i>
-                <p class="mb-0">No entities defined yet.</p>
-                <p class="small">Add entities in the <strong>Entities</strong> section to see them here.</p>
+                <p class="mb-0">${escapeHtml(window.OB.i18n.t("No entities defined yet."))}</p>
+                <p class="small">${escapeHtml(window.OB.i18n.t("Add entities in the"))} <strong>${escapeHtml(window.OB.i18n.t("Entities"))}</strong> ${escapeHtml(window.OB.i18n.t("section to see them here."))}</p>
             </div>
         `;
         showOntologyMapLoading(false);
@@ -1289,18 +1289,18 @@ async function initOntologyMap() {
     const legend = document.createElement('div');
     legend.className = 'map-legend';
     legend.innerHTML = `
-        <div class="map-legend-title">Legend</div>
+        <div class="map-legend-title">${escapeHtml(window.OB.i18n.t("Legend"))}</div>
         <div class="map-legend-item">
             <div class="map-legend-line"></div>
-            <span>Relationship</span>
+            <span>${escapeHtml(window.OB.i18n.t("Relationship"))}</span>
         </div>
         <div class="map-legend-item">
             <div class="map-legend-line inherited"></div>
-            <span>Inherited relation</span>
+            <span>${escapeHtml(window.OB.i18n.t("Inherited relation"))}</span>
         </div>
         <div class="map-legend-item">
             <div class="map-legend-line inheritance"></div>
-            <span>Inheritance</span>
+            <span>${escapeHtml(window.OB.i18n.t("Inheritance"))}</span>
         </div>
     `;
     container.appendChild(legend);
@@ -1384,7 +1384,7 @@ async function initOntologyMap() {
         await saveMapLayout([]);
         
         if (typeof showNotification === 'function') {
-            showNotification('Layout reset - nodes will auto-arrange', 'info', 2000);
+            showNotification(window.OB.i18n.t('Layout reset - nodes will auto-arrange'), 'info', 2000);
         }
     });
     
@@ -1415,7 +1415,7 @@ function initMapSearch(nodes) {
 
     // Re-populate the dropdown every time the popup opens
     function openPopup() {
-        sel.innerHTML = '<option value="" disabled selected>Select an entity…</option>';
+        sel.innerHTML = ("<option value=\"\" disabled selected>" + escapeHtml(window.OB.i18n.t("Select an entity…")) + "</option>");
         const sorted = [...nodes].sort((a, b) => (a.label || a.name).localeCompare(b.label || b.name));
         sorted.forEach(n => {
             const opt = document.createElement('option');
@@ -1750,12 +1750,12 @@ function showMapMultiSelectContextMenu(event, names, container) {
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="create-business-view">
             <i class="bi bi-layout-text-window"></i>
-            <span>Create Business View</span>
+            <span>${escapeHtml(window.OB.i18n.t("Create Business View"))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item map-context-danger" data-action="delete">
             <i class="bi bi-trash"></i>
-            <span>Delete ${names.length} entities</span>
+            <span>${escapeHtml(window.OB.i18n.t("Delete"))} ${names.length} entities</span>
         </div>
     `;
 
@@ -1814,42 +1814,42 @@ function showMapContextMenu(event, entityData, container) {
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="open-tab-details">
             <i class="bi bi-info-circle"></i>
-            <span>General</span>
+            <span>${escapeHtml(window.OB.i18n.t("General"))}</span>
         </div>
         <div class="map-context-item" data-action="open-tab-attributes">
             <i class="bi bi-tags"></i>
-            <span>Attributes</span>
+            <span>${escapeHtml(window.OB.i18n.t("Attributes"))}</span>
         </div>
         <div class="map-context-item" data-action="open-tab-model">
             <i class="bi bi-diagram-2"></i>
-            <span>Model</span>
+            <span>${escapeHtml(window.OB.i18n.t("Model"))}</span>
         </div>
         <div class="map-context-item" data-action="open-tab-behaviour">
             <i class="bi bi-lightning"></i>
-            <span>Behaviour</span>
+            <span>${escapeHtml(window.OB.i18n.t("Behaviour"))}</span>
         </div>
         <div class="map-context-item" data-action="open-tab-links">
             <i class="bi bi-link-45deg"></i>
-            <span>Links</span>
+            <span>${escapeHtml(window.OB.i18n.t("Links"))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="create-relationship">
             <i class="bi bi-arrow-right"></i>
-            <span>Create Relationship</span>
+            <span>${escapeHtml(window.OB.i18n.t("Create Relationship"))}</span>
         </div>
         <div class="map-context-item" data-action="inherit-from">
             <i class="bi bi-diagram-3"></i>
-            <span>Inherit from...</span>
+            <span>${escapeHtml(window.OB.i18n.t("Inherit from..."))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="create-business-view">
             <i class="bi bi-layout-text-window"></i>
-            <span>Create Business View</span>
+            <span>${escapeHtml(window.OB.i18n.t("Create Business View"))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item map-context-danger" data-action="delete">
             <i class="bi bi-trash"></i>
-            <span>Delete Entity</span>
+            <span>${escapeHtml(window.OB.i18n.t("Delete Entity"))}</span>
         </div>
     `;
     
@@ -1929,11 +1929,11 @@ function showMapRelationshipContextMenu(event, linkData, container) {
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="open-tab-details">
             <i class="bi bi-info-circle"></i>
-            <span>General</span>
+            <span>${escapeHtml(window.OB.i18n.t("General"))}</span>
         </div>
         <div class="map-context-item" data-action="open-tab-constraints">
             <i class="bi bi-sliders"></i>
-            <span>Constraints</span>
+            <span>${escapeHtml(window.OB.i18n.t("Constraints"))}</span>
         </div>
     `;
 
@@ -2009,26 +2009,26 @@ function showMapCanvasContextMenu(event, container, nodes) {
     menu.innerHTML = `
         <div class="map-context-header">
             <span class="map-context-icon">🗺️</span>
-            <span class="map-context-title">Canvas</span>
+            <span class="map-context-title">${escapeHtml(window.OB.i18n.t("Canvas"))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="create-entity">
             <i class="bi bi-plus-lg text-primary"></i>
-            <span>Create Entity</span>
+            <span>${escapeHtml(window.OB.i18n.t("Create Entity"))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="zoom-in">
             <i class="bi bi-zoom-in text-secondary"></i>
-            <span>Zoom In</span>
+            <span>${escapeHtml(window.OB.i18n.t("Zoom In"))}</span>
         </div>
         <div class="map-context-item" data-action="zoom-out">
             <i class="bi bi-zoom-out text-secondary"></i>
-            <span>Zoom Out</span>
+            <span>${escapeHtml(window.OB.i18n.t("Zoom Out"))}</span>
         </div>
         <div class="map-context-divider"></div>
         <div class="map-context-item" data-action="auto-layout">
             <i class="bi bi-grid-3x3 text-primary"></i>
-            <span>Auto-Layout</span>
+            <span>${escapeHtml(window.OB.i18n.t("Auto-Layout"))}</span>
         </div>
     `;
     
@@ -2142,7 +2142,7 @@ async function deleteEntityFromMap(entityName) {
                 
                 showNotification(`Entity "${entityName}" deleted`, 'success');
             } else {
-                showNotification('Entity not found', 'warning');
+                showNotification(window.OB.i18n.t('Entity not found'), 'warning');
             }
         }
     } catch (error) {
@@ -2180,7 +2180,7 @@ async function deleteEntitiesFromMap(names) {
         const removedCount = classesBefore - OntologyState.config.classes.length;
         if (removedCount === 0) {
             if (typeof showNotification === 'function') {
-                showNotification('Entities not found', 'warning');
+                showNotification(window.OB.i18n.t('Entities not found'), 'warning');
             }
             return;
         }
@@ -2235,7 +2235,7 @@ function showMapRelationshipActions(linkData, hitareaElement) {
     const btn = document.createElement('button');
     btn.id = 'mapRelActionBtn';
     btn.className = 'btn btn-sm btn-outline-danger';
-    btn.title = 'Delete relationship';
+    btn.title = window.OB.i18n.t('Delete relationship');
     btn.innerHTML = '<i class="bi bi-trash"></i>';
     btn.style.cssText = 'position:absolute;z-index:20;padding:2px 6px;font-size:12px;';
     btn.style.left = (hitRect.left - containerRect.left + hitRect.width / 2 + 12) + 'px';
@@ -2283,7 +2283,7 @@ async function deleteRelationshipFromMap(propertyName) {
 
                 showNotification(`Relationship "${propertyName}" deleted`, 'success');
             } else {
-                showNotification('Relationship not found', 'warning');
+                showNotification(window.OB.i18n.t('Relationship not found'), 'warning');
             }
         }
     } catch (error) {
@@ -2421,7 +2421,7 @@ function handleMapConnectionClick(event) {
     
     // Clicked on empty space - cancel connection mode
     endMapConnectionMode();
-    showNotification('Connection cancelled', 'info', 1500);
+    showNotification(window.OB.i18n.t('Connection cancelled'), 'info', 1500);
 }
 
 /**
@@ -2430,7 +2430,7 @@ function handleMapConnectionClick(event) {
 function handleMapConnectionKeyDown(event) {
     if (event.key === 'Escape') {
         endMapConnectionMode();
-        showNotification('Connection cancelled', 'info', 1500);
+        showNotification(window.OB.i18n.t('Connection cancelled'), 'info', 1500);
     }
 }
 
@@ -2573,7 +2573,7 @@ async function createInheritanceFromMap(childEntity, parentEntity) {
             const childClass = OntologyState.config.classes.find(c => c.name === childEntity.name);
             
             if (!childClass) {
-                showNotification('Child entity not found', 'warning');
+                showNotification(window.OB.i18n.t('Child entity not found'), 'warning');
                 return;
             }
             
@@ -2587,7 +2587,7 @@ async function createInheritanceFromMap(childEntity, parentEntity) {
             let currentParent = parentEntity.name;
             while (currentParent) {
                 if (currentParent === childEntity.name) {
-                    showNotification('Cannot create circular inheritance', 'error');
+                    showNotification(window.OB.i18n.t('Cannot create circular inheritance'), 'error');
                     return;
                 }
                 const parentClass = OntologyState.config.classes.find(c => c.name === currentParent);
@@ -2727,7 +2727,7 @@ async function _monitorIconsTask(taskId) {
 
                 if (typeof showNotification === 'function') {
                     if (applied === 0) {
-                        showNotification('LLM did not return any icons', 'warning', 3000);
+                        showNotification(window.OB.i18n.t('LLM did not return any icons'), 'warning', 3000);
                     } else {
                         showNotification(
                             `Mapped icons to ${applied} ${applied === 1 ? 'entity' : 'entities'}`,
@@ -2761,7 +2761,7 @@ async function _monitorIconsTask(taskId) {
 
             if (task.status === 'cancelled') {
                 if (typeof showNotification === 'function') {
-                    showNotification('Icon assignment was cancelled', 'warning', 3000);
+                    showNotification(window.OB.i18n.t('Icon assignment was cancelled'), 'warning', 3000);
                 }
                 if (typeof refreshTasks === 'function') refreshTasks();
                 return;
@@ -2823,7 +2823,7 @@ async function autoAssignEntityIcons() {
     const classes = OntologyState?.config?.classes;
     if (!classes || classes.length === 0) {
         if (typeof showNotification === 'function') {
-            showNotification('No entities to assign icons to', 'info', 2000);
+            showNotification(window.OB.i18n.t('No entities to assign icons to'), 'info', 2000);
         }
         return;
     }
@@ -2831,7 +2831,7 @@ async function autoAssignEntityIcons() {
     // A task is already running — don't launch another.
     if (sessionStorage.getItem(ICONS_TASK_KEY)) {
         if (typeof showNotification === 'function') {
-            showNotification('Icon assignment already in progress…', 'info', 2500);
+            showNotification(window.OB.i18n.t('Icon assignment already in progress…'), 'info', 2500);
         }
         return;
     }
@@ -2841,7 +2841,7 @@ async function autoAssignEntityIcons() {
     if (candidates.length === 0) {
         if (typeof showConfirmDialog !== 'function') {
             if (typeof showNotification === 'function') {
-                showNotification('All entities already have custom icons', 'info', 2000);
+                showNotification(window.OB.i18n.t('All entities already have custom icons'), 'info', 2000);
             }
             return;
         }
@@ -2919,7 +2919,7 @@ function showMapRelationshipDialog(sourceEntity, targetEntity) {
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">
-                                <i class="bi bi-arrow-right me-2"></i>Create Relationship
+                                <i class="bi bi-arrow-right me-2"></i>${escapeHtml(window.OB.i18n.t("Create Relationship"))}
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
@@ -2938,22 +2938,22 @@ function showMapRelationshipDialog(sourceEntity, targetEntity) {
                                 </div>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label" for="mapRelationshipLabel">Label</label>
+                                <label class="form-label" for="mapRelationshipLabel">${escapeHtml(window.OB.i18n.t("Label"))}</label>
                                 <input type="text" class="form-control" id="mapRelationshipLabel"
-                                       placeholder="e.g., Has Customer, Belongs To" autofocus>
+                                       placeholder="${escapeHtml(window.OB.i18n.t("e.g., Has Customer, Belongs To"))}" autofocus>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label" for="mapRelationshipName">ID <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="mapRelationshipName"
-                                       placeholder="e.g., hasCustomer, belongsTo">
-                                <div class="invalid-feedback" id="mapRelationshipNameError">This ID already exists in the ontology.</div>
-                                <div class="form-text">Unique identifier, camelCase convention. Mirrors the Label until edited directly.</div>
+                                       placeholder="${escapeHtml(window.OB.i18n.t("e.g., hasCustomer, belongsTo"))}">
+                                <div class="invalid-feedback" id="mapRelationshipNameError">${escapeHtml(window.OB.i18n.t("This ID already exists in the ontology."))}</div>
+                                <div class="form-text">${escapeHtml(window.OB.i18n.t("Unique identifier, camelCase convention. Mirrors the Label until edited directly."))}</div>
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                             <button type="button" class="btn btn-primary" id="mapRelationshipCreate">
-                                <i class="bi bi-plus-lg me-1"></i>Create
+                                <i class="bi bi-plus-lg me-1"></i>${escapeHtml(window.OB.i18n.t("Create"))}
                             </button>
                         </div>
                     </div>
@@ -2982,12 +2982,12 @@ function showMapRelationshipDialog(sourceEntity, targetEntity) {
             const id = nameInput.value.trim();
             if (!id) {
                 nameInput.classList.add('is-invalid');
-                nameError.textContent = 'ID is required.';
+                nameError.textContent = window.OB.i18n.t('ID is required.');
                 return false;
             }
             if (isDuplicateId(id)) {
                 nameInput.classList.add('is-invalid');
-                nameError.textContent = 'This ID already exists in the ontology.';
+                nameError.textContent = window.OB.i18n.t('This ID already exists in the ontology.');
                 return false;
             }
             nameInput.classList.remove('is-invalid');

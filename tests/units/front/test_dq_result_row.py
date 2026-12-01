@@ -28,7 +28,7 @@ pytestmark = pytest.mark.skipif(
 # reproduce the textContent → innerHTML conversion.
 _HARNESS = """
 const fs = require('fs');
-global.window = {};
+global.window = {OB: {i18n: {t: (key) => key}}};
 global.document = {
     createElement: () => ({
         set textContent(value) {
@@ -38,6 +38,9 @@ global.document = {
         innerHTML: '',
     }),
 };
+document.documentElement = {dataset: {}};
+document.addEventListener = () => {};
+eval(fs.readFileSync('src/front/static/global/js/utils.js', 'utf8'));
 eval(fs.readFileSync(__SOURCE__, 'utf8'));
 process.stdout.write(window.DQExecModule._renderResultRow(__RESULT__));
 """

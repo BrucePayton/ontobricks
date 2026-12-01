@@ -1,12 +1,14 @@
 """Structural contracts for the shared LLM endpoint picker."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _read(relative: str) -> str:
-    return (REPO_ROOT / relative).read_text(encoding="utf-8")
+    return read_ui_source(REPO_ROOT / relative)
 
 
 def test_shared_picker_is_loaded_from_base():

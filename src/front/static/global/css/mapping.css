@@ -129,6 +129,13 @@
     padding: 0.5rem 0;
 }
 
+/* CJK titles read top-to-bottom without the Latin label's rotation. */
+html:lang(zh) .mapping-right-panel .panel-header h6,
+html:lang(zh) .manual-bottom-panel .panel-header h6 {
+    text-orientation: mixed;
+    transform: none;
+}
+
 .mapping-right-panel .panel-close-btn,
 .manual-bottom-panel .panel-close-btn {
     padding: 0.2rem 0.4rem;

@@ -175,8 +175,8 @@ async function initMappingDesigner(opts) {
             container.innerHTML += `
                 <div class="map-empty-message text-center text-muted py-5">
                     <i class="bi bi-diagram-3 fs-1 d-block mb-3 opacity-50"></i>
-                    <p class="mb-0">No ontology loaded.</p>
-                    <p class="small">Load an ontology first to see the mapping design.</p>
+                    <p class="mb-0">${escapeHtml(window.OB.i18n.t("No ontology loaded."))}</p>
+                    <p class="small">${escapeHtml(window.OB.i18n.t("Load an ontology first to see the mapping design."))}</p>
                 </div>
             `;
             showMappingDesignerLoading(false);
@@ -207,7 +207,7 @@ async function initMappingDesigner(opts) {
             container.innerHTML += `
                 <div class="map-empty-message text-center text-muted py-5">
                     <i class="bi bi-diagram-3 fs-1 d-block mb-3 opacity-50"></i>
-                    <p class="mb-0">No entities defined in the ontology.</p>
+                    <p class="mb-0">${escapeHtml(window.OB.i18n.t("No entities defined in the ontology."))}</p>
                 </div>
             `;
             showMappingDesignerLoading(false);
@@ -953,30 +953,30 @@ async function initMappingDesigner(opts) {
         const legend = document.createElement('div');
         legend.className = 'mapping-map-legend';
         legend.innerHTML = `
-            <div class="mapping-map-legend-title">Legend</div>
+            <div class="mapping-map-legend-title">${escapeHtml(window.OB.i18n.t("Legend"))}</div>
             <div class="mapping-map-legend-item">
                 <div class="mapping-map-legend-line mapped"></div>
-                <span>Mapped</span>
+                <span>${escapeHtml(window.OB.i18n.t("Mapped"))}</span>
             </div>
             <div class="mapping-map-legend-item">
                 <div class="mapping-map-legend-line partial"></div>
-                <span>Attributes Missing</span>
+                <span>${escapeHtml(window.OB.i18n.t("Attributes Missing"))}</span>
             </div>
             <div class="mapping-map-legend-item">
                 <div class="mapping-map-legend-line unmapped"></div>
-                <span>Not Mapped</span>
+                <span>${escapeHtml(window.OB.i18n.t("Not Mapped"))}</span>
             </div>
             <div class="mapping-map-legend-item">
                 <div class="mapping-map-legend-line inheritance"></div>
-                <span>Inheritance</span>
+                <span>${escapeHtml(window.OB.i18n.t("Inheritance"))}</span>
             </div>
             <div class="mapping-map-legend-item">
                 <div class="mapping-map-legend-line inherited"></div>
-                <span>Inherited relation</span>
+                <span>${escapeHtml(window.OB.i18n.t("Inherited relation"))}</span>
             </div>
             <div class="mapping-map-legend-item">
                 <div class="mapping-map-legend-line excluded"></div>
-                <span>Excluded</span>
+                <span>${escapeHtml(window.OB.i18n.t("Excluded"))}</span>
             </div>
         `;
         container.appendChild(legend);
@@ -1018,11 +1018,11 @@ async function initMappingDesigner(opts) {
                 mappingMapSimulation.alpha(0.01).restart();
                 
                 if (typeof showNotification === 'function') {
-                    showNotification('Layout restored from Ontology Studio', 'info', 2000);
+                    showNotification(window.OB.i18n.t('Layout restored from Ontology Studio'), 'info', 2000);
                 }
             } else {
                 if (typeof showNotification === 'function') {
-                    showNotification('No saved layout found', 'warning', 2000);
+                    showNotification(window.OB.i18n.t('No saved layout found'), 'warning', 2000);
                 }
             }
         });
@@ -1071,7 +1071,7 @@ let currentPanelHostId = null;
  */
 function openEntityMappingFromDesign(entity) {
     if (!MappingState.loadedOntology || !MappingState.loadedOntology.classes) {
-        showNotification('No ontology loaded', 'warning');
+        showNotification(window.OB.i18n.t('No ontology loaded'), 'warning');
         return;
     }
     
@@ -1099,7 +1099,7 @@ function openEntityMappingFromDesign(entity) {
  */
 function openRelationshipMappingFromDesign(rel) {
     if (!MappingState.loadedOntology || !MappingState.loadedOntology.properties) {
-        showNotification('No ontology loaded', 'warning');
+        showNotification(window.OB.i18n.t('No ontology loaded'), 'warning');
         return;
     }
     
@@ -1199,7 +1199,7 @@ function closeMappingPanel() {
     }
     const panelTitle = document.getElementById('panelTitle');
     if (panelTitle) {
-        panelTitle.innerHTML = '<span id="panelItemName">Select Item</span>';
+        panelTitle.innerHTML = ("<span id=\"panelItemName\">" + escapeHtml(window.OB.i18n.t("Select Item")) + "</span>");
     }
     
     // Clear selections on map
@@ -1257,7 +1257,7 @@ function renderMappingPanelPlaceholder() {
     return `
         <div class="panel-placeholder">
             <i class="bi bi-cursor"></i>
-            <p class="mb-0">Click on an entity or relationship to configure its mapping.</p>
+            <p class="mb-0">${escapeHtml(window.OB.i18n.t("Click on an entity or relationship to configure its mapping."))}</p>
         </div>
     `;
 }
@@ -1376,7 +1376,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
         const assigned = !!(name && epAttrMap[name]) && !isExcluded;
         const nameCell = isExcluded ? `<span class="text-muted text-decoration-line-through">${name}</span>` : name;
         const mappedCell = isExcluded
-            ? '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>'
+            ? ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>")
             : epStatusIcon(assigned);
         return `<tr>
             <td style="width:32px;padding-left:8px;"><input type="checkbox" class="ep-attr-include-cb form-check-input form-check-input-sm" data-attr="${name}" ${isExcluded ? '' : 'checked'} title="${isExcluded ? 'Click to include this attribute' : 'Click to exclude this attribute'}"></td>
@@ -1393,7 +1393,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
         ${epDrift.length ? `
             <div class="alert alert-warning py-2 px-3 mb-2" style="font-size:0.78rem;">
                 <i class="bi bi-database-exclamation me-1"></i>
-                <strong>Source schema changed.</strong>
+                <strong>${escapeHtml(window.OB.i18n.t("Source schema changed."))}</strong>
                 ${epDrift.length} mapped column(s) no longer exist upstream:
                 ${epDrift.map(c => `<code>${c}</code>`).join(', ')}.
                 Remap them or restore the column in the source table.
@@ -1403,7 +1403,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
         <ul class="nav nav-tabs ob-tabs ob-tabs--compact" id="entityPanelTabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="ep-status-tab" data-bs-toggle="tab" data-bs-target="#ep-status-pane" type="button">
-                    <i class="bi bi-clipboard-check"></i> Status
+                    <i class="bi bi-clipboard-check"></i> ${escapeHtml(window.OB.i18n.t("Status"))}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -1413,7 +1413,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="ep-mapping-tab" data-bs-toggle="tab" data-bs-target="#ep-mapping-pane" type="button" ${!existingMapping?.sql_query ? 'disabled' : ''}>
-                    <i class="bi bi-diagram-3"></i> Mapping
+                    <i class="bi bi-diagram-3"></i> ${escapeHtml(window.OB.i18n.t("Mapping"))}
                 </button>
             </li>
         </ul>
@@ -1422,54 +1422,54 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
             <div class="tab-pane fade show active" id="ep-status-pane" role="tabpanel">
                 <div class="small mb-2">
                     <span class="fw-semibold">${className}</span>
-                    ${classInfo?.parent ? '<span class="text-muted ms-1">inherits <span class="fst-italic">' + classInfo.parent + '</span></span>' : ''}
+                    ${classInfo?.parent ? ("<span class=\"text-muted ms-1\">" + escapeHtml(window.OB.i18n.t("inherits")) + " <span class=\"fst-italic\">") + classInfo.parent + '</span></span>' : ''}
                     <div id="epInheritedRelations" class="mt-2"></div>
-                    <a href="/ontology/?section=entities&select=${encodeURIComponent(className)}" class="ms-2 small" title="View ${className} in Ontology Editor"><i class="bi bi-box-arrow-up-right"></i> Ontology</a>
+                    <a href="/ontology/?section=entities&select=${encodeURIComponent(className)}" class="ms-2 small" title="View ${className} in Ontology Editor"><i class="bi bi-box-arrow-up-right"></i> ${escapeHtml(window.OB.i18n.t("Ontology"))}</a>
                     ${classInfo?.comment ? '<p class="text-muted mt-1 mb-0" style="font-size:0.78rem;">' + classInfo.comment + '</p>' : ''}
                 </div>
                 <div class="form-check mb-2">
                     <input class="form-check-input" type="checkbox" id="epExcludeCheck" ${classInfo?.excluded ? '' : 'checked'}>
-                    <label class="form-check-label small" for="epExcludeCheck">Include in mapping <span class="text-muted" style="font-size:0.72rem;">(uncheck to exclude this entity and its relationships from mapping, validation & R2RML generation)</span></label>
+                    <label class="form-check-label small" for="epExcludeCheck">${escapeHtml(window.OB.i18n.t("Include in mapping"))} <span class="text-muted" style="font-size:0.72rem;">${escapeHtml(window.OB.i18n.t("(uncheck to exclude this entity and its relationships from mapping, validation & R2RML generation)"))}</span></label>
                 </div>
                 <div class="row g-2">
                     <div class="${attributes.length > 0 ? 'col-6' : 'col-12'}">
                         <div class="border rounded mb-2">
                             <table class="table table-sm mb-0" style="font-size:0.8rem;">
                                 <tbody>
-                                    <tr><td>${epStatusIcon(epHasSql)}</td><td>SQL Query</td><td class="text-muted small">${epHasSql ? 'Defined' : 'Not defined'}</td></tr>
-                                    <tr><td id="epStatusIdIcon">${epStatusIcon(epHasId)}</td><td>ID column</td><td id="epStatusIdDetail" class="text-muted small">${epHasId ? existingMapping.id_column : 'Not assigned'}</td></tr>
-                                    <tr><td id="epStatusLabelIcon">${epStatusIcon(epHasLabel)}</td><td>Label column</td><td id="epStatusLabelDetail" class="text-muted small">${epHasLabel ? existingMapping.label_column : 'Not assigned'}</td></tr>
-                                    ${attributes.length > 0 ? '<tr><td>' + epStatusIcon(epMappedAttrCount === attributes.length) + '</td><td>Attributes</td><td class="text-muted small">' + epMappedAttrCount + ' / ' + attributes.length + ' assigned</td></tr>' : ''}
+                                    <tr><td>${epStatusIcon(epHasSql)}</td><td>${escapeHtml(window.OB.i18n.t("SQL Query"))}</td><td class="text-muted small">${epHasSql ? window.OB.i18n.t('Defined') : window.OB.i18n.t('Not defined')}</td></tr>
+                                    <tr><td id="epStatusIdIcon">${epStatusIcon(epHasId)}</td><td>${escapeHtml(window.OB.i18n.t("ID column"))}</td><td id="epStatusIdDetail" class="text-muted small">${epHasId ? existingMapping.id_column : window.OB.i18n.t('Not assigned')}</td></tr>
+                                    <tr><td id="epStatusLabelIcon">${epStatusIcon(epHasLabel)}</td><td>${escapeHtml(window.OB.i18n.t("Label column"))}</td><td id="epStatusLabelDetail" class="text-muted small">${epHasLabel ? existingMapping.label_column : window.OB.i18n.t('Not assigned')}</td></tr>
+                                    ${attributes.length > 0 ? '<tr><td>' + epStatusIcon(epMappedAttrCount === attributes.length) + ("</td><td>" + escapeHtml(window.OB.i18n.t("Attributes")) + "</td><td class=\"text-muted small\">") + epMappedAttrCount + ' / ' + attributes.length + ' assigned</td></tr>' : ''}
                                 </tbody>
                             </table>
                         </div>
                         <div class="text-muted small">
                             ${existingMapping
                                 ? '<i class="bi bi-check-circle text-success"></i> This entity has a mapping'
-                                : '<i class="bi bi-info-circle"></i> No mapping yet — use Auto-Map or the SQL tab'}
+                                : ("<i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("No mapping yet — use Auto-Map or the SQL tab")) + "")}
                         </div>
                     </div>
                     ${attributes.length > 0
                         ? `<div class="col-6">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="text-muted small fw-semibold">Attributes</span>
+                                <span class="text-muted small fw-semibold">${escapeHtml(window.OB.i18n.t("Attributes"))}</span>
                                 <div class="d-flex align-items-center gap-2">
                                     <button id="epAttrToggleAllBtn" type="button" class="btn btn-link btn-sm py-0 px-0 text-muted"
                                             style="font-size:0.72rem;" onclick="toggleAllEntityAttrs()"
-                                            title="Include or exclude all attributes">
-                                        <i class="bi bi-x-square me-1"></i>Exclude all
+                                            title="${escapeHtml(window.OB.i18n.t("Include or exclude all attributes"))}">
+                                        <i class="bi bi-x-square me-1"></i>${escapeHtml(window.OB.i18n.t("Exclude all"))}
                                     </button>
                                     <button type="button" class="btn btn-link btn-sm py-0 px-0 text-muted"
                                             style="font-size:0.72rem;" onclick="autoExcludeUnmappedEntityAttrs()"
-                                            title="Automatically exclude all attributes not yet assigned to a column">
-                                        <i class="bi bi-slash-circle me-1"></i>Exclude unmapped
+                                            title="${escapeHtml(window.OB.i18n.t("Automatically exclude all attributes not yet assigned to a column"))}">
+                                        <i class="bi bi-slash-circle me-1"></i>${escapeHtml(window.OB.i18n.t("Exclude unmapped"))}
                                     </button>
                                 </div>
                             </div>
                             <div class="border rounded" style="max-height:185px;overflow-y:auto;">
                                 <table class="table table-sm table-striped mb-0" style="font-size:0.78rem;">
                                     <thead class="table-light sticky-top">
-                                        <tr><th style="width:32px;" title="Include in mapping"><i class="bi bi-check2-square text-muted"></i></th><th>Attribute</th><th class="text-center" style="width:70px;">Mapped</th></tr>
+                                        <tr><th style="width:32px;" title="${escapeHtml(window.OB.i18n.t("Include in mapping"))}"><i class="bi bi-check2-square text-muted"></i></th><th>${escapeHtml(window.OB.i18n.t("Attribute"))}</th><th class="text-center" style="width:70px;">${escapeHtml(window.OB.i18n.t("Mapped"))}</th></tr>
                                     </thead>
                                     <tbody>${epOntologyRows}</tbody>
                                 </table>
@@ -1481,9 +1481,9 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
 
             <div class="tab-pane fade" id="ep-sql-pane" role="tabpanel">
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label class="form-label mb-0">SQL Query <span class="text-danger">*</span></label>
-                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" id="epSqlRunBtn" onclick="runEntityPanelQuery()" title="Run query">
-                        <i class="bi bi-play-fill me-1"></i><span style="font-size:0.75rem;">Run</span>
+                    <label class="form-label mb-0">${escapeHtml(window.OB.i18n.t("SQL Query"))} <span class="text-danger">*</span></label>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" id="epSqlRunBtn" onclick="runEntityPanelQuery()" title="${escapeHtml(window.OB.i18n.t("Run query"))}">
+                        <i class="bi bi-play-fill me-1"></i><span style="font-size:0.75rem;">${escapeHtml(window.OB.i18n.t("Run"))}</span>
                     </button>
                 </div>
                 <textarea class="form-control form-control-sm font-monospace" id="epSqlQuery" placeholder="SELECT id, name FROM catalog.schema.table" style="resize: none;">${existingMapping?.sql_query || ''}</textarea>
@@ -1516,16 +1516,16 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
                                 </g>
                             </g>
                         </svg>
-                        <span class="ob-spinner-label" style="font-size:0.8rem;">Loading mapping data...</span>
+                        <span class="ob-spinner-label" style="font-size:0.8rem;">${escapeHtml(window.OB.i18n.t("Loading mapping data..."))}</span>
                     </div>
                 </div>
                 <div id="epMappingGrid" style="display:none; flex-direction:column; flex:1; min-height:0;">
                     <div class="d-flex justify-content-between align-items-center mb-2 flex-shrink-0">
-                        <div class="small text-muted"><i class="bi bi-info-circle"></i> Click column headers to assign mappings</div>
+                        <div class="small text-muted"><i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Click column headers to assign mappings"))}</div>
                         <div class="d-flex align-items-center gap-2">
-                            <label class="small text-muted mb-0 text-nowrap">Limit:</label>
+                            <label class="small text-muted mb-0 text-nowrap">${escapeHtml(window.OB.i18n.t("Limit:"))}</label>
                             <input type="number" class="form-control form-control-sm" id="epPreviewLimit" value="10" min="1" max="1000" style="width: 55px;">
-                            <button type="button" class="btn btn-outline-dark btn-sm" id="epRunQueryBtn"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                            <button type="button" class="btn btn-outline-dark btn-sm" id="epRunQueryBtn"><i class="bi bi-arrow-clockwise"></i> ${escapeHtml(window.OB.i18n.t("Refresh"))}</button>
                         </div>
                     </div>
                     <div class="table-responsive border rounded mb-2" style="flex:1; min-height:0; overflow:auto;">
@@ -1534,7 +1534,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
                             <tbody id="epResultsBody"></tbody>
                         </table>
                     </div>
-                    <div id="epMappingStatus" class="small text-danger flex-shrink-0"><i class="bi bi-x-circle"></i> ID required</div>
+                    <div id="epMappingStatus" class="small text-danger flex-shrink-0"><i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("ID required"))}</div>
                 </div>
             </div>
         </div>
@@ -1548,7 +1548,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
             .filter(r => r.inherited);
         const mappedUris = new Set((MappingState.config.relationships || []).map(m => m.property));
         inhBox.innerHTML = inherited.length
-            ? `<div class="text-muted small fw-semibold mb-1">Inherited relations</div>` +
+            ? `<div class="text-muted small fw-semibold mb-1">${escapeHtml(window.OB.i18n.t("Inherited relations"))}</div>` +
               inherited.map(r => {
                   const mapped = mappedUris.has(r.uri);
                   const icon = mapped
@@ -1558,7 +1558,7 @@ function loadEntityPanelContent(classUri, className, targetPanelBody = null) {
                       onclick="openRelationshipMappingFromDesign({ uri: ${JSON.stringify(r.uri)} })">
                       ${icon}
                       <span class="ms-1">${r.label || r.name}</span>
-                      <span class="text-muted"> via ${r.inheritedFrom}</span>
+                      <span class="text-muted"> ${escapeHtml(window.OB.i18n.t("via"))} ${r.inheritedFrom}</span>
                   </button>`;
               }).join('')
             : '';
@@ -1618,10 +1618,10 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
         : '<i class="bi bi-x-circle-fill text-danger"></i>';
 
     const rpStatusRows = `
-        <tr><td>${statusIcon(hasSql)}</td><td>SQL Query</td><td class="text-muted small">${hasSql ? 'Defined' : 'Not defined'}</td></tr>
-        <tr><td id="rpStatusSourceIcon">${statusIcon(hasSrcId)}</td><td>Source ID column</td><td id="rpStatusSourceDetail" class="text-muted small">${hasSrcId ? existingMapping.source_id_column : 'Not assigned'}</td></tr>
-        <tr><td id="rpStatusTargetIcon">${statusIcon(hasTgtId)}</td><td>Target ID column</td><td id="rpStatusTargetDetail" class="text-muted small">${hasTgtId ? existingMapping.target_id_column : 'Not assigned'}</td></tr>
-        ${relAttributes.length > 0 ? `<tr><td>${statusIcon(mappedAttrCount === relAttributes.length)}</td><td>Attributes</td><td class="text-muted small">${mappedAttrCount} / ${relAttributes.length} assigned</td></tr>` : ''}
+        <tr><td>${statusIcon(hasSql)}</td><td>${escapeHtml(window.OB.i18n.t("SQL Query"))}</td><td class="text-muted small">${hasSql ? window.OB.i18n.t('Defined') : window.OB.i18n.t('Not defined')}</td></tr>
+        <tr><td id="rpStatusSourceIcon">${statusIcon(hasSrcId)}</td><td>${escapeHtml(window.OB.i18n.t("Source ID column"))}</td><td id="rpStatusSourceDetail" class="text-muted small">${hasSrcId ? existingMapping.source_id_column : window.OB.i18n.t('Not assigned')}</td></tr>
+        <tr><td id="rpStatusTargetIcon">${statusIcon(hasTgtId)}</td><td>${escapeHtml(window.OB.i18n.t("Target ID column"))}</td><td id="rpStatusTargetDetail" class="text-muted small">${hasTgtId ? existingMapping.target_id_column : window.OB.i18n.t('Not assigned')}</td></tr>
+        ${relAttributes.length > 0 ? `<tr><td>${statusIcon(mappedAttrCount === relAttributes.length)}</td><td>${escapeHtml(window.OB.i18n.t("Attributes"))}</td><td class="text-muted small">${mappedAttrCount} / ${relAttributes.length} assigned</td></tr>` : ''}
     `;
 
     const rpExcludedAttrs = existingMapping?.excluded_attributes || [];
@@ -1631,7 +1631,7 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
         const assigned = !!(name && relAttrMap[name]) && !isExcluded;
         const nameCell = isExcluded ? `<span class="text-muted text-decoration-line-through">${name}</span>` : name;
         const mappedCell = isExcluded
-            ? '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>'
+            ? ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>")
             : statusIcon(assigned);
         return `<tr>
             <td style="width:32px;padding-left:8px;"><input type="checkbox" class="rp-attr-include-cb form-check-input form-check-input-sm" data-attr="${name}" ${isExcluded ? '' : 'checked'} title="${isExcluded ? 'Click to include this attribute' : 'Click to exclude this attribute'}"></td>
@@ -1648,7 +1648,7 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
         ${rpDrift.length ? `
             <div class="alert alert-warning py-2 px-3 mb-2" style="font-size:0.78rem;">
                 <i class="bi bi-database-exclamation me-1"></i>
-                <strong>Source schema changed.</strong>
+                <strong>${escapeHtml(window.OB.i18n.t("Source schema changed."))}</strong>
                 ${rpDrift.length} mapped column(s) no longer exist upstream:
                 ${rpDrift.map(c => `<code>${c}</code>`).join(', ')}.
             </div>
@@ -1663,7 +1663,7 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
         <ul class="nav nav-tabs ob-tabs ob-tabs--compact" id="relPanelTabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="rp-status-tab" data-bs-toggle="tab" data-bs-target="#rp-status-pane" type="button">
-                    <i class="bi bi-clipboard-check"></i> Status
+                    <i class="bi bi-clipboard-check"></i> ${escapeHtml(window.OB.i18n.t("Status"))}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -1673,7 +1673,7 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="rp-mapping-tab" data-bs-toggle="tab" data-bs-target="#rp-mapping-pane" type="button" ${!existingMapping?.sql_query ? 'disabled' : ''}>
-                    <i class="bi bi-diagram-3"></i> Mapping
+                    <i class="bi bi-diagram-3"></i> ${escapeHtml(window.OB.i18n.t("Mapping"))}
                 </button>
             </li>
         </ul>
@@ -1683,12 +1683,12 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
                 <div class="small mb-2">
                     <span class="fw-semibold">${relName}</span>
                     <span class="text-muted ms-1">(${sourceName} &rarr; ${targetName})</span>
-                    <a href="/ontology/?section=relationships&select=${encodeURIComponent(relName)}" class="ms-2 small" title="View ${relName} in Ontology Editor"><i class="bi bi-box-arrow-up-right"></i> Ontology</a>
+                    <a href="/ontology/?section=relationships&select=${encodeURIComponent(relName)}" class="ms-2 small" title="View ${relName} in Ontology Editor"><i class="bi bi-box-arrow-up-right"></i> ${escapeHtml(window.OB.i18n.t("Ontology"))}</a>
                     ${relComment ? '<p class="text-muted mt-1 mb-0" style="font-size:0.78rem;">' + relComment + '</p>' : ''}
                 </div>
                 <div class="form-check mb-2">
                     <input class="form-check-input" type="checkbox" id="rpExcludeCheck" ${isRelExcluded ? '' : 'checked'} ${rpExcludeDisabled} title="${rpExcludeTitle}">
-                    <label class="form-check-label small" for="rpExcludeCheck">Include in mapping <span class="text-muted" style="font-size:0.72rem;">(${isParentExcluded ? 'inherited from excluded connected entity' : 'uncheck to exclude this relationship from mapping, validation & R2RML generation'})</span></label>
+                    <label class="form-check-label small" for="rpExcludeCheck">${escapeHtml(window.OB.i18n.t("Include in mapping"))} <span class="text-muted" style="font-size:0.72rem;">(${isParentExcluded ? 'inherited from excluded connected entity' : 'uncheck to exclude this relationship from mapping, validation & R2RML generation'})</span></label>
                 </div>
                 <div class="row g-2">
                     <div class="${relAttributes.length > 0 ? 'col-6' : 'col-12'}">
@@ -1700,30 +1700,30 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
                         <div class="text-muted small">
                             ${existingMapping
                                 ? '<i class="bi bi-check-circle text-success"></i> This relationship has a mapping'
-                                : '<i class="bi bi-info-circle"></i> No mapping yet — use Auto-Map or the SQL tab'}
+                                : ("<i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("No mapping yet — use Auto-Map or the SQL tab")) + "")}
                         </div>
                     </div>
                     ${relAttributes.length > 0
                         ? `<div class="col-6">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <span class="text-muted small fw-semibold">Attributes</span>
+                                <span class="text-muted small fw-semibold">${escapeHtml(window.OB.i18n.t("Attributes"))}</span>
                                 <div class="d-flex align-items-center gap-2">
                                     <button id="rpAttrToggleAllBtn" type="button" class="btn btn-link btn-sm py-0 px-0 text-muted"
                                             style="font-size:0.72rem;" onclick="toggleAllRelAttrs()"
-                                            title="Include or exclude all attributes">
-                                        <i class="bi bi-x-square me-1"></i>Exclude all
+                                            title="${escapeHtml(window.OB.i18n.t("Include or exclude all attributes"))}">
+                                        <i class="bi bi-x-square me-1"></i>${escapeHtml(window.OB.i18n.t("Exclude all"))}
                                     </button>
                                     <button type="button" class="btn btn-link btn-sm py-0 px-0 text-muted"
                                             style="font-size:0.72rem;" onclick="autoExcludeUnmappedRelAttrs()"
-                                            title="Automatically exclude all attributes not yet assigned to a column">
-                                        <i class="bi bi-slash-circle me-1"></i>Exclude unmapped
+                                            title="${escapeHtml(window.OB.i18n.t("Automatically exclude all attributes not yet assigned to a column"))}">
+                                        <i class="bi bi-slash-circle me-1"></i>${escapeHtml(window.OB.i18n.t("Exclude unmapped"))}
                                     </button>
                                 </div>
                             </div>
                             <div class="border rounded" style="max-height:185px;overflow-y:auto;">
                                 <table class="table table-sm table-striped mb-0" style="font-size:0.78rem;">
                                     <thead class="table-light sticky-top">
-                                        <tr><th style="width:32px;" title="Include in mapping"><i class="bi bi-check2-square text-muted"></i></th><th>Attribute</th><th class="text-center" style="width:70px;">Mapped</th></tr>
+                                        <tr><th style="width:32px;" title="${escapeHtml(window.OB.i18n.t("Include in mapping"))}"><i class="bi bi-check2-square text-muted"></i></th><th>${escapeHtml(window.OB.i18n.t("Attribute"))}</th><th class="text-center" style="width:70px;">${escapeHtml(window.OB.i18n.t("Mapped"))}</th></tr>
                                     </thead>
                                     <tbody>${rpOntologyRows}</tbody>
                                 </table>
@@ -1735,9 +1735,9 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
 
             <div class="tab-pane fade" id="rp-sql-pane" role="tabpanel">
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label class="form-label mb-0">SQL Query <span class="text-danger">*</span></label>
-                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" id="rpSqlRunBtn" onclick="runRelPanelQuery()" title="Run query">
-                        <i class="bi bi-play-fill me-1"></i><span style="font-size:0.75rem;">Run</span>
+                    <label class="form-label mb-0">${escapeHtml(window.OB.i18n.t("SQL Query"))} <span class="text-danger">*</span></label>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" id="rpSqlRunBtn" onclick="runRelPanelQuery()" title="${escapeHtml(window.OB.i18n.t("Run query"))}">
+                        <i class="bi bi-play-fill me-1"></i><span style="font-size:0.75rem;">${escapeHtml(window.OB.i18n.t("Run"))}</span>
                     </button>
                 </div>
                 <textarea class="form-control form-control-sm font-monospace" id="rpSqlQuery" placeholder="SELECT source_id, target_id FROM ..." style="resize: none;">${existingMapping?.sql_query || ''}</textarea>
@@ -1770,16 +1770,16 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
                                 </g>
                             </g>
                         </svg>
-                        <span class="ob-spinner-label" style="font-size:0.8rem;">Loading mapping data...</span>
+                        <span class="ob-spinner-label" style="font-size:0.8rem;">${escapeHtml(window.OB.i18n.t("Loading mapping data..."))}</span>
                     </div>
                 </div>
                 <div id="rpMappingGrid" style="display:none; flex-direction:column; flex:1; min-height:0;">
                     <div class="d-flex justify-content-between align-items-center mb-2 flex-shrink-0">
-                        <div class="small text-muted"><i class="bi bi-info-circle"></i> Click column headers to assign mappings</div>
+                        <div class="small text-muted"><i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Click column headers to assign mappings"))}</div>
                         <div class="d-flex align-items-center gap-2">
-                            <label class="small text-muted mb-0 text-nowrap">Limit:</label>
+                            <label class="small text-muted mb-0 text-nowrap">${escapeHtml(window.OB.i18n.t("Limit:"))}</label>
                             <input type="number" class="form-control form-control-sm" id="rpPreviewLimit" value="10" min="1" max="1000" style="width: 55px;">
-                            <button type="button" class="btn btn-outline-dark btn-sm" id="rpRunQueryBtn"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                            <button type="button" class="btn btn-outline-dark btn-sm" id="rpRunQueryBtn"><i class="bi bi-arrow-clockwise"></i> ${escapeHtml(window.OB.i18n.t("Refresh"))}</button>
                         </div>
                     </div>
                     <div class="table-responsive border rounded mb-2" style="flex:1; min-height:0; overflow:auto;">
@@ -1788,7 +1788,7 @@ function loadRelationshipPanelContent(ontologyProperty, targetPanelBody = null) 
                             <tbody id="rpResultsBody"></tbody>
                         </table>
                     </div>
-                    <div id="rpMappingStatus" class="small text-danger flex-shrink-0"><i class="bi bi-x-circle"></i> Source & Target required</div>
+                    <div id="rpMappingStatus" class="small text-danger flex-shrink-0"><i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Source & Target required"))}</div>
                 </div>
             </div>
         </div>
@@ -1929,7 +1929,7 @@ function initEntityPanel(classUri, className, existingMapping, classInfo) {
                     EntityPanelState.excludedAttributes.push(attrName);
                 }
                 nameCell.innerHTML = `<span class="text-muted text-decoration-line-through">${attrName}</span>`;
-                mappedCell.innerHTML = '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>';
+                mappedCell.innerHTML = ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>");
             }
             _updateEntityAttrToggleBtn();
         });
@@ -1953,7 +1953,7 @@ async function runEntityPanelQuery(options = {}) {
     if (!sqlEl) return;
     const sql = sqlEl.value.trim();
     if (!sql) {
-        showNotification('Please enter a SQL query', 'warning');
+        showNotification(window.OB.i18n.t('Please enter a SQL query'), 'warning');
         return;
     }
     
@@ -1964,8 +1964,8 @@ async function runEntityPanelQuery(options = {}) {
     const previewLimit = parseInt(document.getElementById('epPreviewLimit')?.value) || 10;
     const btn = document.getElementById('epRunQueryBtn');
     const statusEl = document.getElementById('epQueryStatus');
-    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Refreshing...'; }
-    if (statusEl) statusEl.textContent = 'Executing...';
+    if (btn) { btn.disabled = true; btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Refreshing...")) + ""); }
+    if (statusEl) statusEl.textContent = window.OB.i18n.t('Executing...');
     
     try {
         const response = await fetch('/mapping/test-query', {
@@ -1985,7 +1985,7 @@ async function runEntityPanelQuery(options = {}) {
         } else {
             const epLoading = document.getElementById('epMappingLoading');
             if (epLoading) epLoading.style.display = 'none';
-            if (statusEl) statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> Error</span>';
+            if (statusEl) statusEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Error")) + "</span>");
             const reason = [result.message, result.detail].filter(Boolean).join(' — ');
             showNotification('Query failed: ' + (reason || 'Unknown error'), 'error');
         }
@@ -1993,12 +1993,12 @@ async function runEntityPanelQuery(options = {}) {
         if (capturedGeneration !== EntityPanelState._generation) return;
         const epLoading = document.getElementById('epMappingLoading');
         if (epLoading) epLoading.style.display = 'none';
-        if (statusEl) statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> Error</span>';
+        if (statusEl) statusEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Error")) + "</span>");
         showNotification('Error: ' + error.message, 'error');
     } finally {
         if (capturedGeneration === EntityPanelState._generation && btn) {
             btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Refresh';
+            btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Refresh")) + "");
         }
     }
 }
@@ -2013,23 +2013,23 @@ function renderEntityPanelGrid() {
         if (EntityPanelState.idColumn === col) {
             badge = '<span class="badge bg-primary">ID</span>';
         } else if (EntityPanelState.labelColumn === col) {
-            badge = '<span class="badge bg-info">Label</span>';
+            badge = ("<span class=\"badge bg-info\">" + escapeHtml(window.OB.i18n.t("Label")) + "</span>");
         } else {
             const attr = Object.entries(EntityPanelState.attributeMappings).find(([a, c]) => c === col);
             if (attr) badge = `<span class="badge bg-secondary">${attr[0]}</span>`;
-            else badge = '<span class="badge bg-light text-muted border">Map</span>';
+            else badge = ("<span class=\"badge bg-light text-muted border\">" + escapeHtml(window.OB.i18n.t("Map")) + "</span>");
         }
         if (EntityPanelState.driftedColumns.has(col)) {
             badge += ' <span class="badge bg-warning text-dark" ' +
-                'title="This column no longer exists in the source table">' +
+                ("title=\"" + escapeHtml(window.OB.i18n.t("This column no longer exists in the source table")) + "\">") +
                 '<i class="bi bi-database-exclamation"></i></span>';
         }
         return `<th data-col="${col}" style="cursor:pointer;">${col}<br>${badge}</th>`;
     }).join('');
     
     tbody.innerHTML = EntityPanelState.rows.map(row => 
-        '<tr>' + EntityPanelState.columns.map(col => `<td>${row[col] ?? '<em class="text-muted">null</em>'}</td>`).join('') + '</tr>'
-    ).join('') || '<tr><td colspan="' + EntityPanelState.columns.length + '" class="text-center text-muted">No data</td></tr>';
+        '<tr>' + EntityPanelState.columns.map(col => `<td>${row[col] ?? ("<em class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("null")) + "</em>")}</td>`).join('') + '</tr>'
+    ).join('') || '<tr><td colspan="' + EntityPanelState.columns.length + ("\" class=\"text-center text-muted\">" + escapeHtml(window.OB.i18n.t("No data")) + "</td></tr>");
     
     headerRow.querySelectorAll('th').forEach(th => {
         th.addEventListener('click', () => showEntityColumnMenu(th, th.dataset.col));
@@ -2052,7 +2052,7 @@ function refreshEntityPanelStatus() {
                 ? '<i class="bi bi-check-circle-fill text-success"></i>'
                 : '<i class="bi bi-x-circle-fill text-danger"></i>';
         }
-        if (detail) detail.textContent = column || 'Not assigned';
+        if (detail) detail.textContent = column || window.OB.i18n.t('Not assigned');
     });
 }
 
@@ -2070,12 +2070,12 @@ function showEntityColumnMenu(th, column) {
     }).join('');
     
     menu.innerHTML = `
-        <a class="dropdown-item ${EntityPanelState.idColumn === column ? 'active' : ''}" data-action="id"><i class="bi bi-key text-primary"></i> Set as ID</a>
-        <a class="dropdown-item ${EntityPanelState.labelColumn === column ? 'active' : ''}" data-action="label"><i class="bi bi-tag text-info"></i> Set as Label</a>
+        <a class="dropdown-item ${EntityPanelState.idColumn === column ? 'active' : ''}" data-action="id"><i class="bi bi-key text-primary"></i> ${escapeHtml(window.OB.i18n.t("Set as ID"))}</a>
+        <a class="dropdown-item ${EntityPanelState.labelColumn === column ? 'active' : ''}" data-action="label"><i class="bi bi-tag text-info"></i> ${escapeHtml(window.OB.i18n.t("Set as Label"))}</a>
         <hr class="my-1">
-        ${attrOptions || '<span class="dropdown-item text-muted">No attributes</span>'}
+        ${attrOptions || ("<span class=\"dropdown-item text-muted\">" + escapeHtml(window.OB.i18n.t("No attributes")) + "</span>")}
         <hr class="my-1">
-        <a class="dropdown-item text-danger" data-action="clear"><i class="bi bi-x-circle"></i> Clear</a>
+        <a class="dropdown-item text-danger" data-action="clear"><i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Clear"))}</a>
     `;
     
     const rect = th.getBoundingClientRect();
@@ -2173,16 +2173,16 @@ function updateEntityPanelSaveBtn() {
 
     if (statusEl) {
         if (EntityPanelState.idColumn) {
-            statusEl.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> ID: ' + EntityPanelState.idColumn + '</span>';
+            statusEl.innerHTML = ("<span class=\"text-success\"><i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("ID:")) + " ") + EntityPanelState.idColumn + '</span>';
         } else {
             const classUri = document.getElementById('panelEntityClass')?.value;
             const configEntry = classUri
                 ? MappingState.config.entities.find(m => m.ontology_class === classUri)
                 : null;
             if (configEntry?.id_column) {
-                statusEl.innerHTML = '<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> ID: ' + configEntry.id_column + ' (verify in Mapping tab)</span>';
+                statusEl.innerHTML = ("<span class=\"text-warning\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("ID:")) + " ") + configEntry.id_column + ' (verify in Mapping tab)</span>';
             } else {
-                statusEl.innerHTML = '<span class="text-muted"><i class="bi bi-info-circle"></i> Set SQL + ID column to create mapping</span>';
+                statusEl.innerHTML = ("<span class=\"text-muted\"><i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("Set SQL + ID column to create mapping")) + "</span>");
             }
         }
     }
@@ -2250,7 +2250,7 @@ function initRelationshipPanel(ontologyProperty, existingMapping) {
                     RelPanelState.excludedAttributes.push(attrName);
                 }
                 nameCell.innerHTML = `<span class="text-muted text-decoration-line-through">${attrName}</span>`;
-                mappedCell.innerHTML = '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>';
+                mappedCell.innerHTML = ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>");
             }
             _updateRelAttrToggleBtn();
         });
@@ -2270,15 +2270,15 @@ async function runRelPanelQuery(options = {}) {
     if (!sqlEl) return;
     const sql = sqlEl.value.trim();
     if (!sql) {
-        showNotification('Please enter a SQL query', 'warning');
+        showNotification(window.OB.i18n.t('Please enter a SQL query'), 'warning');
         return;
     }
     
     const previewLimit = parseInt(document.getElementById('rpPreviewLimit')?.value) || 10;
     const btn = document.getElementById('rpRunQueryBtn');
     const statusEl = document.getElementById('rpQueryStatus');
-    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Refreshing...'; }
-    if (statusEl) statusEl.textContent = 'Executing...';
+    if (btn) { btn.disabled = true; btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Refreshing...")) + ""); }
+    if (statusEl) statusEl.textContent = window.OB.i18n.t('Executing...');
     
     try {
         const response = await fetch('/mapping/test-query', {
@@ -2314,17 +2314,17 @@ async function runRelPanelQuery(options = {}) {
         } else {
             const rpLoading = document.getElementById('rpMappingLoading');
             if (rpLoading) rpLoading.style.display = 'none';
-            if (statusEl) statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> Error</span>';
+            if (statusEl) statusEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Error")) + "</span>");
             const reason = [result.message, result.detail].filter(Boolean).join(' — ');
             showNotification('Query failed: ' + (reason || 'Unknown error'), 'error');
         }
     } catch (error) {
         const rpLoading = document.getElementById('rpMappingLoading');
         if (rpLoading) rpLoading.style.display = 'none';
-        if (statusEl) statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> Error</span>';
+        if (statusEl) statusEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Error")) + "</span>");
         showNotification('Error: ' + error.message, 'error');
     } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Refresh'; }
+        if (btn) { btn.disabled = false; btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Refresh")) + ""); }
     }
 }
 
@@ -2336,20 +2336,20 @@ function renderRelPanelGrid() {
     headerRow.innerHTML = RelPanelState.columns.map(col => {
         let badge = '';
         if (RelPanelState.sourceIdColumn === col) {
-            badge = '<span class="badge bg-primary">Source</span>';
+            badge = ("<span class=\"badge bg-primary\">" + escapeHtml(window.OB.i18n.t("Source")) + "</span>");
         } else if (RelPanelState.targetIdColumn === col) {
-            badge = '<span class="badge bg-success">Target</span>';
+            badge = ("<span class=\"badge bg-success\">" + escapeHtml(window.OB.i18n.t("Target")) + "</span>");
         } else {
             const attr = Object.entries(RelPanelState.attributeMappings).find(([a, c]) => c === col);
             if (attr) badge = `<span class="badge bg-secondary">${attr[0]}</span>`;
-            else badge = '<span class="badge bg-light text-muted border">Map</span>';
+            else badge = ("<span class=\"badge bg-light text-muted border\">" + escapeHtml(window.OB.i18n.t("Map")) + "</span>");
         }
         return `<th data-col="${col}" style="cursor:pointer;">${col}<br>${badge}</th>`;
     }).join('');
     
     tbody.innerHTML = RelPanelState.rows.map(row => 
-        '<tr>' + RelPanelState.columns.map(col => `<td>${row[col] ?? '<em class="text-muted">null</em>'}</td>`).join('') + '</tr>'
-    ).join('') || '<tr><td colspan="' + RelPanelState.columns.length + '" class="text-center text-muted">No data</td></tr>';
+        '<tr>' + RelPanelState.columns.map(col => `<td>${row[col] ?? ("<em class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("null")) + "</em>")}</td>`).join('') + '</tr>'
+    ).join('') || '<tr><td colspan="' + RelPanelState.columns.length + ("\" class=\"text-center text-muted\">" + escapeHtml(window.OB.i18n.t("No data")) + "</td></tr>");
     
     headerRow.querySelectorAll('th').forEach(th => {
         th.addEventListener('click', () => showRelColumnMenu(th, th.dataset.col));
@@ -2372,7 +2372,7 @@ function refreshRelationshipPanelStatus() {
                 ? '<i class="bi bi-check-circle-fill text-success"></i>'
                 : '<i class="bi bi-x-circle-fill text-danger"></i>';
         }
-        if (detail) detail.textContent = column || 'Not assigned';
+        if (detail) detail.textContent = column || window.OB.i18n.t('Not assigned');
     });
 }
 
@@ -2390,12 +2390,12 @@ function showRelColumnMenu(th, column) {
     }).join('');
     
     menu.innerHTML = `
-        <a class="dropdown-item ${RelPanelState.sourceIdColumn === column ? 'active' : ''}" data-action="source"><i class="bi bi-box-arrow-right text-primary"></i> Set as Source ID</a>
-        <a class="dropdown-item ${RelPanelState.targetIdColumn === column ? 'active' : ''}" data-action="target"><i class="bi bi-box-arrow-in-right text-success"></i> Set as Target ID</a>
+        <a class="dropdown-item ${RelPanelState.sourceIdColumn === column ? 'active' : ''}" data-action="source"><i class="bi bi-box-arrow-right text-primary"></i> ${escapeHtml(window.OB.i18n.t("Set as Source ID"))}</a>
+        <a class="dropdown-item ${RelPanelState.targetIdColumn === column ? 'active' : ''}" data-action="target"><i class="bi bi-box-arrow-in-right text-success"></i> ${escapeHtml(window.OB.i18n.t("Set as Target ID"))}</a>
         <hr class="my-1">
-        ${attrOptions || '<span class="dropdown-item text-muted">No attributes</span>'}
+        ${attrOptions || ("<span class=\"dropdown-item text-muted\">" + escapeHtml(window.OB.i18n.t("No attributes")) + "</span>")}
         <hr class="my-1">
-        <a class="dropdown-item text-danger" data-action="clear"><i class="bi bi-x-circle"></i> Clear</a>
+        <a class="dropdown-item text-danger" data-action="clear"><i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Clear"))}</a>
     `;
     
     const rect = th.getBoundingClientRect();
@@ -2493,16 +2493,16 @@ function updateRelPanelSaveBtn() {
 
     if (statusEl) {
         if (RelPanelState.sourceIdColumn && RelPanelState.targetIdColumn) {
-            statusEl.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> Source: ' + RelPanelState.sourceIdColumn + ' | Target: ' + RelPanelState.targetIdColumn + '</span>';
+            statusEl.innerHTML = ("<span class=\"text-success\"><i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("Source:")) + " ") + RelPanelState.sourceIdColumn + ' | Target: ' + RelPanelState.targetIdColumn + '</span>';
         } else {
             const propUri = RelPanelState.propertyUri;
             const configEntry = propUri
                 ? MappingState.config.relationships.find(m => m.property === propUri)
                 : null;
             if (configEntry?.source_id_column && configEntry?.target_id_column) {
-                statusEl.innerHTML = '<span class="text-warning"><i class="bi bi-exclamation-triangle"></i> Source/Target IDs from saved mapping (verify in Mapping tab)</span>';
+                statusEl.innerHTML = ("<span class=\"text-warning\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Source/Target IDs from saved mapping (verify in Mapping tab)")) + "</span>");
             } else {
-                statusEl.innerHTML = '<span class="text-muted"><i class="bi bi-info-circle"></i> Set SQL + Source & Target ID columns to create mapping</span>';
+                statusEl.innerHTML = ("<span class=\"text-muted\"><i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("Set SQL + Source & Target ID columns to create mapping")) + "</span>");
             }
         }
     }
@@ -2554,7 +2554,7 @@ function saveEntityPanelMapping() {
             });
         }
         autoSaveMappings();
-        showNotification('Attribute selections applied', 'success', 2000);
+        showNotification(window.OB.i18n.t('Attribute selections applied'), 'success', 2000);
         closeMappingPanel();
         refreshMappingDesign();
         return;
@@ -2619,7 +2619,7 @@ function saveRelPanelMapping() {
             });
         }
         autoSaveMappings();
-        showNotification('Attribute selections applied', 'success', 2000);
+        showNotification(window.OB.i18n.t('Attribute selections applied'), 'success', 2000);
         closeMappingPanel();
         refreshMappingDesign();
         return;
@@ -2764,11 +2764,11 @@ function _updateEntityAttrToggleBtn() {
     if (!btn) return;
     const anyExcluded = EntityPanelState.excludedAttributes.length > 0;
     if (anyExcluded) {
-        btn.innerHTML = '<i class="bi bi-check2-all me-1"></i>Include all';
-        btn.title = 'Include all attributes in the mapping';
+        btn.innerHTML = ("<i class=\"bi bi-check2-all me-1\"></i>" + escapeHtml(window.OB.i18n.t("Include all")) + "");
+        btn.title = window.OB.i18n.t('Include all attributes in the mapping');
     } else {
-        btn.innerHTML = '<i class="bi bi-x-square me-1"></i>Exclude all';
-        btn.title = 'Exclude all attributes from the mapping';
+        btn.innerHTML = ("<i class=\"bi bi-x-square me-1\"></i>" + escapeHtml(window.OB.i18n.t("Exclude all")) + "");
+        btn.title = window.OB.i18n.t('Exclude all attributes from the mapping');
     }
 }
 
@@ -2799,7 +2799,7 @@ function toggleAllEntityAttrs() {
                 EntityPanelState.excludedAttributes.push(attrName);
             }
             if (nameCell) nameCell.innerHTML = `<span class="text-muted text-decoration-line-through">${attrName}</span>`;
-            if (mappedCell) mappedCell.innerHTML = '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>';
+            if (mappedCell) mappedCell.innerHTML = ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>");
         }
     });
     _updateEntityAttrToggleBtn();
@@ -2817,11 +2817,11 @@ function _updateRelAttrToggleBtn() {
     if (!btn) return;
     const anyExcluded = RelPanelState.excludedAttributes.length > 0;
     if (anyExcluded) {
-        btn.innerHTML = '<i class="bi bi-check2-all me-1"></i>Include all';
-        btn.title = 'Include all attributes in the mapping';
+        btn.innerHTML = ("<i class=\"bi bi-check2-all me-1\"></i>" + escapeHtml(window.OB.i18n.t("Include all")) + "");
+        btn.title = window.OB.i18n.t('Include all attributes in the mapping');
     } else {
-        btn.innerHTML = '<i class="bi bi-x-square me-1"></i>Exclude all';
-        btn.title = 'Exclude all attributes from the mapping';
+        btn.innerHTML = ("<i class=\"bi bi-x-square me-1\"></i>" + escapeHtml(window.OB.i18n.t("Exclude all")) + "");
+        btn.title = window.OB.i18n.t('Exclude all attributes from the mapping');
     }
 }
 
@@ -2852,7 +2852,7 @@ function toggleAllRelAttrs() {
                 RelPanelState.excludedAttributes.push(attrName);
             }
             if (nameCell) nameCell.innerHTML = `<span class="text-muted text-decoration-line-through">${attrName}</span>`;
-            if (mappedCell) mappedCell.innerHTML = '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>';
+            if (mappedCell) mappedCell.innerHTML = ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>");
         }
     });
     _updateRelAttrToggleBtn();
@@ -2887,7 +2887,7 @@ function autoExcludeUnmappedEntityAttrs() {
                 const nameCell = row?.querySelector('td:nth-child(2)');
                 const mappedCell = row?.querySelector('td:nth-child(3)');
                 if (nameCell) nameCell.innerHTML = `<span class="text-muted text-decoration-line-through">${name}</span>`;
-                if (mappedCell) mappedCell.innerHTML = '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>';
+                if (mappedCell) mappedCell.innerHTML = ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>");
             }
             changed++;
         }
@@ -2897,7 +2897,7 @@ function autoExcludeUnmappedEntityAttrs() {
         markMappingPanelDirty();
         showNotification(`${changed} unmapped attribute(s) excluded`, 'info', 2500);
     } else {
-        showNotification('No unmapped attributes to exclude', 'info', 2000);
+        showNotification(window.OB.i18n.t('No unmapped attributes to exclude'), 'info', 2000);
     }
 }
 
@@ -2921,7 +2921,7 @@ function autoExcludeUnmappedRelAttrs() {
                 const nameCell = row?.querySelector('td:nth-child(2)');
                 const mappedCell = row?.querySelector('td:nth-child(3)');
                 if (nameCell) nameCell.innerHTML = `<span class="text-muted text-decoration-line-through">${name}</span>`;
-                if (mappedCell) mappedCell.innerHTML = '<i class="bi bi-dash text-muted" title="Excluded from mapping"></i>';
+                if (mappedCell) mappedCell.innerHTML = ("<i class=\"bi bi-dash text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Excluded from mapping")) + "\"></i>");
             }
             changed++;
         }
@@ -2931,7 +2931,7 @@ function autoExcludeUnmappedRelAttrs() {
         markMappingPanelDirty();
         showNotification(`${changed} unmapped attribute(s) excluded`, 'info', 2500);
     } else {
-        showNotification('No unmapped attributes to exclude', 'info', 2000);
+        showNotification(window.OB.i18n.t('No unmapped attributes to exclude'), 'info', 2000);
     }
 }
 
@@ -2999,14 +2999,14 @@ function resetEntityPanel() {
     const summaryLabelEl = document.getElementById('epSummaryLabel');
     const summaryAttrsEl = document.getElementById('epSummaryAttrs');
     const summaryAttrListEl = document.getElementById('epSummaryAttrList');
-    if (summaryIdEl) summaryIdEl.textContent = 'Not set';
-    if (summaryLabelEl) summaryLabelEl.textContent = 'Not set';
+    if (summaryIdEl) summaryIdEl.textContent = window.OB.i18n.t('Not set');
+    if (summaryLabelEl) summaryLabelEl.textContent = window.OB.i18n.t('Not set');
     if (summaryAttrsEl) summaryAttrsEl.style.display = 'none';
     if (summaryAttrListEl) summaryAttrListEl.innerHTML = '';
     
     // Reset status
     const statusEl = document.getElementById('epMappingStatus');
-    if (statusEl) statusEl.innerHTML = '<i class="bi bi-x-circle"></i> ID required';
+    if (statusEl) statusEl.innerHTML = ("<i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("ID required")) + "");
     
     // Show summary view, hide grid
     const summaryView = document.getElementById('epMappingSummary');
@@ -3070,12 +3070,12 @@ function resetRelPanel() {
     // Reset mapping summary
     const summarySourceEl = document.getElementById('rpSummarySource');
     const summaryTargetEl = document.getElementById('rpSummaryTarget');
-    if (summarySourceEl) summarySourceEl.textContent = 'Not set';
-    if (summaryTargetEl) summaryTargetEl.textContent = 'Not set';
+    if (summarySourceEl) summarySourceEl.textContent = window.OB.i18n.t('Not set');
+    if (summaryTargetEl) summaryTargetEl.textContent = window.OB.i18n.t('Not set');
     
     // Reset status
     const statusEl = document.getElementById('rpMappingStatus');
-    if (statusEl) statusEl.innerHTML = '<i class="bi bi-x-circle"></i> Source & Target required';
+    if (statusEl) statusEl.innerHTML = ("<i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Source & Target required")) + "");
     
     // Show summary view, hide grid
     const summaryView = document.getElementById('rpMappingSummary');
@@ -3171,7 +3171,7 @@ async function _pollSingleTask(taskId) {
             return null;
         }
         if (task.status === 'cancelled') {
-            showNotification('Auto-map was cancelled', 'warning');
+            showNotification(window.OB.i18n.t('Auto-map was cancelled'), 'warning');
             return null;
         }
     }
@@ -3277,7 +3277,7 @@ async function autoMapPanel() {
     const item = (targetType === 'entity')
         ? _buildAgentEntityItem(targetUri)
         : _buildAgentRelItem(targetUri);
-    if (!item) { showNotification('Item not found in ontology', 'warning'); return; }
+    if (!item) { showNotification(window.OB.i18n.t('Item not found in ontology'), 'warning'); return; }
 
     const btn = document.getElementById('autoMapPanelBtn');
     const spinner = btn?.querySelector('.spinner-border');
@@ -3328,29 +3328,29 @@ function showMappingMapContextMenu(event, itemData, type, container) {
         <div class="mapping-map-context-header">
             <span class="mapping-map-context-icon">${icon}</span>
             <span class="mapping-map-context-title">${displayName}</span>
-            ${isExcluded ? '<span class="badge bg-secondary ms-1" style="font-size:10px">Excluded</span>' : ''}
+            ${isExcluded ? ("<span class=\"badge bg-secondary ms-1\" style=\"font-size:10px\">" + escapeHtml(window.OB.i18n.t("Excluded")) + "</span>") : ''}
         </div>
         <div class="mapping-map-context-divider"></div>
         ${!isExcluded ? `
         <div class="mapping-map-context-item" data-action="auto-assign" data-requires-llm>
             <i class="bi bi-lightning-charge text-primary"></i>
-            <span>Auto-Map</span>
+            <span>${escapeHtml(window.OB.i18n.t("Auto-Map"))}</span>
         </div>
         ${isAssigned ? `
         <div class="mapping-map-context-item mapping-map-context-danger" data-action="unassign">
             <i class="bi bi-arrow-counterclockwise"></i>
-            <span>Unmap</span>
+            <span>${escapeHtml(window.OB.i18n.t("Unmap"))}</span>
         </div>
         ` : ''}
         <div class="mapping-map-context-divider"></div>
         <div class="mapping-map-context-item mapping-map-context-warning" data-action="exclude">
             <i class="bi bi-eye-slash"></i>
-            <span>Exclude from Mapping</span>
+            <span>${escapeHtml(window.OB.i18n.t("Exclude from Mapping"))}</span>
         </div>
         ` : `
         <div class="mapping-map-context-item" data-action="include">
             <i class="bi bi-eye text-success"></i>
-            <span>Include in Mapping</span>
+            <span>${escapeHtml(window.OB.i18n.t("Include in Mapping"))}</span>
         </div>
         `}
     `;
@@ -3459,21 +3459,21 @@ function showMappingMapCanvasContextMenu(event, container) {
     menu.innerHTML = `
         <div class="mapping-map-context-header">
             <span class="mapping-map-context-icon">🗺️</span>
-            <span class="mapping-map-context-title">Canvas</span>
+            <span class="mapping-map-context-title">${escapeHtml(window.OB.i18n.t("Canvas"))}</span>
         </div>
         <div class="mapping-map-context-divider"></div>
         <div class="mapping-map-context-item" data-action="zoom-in">
             <i class="bi bi-zoom-in text-secondary"></i>
-            <span>Zoom In</span>
+            <span>${escapeHtml(window.OB.i18n.t("Zoom In"))}</span>
         </div>
         <div class="mapping-map-context-item" data-action="zoom-out">
             <i class="bi bi-zoom-out text-secondary"></i>
-            <span>Zoom Out</span>
+            <span>${escapeHtml(window.OB.i18n.t("Zoom Out"))}</span>
         </div>
         <div class="mapping-map-context-divider"></div>
         <div class="mapping-map-context-item" data-action="auto-layout">
             <i class="bi bi-grid-3x3 text-primary"></i>
-            <span>Auto-Layout</span>
+            <span>${escapeHtml(window.OB.i18n.t("Auto-Layout"))}</span>
         </div>
     `;
     
@@ -3533,7 +3533,7 @@ async function contextMenuAutoAssignEntity(entityData) {
     const uri = entityData.uri;
     const label = entityData.label || entityData.name;
     const item = _buildAgentEntityItem(uri);
-    if (!item) { showNotification('Entity not found in ontology', 'warning'); return; }
+    if (!item) { showNotification(window.OB.i18n.t('Entity not found in ontology'), 'warning'); return; }
 
     try {
         const taskId = await _startSingleAutoAssign('entity', item);
@@ -3582,7 +3582,7 @@ async function contextMenuAutoAssignRelationship(relData) {
     const uri = relData.uri;
     const label = relData.label || relData.name;
     const item = _buildAgentRelItem(uri);
-    if (!item) { showNotification('Relationship not found in ontology', 'warning'); return; }
+    if (!item) { showNotification(window.OB.i18n.t('Relationship not found in ontology'), 'warning'); return; }
 
     try {
         const taskId = await _startSingleAutoAssign('relationship', item);
@@ -3750,7 +3750,7 @@ async function autoExcludeAll() {
     const candidateRelUris = [];
 
     if (candidateEntityUris.length === 0 && candidateRelUris.length === 0) {
-        showNotification('Nothing to auto-exclude', 'info', 2000);
+        showNotification(window.OB.i18n.t('Nothing to auto-exclude'), 'info', 2000);
         return;
     }
 
@@ -3809,7 +3809,7 @@ async function includeAllExcluded() {
     const excludedRelUris = properties.filter(p => p.excluded).map(p => p.uri);
 
     if (excludedEntityUris.length === 0 && excludedRelUris.length === 0) {
-        showNotification('No excluded items to include', 'info', 2000);
+        showNotification(window.OB.i18n.t('No excluded items to include'), 'info', 2000);
         return;
     }
 

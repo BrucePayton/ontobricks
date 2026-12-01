@@ -9,27 +9,27 @@
         <div>
             <h4 class="mb-1"><i class="bi bi-people-fill me-2"></i>{{ _("Cohorts") }}</h4>
             <p class="text-muted mb-0 small">
-                Design constraint-based grouping rules — preview &amp; execute from
-                <em>Knowledge Graph → Cohorts</em><br>
+                {{ _("Design constraint-based grouping rules — preview & execute from") }}
+                <em>{{ _("Knowledge Graph → Cohorts") }}</em><br>
                 <i class="bi bi-box"></i>
-                Domain: <code class="text-primary">{{ domain_name }}</code>
+                {{ _("Domain:") }} <code class="text-primary">{{ domain_name }}</code>
                 <span class="badge bg-secondary bg-opacity-50 cohort-fs-tiny">v{{ current_version }}</span>
                 <span class="js-version-status-badge badge border bg-warning-subtle text-dark border-warning" style="font-size:0.6rem;">{{ _("Draft") }}</span>
             </p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-sm btn-outline-secondary onto-discuss-btn"
-                    title="Open the ontology discussion" aria-label="Open the ontology discussion"
+                    title="{{ _("Open the ontology discussion") }}" aria-label="{{ _("Open the ontology discussion") }}"
                     onclick="openOntologyDiscussion()">
                 <i class="bi bi-chat-dots"></i>
             </button>
             <button class="btn btn-sm btn-outline-secondary" id="cohortNewBtn"
                     onclick="CohortModule.newRule()">
-                <i class="bi bi-plus-lg me-1"></i>New rule
+                <i class="bi bi-plus-lg me-1"></i>{{ _("New rule") }}
             </button>
             <button class="btn btn-sm btn-primary" id="cohortSaveBtn"
                     onclick="CohortModule.save()">
-                <i class="bi bi-check2 me-1"></i>Save rule
+                <i class="bi bi-check2 me-1"></i>{{ _("Save rule") }}
             </button>
         </div>
     </div>
@@ -43,7 +43,7 @@
             <div class="card cohort-rail-card">
                 <div class="card-header d-flex justify-content-between align-items-center py-2 px-3 bg-transparent">
                     <span class="small fw-semibold text-muted">
-                        <i class="bi bi-list-ul me-1"></i>Saved rules
+                        <i class="bi bi-list-ul me-1"></i>{{ _("Saved rules") }}
                     </span>
                     <span class="badge bg-secondary bg-opacity-50" id="cohortRulesCount">
                         {{ reasoning_ctx.cohort_rules_count|default(0) }}
@@ -51,7 +51,7 @@
                 </div>
                 <div class="cohort-rail-body" id="cohortRulesList">
                     <div class="text-center py-4 text-muted small" id="cohortRulesEmpty">
-                        No rules yet. Click <em>New rule</em> to create one.
+                        {{ _("No rules yet. Click") }} <em>{{ _("New rule") }}</em> {{ _("to create one.") }}
                     </div>
                 </div>
             </div>
@@ -65,52 +65,51 @@
                         <!-- Section 1 — Identity -->
                         <div class="cohort-section mb-4">
                             <h6 class="cohort-section-title">
-                                <span class="cohort-step">1</span> Identity
+                                <span class="cohort-step">1</span> {{ _("Identity") }}
                             </h6>
                             <div class="row g-2">
                                 <div class="col-md-5">
-                                    <label class="form-label small mb-1">Rule name</label>
+                                    <label class="form-label small mb-1">{{ _("Rule name") }}</label>
                                     <input type="text" class="form-control form-control-sm"
                                            id="cohortRuleLabel"
-                                           placeholder="e.g. ExemptStaffingPool"
+                                           placeholder="{{ _("e.g. ExemptStaffingPool") }}"
                                            pattern="[A-Za-z][A-Za-z0-9]*"
                                            autocomplete="off"
                                            spellcheck="false"
-                                           title="Letters and digits only, starting with a letter (camelCase).">
+                                           title="{{ _("Letters and digits only, starting with a letter (camelCase).") }}">
                                     <div class="form-text small text-muted">
-                                        Letters and digits only, starting with a letter
-                                        (camelCase) — e.g. <code>ExemptStaffingPool</code>.
+                                        {{ _("Letters and digits only, starting with a letter (camelCase) — e.g.") }} <code>ExemptStaffingPool</code>.
                                     </div>
                                 </div>
                                 <div class="col-md-7">
                                     <label class="form-label small mb-1">{{ _("Description (optional)") }}</label>
                                     <input type="text" class="form-control form-control-sm"
                                            id="cohortRuleDescription"
-                                           placeholder="Plain-English description for fellow users">
+                                           placeholder="{{ _("Plain-English description for fellow users") }}">
                                 </div>
                             </div>
                             <div class="form-text small">
-                                Internal id: <code id="cohortRuleId" class="text-muted">(auto)</code>
+                                {{ _("Internal id:") }} <code id="cohortRuleId" class="text-muted">(auto)</code>
                             </div>
                         </div>
 
                         <!-- Section 2 — What -->
                         <div class="cohort-section mb-4">
                             <h6 class="cohort-section-title">
-                                <span class="cohort-step">2</span> What are we grouping?
+                                <span class="cohort-step">2</span> {{ _("What are we grouping?") }}
                             </h6>
                             <div class="row g-2 align-items-end">
                                 <div class="col-md-6">
-                                    <label class="form-label small mb-1">Group instances of entity</label>
+                                    <label class="form-label small mb-1">{{ _("Group instances of entity") }}</label>
                                     <select id="cohortClassUri" class="form-select form-select-sm">
-                                        <option value="">— select an entity —</option>
+                                        <option value="">{{ _("— select an entity —") }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="cohort-counter">
                                         <i class="bi bi-people me-1 text-secondary"></i>
                                         <span id="cohortClassCount">—</span>
-                                        <span class="text-muted">instances in graph</span>
+                                        <span class="text-muted">{{ _("instances in graph") }}</span>
                                     </div>
                                 </div>
                             </div>
@@ -120,43 +119,38 @@
                         <div class="cohort-section mb-4">
                             <h6 class="cohort-section-title">
                                 <span class="cohort-step">3</span>
-                                Link members via a shared entity
+                                {{ _("Link members via a shared entity") }}
                                 <span class="text-muted small ms-2">{{ _("(optional)") }}</span>
                             </h6>
                             <p class="form-text small text-muted mt-0 mb-2">
-                                Two members are <strong>linked</strong> when they reach the
-                                <strong>same terminal entity</strong> by walking a path of
-                                object-properties (1 or more hops, e.g.
-                                <code>Person → assignedTo → Project → governedBy → ComplianceType</code>).
-                                Each hop can carry an optional <em>where</em> condition on the
-                                intermediate node (equal&nbsp;/ in&nbsp;/ between). Add several paths and
-                                combine them with <strong>ANY</strong> (link if any path matches) or
-                                <strong>ALL</strong> (link only if every path matches). Skip this
-                                section to treat every pair of members as linked.
+                                {{ _("Two members are") }} <strong>{{ _("linked") }}</strong> {{ _("when they reach the") }}
+                                <strong>{{ _("same terminal entity") }}</strong> {{ _("by walking a path of object-properties (1 or more hops, e.g.") }}
+                                <code>Person → assignedTo → Project → governedBy → ComplianceType</code>{{ _("). Each hop can carry an optional") }} <em>{{ _("where") }}</em> {{ _("condition on the intermediate node (equal / in / between). Add several paths and combine them with") }} <strong>{{ _("ANY") }}</strong> {{ _("(link if any path matches) or") }}
+                                <strong>{{ _("ALL") }}</strong> {{ _("(link only if every path matches). Skip this section to treat every pair of members as linked.") }}
                             </p>
                             <div id="cohortLinksList" class="cohort-rows"></div>
                             <div class="d-flex justify-content-between align-items-center mt-2">
                                 <button class="btn btn-sm btn-outline-secondary"
                                         id="cohortAddPathBtn"
                                         onclick="CohortModule.addLink()">
-                                    <i class="bi bi-plus-lg me-1"></i>Add shared-resource path
+                                    <i class="bi bi-plus-lg me-1"></i>{{ _("Add shared-resource path") }}
                                 </button>
                                 <div class="d-flex gap-2 align-items-center small">
-                                    <span class="text-muted">Combine:</span>
+                                    <span class="text-muted">{{ _("Combine:") }}</span>
                                     <div class="btn-group btn-group-sm" role="group">
                                         <input type="radio" class="btn-check" name="cohortLinksCombine"
                                                id="cohortCombineAny" value="any" checked
                                                onchange="CohortModule.markDirty()">
-                                        <label class="btn btn-outline-secondary" for="cohortCombineAny">ANY</label>
+                                        <label class="btn btn-outline-secondary" for="cohortCombineAny">{{ _("ANY") }}</label>
                                         <input type="radio" class="btn-check" name="cohortLinksCombine"
                                                id="cohortCombineAll" value="all"
                                                onchange="CohortModule.markDirty()">
-                                        <label class="btn btn-outline-secondary" for="cohortCombineAll">ALL</label>
+                                        <label class="btn btn-outline-secondary" for="cohortCombineAll">{{ _("ALL") }}</label>
                                     </div>
                                     <span class="cohort-counter ms-2">
                                         <i class="bi bi-link-45deg me-1 text-secondary"></i>
                                         <span id="cohortEdgeCount">—</span>
-                                        <span class="text-muted">link edges</span>
+                                        <span class="text-muted">{{ _("link edges") }}</span>
                                     </span>
                                 </div>
                             </div>
@@ -166,16 +160,13 @@
                         <div class="cohort-section mb-4">
                             <h6 class="cohort-section-title">
                                 <span class="cohort-step">4</span>
-                                Conditions every member must satisfy
+                                {{ _("Conditions every member must satisfy") }}
                                 <span class="text-muted small ms-2">{{ _("(optional)") }}</span>
                             </h6>
                             <p class="form-text small text-muted mt-0 mb-2">
-                                Attribute filters that narrow who qualifies for a cohort. Pick
-                                <strong>same value of …</strong> to require all members agree on a
-                                property (e.g. same <code>:status</code>), or restrict members by literal
-                                value: <strong>equal to</strong>, <strong>in any of</strong>, or
-                                <strong>between min and max</strong>. Without any constraint, every
-                                instance from step 2 qualifies.
+                                {{ _("Attribute filters that narrow who qualifies for a cohort. Pick") }}
+                                <strong>{{ _("same value of …") }}</strong> {{ _("to require all members agree on a property (e.g. same") }} <code>:status</code>{{ _("), or restrict members by literal value:") }} <strong>{{ _("equal to") }}</strong>, <strong>{{ _("in any of") }}</strong>{{ _(", or") }}
+                                <strong>{{ _("between min and max") }}</strong>{{ _(". Without any constraint, every instance from step 2 qualifies.") }}
                             </p>
                             <div id="cohortCompatList" class="cohort-rows"></div>
                             <div class="d-flex justify-content-between align-items-center mt-2">
@@ -183,31 +174,31 @@
                                     <button class="btn btn-sm btn-outline-secondary dropdown-toggle"
                                             id="cohortAddConstraintBtn"
                                             data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="bi bi-plus-lg me-1"></i>Add constraint
+                                        <i class="bi bi-plus-lg me-1"></i>{{ _("Add constraint") }}
                                     </button>
                                     <ul class="dropdown-menu">
                                         <li><a class="dropdown-item" href="#"
                                                onclick="CohortModule.addCompat('same_value');return false;">
-                                            Have the SAME VALUE of …
+                                            {{ _("Have the SAME VALUE of …") }}
                                         </a></li>
                                         <li><a class="dropdown-item" href="#"
                                                onclick="CohortModule.addCompat('value_equals');return false;">
-                                            Have … EQUAL TO …
+                                            {{ _("Have … EQUAL TO …") }}
                                         </a></li>
                                         <li><a class="dropdown-item" href="#"
                                                onclick="CohortModule.addCompat('value_in');return false;">
-                                            Have … IN any of …
+                                            {{ _("Have … IN any of …") }}
                                         </a></li>
                                         <li><a class="dropdown-item" href="#"
                                                onclick="CohortModule.addCompat('value_range');return false;">
-                                            Have … BETWEEN min and max
+                                            {{ _("Have … BETWEEN min and max") }}
                                         </a></li>
                                     </ul>
                                 </div>
                                 <span class="cohort-counter">
                                     <i class="bi bi-funnel me-1 text-secondary"></i>
                                     <span id="cohortMatchCount">—</span>
-                                    <span class="text-muted">match constraints</span>
+                                    <span class="text-muted">{{ _("match constraints") }}</span>
                                 </span>
                             </div>
                         </div>
@@ -215,7 +206,7 @@
                         <!-- Section 5 — Group type -->
                         <div class="cohort-section mb-4">
                             <h6 class="cohort-section-title">
-                                <span class="cohort-step">5</span> Group type
+                                <span class="cohort-step">5</span> {{ _("Group type") }}
                             </h6>
                             <div class="row g-2">
                                 <div class="col-md-6">
@@ -226,7 +217,7 @@
                                         <i class="bi bi-share text-primary"></i>
                                         <span class="cohort-tile-title">{{ _("Connected") }}</span>
                                         <small class="text-muted d-block">
-                                            Transitive: A↔B and B↔C ⇒ {A,B,C} are one cohort.
+                                            {{ _("Transitive: A↔B and B↔C ⇒ {A,B,C} are one cohort.") }}
                                         </small>
                                     </label>
                                 </div>
@@ -236,16 +227,16 @@
                                                class="form-check-input" value="strict"
                                                onchange="CohortModule.markDirty()">
                                         <i class="bi bi-diagram-2 text-primary"></i>
-                                        <span class="cohort-tile-title">Strict (clique)</span>
+                                        <span class="cohort-tile-title">{{ _("Strict (clique)") }}</span>
                                         <small class="text-muted d-block">
-                                            Every pair must be linked directly.
+                                            {{ _("Every pair must be linked directly.") }}
                                         </small>
                                     </label>
                                 </div>
                             </div>
                             <div class="row g-2 mt-2 align-items-center">
                                 <div class="col-md-3">
-                                    <label class="form-label small mb-1">Minimum cohort size</label>
+                                    <label class="form-label small mb-1">{{ _("Minimum cohort size") }}</label>
                                     <input type="number" class="form-control form-control-sm"
                                            id="cohortMinSize" min="2" value="2"
                                            onchange="CohortModule.markDirty()">

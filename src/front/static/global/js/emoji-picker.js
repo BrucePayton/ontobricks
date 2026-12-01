@@ -73,7 +73,7 @@ var EmojiPicker = (function () {
         header.className = 'card-header py-1';
         header.innerHTML =
             '<div class="d-flex justify-content-between align-items-center">' +
-            '<small class="fw-bold">Select Icon</small>' +
+            ("<small class=\"fw-bold\">" + escapeHtml(window.OB.i18n.t("Select Icon")) + "</small>") +
             '<button type="button" class="btn-close btn-sm emoji-picker-close-btn"></button>' +
             '</div>';
         card.appendChild(header);
@@ -86,7 +86,7 @@ var EmojiPicker = (function () {
             searchInput = document.createElement('input');
             searchInput.type = 'text';
             searchInput.className = 'form-control form-control-sm mb-2';
-            searchInput.placeholder = 'Search...';
+            searchInput.placeholder = window.OB.i18n.t('Search...');
             body.appendChild(searchInput);
         }
 

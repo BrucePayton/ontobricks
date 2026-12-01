@@ -162,7 +162,7 @@ function _showToast(message, cssClass, iconClass, closeWhite, duration) {
     toast.innerHTML =
         '<i class="bi ' + iconClass + ' me-2"></i>' +
         '<div class="flex-grow-1">' + message + '</div>' +
-        '<button type="button" class="btn-close' + (closeWhite ? ' btn-close-white' : '') + ' ms-2" aria-label="Close"></button>';
+        '<button type="button" class="btn-close' + (closeWhite ? ' btn-close-white' : '') + (" ms-2\" aria-label=\"" + escapeHtml(window.OB.i18n.t("Close")) + "\"></button>");
     toast.querySelector('.btn-close').addEventListener('click', function() {
         toast.classList.remove('show');
         setTimeout(function() { toast.remove(); }, 150);
@@ -472,7 +472,7 @@ function showConfirmDialog(options = {}) {
                             <button type="button" class="btn-close ${closeClass}" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <p class="mb-0">${message}</p>
+                            <p class="mb-0">${window.OB.i18n.t(message)}</p>
                             ${checkboxBlock}
                             ${detailBlock}
                         </div>
@@ -544,7 +544,7 @@ function showInfoDialog(options = {}) {
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <p class="mb-0">${message}</p>
+                            <p class="mb-0">${window.OB.i18n.t(message)}</p>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn ${okClass}" id="${modalId}_ok">
@@ -579,7 +579,7 @@ function showInfoDialog(options = {}) {
 function showDeleteConfirm(itemName, itemType = 'item') {
     return showConfirmDialog({
         title: 'Confirm Delete',
-        message: `Are you sure you want to delete ${itemType} "<strong>${itemName}</strong>"? This action cannot be undone.`,
+        message: `Are you sure you want to delete ${itemType} "<strong>${itemName}</strong>${escapeHtml(window.OB.i18n.t("\"? This action cannot be undone."))}`,
         confirmText: 'Delete',
         cancelText: 'Cancel',
         confirmClass: 'btn-danger',
@@ -604,7 +604,7 @@ const DocumentPreview = {
                 <div class="modal-content">
                     <div class="modal-header py-2">
                         <h6 class="modal-title" id="docPreviewTitle">
-                            <i class="bi bi-eye me-2"></i>Document Preview
+                            <i class="bi bi-eye me-2"></i>${escapeHtml(window.OB.i18n.t("Document Preview"))}
                         </h6>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
@@ -653,7 +653,7 @@ const DocumentPreview = {
             .catch(err => {
                 body.innerHTML = `<div class="p-4 text-center text-danger">
                     <i class="bi bi-exclamation-triangle fs-1 d-block mb-2"></i>
-                    Error loading parsed content: ${escapeHtml(err.message)}
+                    ${escapeHtml(window.OB.i18n.t("Error loading parsed content:"))} ${escapeHtml(err.message)}
                 </div>`;
             });
     },
@@ -851,57 +851,56 @@ function showNewDomainDialog() {
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">
-                                <i class="bi bi-file-earmark-plus me-2"></i>New Domain
+                                <i class="bi bi-file-earmark-plus me-2"></i>${escapeHtml(window.OB.i18n.t("New Domain"))}
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <p class="text-muted small mb-3">Enter a name for your new domain. You can add more details later.</p>
+                            <p class="text-muted small mb-3">${escapeHtml(window.OB.i18n.t("Enter a name for your new domain. You can add more details later."))}</p>
                             <div class="mb-3">
-                                <label for="${modalId}_name" class="form-label fw-semibold">Domain name <span class="text-danger">*</span></label>
+                                <label for="${modalId}_name" class="form-label fw-semibold">${escapeHtml(window.OB.i18n.t("Domain name"))} <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control new-domain-field" id="${modalId}_name"
-                                       placeholder="e.g. PatientCare, SupplyChain…" autocomplete="off" maxlength="64"
+                                       placeholder="${escapeHtml(window.OB.i18n.t("e.g. PatientCare, SupplyChain…"))}" autocomplete="off" maxlength="64"
                                        pattern="[A-Z][A-Za-z0-9]*" inputmode="text" spellcheck="false">
-                                <div class="form-text">CamelCase alphanumeric only — no spaces or special characters.</div>
-                                <div class="invalid-feedback" id="${modalId}_name_err">Please enter a CamelCase alphanumeric name (e.g. MyOntologyDomain).</div>
+                                <div class="form-text">${escapeHtml(window.OB.i18n.t("CamelCase alphanumeric only — no spaces or special characters."))}</div>
+                                <div class="invalid-feedback" id="${modalId}_name_err">${escapeHtml(window.OB.i18n.t("Please enter a CamelCase alphanumeric name (e.g. MyOntologyDomain)."))}</div>
                             </div>
                             <div class="mb-3">
-                                <label for="${modalId}_desc" class="form-label fw-semibold">Description <span class="text-muted fw-normal">(optional)</span></label>
+                                <label for="${modalId}_desc" class="form-label fw-semibold">${escapeHtml(window.OB.i18n.t("Description"))} <span class="text-muted fw-normal">${escapeHtml(window.OB.i18n.t("(optional)"))}</span></label>
                                 <textarea class="form-control new-domain-field" id="${modalId}_desc" rows="2"
-                                          placeholder="Short description of this domain…" maxlength="256"></textarea>
+                                          placeholder="${escapeHtml(window.OB.i18n.t("Short description of this domain…"))}" maxlength="256"></textarea>
                             </div>
                             <div class="alert alert-light border small py-2 mb-3">
                                 <i class="bi bi-hdd-network me-1"></i>
-                                This domain uses the <strong>Lakehouse</strong> graph backend by default. You can
-                                change it anytime in <strong>Domain → General</strong>:
+                                ${escapeHtml(window.OB.i18n.t("This domain uses the"))} <strong>Lakehouse</strong> ${escapeHtml(window.OB.i18n.t("graph backend by default. You can change it anytime in"))} <strong>${escapeHtml(window.OB.i18n.t("Domain → General"))}</strong>:
                                 <ul class="mb-0 mt-1 ps-3">
-                                    <li><strong>Lakehouse</strong> — graph stored as Delta tables in Unity Catalog (default).</li>
-                                    <li><strong>Lakebase</strong> — graph stored in a managed Postgres instance.</li>
-                                    <li><strong>Neo4j</strong> — external native graph database (requires a connection).</li>
-                                    <li><strong>No Backend</strong> — ontology only, no knowledge graph.</li>
+                                    <li><strong>Lakehouse</strong> ${escapeHtml(window.OB.i18n.t("— graph stored as Delta tables in Unity Catalog (default)."))}</li>
+                                    <li><strong>Lakebase</strong> ${escapeHtml(window.OB.i18n.t("— graph stored in a managed Postgres instance."))}</li>
+                                    <li><strong>Neo4j</strong> ${escapeHtml(window.OB.i18n.t("— external native graph database (requires a connection)."))}</li>
+                                    <li><strong>${escapeHtml(window.OB.i18n.t("No Backend"))}</strong> ${escapeHtml(window.OB.i18n.t("— ontology only, no knowledge graph."))}</li>
                                 </ul>
                             </div>
                             <div class="mb-1">
                                 <label for="${modalId}_llm_display" class="form-label fw-semibold">
-                                    <i class="bi bi-robot me-1"></i>LLM Endpoint <span class="text-muted fw-normal">(optional — for OntoBricks Agents)</span>
+                                    <i class="bi bi-robot me-1"></i>${escapeHtml(window.OB.i18n.t("LLM Endpoint"))} <span class="text-muted fw-normal">${escapeHtml(window.OB.i18n.t("(optional — for OntoBricks Agents)"))}</span>
                                 </label>
                                 <div class="input-group">
                                     <input type="hidden" id="${modalId}_llm" value="">
                                     <input type="hidden" id="${modalId}_llm_kind" value="">
                                     <input type="text" class="form-control new-domain-field"
-                                           id="${modalId}_llm_display" readonly placeholder="No LLM selected">
+                                           id="${modalId}_llm_display" readonly placeholder="${escapeHtml(window.OB.i18n.t("No LLM selected"))}">
                                     <button type="button" class="btn btn-outline-secondary"
                                             id="${modalId}_llm_browse">
-                                        <i class="bi bi-search me-1"></i>Browse
+                                        <i class="bi bi-search me-1"></i>${escapeHtml(window.OB.i18n.t("Browse"))}
                                     </button>
                                 </div>
-                                <small class="text-muted">AI Gateway model service or legacy Model Serving endpoint.</small>
+                                <small class="text-muted">${escapeHtml(window.OB.i18n.t("AI Gateway model service or legacy Model Serving endpoint."))}</small>
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="${modalId}_cancel">Cancel</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="${modalId}_cancel">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                             <button type="button" class="btn btn-primary" id="${modalId}_confirm">
-                                <i class="bi bi-check2 me-1"></i>Create Domain
+                                <i class="bi bi-check2 me-1"></i>${escapeHtml(window.OB.i18n.t("Create Domain"))}
                             </button>
                         </div>
                     </div>

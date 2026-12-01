@@ -63,7 +63,7 @@ const ReasoningModule = {
 
             if (toggleBtn) {
                 const countSpan = toggleBtn.querySelector('.dq-rules-count');
-                if (countSpan) countSpan.textContent = `${rules.length} rule${rules.length !== 1 ? 's' : ''}`;
+                if (countSpan) countSpan.textContent = window.OB.i18n.t(rules.length === 1 ? '{count} rule' : '{count} rules', {count: rules.length});
                 toggleBtn.classList.remove('d-none');
             }
 
@@ -191,10 +191,10 @@ const ReasoningModule = {
         );
         if (running) {
             btn.disabled = true;
-            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Running inference…';
+            btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\" role=\"status\" aria-hidden=\"true\"></span> " + escapeHtml(window.OB.i18n.t("Running inference…")) + "");
         } else {
             btn.disabled = false;
-            btn.innerHTML = '<i class="bi bi-play-fill me-1"></i> Run';
+            btn.innerHTML = ("<i class=\"bi bi-play-fill me-1\"></i> " + escapeHtml(window.OB.i18n.t("Run")) + "");
         }
         checkboxes.forEach(el => {
             el.disabled = running;
@@ -225,7 +225,7 @@ const ReasoningModule = {
 
         if (!tbox && !swrl && !graph && !decision_tables && !sparql_rules && !aggregate_rules) {
             if (typeof showNotification === 'function')
-                showNotification('Select at least one inference phase.', 'warning');
+                showNotification(window.OB.i18n.t('Select at least one inference phase.'), 'warning');
             return;
         }
 
@@ -296,7 +296,7 @@ const ReasoningModule = {
                     this.setRunning(false);
                     this.onTaskCompleted(task.result);
                     if (typeof showNotification === 'function')
-                        showNotification('Inference completed!', 'success');
+                        showNotification(window.OB.i18n.t('Inference completed!'), 'success');
                 } else if (task.status === 'failed') {
                     clearInterval(this.pollTimer);
                     this.pollTimer = null;
@@ -493,14 +493,14 @@ const ReasoningModule = {
             let statusBadge, details;
 
             if (skipped) {
-                statusBadge = '<span class="badge bg-secondary">Skipped</span>';
+                statusBadge = ("<span class=\"badge bg-secondary\">" + escapeHtml(window.OB.i18n.t("Skipped")) + "</span>");
                 details = reason || 'Not executed';
             } else if (error) {
-                statusBadge = '<span class="badge bg-danger">Error</span>';
+                statusBadge = ("<span class=\"badge bg-danger\">" + escapeHtml(window.OB.i18n.t("Error")) + "</span>");
                 details = `<span class="text-danger">${this._esc(error)}</span>`;
                 anyError = true;
             } else {
-                statusBadge = '<span class="badge bg-success">OK</span>';
+                statusBadge = ("<span class=\"badge bg-success\">" + escapeHtml(window.OB.i18n.t("OK")) + "</span>");
                 details = inf > 0 ? `${inf} inferred` : 'No new findings';
             }
 
@@ -517,8 +517,8 @@ const ReasoningModule = {
 
         const totalDuration = stats.total_duration_seconds ? `${stats.total_duration_seconds}s` : '—';
         const totalStatus = anyError
-            ? '<span class="badge bg-danger">Error</span>'
-            : '<span class="badge bg-success">OK</span>';
+            ? ("<span class=\"badge bg-danger\">" + escapeHtml(window.OB.i18n.t("Error")) + "</span>")
+            : ("<span class=\"badge bg-success\">" + escapeHtml(window.OB.i18n.t("OK")) + "</span>");
         document.getElementById('reportTotalStatus').innerHTML = totalStatus;
         document.getElementById('reportTotalDuration').textContent = totalDuration;
         const ruleInferred = stats.total_inferred != null ? stats.total_inferred : totalInferred;
@@ -554,7 +554,7 @@ const ReasoningModule = {
                 && !window.OB.canRefreshGraph()) {
             if (typeof showNotification === 'function')
                 showNotification(
-                    'Materialise is unavailable — builder access and an unlocked domain are required.',
+                    window.OB.i18n.t('Materialise is unavailable — builder access and an unlocked domain are required.'),
                     'warning'
                 );
             return;
@@ -566,24 +566,24 @@ const ReasoningModule = {
 
         if (!deltaChecked && !graphChecked) {
             if (typeof showNotification === 'function')
-                showNotification('Select at least one target (Delta table or Graph).', 'warning');
+                showNotification(window.OB.i18n.t('Select at least one target (Delta table or Graph).'), 'warning');
             return;
         }
         if (deltaChecked && tableName.split('.').length !== 3) {
             if (typeof showNotification === 'function')
-                showNotification('Delta table must be fully qualified: catalog.schema.table', 'warning');
+                showNotification(window.OB.i18n.t('Delta table must be fully qualified: catalog.schema.table'), 'warning');
             return;
         }
         if (!this.currentTaskId) {
             if (typeof showNotification === 'function')
-                showNotification('No inference results available. Run inference first.', 'warning');
+                showNotification(window.OB.i18n.t('No inference results available. Run inference first.'), 'warning');
             return;
         }
 
         const btn = document.getElementById('runMaterializeBtn');
         const area = document.getElementById('materializeResultArea');
         btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Materialising…';
+        btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span>" + escapeHtml(window.OB.i18n.t("Materialising…")) + "");
 
         try {
             const resp = await fetch('/dtwin/reasoning/materialize', {
@@ -607,18 +607,18 @@ const ReasoningModule = {
             const lines = [];
             if (data.materialize_table) {
                 if (data.materialize_error) {
-                    lines.push(`<span class="badge bg-danger">Error</span> Delta: ${this._esc(data.materialize_error)}`);
+                    lines.push(`<span class="badge bg-danger">${escapeHtml(window.OB.i18n.t("Error"))}</span> ${escapeHtml(window.OB.i18n.t("Delta:"))} ${this._esc(data.materialize_error)}`);
                 } else {
-                    lines.push(`<span class="badge bg-success">OK</span> ${data.materialize_count} triples &rarr; <code>${this._esc(data.materialize_table)}</code>`);
+                    lines.push(`<span class="badge bg-success">${escapeHtml(window.OB.i18n.t("OK"))}</span> ${data.materialize_count} triples &rarr; <code>${this._esc(data.materialize_table)}</code>`);
                 }
             }
             if (data.materialize_graph_count != null || data.materialize_graph_error) {
                 if (data.materialize_graph_error) {
-                    lines.push(`<span class="badge bg-danger">Error</span> Graph: ${this._esc(data.materialize_graph_error)}`);
+                    lines.push(`<span class="badge bg-danger">${escapeHtml(window.OB.i18n.t("Error"))}</span> ${escapeHtml(window.OB.i18n.t("Graph:"))} ${this._esc(data.materialize_graph_error)}`);
                 } else if (data.materialize_graph_count === 0) {
-                    lines.push(`<span class="badge bg-warning text-dark">Warning</span> 0 triples appended to graph — inferred triples may use non-HTTP(S) URIs (e.g. <code>urn:</code>) which are excluded from the graph write.`);
+                    lines.push(`<span class="badge bg-warning text-dark">${escapeHtml(window.OB.i18n.t("Warning"))}</span> ${escapeHtml(window.OB.i18n.t("0 triples appended to graph — inferred triples may use non-HTTP(S) URIs (e.g."))} <code>urn:</code>${escapeHtml(window.OB.i18n.t(") which are excluded from the graph write."))}`);
                 } else {
-                    lines.push(`<span class="badge bg-success">OK</span> ${data.materialize_graph_count} triples appended to graph`);
+                    lines.push(`<span class="badge bg-success">${escapeHtml(window.OB.i18n.t("OK"))}</span> ${data.materialize_graph_count} triples appended to graph`);
                 }
             }
             if (area && lines.length) {
@@ -626,9 +626,9 @@ const ReasoningModule = {
                 area.classList.remove('d-none');
             }
             if (typeof showNotification === 'function')
-                showNotification('Materialisation completed!', 'success');
+                showNotification(window.OB.i18n.t('Materialisation completed!'), 'success');
             btn.disabled = true;
-            btn.innerHTML = '<i class="bi bi-check-circle me-1"></i>Materialised';
+            btn.innerHTML = ("<i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Materialised")) + "");
 
             if (graphChecked && data.materialize_graph_count > 0) {
                 if (typeof SigmaGraph !== 'undefined' && typeof SigmaGraph.refreshCurrentExpansion === 'function') {
@@ -641,7 +641,7 @@ const ReasoningModule = {
                         } else if (area) {
                             const hint = document.createElement('div');
                             hint.className = 'small text-muted mt-1';
-                            hint.innerHTML = '<i class="bi bi-info-circle me-1"></i>Open the <strong>Graph Viewer</strong> tab and reload to see the new triples.';
+                            hint.innerHTML = (("<i class=\"bi bi-info-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Open the")) + " <strong>") + escapeHtml(window.OB.i18n.t("Graph Viewer")) + ("</strong> " + escapeHtml(window.OB.i18n.t("tab and reload to see the new triples.")) + ""));
                             area.appendChild(hint);
                         }
                     }
@@ -651,10 +651,10 @@ const ReasoningModule = {
         } catch (err) {
             console.error('Materialise error:', err);
             if (typeof showNotification === 'function')
-                showNotification('Materialisation request failed.', 'error');
+                showNotification(window.OB.i18n.t('Materialisation request failed.'), 'error');
         }
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-database-add me-1"></i>Materialise';
+        btn.innerHTML = ("<i class=\"bi bi-database-add me-1\"></i>" + escapeHtml(window.OB.i18n.t("Materialise")) + "");
     },
 
     // ── Progress helpers ─────────────────────────────────────────

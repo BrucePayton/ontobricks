@@ -7,6 +7,8 @@ non-empty and unique across the whole ontology's properties, otherwise the
 Create button is blocked with an inline error.
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 
@@ -15,7 +17,7 @@ MAP_JS = REPO_ROOT / "src/front/static/ontology/js/ontology-map.js"
 
 
 def _dialog_block():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     start = js.index("function showMapRelationshipDialog(")
     end = js.index("\n}\n", start) + 3
     return js[start:end]
@@ -67,7 +69,7 @@ def test_resolve_returns_name_and_label_object():
 
 
 def test_create_relationship_from_map_uses_global_uniqueness_and_label():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     start = js.index("async function createRelationshipFromMap(")
     end = js.index("\n}\n", start) + 3
     block = js[start:end]

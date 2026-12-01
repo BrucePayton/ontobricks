@@ -258,7 +258,7 @@ const mappingSidebarConfig = {
     onBeforeSectionChange: async function(section) {
         // Block navigation to other sections while auto-map is running
         if (typeof AutoAssignModule !== 'undefined' && AutoAssignModule.isRunning && section !== 'autoassign') {
-            showNotification('Please wait until Auto-Map finishes before switching sections.', 'warning');
+            showNotification(window.OB.i18n.t('Please wait until Auto-Map finishes before switching sections.'), 'warning');
             return false;
         }
         // Auto-save to registry when leaving the design section (mirrors ontology designer)
