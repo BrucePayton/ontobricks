@@ -6,6 +6,8 @@ permanently visible card next to the canvas, separated by a 0.5rem gutter and a
 slim drag handle, resizable between 200px and 600px.
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 import re
 
@@ -39,7 +41,7 @@ FORM_TAB_STRIP_WIDTH = 374
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def _block(css: str, selector: str) -> str:

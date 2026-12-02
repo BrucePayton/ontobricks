@@ -67,7 +67,7 @@ window.AxiomsModule = {
         const select = document.getElementById(id);
         if (!select) return;
         
-        select.innerHTML = '<option value="">Select...</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select...")) + "</option>");
         items.forEach(item => {
             select.innerHTML += `<option value="${item.uri || item.name}">${item.name}</option>`;
         });
@@ -85,13 +85,13 @@ window.AxiomsModule = {
         const isPropertyType = ['equivalentProperty', 'inverseOf', 'propertyChain', 'disjointProperties'].includes(type);
         
         if (isPropertyType) {
-            document.getElementById('subjectLabel').textContent = 'Subject Property';
-            document.getElementById('objectLabel').textContent = 'Object Property';
+            document.getElementById('subjectLabel').textContent = window.OB.i18n.t('Subject Property');
+            document.getElementById('objectLabel').textContent = window.OB.i18n.t('Object Property');
             this.populateSelect('axiomSubject', this.properties, 'property');
             this.populateSelect('axiomObject', this.properties, 'property');
         } else {
-            document.getElementById('subjectLabel').textContent = 'Subject Entity';
-            document.getElementById('objectLabel').textContent = 'Object Entity(ies)';
+            document.getElementById('subjectLabel').textContent = window.OB.i18n.t('Subject Entity');
+            document.getElementById('objectLabel').textContent = window.OB.i18n.t('Object Entity(ies)');
             this.populateSelect('axiomSubject', this.classes, 'class');
             this.populateSelect('axiomObject', this.classes, 'class');
         }
@@ -129,7 +129,7 @@ window.AxiomsModule = {
         const isPropertyType = ['equivalentProperty', 'inverseOf', 'disjointProperties'].includes(type);
         const items = isPropertyType ? this.properties : this.classes;
         
-        newSelect.innerHTML = '<option value="">Select...</option>';
+        newSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select...")) + "</option>");
         items.forEach(item => {
             newSelect.innerHTML += `<option value="${item.uri || item.name}">${item.name}</option>`;
         });
@@ -149,7 +149,7 @@ window.AxiomsModule = {
         const div = document.createElement('div');
         div.className = 'input-group mb-2';
         
-        let selectHtml = '<select class="form-select chain-select"><option value="">Select property...</option>';
+        let selectHtml = ("<select class=\"form-select chain-select\"><option value=\"\">" + escapeHtml(window.OB.i18n.t("Select property...")) + "</option>");
         this.properties.forEach(prop => {
             selectHtml += `<option value="${prop.uri || prop.name}">${prop.name}</option>`;
         });
@@ -220,16 +220,16 @@ window.AxiomsModule = {
             const badge = this.getAxiomTypeBadge(item.type);
             const actionButtons = canEdit ? `
                 <div class="btn-group btn-group-sm ontology-edit-btn">
-                    <button class="btn btn-outline-secondary" onclick="AxiomsModule.editAxiom(${index}, '${collection}')" title="Edit">
+                    <button class="btn btn-outline-secondary" onclick="AxiomsModule.editAxiom(${index}, '${collection}')" title="${escapeHtml(window.OB.i18n.t("Edit"))}">
                         <i class="bi bi-pencil"></i>
                     </button>
-                    <button class="btn btn-outline-danger" onclick="AxiomsModule.deleteAxiom(${index}, '${collection}')" title="Delete">
+                    <button class="btn btn-outline-danger" onclick="AxiomsModule.deleteAxiom(${index}, '${collection}')" title="${escapeHtml(window.OB.i18n.t("Delete"))}">
                         <i class="bi bi-trash"></i>
                     </button>
                 </div>
             ` : `
-                <button class="btn btn-sm btn-outline-secondary" onclick="AxiomsModule.viewAxiom(${index}, '${collection}')" title="View Details">
-                    <i class="bi bi-eye"></i> View
+                <button class="btn btn-sm btn-outline-secondary" onclick="AxiomsModule.viewAxiom(${index}, '${collection}')" title="${escapeHtml(window.OB.i18n.t("View Details"))}">
+                    <i class="bi bi-eye"></i> ${escapeHtml(window.OB.i18n.t("View"))}
                 </button>
             `;
 
@@ -298,10 +298,10 @@ window.AxiomsModule = {
         this._activateTab('expressions');
         this._resetModal();
         document.getElementById('axiomModalTitle').innerHTML =
-            '<i class="bi bi-collection me-2"></i>Add Expression';
+            ("<i class=\"bi bi-collection me-2\"></i>" + escapeHtml(window.OB.i18n.t("Add Expression")) + "");
         document.getElementById('axiomModalHint').innerHTML =
             '<i class="bi bi-lightbulb me-1 text-primary"></i>' +
-            '<strong>Expression</strong> &mdash; define how an entity is <em>composed</em> from other entities ' +
+            (("<strong>" + escapeHtml(window.OB.i18n.t("Expression")) + "</strong> " + escapeHtml(window.OB.i18n.t("— define how an entity is")) + " <em>") + escapeHtml(window.OB.i18n.t("composed")) + ("</em> " + escapeHtml(window.OB.i18n.t("from other entities")) + " ")) +
             '(e.g. Pet = Cat &cup; Dog &cup; Fish).';
         const saveBtn = document.getElementById('axiomSaveBtn');
         if (saveBtn) saveBtn.className = 'btn btn-primary';
@@ -321,10 +321,10 @@ window.AxiomsModule = {
         this._activateTab('axioms');
         this._resetModal();
         document.getElementById('axiomModalTitle').innerHTML =
-            '<i class="bi bi-signpost-split me-2"></i>Add Axiom';
+            ("<i class=\"bi bi-signpost-split me-2\"></i>" + escapeHtml(window.OB.i18n.t("Add Axiom")) + "");
         document.getElementById('axiomModalHint').innerHTML =
             '<i class="bi bi-lightbulb me-1 text-success"></i>' +
-            '<strong>Axiom</strong> &mdash; assert a logical <em>fact</em> about entities or properties ' +
+            ("<strong>" + escapeHtml(window.OB.i18n.t("Axiom")) + "</strong> " + escapeHtml(window.OB.i18n.t("— assert a logical")) + " <em>" + escapeHtml(window.OB.i18n.t("fact")) + "</em> " + escapeHtml(window.OB.i18n.t("about entities or properties")) + " ") +
             '(e.g. Cat &perp; Dog, or hasParent &#8315;&sup1; hasChild).';
         const saveBtn = document.getElementById('axiomSaveBtn');
         if (saveBtn) saveBtn.className = 'btn btn-success';
@@ -352,11 +352,11 @@ window.AxiomsModule = {
         }
 
         document.getElementById('axiomModalTitle').innerHTML = isExpr
-            ? '<i class="bi bi-collection me-2"></i>Edit Expression'
-            : '<i class="bi bi-signpost-split me-2"></i>Edit Axiom';
+            ? ("<i class=\"bi bi-collection me-2\"></i>" + escapeHtml(window.OB.i18n.t("Edit Expression")) + "")
+            : ("<i class=\"bi bi-signpost-split me-2\"></i>" + escapeHtml(window.OB.i18n.t("Edit Axiom")) + "");
         document.getElementById('axiomModalHint').innerHTML = isExpr
-            ? '<i class="bi bi-lightbulb me-1 text-primary"></i><strong>Expression</strong> &mdash; defines how an entity is composed from other entities.'
-            : '<i class="bi bi-lightbulb me-1 text-success"></i><strong>Axiom</strong> &mdash; asserts a logical fact about entities or properties.';
+            ? ("<i class=\"bi bi-lightbulb me-1 text-primary\"></i><strong>" + escapeHtml(window.OB.i18n.t("Expression")) + "</strong> " + escapeHtml(window.OB.i18n.t("— defines how an entity is composed from other entities.")) + "")
+            : ("<i class=\"bi bi-lightbulb me-1 text-success\"></i><strong>" + escapeHtml(window.OB.i18n.t("Axiom")) + "</strong> " + escapeHtml(window.OB.i18n.t("— asserts a logical fact about entities or properties.")) + "");
 
         document.getElementById('axiomType').value = axiom.type;
         this.onTypeChange();
@@ -391,11 +391,11 @@ window.AxiomsModule = {
         }
 
         document.getElementById('axiomModalTitle').innerHTML = isExpr
-            ? '<i class="bi bi-eye me-2"></i>View Expression'
-            : '<i class="bi bi-eye me-2"></i>View Axiom';
+            ? ("<i class=\"bi bi-eye me-2\"></i>" + escapeHtml(window.OB.i18n.t("View Expression")) + "")
+            : ("<i class=\"bi bi-eye me-2\"></i>" + escapeHtml(window.OB.i18n.t("View Axiom")) + "");
         document.getElementById('axiomModalHint').innerHTML = isExpr
-            ? '<i class="bi bi-info-circle me-1 text-primary"></i>This is an <strong>expression</strong> &mdash; an entity composition.'
-            : '<i class="bi bi-info-circle me-1 text-success"></i>This is an <strong>axiom</strong> &mdash; a logical assertion.';
+            ? ("<i class=\"bi bi-info-circle me-1 text-primary\"></i>" + escapeHtml(window.OB.i18n.t("This is an")) + " <strong>" + escapeHtml(window.OB.i18n.t("expression")) + "</strong> " + escapeHtml(window.OB.i18n.t("— an entity composition.")) + "")
+            : ("<i class=\"bi bi-info-circle me-1 text-success\"></i>" + escapeHtml(window.OB.i18n.t("This is an")) + " <strong>" + escapeHtml(window.OB.i18n.t("axiom")) + "</strong> " + escapeHtml(window.OB.i18n.t("— a logical assertion.")) + "");
 
         document.getElementById('axiomType').value = axiom.type;
         this.onTypeChange();
@@ -432,11 +432,11 @@ window.AxiomsModule = {
         const subject = document.getElementById('axiomSubject').value;
         
         if (!type) {
-            showNotification('Please select a type', 'warning');
+            showNotification(window.OB.i18n.t('Please select a type'), 'warning');
             return;
         }
         if (!subject && type !== 'propertyChain') {
-            showNotification('Please select a subject', 'warning');
+            showNotification(window.OB.i18n.t('Please select a subject'), 'warning');
             return;
         }
         
@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     og.style.display = '';
                 }
             }
-            document.getElementById('axiomModalTitle').textContent = 'Add';
+            document.getElementById('axiomModalTitle').textContent = window.OB.i18n.t('Add');
             document.querySelectorAll('.additional-object').forEach(el => el.remove());
         });
     }

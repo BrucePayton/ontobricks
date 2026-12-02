@@ -54,18 +54,18 @@ async function openEntityBusinessRuleModal(entityUri, ruleName) {
                         <h5 class="modal-title" id="${modalId}Label">
                             <i class="bi bi-diagram-3 me-2"></i>${esc(ruleName)}
                         </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="${escapeHtml(window.OB.i18n.t("Close"))}"></button>
                     </div>
                     <div class="modal-body" id="${modalId}Body">
                         <div class="text-center text-muted py-4">
                             <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
-                            Checking the rule…
+                            ${escapeHtml(window.OB.i18n.t("Checking the rule…"))}
                         </div>
                     </div>
                     <div class="modal-footer py-2">
-                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Close"))}</button>
                         <button type="button" class="btn btn-sm btn-primary d-none" id="${modalId}Run">
-                            <i class="bi bi-play-fill me-1"></i>Apply rule
+                            <i class="bi bi-play-fill me-1"></i>${escapeHtml(window.OB.i18n.t("Apply rule"))}
                         </button>
                     </div>
                 </div>
@@ -97,13 +97,13 @@ async function openEntityBusinessRuleModal(entityUri, ruleName) {
 
     body.innerHTML = `
         ${pending.description ? `<p class="text-muted small mb-2">${esc(pending.description)}</p>` : ''}
-        <div class="mb-2 small"><span class="fw-semibold">Entity:</span> <code>${esc(pending.entity_label)}</code></div>
+        <div class="mb-2 small"><span class="fw-semibold">${escapeHtml(window.OB.i18n.t("Entity:"))}</span> <code>${esc(pending.entity_label)}</code></div>
         <div class="p-2 border rounded bg-light small mb-3">
             <code class="text-break">${esc(pending.antecedent)} &rarr; ${esc(pending.consequent)}</code>
         </div>
         <div class="alert alert-warning py-2 mb-0 small">
             <i class="bi bi-exclamation-triangle me-1"></i>
-            The rule is evaluated for this entity only. Inferred triples will be <strong>written to the graph</strong>.
+            ${escapeHtml(window.OB.i18n.t("The rule is evaluated for this entity only. Inferred triples will be"))} <strong>${escapeHtml(window.OB.i18n.t("written to the graph"))}</strong>.
         </div>`;
     runBtn.classList.remove('d-none');
 
@@ -113,7 +113,7 @@ async function openEntityBusinessRuleModal(entityUri, ruleName) {
         body.innerHTML = `
             <div class="text-center text-muted py-4">
                 <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
-                Applying the rule…
+                ${escapeHtml(window.OB.i18n.t("Applying the rule…"))}
             </div>`;
         try {
             const result = await _brPost('/dtwin/nodes/business-rule/confirm', { token: token });
@@ -125,7 +125,7 @@ async function openEntityBusinessRuleModal(entityUri, ruleName) {
                 }
                 await _brRefreshGraph(entityUri);
             } else if (typeof showNotification === 'function') {
-                showNotification('The rule produced no new facts for this entity', 'info');
+                showNotification(window.OB.i18n.t('The rule produced no new facts for this entity'), 'info');
             }
         } catch (err) {
             body.innerHTML = `<div class="alert alert-danger mb-0">${esc(err.message)}</div>`;
@@ -151,7 +151,7 @@ async function _brPost(url, payload) {
 function _brRenderResult(result, esc) {
     const inferred = result.inferred_count || 0;
     if (!inferred) {
-        return '<div class="alert alert-info mb-0"><i class="bi bi-info-circle me-1"></i>The rule produced no new facts for this entity.</div>';
+        return ("<div class=\"alert alert-info mb-0\"><i class=\"bi bi-info-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("The rule produced no new facts for this entity.")) + "</div>");
     }
     const local = (typeof _extractLocalName === 'function')
         ? _extractLocalName
@@ -159,12 +159,12 @@ function _brRenderResult(result, esc) {
     const rows = (result.triples || []).map(function (t) {
         return `<tr><td>${esc(local(t.subject))}</td><td>${esc(local(t.predicate))}</td><td>${esc(local(t.object))}</td></tr>`;
     }).join('');
-    const more = result.truncated ? `<div class="small text-muted mt-1">Showing the first ${(result.triples || []).length} triples.</div>` : '';
+    const more = result.truncated ? `<div class="small text-muted mt-1">${escapeHtml(window.OB.i18n.t("Showing the first"))} ${(result.triples || []).length} triples.</div>` : '';
     return `
         <div class="alert alert-success py-2 mb-3"><i class="bi bi-check-circle me-1"></i>
             ${inferred} triple(s) inferred, ${result.materialized_count || 0} written to the graph.</div>
         <div class="table-responsive"><table class="table table-sm table-striped table-bordered mb-0">
-            <thead class="table-light"><tr><th>Subject</th><th>Predicate</th><th>Object</th></tr></thead>
+            <thead class="table-light"><tr><th>${escapeHtml(window.OB.i18n.t("Subject"))}</th><th>${escapeHtml(window.OB.i18n.t("Predicate"))}</th><th>${escapeHtml(window.OB.i18n.t("Object"))}</th></tr></thead>
             <tbody>${rows}</tbody>
         </table></div>${more}`;
 }

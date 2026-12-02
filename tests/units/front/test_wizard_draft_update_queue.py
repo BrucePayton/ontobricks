@@ -90,6 +90,7 @@ const context = {{
     window: {{}},
 }};
 context.window = context;
+context.OB = {{i18n: {{t: (key) => key}}}};
 
 vm.createContext(context);
 vm.runInContext(fs.readFileSync({json.dumps(str(REVIEW_JS))}, 'utf8'), context);

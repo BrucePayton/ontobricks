@@ -64,17 +64,17 @@
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-2">
                 <h6 class="card-title mb-0">
-                    <i class="bi bi-list-check me-1"></i>Building Lakehouse Graph
+                    <i class="bi bi-list-check me-1"></i>{{ _("Building Lakehouse Graph") }}
                     <span id="dbxBuildLogBadge" class="badge bg-primary ms-1 d-none"></span>
                 </h6>
                 <div class="d-flex align-items-center gap-2">
                     <small class="text-muted" id="dbxBuildLogTotal"></small>
                     <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2"
-                            id="dbxBuildLogExport" title="Download the build log as a text file" disabled>
+                            id="dbxBuildLogExport" title="{{ _("Download the build log as a text file") }}" disabled>
                         <i class="bi bi-download me-1"></i>{{ _("Export") }}
                     </button>
                     <button type="button" class="btn btn-link btn-sm p-0 text-muted"
-                            id="dbxBuildLogHide" title="Hide log">
+                            id="dbxBuildLogHide" title="{{ _("Hide log") }}">
                         <i class="bi bi-x-lg"></i>
                     </button>
                 </div>
@@ -90,11 +90,11 @@
 
     <div class="alert alert-light border small mb-3">
         <div class="d-flex align-items-center flex-wrap gap-2">
-            <strong id="dbxBuildDataTableLabel">Target Delta table</strong>
+            <strong id="dbxBuildDataTableLabel">{{ _("Target Delta table") }}</strong>
             <span id="dbxBuildStorageBadge" class="badge dbx-storage-badge d-none"></span>
         </div>
         <div class="font-monospace mt-1" id="dbxBuildDataTable">—</div>
-        <div class="text-muted mt-1">Triple-Store Gateway: <span class="font-monospace" id="dbxBuildViewTable">—</span></div>
+        <div class="text-muted mt-1">{{ _("Triple-Store Gateway:") }} <span class="font-monospace" id="dbxBuildViewTable">—</span></div>
         <div class="text-muted mt-1 d-none" id="dbxBuildStorageNote"></div>
     </div>
 

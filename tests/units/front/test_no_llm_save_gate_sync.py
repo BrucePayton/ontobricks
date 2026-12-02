@@ -52,6 +52,7 @@ const context = {{
 context.window = context;
 context.window.location = {{ search: '', pathname: '/domain/' }};
 context.window.OB = {{
+    i18n: {{ t: (key) => key }},
     updateLlmAvailability: (configured) => events.push(['availability', configured]),
 }};
 
@@ -135,6 +136,7 @@ context.window.location = {{
     hash: '',
 }};
 context.window.OB = {{
+    i18n: {{ t: (key) => key }},
     updateLlmAvailability: (configured) => events.push(['availability', configured]),
 }};
 

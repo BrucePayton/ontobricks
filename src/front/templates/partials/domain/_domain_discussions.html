@@ -3,8 +3,7 @@
         <div class="me-auto">
             <h4 class="mb-1"><i class="bi bi-chat-left-text me-2"></i>{{ _("Discussions") }}</h4>
             <p class="text-muted mb-0 small">
-                Every discussion across this domain &mdash; ontology,
-                mappings and the graph viewer &mdash; as one activity timeline.
+                {{ _("Every discussion across this domain — ontology, mappings and the graph viewer — as one activity timeline.") }}
             </p>
         </div>
         <div class="d-flex align-items-center gap-2">
@@ -12,8 +11,8 @@
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button"
                         id="domainDiscTagFilterBtn" data-bs-toggle="dropdown"
                         data-bs-auto-close="outside" aria-expanded="false"
-                        title="Filter the timeline by tag">
-                    <i class="bi bi-tags me-1"></i>Tags
+                        title="{{ _("Filter the timeline by tag") }}">
+                    <i class="bi bi-tags me-1"></i>{{ _("Tags") }}
                     <span class="badge bg-primary ms-1 d-none" id="domainDiscTagCount">0</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end p-2" id="domainDiscTagMenu"
@@ -22,11 +21,11 @@
             <div class="form-check form-switch mb-0">
                 <input class="form-check-input" type="checkbox" id="domainDiscShowResolved">
                 <label class="form-check-label small text-muted" for="domainDiscShowResolved">
-                    Show resolved
+                    {{ _("Show resolved") }}
                 </label>
             </div>
             <button type="button" class="btn btn-sm btn-outline-secondary"
-                    id="btnRefreshDomainDiscussions" title="Reload discussions">
+                    id="btnRefreshDomainDiscussions" title="{{ _("Reload discussions") }}">
                 <i class="bi bi-arrow-clockwise"></i>
             </button>
         </div>
@@ -35,7 +34,7 @@
     <div id="domainDiscussionsContainer">
         <div class="text-center text-muted small py-4">
             <span class="spinner-border spinner-border-sm me-1"></span>
-            Loading discussions...
+            {{ _("Loading discussions...") }}
         </div>
     </div>
 </div>

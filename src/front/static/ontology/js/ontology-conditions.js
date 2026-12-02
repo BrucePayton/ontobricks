@@ -121,16 +121,16 @@ window.ConditionRowsModule = {
         return `
         <div class="d-flex align-items-center gap-1 mb-1" data-cond-row data-cond-index="${index}">
             <select class="form-select form-select-sm" data-cond-field="property" style="max-width:12rem">
-                <option value="">Select property...</option>
+                <option value="">${escapeHtml(window.OB.i18n.t("Select property..."))}</option>
                 ${propOptions}
             </select>
             <select class="form-select form-select-sm" data-cond-field="op" style="max-width:9rem">
                 ${opOptions}
             </select>
             <input type="text" class="form-control form-control-sm ${isExistence ? 'd-none' : ''}"
-                   data-cond-field="value" placeholder="value" value="${this._esc(row.value || '')}">
+                   data-cond-field="value" placeholder="${escapeHtml(window.OB.i18n.t("value"))}" value="${this._esc(row.value || '')}">
             <button type="button" class="btn btn-sm btn-link text-danger p-0 px-1"
-                    data-cond-remove="${index}" title="Remove condition">
+                    data-cond-remove="${index}" title="${escapeHtml(window.OB.i18n.t("Remove condition"))}">
                 <i class="bi bi-x-lg"></i>
             </button>
         </div>`;

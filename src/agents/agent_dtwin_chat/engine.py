@@ -14,6 +14,7 @@ tracing, OpenAI-compatible schema).
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
@@ -65,6 +66,17 @@ def normalize_reply_content(content: object) -> str:
         return content
     parts = [part.strip() for part in _extract_reply_text(content) if part.strip()]
     return "\n\n".join(parts) if parts else _UNREADABLE_REPLY
+
+
+def _ground_entity_links(reply: str, messages: list[dict]) -> str:
+    """Keep graph navigation links only when tools supplied the exact URI."""
+    evidence = "\n".join(str(m.get("content", "")) for m in messages if m.get("role") == "tool")
+    uris = {uri.rstrip(".,;)]}") for uri in re.findall(r"https?://[^\s<>\"'\\]+", evidence)}
+
+    def replace(match):
+        return match.group(0) if match.group(2) in uris else match.group(1)
+
+    return re.sub(r"\[([^\]\n]+)\]\(/resolve\?uri=([^\s)]+)\)", replace, reply)
 
 
 @dataclass
@@ -145,6 +157,16 @@ WORKFLOW
 
 RULES
   * Use the exact entity / predicate names returned by the tools.
+  * When querying instances, select both id and uri alongside needed fields.
+    If uri was not returned, use plain text or retrieve it; never build a
+    link from an ID, an example namespace, or a guessed class path.
+  * A filtered empty result means only that the filter found no matches.
+    Before claiming data is absent, retry a bounded query without the filter
+    or resolve the related entity and its source-language name/ID. A translated
+    business name need not occur in source records or a related fact's label.
+  * Preserve null as unknown, distinct from numeric zero. Empty relationship
+    lists mean no returned links, not a zero business amount. Do not infer
+    payment, dates, or financial facts from a record's ID or scenario name.
   * If a tool returns an error, read the error and try a different
     approach (e.g. narrower search, simpler SPARQL, different type).
   * Do NOT try to mutate data; mutating SPARQL is rejected.
@@ -367,7 +389,7 @@ def run_agent(
                     }
                 )
         else:
-            content = normalize_reply_content(content)
+            content = _ground_entity_links(normalize_reply_content(content), messages)
             result.success = True
             result.reply = content
             output_step = AgentStep(step_type="output", content=content[:500])

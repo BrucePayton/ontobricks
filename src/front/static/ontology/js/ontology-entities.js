@@ -23,7 +23,7 @@ function updateClassHierarchyTree() {
     const classes = OntologyState.config.classes || [];
     
     if (classes.length === 0) {
-        container.innerHTML = '<div class="text-muted small">No entities defined yet</div>';
+        container.innerHTML = ("<div class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No entities defined yet")) + "</div>");
         return;
     }
     
@@ -123,7 +123,7 @@ function renderHierarchyTree(nodes, level) {
                         </button>` : 
                         `<span class="tree-spacer"></span>`
                     }
-                    <span class="tree-node-label" onclick="editClassByName('${node.name}')" title="Click to view details and attributes">
+                    <span class="tree-node-label" onclick="editClassByName('${node.name}')" title="${escapeHtml(window.OB.i18n.t("Click to view details and attributes"))}">
                         <span class="emoji-inline">${emoji}</span>
                         <strong>${node.name}</strong>
                         ${node.label && node.label !== node.name ? `<small class="text-muted ms-1">(${node.label})</small>` : ''}
@@ -249,7 +249,7 @@ function showCascadeDeleteConfirm(className, affected) {
         if (affected.relationships.length > 0) {
             affectedHtml += `
                 <div class="mb-3">
-                    <h6 class="text-danger"><i class="bi bi-arrow-left-right me-1"></i>Relationships to be deleted (${affected.relationships.length})</h6>
+                    <h6 class="text-danger"><i class="bi bi-arrow-left-right me-1"></i>${escapeHtml(window.OB.i18n.t("Relationships to be deleted ("))}${affected.relationships.length})</h6>
                     <ul class="list-unstyled ms-3 small">
                         ${affected.relationships.map(r => {
                             const connection = r.domain && r.range ? ` (${r.domain} → ${r.range})` : '';
@@ -264,7 +264,7 @@ function showCascadeDeleteConfirm(className, affected) {
         if (affected.entityMappings.length > 0) {
             affectedHtml += `
                 <div class="mb-3">
-                    <h6 class="text-warning"><i class="bi bi-database me-1"></i>Entity Mappings to be deleted (${affected.entityMappings.length})</h6>
+                    <h6 class="text-warning"><i class="bi bi-database me-1"></i>${escapeHtml(window.OB.i18n.t("Entity Mappings to be deleted ("))}${affected.entityMappings.length})</h6>
                     <ul class="list-unstyled ms-3 small">
                         ${affected.entityMappings.map(m => {
                             const table = m.source_table || m.table_name || 'Unknown table';
@@ -279,7 +279,7 @@ function showCascadeDeleteConfirm(className, affected) {
         if (affected.relationshipMappings.length > 0) {
             affectedHtml += `
                 <div class="mb-3">
-                    <h6 class="text-warning"><i class="bi bi-link-45deg me-1"></i>Relationship Mappings to be deleted (${affected.relationshipMappings.length})</h6>
+                    <h6 class="text-warning"><i class="bi bi-link-45deg me-1"></i>${escapeHtml(window.OB.i18n.t("Relationship Mappings to be deleted ("))}${affected.relationshipMappings.length})</h6>
                     <ul class="list-unstyled ms-3 small">
                         ${affected.relationshipMappings.map(m => {
                             const propName = m.property_label || m.property || 'Unknown';
@@ -292,7 +292,7 @@ function showCascadeDeleteConfirm(className, affected) {
         
         // If no affected items, show simple message
         if (!affectedHtml) {
-            affectedHtml = '<p class="text-muted">No related items will be affected.</p>';
+            affectedHtml = ("<p class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("No related items will be affected.")) + "</p>");
         }
         
         const totalAffected = affected.relationships.length + affected.entityMappings.length + affected.relationshipMappings.length;
@@ -305,17 +305,17 @@ function showCascadeDeleteConfirm(className, affected) {
                         <div class="modal-header ${warningClass} text-white">
                             <h5 class="modal-title">
                                 <i class="bi bi-exclamation-triangle me-2"></i>
-                                Confirm Delete Entity
+                                ${escapeHtml(window.OB.i18n.t("Confirm Delete Entity"))}
                             </h5>
                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
                         <div class="modal-body">
-                            <p>Are you sure you want to delete the entity <strong>"${className}"</strong>?</p>
+                            <p>${escapeHtml(window.OB.i18n.t("Are you sure you want to delete the entity"))} <strong>"${className}"</strong>?</p>
                             
                             ${totalAffected > 0 ? `
                                 <div class="alert alert-danger">
                                     <i class="bi bi-exclamation-triangle me-2"></i>
-                                    <strong>Warning:</strong> This will also delete ${totalAffected} related item(s):
+                                    <strong>${escapeHtml(window.OB.i18n.t("Warning:"))}</strong> ${escapeHtml(window.OB.i18n.t("This will also delete"))} ${totalAffected} related item(s):
                                 </div>
                             ` : ''}
                             
@@ -325,13 +325,13 @@ function showCascadeDeleteConfirm(className, affected) {
                             
                             <p class="mt-3 mb-0 text-muted small">
                                 <i class="bi bi-info-circle me-1"></i>
-                                This action cannot be undone.
+                                ${escapeHtml(window.OB.i18n.t("This action cannot be undone."))}
                             </p>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                             <button type="button" class="btn btn-danger" id="confirmCascadeDelete">
-                                <i class="bi bi-trash me-1"></i>Delete Entity${totalAffected > 0 ? ` & ${totalAffected} Related Items` : ''}
+                                <i class="bi bi-trash me-1"></i>${escapeHtml(window.OB.i18n.t("Delete Entity"))}${totalAffected > 0 ? ` & ${totalAffected} Related Items` : ''}
                             </button>
                         </div>
                     </div>
@@ -449,7 +449,7 @@ async function removeClass(idx) {
     if (relatedCount > 0) {
         showNotification(`Entity and ${relatedCount} related item(s) deleted successfully`, 'success', 3000);
     } else {
-        showNotification('Entity deleted successfully', 'success', 2000);
+        showNotification(window.OB.i18n.t('Entity deleted successfully'), 'success', 2000);
     }
 }
 

@@ -345,7 +345,7 @@ async function autoSaveToRegistry() {
     if (!mappingRegistryDirty) return;
     try {
         if (typeof showNotification === 'function') {
-            showNotification('Auto-saving mapping to registry…', 'info', 2000);
+            showNotification(window.OB.i18n.t('Auto-saving mapping to registry…'), 'info', 2000);
         }
         const resp = await fetch('/domain/save-to-uc', {
             method: 'POST',
@@ -357,7 +357,7 @@ async function autoSaveToRegistry() {
         if (data.success) {
             mappingRegistryDirty = false;
             if (typeof showNotification === 'function') {
-                showNotification('Mapping auto-saved to registry', 'success', 2000);
+                showNotification(window.OB.i18n.t('Mapping auto-saved to registry'), 'success', 2000);
             }
         }
     } catch (e) {

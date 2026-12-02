@@ -55,7 +55,13 @@ def _run_helpers(expr: str):
         ".replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')"
         ".replace(/\"/g,'&quot;').replace(/'/g,'&#039;');}\n"
     )
-    script = stub + helpers + f"\nprocess.stdout.write(JSON.stringify({expr}));"
+    runtime = """
+const fs = require('fs');
+global.window = {};
+global.document = {getElementById: () => null, addEventListener: () => {}};
+eval(fs.readFileSync('src/front/static/global/js/i18n.js', 'utf8'));
+"""
+    script = runtime + stub + helpers + f"\nprocess.stdout.write(JSON.stringify({expr}));"
     out = subprocess.run([node, "-e", script], capture_output=True, text=True, check=True)
     return json.loads(out.stdout)
 

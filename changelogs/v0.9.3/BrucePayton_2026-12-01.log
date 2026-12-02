@@ -1,0 +1,321 @@
+## Complete Simplified Chinese workbench localization
+
+Context: The Domain, Ontology, Mapping and Knowledge Graph workbenches still
+showed English in static help, generated panels, dialogs, lifecycle badges and
+analysis results. Extend the existing explicit locale mechanism across those
+surfaces while preserving business data, identifiers and operation payloads.
+
+Changes:
+
+1. src/front/templates/ and src/front/static/{domain,ontology,mapping,query,global}/
+   Localize stage controls, descriptions, tooltips, dialogs and dynamically rendered
+   content through Jinja gettext calls and window.OB.i18n.t; retain English fallback.
+2. src/front/static/global/locales/zh-CN.json
+   Add 2,999 used messages and refine ontology terminology; retain source labels,
+   SQL, URI, technical standards and immutable workflow/check identifiers.
+3. src/front/static/ontology/js/ontology-pitfalls.js
+   Translate all 19 check titles and explanations, categories, progress and result
+   summaries at display boundaries; escape original business labels in results.
+4. src/front/static/ontology/js/ontology-dataquality.js and ontology-entity-import.js
+   Evaluate translated markup when rendering, after the locale module has loaded.
+5. src/front/static/global/css/mapping.css and query/js/query-sync.js
+   Remove the 180-degree title rotation in Chinese mapping panels and format build
+   timestamps using the selected interface locale.
+6. tests/units/front/ and tests/e2e/test_localization.py
+   Adapt structural contracts to English literal rendering, keep operation tests,
+   cover localized control values and taxonomy, and add desktop/mobile stage and
+   pitfall-result checks with unchanged business labels and analysis payloads.
+7. README.md and docs/user-guide.md
+   Document workbench coverage, locale boundaries and original operational logs.
+
+Modified files:
+- README.md
+- changelogs/v0.9.3/BrucePayton_2026-12-01.log
+- docs/user-guide.md
+- src/front/static/domain/js/domain-actions.js
+- src/front/static/domain/js/domain-audit.js
+- src/front/static/domain/js/domain-collaboration.js
+- src/front/static/domain/js/domain-documents.js
+- src/front/static/domain/js/domain-information.js
+- src/front/static/domain/js/domain-metadata.js
+- src/front/static/domain/js/domain-owl-content.js
+- src/front/static/domain/js/domain-r2rml.js
+- src/front/static/domain/js/domain-review.js
+- src/front/static/domain/js/domain-validation.js
+- src/front/static/domain/js/domain-versions.js
+- src/front/static/domain/js/domain.js
+- src/front/static/global/css/mapping.css
+- src/front/static/global/js/base-ui-handlers.js
+- src/front/static/global/js/comments-panel.js
+- src/front/static/global/js/edit-lock.js
+- src/front/static/global/js/emoji-picker.js
+- src/front/static/global/js/help-docs.js
+- src/front/static/global/js/llm-endpoint-picker.js
+- src/front/static/global/js/mapping-core.js
+- src/front/static/global/js/mapping-information.js
+- src/front/static/global/js/navbar.js
+- src/front/static/global/js/ontology-design.js
+- src/front/static/global/js/permissions.js
+- src/front/static/global/js/review-modals.js
+- src/front/static/global/js/runs-render.js
+- src/front/static/global/js/task-progress-ui.js
+- src/front/static/global/js/task-tracker.js
+- src/front/static/global/js/uc-location-widget.js
+- src/front/static/global/js/uc_file_dialog.js
+- src/front/static/global/js/utils.js
+- src/front/static/global/js/version-check.js
+- src/front/static/global/locales/zh-CN.json
+- src/front/static/mapping/js/mapping-autoassign.js
+- src/front/static/mapping/js/mapping-design.js
+- src/front/static/mapping/js/mapping-diagnostics.js
+- src/front/static/mapping/js/mapping-entity-modal.js
+- src/front/static/mapping/js/mapping-import.js
+- src/front/static/mapping/js/mapping-init.js
+- src/front/static/mapping/js/mapping-manual.js
+- src/front/static/mapping/js/mapping-r2rml.js
+- src/front/static/mapping/js/mapping-relationship-modal.js
+- src/front/static/mapping/js/mapping-shared.js
+- src/front/static/mapping/js/mapping-sparksql.js
+- src/front/static/ontology/js/ontology-assistant.js
+- src/front/static/ontology/js/ontology-axioms.js
+- src/front/static/ontology/js/ontology-business-rules.js
+- src/front/static/ontology/js/ontology-conditions.js
+- src/front/static/ontology/js/ontology-dataquality.js
+- src/front/static/ontology/js/ontology-entities.js
+- src/front/static/ontology/js/ontology-entity-import.js
+- src/front/static/ontology/js/ontology-groups.js
+- src/front/static/ontology/js/ontology-import.js
+- src/front/static/ontology/js/ontology-information.js
+- src/front/static/ontology/js/ontology-init.js
+- src/front/static/ontology/js/ontology-map.js
+- src/front/static/ontology/js/ontology-owl-content.js
+- src/front/static/ontology/js/ontology-pitfalls.js
+- src/front/static/ontology/js/ontology-relationships.js
+- src/front/static/ontology/js/ontology-shared-panels.js
+- src/front/static/ontology/js/ontology-swrl.js
+- src/front/static/ontology/js/ontology-wizard-review.js
+- src/front/static/ontology/js/ontology-wizard.js
+- src/front/static/query/js/query-analytics.js
+- src/front/static/query/js/query-api.js
+- src/front/static/query/js/query-business-rules.js
+- src/front/static/query/js/query-chat.js
+- src/front/static/query/js/query-cohorts.js
+- src/front/static/query/js/query-d3graph.js
+- src/front/static/query/js/query-dashboard.js
+- src/front/static/query/js/query-databricks-build.js
+- src/front/static/query/js/query-dataquality.js
+- src/front/static/query/js/query-entity-details.js
+- src/front/static/query/js/query-execute.js
+- src/front/static/query/js/query-find-path.js
+- src/front/static/query/js/query-graphql.js
+- src/front/static/query/js/query-ontology-viewer.js
+- src/front/static/query/js/query-purge-inferences.js
+- src/front/static/query/js/query-reasoning.js
+- src/front/static/query/js/query-shacl-facets.js
+- src/front/static/query/js/query-sigmagraph.js
+- src/front/static/query/js/query-sync.js
+- src/front/static/query/js/query-virtual-attributes.js
+- src/front/static/query/js/timed-task-log.js
+- src/front/templates/base.html
+- src/front/templates/domain.html
+- src/front/templates/dtwin.html
+- src/front/templates/partials/_cohort_modals.html
+- src/front/templates/partials/domain/_domain_audit.html
+- src/front/templates/partials/domain/_domain_discussions.html
+- src/front/templates/partials/domain/_domain_documents.html
+- src/front/templates/partials/domain/_domain_information.html
+- src/front/templates/partials/domain/_domain_metadata.html
+- src/front/templates/partials/domain/_domain_mytasks.html
+- src/front/templates/partials/domain/_domain_owl_content.html
+- src/front/templates/partials/domain/_domain_r2rml.html
+- src/front/templates/partials/domain/_domain_review.html
+- src/front/templates/partials/domain/_domain_runs.html
+- src/front/templates/partials/domain/_domain_validation.html
+- src/front/templates/partials/domain/_domain_versions.html
+- src/front/templates/partials/dtwin/_purge_inferences_button.html
+- src/front/templates/partials/dtwin/_query_analytics.html
+- src/front/templates/partials/dtwin/_query_api.html
+- src/front/templates/partials/dtwin/_query_chat.html
+- src/front/templates/partials/dtwin/_query_cohorts.html
+- src/front/templates/partials/dtwin/_query_databricks_build.html
+- src/front/templates/partials/dtwin/_query_dataquality.html
+- src/front/templates/partials/dtwin/_query_graphql.html
+- src/front/templates/partials/dtwin/_query_insights.html
+- src/front/templates/partials/dtwin/_query_query.html
+- src/front/templates/partials/dtwin/_query_reasoning.html
+- src/front/templates/partials/dtwin/_query_shacl_facets_modal.html
+- src/front/templates/partials/dtwin/_query_sigmagraph.html
+- src/front/templates/partials/dtwin/_query_sparql.html
+- src/front/templates/partials/dtwin/_query_sync.html
+- src/front/templates/partials/layout/help_modal.html
+- src/front/templates/partials/layout/llm_endpoint_picker_modal.html
+- src/front/templates/partials/layout/registry_modal.html
+- src/front/templates/partials/layout/uc_file_browser_modal.html
+- src/front/templates/partials/mapping/_mapping_design.html
+- src/front/templates/partials/mapping/_mapping_diagnostics.html
+- src/front/templates/partials/mapping/_mapping_import.html
+- src/front/templates/partials/mapping/_mapping_information.html
+- src/front/templates/partials/mapping/_mapping_r2rml.html
+- src/front/templates/partials/mapping/_mapping_sparksql.html
+- src/front/templates/partials/ontology/_ontology_axioms.html
+- src/front/templates/partials/ontology/_ontology_business_rules.html
+- src/front/templates/partials/ontology/_ontology_cohorts.html
+- src/front/templates/partials/ontology/_ontology_dataquality.html
+- src/front/templates/partials/ontology/_ontology_design.html
+- src/front/templates/partials/ontology/_ontology_entities.html
+- src/front/templates/partials/ontology/_ontology_entity_import_modal.html
+- src/front/templates/partials/ontology/_ontology_groups.html
+- src/front/templates/partials/ontology/_ontology_import.html
+- src/front/templates/partials/ontology/_ontology_information.html
+- src/front/templates/partials/ontology/_ontology_map.html
+- src/front/templates/partials/ontology/_ontology_owl_content.html
+- src/front/templates/partials/ontology/_ontology_relationships.html
+- src/front/templates/partials/ontology/_ontology_shared_panels.html
+- src/front/templates/partials/ontology/_ontology_wizard.html
+- src/front/templates/partials/ontology/_pitfalls.html
+- tests/e2e/test_localization.py
+- tests/units/dtwin/test_analytics_job_status.py
+- tests/units/front/_source_helpers.py
+- tests/units/front/test_analytics_dashboard.py
+- tests/units/front/test_button_design_contract.py
+- tests/units/front/test_decision_table_editor_help.py
+- tests/units/front/test_dq_property_resolver.py
+- tests/units/front/test_dq_result_row.py
+- tests/units/front/test_dq_run_payload.py
+- tests/units/front/test_entity_panel_sections.py
+- tests/units/front/test_entity_panel_tabs.py
+- tests/units/front/test_explorer_highlight_search_value.py
+- tests/units/front/test_explorer_match_default.py
+- tests/units/front/test_help_center_menu_sync.py
+- tests/units/front/test_help_center_neo4j.py
+- tests/units/front/test_inherited_relations_ui.py
+- tests/units/front/test_knowledge_graph_icon.py
+- tests/units/front/test_lakehouse_materialization_ui.py
+- tests/units/front/test_llm_endpoint_picker.py
+- tests/units/front/test_map_relationship_dialog.py
+- tests/units/front/test_mapping_designer_split_layout.py
+- tests/units/front/test_mapping_metric_view_ui.py
+- tests/units/front/test_mobile_subnav_contract.py
+- tests/units/front/test_no_llm_save_gate_sync.py
+- tests/units/front/test_ontology_generate_wizard_staged.py
+- tests/units/front/test_ontology_map_multi_select.py
+- tests/units/front/test_ontology_split_panel_layout.py
+- tests/units/front/test_settings_api_contract.py
+- tests/units/front/test_shacl_facets_ui.py
+- tests/units/front/test_switch_domain_modal.py
+- tests/units/front/test_unmap_all_ui.py
+- tests/units/front/test_wizard_draft_update_queue.py
+- tests/units/front/test_workbench_localization.py
+
+Tests:
+- uv run --frozen --extra lakebase --extra pitfalls pytest -q -m 'not scenario'
+  -> 9801 passed, 339 skipped, 8 deselected in 43.84s
+- Live local Chrome checks: tests/e2e/test_localization.py -> 13 passed in 57.08s
+  Desktop 1440px and mobile 390px; keyboard focus, overflow, console/asset errors,
+  locale switching, saved ontology/mapping equality, candidate values, immutable
+  pitfall IDs, escaped labels, and translated mapping status panels.
+- Read-only browser sweep: 41 sections across all four stages; no page errors.
+- JavaScript literal audit: no translation expressions embedded as literal text.
+- git diff --check: passed.
+
+
+## Add an all-type graph overview and validate localized accounting workflows
+
+Context: The explorer required type-by-type navigation and localized generation
+still produced English business labels or lost source context. A fresh accounting
+domain exercise exposed mapping collisions, Lakebase rule failures, and dropped
+literal inferences. Preserve raw AI results and distinguish reviewed business
+validation from unsupported autonomous-generation claims.
+
+Changes:
+
+1. src/back/objects/digitaltwin/explorer/GraphFilter.py and src/api/routers/internal/dtwin.py
+   Add bounded all-type instance loading with explicit completeness and cap metadata.
+2. src/front/static/query/js/query-sigmagraph.js and src/front/templates/partials/dtwin/_query_sigmagraph.html
+   Add Browse graph, empty-search overview, localized business labels/counts, and accessible status.
+3. src/front/static/global/css/sidebar-layout.css and src/front/static/global/locales/zh-CN.json
+   Keep collapsed mobile navigation compact and translate the new explorer states.
+4. src/shared/LanguageContext.py, src/agents/agent_owl_generator/, src/agents/tools/loopback_http.py, and src/back/objects/ontology/generate/
+   Separate localized display labels from stable ASCII local names, retain completion evidence, forward locale, and avoid non-Latin relation deduplication collisions.
+5. src/back/core/databricks/uc/UnityCatalog.py and src/back/core/w3c/r2rml/R2RMLGenerator.py
+   Exclude DESCRIBE metadata headers and keep Chinese-labeled TriplesMaps distinct.
+6. src/back/core/reasoning/rules/DecisionTableEngine.py and src/back/core/reasoning/ReasoningService.py
+   Support safe PostgreSQL numeric comparisons, zero equality, explicit fallback rows, and visible execution errors.
+7. src/back/objects/digitaltwin/build/TwinInferredMaterialize.py and src/back/objects/digitaltwin/TwinBackgroundTasks.py
+   Retain inferred literal objects in graph and Delta materialization.
+8. src/agents/tools/graph_formatting.py and src/agents/agent_dtwin_chat/engine.py
+   Preserve null/empty evidence, recover from filtered empty results, request instance URIs, and strip navigation links unsupported by exact tool evidence.
+9. tests/units/, tests/e2e/test_graph_overview.py, and tests/eval/
+   Cover cross-type completeness, stable localized identities, mapping collisions, decision rules, literal materialization, browser behavior, and real-endpoint language/evidence regressions.
+10. docs/user-guide.md and local docs/sphinx/api/graph_overview.rst
+    Document coverage bounds, identity preservation, review requirements, rule execution, and Graph Chat evidence.
+
+Modified files:
+- changelogs/v0.9.3/BrucePayton_2026-12-01.log
+- docs/user-guide.md
+- src/agents/agent_dtwin_chat/engine.py
+- src/agents/agent_owl_generator/RelationDeduplicator.py
+- src/agents/agent_owl_generator/prompts.py
+- src/agents/agent_owl_generator/schemas.py
+- src/agents/tools/graph_formatting.py
+- src/agents/tools/loopback_http.py
+- src/api/routers/internal/dtwin.py
+- src/back/core/databricks/uc/UnityCatalog.py
+- src/back/core/reasoning/ReasoningService.py
+- src/back/core/reasoning/rules/DecisionTableEngine.py
+- src/back/core/w3c/r2rml/R2RMLGenerator.py
+- src/back/objects/digitaltwin/TwinBackgroundTasks.py
+- src/back/objects/digitaltwin/build/TwinInferredMaterialize.py
+- src/back/objects/digitaltwin/explorer/GraphFilter.py
+- src/back/objects/ontology/generate/GenerateDraft.py
+- src/back/objects/ontology/generate/GenerateWorkflow.py
+- src/front/static/global/css/sidebar-layout.css
+- src/front/static/global/locales/zh-CN.json
+- src/front/static/query/js/query-sigmagraph.js
+- src/front/templates/partials/dtwin/_query_sigmagraph.html
+- src/shared/LanguageContext.py
+- tests/e2e/test_graph_overview.py
+- tests/eval/datasets/agent_dtwin_chat/regression.jsonl
+- tests/eval/datasets/ontology_language/baseline.jsonl
+- tests/eval/run_graph_evidence.py
+- tests/eval/run_ontology_language.py
+- tests/units/agents/test_agent_dtwin_chat_engine.py
+- tests/units/agents/test_graph_answer_evidence.py
+- tests/units/agents/test_language_loopback.py
+- tests/units/agents/test_owl_generator_schemas.py
+- tests/units/core/test_sql_literal_escaping.py
+- tests/units/core/test_unity_catalog.py
+- tests/units/dtwin/test_graph_overview.py
+- tests/units/dtwin/test_inferred_literals.py
+- tests/units/dtwin/test_v090_twin_background_tasks.py
+- tests/units/dtwin/test_v090_twin_build_prepare.py
+- tests/units/front/test_graph_overview_ui.py
+- tests/units/mapping/test_r2rml_generator.py
+- tests/units/ontology/test_decision_table_semantics.py
+- tests/units/ontology/test_generate_language_labels.py
+
+Tests:
+- uv run --frozen --extra lakebase --extra pitfalls pytest -q -m 'not scenario'
+  -> 9824 passed, 341 skipped, 8 deselected in 41.57s.
+- Live Chrome overview/localization suite -> 15 passed in 87.15s; desktop 1440px and mobile 390px.
+- Final overview cap tests -> 4 passed; Graph Chat focused suite -> 165 passed before the additional URI guard regressions, which pass in the full suite.
+- Live reviewed accounting workflow -> 116/116 assertions, 29 instances, 11 distinct R2RML maps, 595 asserted triples, and 83 materialized inferences (19 business conclusions).
+- Ontology language eval (10 cases): baseline language 0.4 -> candidate 1.0; schema and identity 1.0.
+  Baseline runs:/45e80f400e9c4e9a9182cb5ece170f6d; candidate runs:/f6a3bc961cc84ee19a3d1a5db897134a.
+- Existing language preservation eval (10 cases): all dimensions 1.0, runs:/84e088f89c0d4891afb6a62e63ecabfe.
+- Graph Chat production-derived evidence replay (3 cases): 1/3 -> 3/3, including deterministic link validation.
+  Baseline runs:/56a0cfdd98ab4152bc09191c7bb477dd; candidate runs:/478f4c234385497b9d69e6852dde0b10.
+- LC_ALL=C LANG=C bash ci/build_docs.sh -> succeeded. JavaScript syntax and git diff --check -> passed.
+
+Business limits: The raw generator produced an unsupported date and four false
+subclass axioms. Auto-mapping stalled on SQL quoting/rate limits with zero saved
+mappings and was cancelled. The successful graph uses explicit source-based
+corrections and reviewed mappings/rules; it is not an unattended AI quality pass.
+
+Live final Graph Chat check: a clean test conversation retrieved the expected
+accounting amounts, provenance, periods, and units in 49.8 seconds (schema + one
+GraphQL tool query, three model iterations). Strict narrative acceptance remains
+failed: the reply overgeneralizes control transfer as the only recognition
+criterion, omits FinancialFact record IDs, and uses raw URI links. A stale-history
+run also retained an old answer. These limitations are preserved in the local
+business report rather than hidden by the passing graph assertions.

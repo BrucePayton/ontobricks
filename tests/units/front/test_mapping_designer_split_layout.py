@@ -1,5 +1,7 @@
 """Contract: Mapping Designer uses Ontology-style split cards in column mode."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 import re
 
@@ -19,7 +21,7 @@ MAPPING_DESIGN_JS = REPO_ROOT / "src/front/static/mapping/js/mapping-design.js"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def _block(css: str, selector: str) -> str:

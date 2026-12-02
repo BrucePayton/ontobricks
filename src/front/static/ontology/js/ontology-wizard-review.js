@@ -85,7 +85,7 @@
 
         if (response.status === 409) {
             showNotification(
-                'This draft changed elsewhere. Reloaded the latest version.',
+                window.OB.i18n.t('This draft changed elsewhere. Reloaded the latest version.'),
                 'warning'
             );
             await reloadDraftFromServer();

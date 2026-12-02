@@ -980,7 +980,12 @@ async def filter_triplestore(
             _graph_query_table, domain, settings, store, include_inferred=include_inferred
         )
 
-        if phase == "preview":
+        if phase == "overview":
+            payload = await run_blocking(
+                GraphFilter.overview, store, query_table,
+                GraphFilter.clamp_max_entities(data.get("max_entities")),
+            )
+        elif phase == "preview":
             entity_type = (data.get("entity_type") or "").strip()
             field = data.get("field", "any")
             match_type = data.get("match_type", "contains")

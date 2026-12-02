@@ -349,7 +349,7 @@ async function loadVersionFromList(version, triggerButton = null) {
         const statusData = await fetch('/domain/version-status', { credentials: 'same-origin' }).then(r => r.json());
         const domainFolder = (statusData && (statusData.domain_folder || statusData.project_folder)) || '';
         if (!domainFolder) {
-            showNotification('Cannot determine domain folder', 'error');
+            showNotification(window.OB.i18n.t('Cannot determine domain folder'), 'error');
             return;
         }
 
@@ -393,14 +393,14 @@ async function reloadLastSavedVersion() {
     if (!confirmed) return;
 
     try {
-        showNotification('Reloading saved version…', 'info', 3000);
+        showNotification(window.OB.i18n.t('Reloading saved version…'), 'info', 3000);
 
         const statusData = await fetch('/domain/version-status', { credentials: 'same-origin' }).then(r => r.json());
         const domainFolder = (statusData && (statusData.domain_folder || statusData.project_folder)) || '';
         const currentVersion = (statusData && statusData.version) || '1';
 
         if (!domainFolder) {
-            showNotification('Domain must be saved to the registry first', 'warning');
+            showNotification(window.OB.i18n.t('Domain must be saved to the registry first'), 'warning');
             return;
         }
 

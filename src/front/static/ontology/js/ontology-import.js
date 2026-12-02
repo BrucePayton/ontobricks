@@ -189,7 +189,7 @@ const ImportStatus = (function() {
                     inp = document.createElement('input');
                     inp.type = 'text';
                     inp.className = 'form-control form-control-sm mt-1 rename-input';
-                    inp.placeholder = 'New name...';
+                    inp.placeholder = window.OB.i18n.t('New name...');
                     wrap.appendChild(inp);
                 }
             } else if (inp) { inp.remove(); }
@@ -436,7 +436,7 @@ document.getElementById('importFiboBtn').addEventListener('click', async functio
     if (domains.length === 1) {
         const proceed = await showConfirmDialog({
             title: 'Import Foundations only?',
-            message: 'Only <strong>Foundations (FND)</strong> is selected. This imports core concepts only.<br><br>Select additional domains (BE, FBC, etc.) for a richer ontology.',
+            message: ("Only <strong>" + escapeHtml(window.OB.i18n.t("Foundations (FND)")) + ("</strong> " + escapeHtml(window.OB.i18n.t("is selected. This imports core concepts only.")) + "<br><br>" + escapeHtml(window.OB.i18n.t("Select additional domains (BE, FBC, etc.) for a richer ontology.")) + "")),
             confirmText: 'Proceed with FND only',
             cancelText: 'Cancel',
             confirmClass: 'btn-primary',
@@ -453,9 +453,9 @@ document.getElementById('importFiboBtn').addEventListener('click', async functio
     ImportStatus.addStep('', 'Fetching FIBO modules from spec.edmcouncil.org...', 'running');
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Importing...';
+    btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Importing...")) + "");
     progress.classList.remove('d-none');
-    statusEl.textContent = 'Fetching FIBO modules from spec.edmcouncil.org... This may take 15-30 seconds.';
+    statusEl.textContent = window.OB.i18n.t('Fetching FIBO modules from spec.edmcouncil.org... This may take 15-30 seconds.');
 
     try {
         const result = await _postJson('/ontology/import-fibo', { domains });
@@ -465,7 +465,7 @@ document.getElementById('importFiboBtn').addEventListener('click', async functio
                         (s.modules_failed > 0 ? ' (' + s.modules_failed + ' modules unavailable)' : '');
             ImportStatus.updateLastStep('', msg, 'done');
             ImportStatus.showResult(true, msg);
-            statusEl.textContent = 'Import complete!';
+            statusEl.textContent = window.OB.i18n.t('Import complete!');
             if (result.failed && result.failed.length > 0) {
                 ImportStatus.addStep('', result.failed.length + ' module(s) could not be fetched', 'warn');
             }
@@ -473,15 +473,15 @@ document.getElementById('importFiboBtn').addEventListener('click', async functio
         } else {
             ImportStatus.updateLastStep('', 'FIBO import failed: ' + (result.message || ''), 'error');
             ImportStatus.showResult(false, 'FIBO import failed: ' + (result.message || 'unknown error'));
-            statusEl.textContent = 'Import failed.';
+            statusEl.textContent = window.OB.i18n.t('Import failed.');
         }
     } catch (error) {
         ImportStatus.updateLastStep('', 'FIBO import error: ' + error.message, 'error');
         ImportStatus.showResult(false, 'FIBO import error: ' + error.message);
-        statusEl.textContent = 'Import error.';
+        statusEl.textContent = window.OB.i18n.t('Import error.');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-download"></i> Import Selected Domains';
+        btn.innerHTML = ("<i class=\"bi bi-download\"></i> " + escapeHtml(window.OB.i18n.t("Import Selected Domains")) + "");
         setTimeout(function() { progress.classList.add('d-none'); }, 3000);
     }
 });
@@ -499,7 +499,7 @@ document.getElementById('importCdiscBtn').addEventListener('click', async functi
     if (domains.length === 1) {
         const proceed = await showConfirmDialog({
             title: 'Import Schemas only?',
-            message: 'Only <strong>Schemas</strong> is selected. This imports the meta-model only.<br><br>Select additional standards (SDTM, CDASH, etc.) for a richer ontology.',
+            message: ("Only <strong>" + escapeHtml(window.OB.i18n.t("Schemas")) + ("</strong> " + escapeHtml(window.OB.i18n.t("is selected. This imports the meta-model only.")) + "<br><br>" + escapeHtml(window.OB.i18n.t("Select additional standards (SDTM, CDASH, etc.) for a richer ontology.")) + "")),
             confirmText: 'Proceed with Schemas only',
             cancelText: 'Cancel',
             confirmClass: 'btn-primary',
@@ -516,16 +516,16 @@ document.getElementById('importCdiscBtn').addEventListener('click', async functi
     ImportStatus.addStep('', 'Fetching CDISC modules from GitHub...', 'running');
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Importing...';
+    btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Importing...")) + "");
     progress.classList.remove('d-none');
-    statusEl.textContent = 'Fetching CDISC modules from GitHub... This may take 15-30 seconds.';
+    statusEl.textContent = window.OB.i18n.t('Fetching CDISC modules from GitHub... This may take 15-30 seconds.');
 
     try {
         const result = await _postJson('/ontology/import-cdisc', { domains });
         if (result.success) {
             ImportStatus.updateLastStep('', result.message || 'CDISC import complete', 'done');
             ImportStatus.showResult(true, result.message || 'CDISC import complete');
-            statusEl.textContent = 'Import complete!';
+            statusEl.textContent = window.OB.i18n.t('Import complete!');
             if (result.failed && result.failed.length > 0) {
                 ImportStatus.addStep('', result.failed.length + ' module(s) could not be fetched', 'warn');
             }
@@ -533,15 +533,15 @@ document.getElementById('importCdiscBtn').addEventListener('click', async functi
         } else {
             ImportStatus.updateLastStep('', 'CDISC import failed: ' + (result.message || ''), 'error');
             ImportStatus.showResult(false, 'CDISC import failed: ' + (result.message || 'unknown error'));
-            statusEl.textContent = 'Import failed.';
+            statusEl.textContent = window.OB.i18n.t('Import failed.');
         }
     } catch (error) {
         ImportStatus.updateLastStep('', 'CDISC import error: ' + error.message, 'error');
         ImportStatus.showResult(false, 'CDISC import error: ' + error.message);
-        statusEl.textContent = 'Import error.';
+        statusEl.textContent = window.OB.i18n.t('Import error.');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-download"></i> Import Selected Standards';
+        btn.innerHTML = ("<i class=\"bi bi-download\"></i> " + escapeHtml(window.OB.i18n.t("Import Selected Standards")) + "");
         setTimeout(function() { progress.classList.add('d-none'); }, 3000);
     }
 });
@@ -561,7 +561,7 @@ document.getElementById('importFhirBtn').addEventListener('click', async functio
     if (domains.length === 1) {
         const proceed = await showConfirmDialog({
             title: 'Import Foundation only?',
-            message: 'Only <strong>Foundation</strong> is selected. This imports base FHIR resource types only.<br><br>Select additional domains (Clinical, Diagnostics, etc.) for a richer ontology.',
+            message: ("Only <strong>" + escapeHtml(window.OB.i18n.t("Foundation")) + ("</strong> " + escapeHtml(window.OB.i18n.t("is selected. This imports base FHIR resource types only.")) + "<br><br>" + escapeHtml(window.OB.i18n.t("Select additional domains (Clinical, Diagnostics, etc.) for a richer ontology.")) + "")),
             confirmText: 'Proceed with Foundation only',
             cancelText: 'Cancel',
             confirmClass: 'btn-primary',
@@ -578,7 +578,7 @@ document.getElementById('importFhirBtn').addEventListener('click', async functio
     ImportStatus.addStep('', 'Fetching FHIR ' + version + ' ontology from hl7.org...', 'running');
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Importing...';
+    btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Importing...")) + "");
     progress.classList.remove('d-none');
     statusEl.textContent = 'Fetching FHIR ' + version + ' ontology from hl7.org... This may take 20-40 seconds.';
 
@@ -589,20 +589,20 @@ document.getElementById('importFhirBtn').addEventListener('click', async functio
             const msg = 'FHIR ' + version + ' imported: ' + (s.classes||0) + ' entities, ' + (s.properties||0) + ' properties';
             ImportStatus.updateLastStep('', msg, 'done');
             ImportStatus.showResult(true, msg);
-            statusEl.textContent = 'Import complete!';
+            statusEl.textContent = window.OB.i18n.t('Import complete!');
             _reloadOntology();
         } else {
             ImportStatus.updateLastStep('', 'FHIR import failed: ' + (result.message || ''), 'error');
             ImportStatus.showResult(false, 'FHIR import failed: ' + (result.message || 'unknown error'));
-            statusEl.textContent = 'Import failed.';
+            statusEl.textContent = window.OB.i18n.t('Import failed.');
         }
     } catch (error) {
         ImportStatus.updateLastStep('', 'FHIR import error: ' + error.message, 'error');
         ImportStatus.showResult(false, 'FHIR import error: ' + error.message);
-        statusEl.textContent = 'Import error.';
+        statusEl.textContent = window.OB.i18n.t('Import error.');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-download"></i> Import Selected Domains';
+        btn.innerHTML = ("<i class=\"bi bi-download\"></i> " + escapeHtml(window.OB.i18n.t("Import Selected Domains")) + "");
         setTimeout(function() { progress.classList.add('d-none'); }, 3000);
     }
 });
@@ -620,7 +620,7 @@ document.getElementById('importIofBtn').addEventListener('click', async function
     if (domains.length === 1) {
         const proceed = await showConfirmDialog({
             title: 'Import Core only?',
-            message: 'Only <strong>Core</strong> is selected. This imports foundational manufacturing concepts only.<br><br>Select additional domains (Maintenance, Supply Chain) for a richer ontology.',
+            message: ("Only <strong>" + escapeHtml(window.OB.i18n.t("Core")) + ("</strong> " + escapeHtml(window.OB.i18n.t("is selected. This imports foundational manufacturing concepts only.")) + "<br><br>" + escapeHtml(window.OB.i18n.t("Select additional domains (Maintenance, Supply Chain) for a richer ontology.")) + "")),
             confirmText: 'Proceed with Core only',
             cancelText: 'Cancel',
             confirmClass: 'btn-primary',
@@ -637,9 +637,9 @@ document.getElementById('importIofBtn').addEventListener('click', async function
     ImportStatus.addStep('', 'Fetching IOF modules from GitHub...', 'running');
 
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Importing...';
+    btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Importing...")) + "");
     progress.classList.remove('d-none');
-    statusEl.textContent = 'Fetching IOF modules from GitHub... This may take 15-30 seconds.';
+    statusEl.textContent = window.OB.i18n.t('Fetching IOF modules from GitHub... This may take 15-30 seconds.');
 
     try {
         const result = await _postJson('/ontology/import-iof', { domains });
@@ -649,7 +649,7 @@ document.getElementById('importIofBtn').addEventListener('click', async function
                         (s.modules_failed > 0 ? ' (' + s.modules_failed + ' modules unavailable)' : '');
             ImportStatus.updateLastStep('', msg, 'done');
             ImportStatus.showResult(true, msg);
-            statusEl.textContent = 'Import complete!';
+            statusEl.textContent = window.OB.i18n.t('Import complete!');
             if (result.failed && result.failed.length > 0) {
                 ImportStatus.addStep('', result.failed.length + ' module(s) could not be fetched', 'warn');
             }
@@ -657,15 +657,15 @@ document.getElementById('importIofBtn').addEventListener('click', async function
         } else {
             ImportStatus.updateLastStep('', 'IOF import failed: ' + (result.message || ''), 'error');
             ImportStatus.showResult(false, 'IOF import failed: ' + (result.message || 'unknown error'));
-            statusEl.textContent = 'Import failed.';
+            statusEl.textContent = window.OB.i18n.t('Import failed.');
         }
     } catch (error) {
         ImportStatus.updateLastStep('', 'IOF import error: ' + error.message, 'error');
         ImportStatus.showResult(false, 'IOF import error: ' + error.message);
-        statusEl.textContent = 'Import error.';
+        statusEl.textContent = window.OB.i18n.t('Import error.');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-download"></i> Import Selected Domains';
+        btn.innerHTML = ("<i class=\"bi bi-download\"></i> " + escapeHtml(window.OB.i18n.t("Import Selected Domains")) + "");
         setTimeout(function() { progress.classList.add('d-none'); }, 3000);
     }
 });

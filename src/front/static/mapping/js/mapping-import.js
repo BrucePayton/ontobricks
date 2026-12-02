@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!file) return;
 
         try {
-            showNotification('Importing R2RML file...', 'info', 2000);
+            showNotification(window.OB.i18n.t('Importing R2RML file...'), 'info', 2000);
             const content = await file.text();
             await importR2rmlContent(content, file.name);
         } catch (error) {

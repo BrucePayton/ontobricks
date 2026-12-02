@@ -5,26 +5,26 @@
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div class="me-auto">
         <h4 class="mb-1"><i class="bi bi-lightning me-2"></i>{{ _("Business Rules") }}</h4>
-        <p class="text-muted mb-0 small">Define inference and business rules across multiple rule paradigms</p>
+        <p class="text-muted mb-0 small">{{ _("Define inference and business rules across multiple rule paradigms") }}</p>
     </div>
     <div class="btn-group btn-group-sm ontology-edit-btn me-2">
         <button type="button" class="btn btn-outline-primary" id="brAddBtn"
                 data-br-action="add-rule">
-            <i class="bi bi-plus-lg me-1"></i> Add Rule
+            <i class="bi bi-plus-lg me-1"></i> {{ _("Add Rule") }}
         </button>
         <button type="button" class="btn btn-outline-success" id="brAutoGenBtn"
                 data-br-action="auto-generate" data-requires-llm
-                title="Auto-generate SWRL, Decision Table, SPARQL and Aggregate rules from your documents and ontology design">
-            <i class="bi bi-stars me-1"></i> Auto-generate
+                title="{{ _("Auto-generate SWRL, Decision Table, SPARQL and Aggregate rules from your documents and ontology design") }}">
+            <i class="bi bi-stars me-1"></i> {{ _("Auto-generate") }}
         </button>
         <button type="button" class="btn btn-outline-secondary"
                 onclick="SwrlModule.openSwrlModal()"
-                title="View, export, or import SWRL rules as text">
+                title="{{ _("View, export, or import SWRL rules as text") }}">
             <i class="bi bi-code-slash me-1"></i> SWRL
         </button>
     </div>
     <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-            title="Open the ontology discussion" onclick="openOntologyDiscussion()">
+            title="{{ _("Open the ontology discussion") }}" onclick="openOntologyDiscussion()">
         <i class="bi bi-chat-dots"></i>
     </button>
 </div>
@@ -43,7 +43,7 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="br-tab-dt" data-bs-toggle="tab"
                         data-bs-target="#br-pane-dt" type="button" role="tab">
-                    <i class="bi bi-table me-1"></i>Decision Tables
+                    <i class="bi bi-table me-1"></i>{{ _("Decision Tables") }}
                     <span class="badge bg-success bg-opacity-75 ms-1" id="brBadgeDt">0</span>
                 </button>
             </li>
@@ -57,7 +57,7 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="br-tab-agg" data-bs-toggle="tab"
                         data-bs-target="#br-pane-agg" type="button" role="tab">
-                    <i class="bi bi-calculator me-1"></i>Aggregate
+                    <i class="bi bi-calculator me-1"></i>{{ _("Aggregate") }}
                     <span class="badge bg-danger bg-opacity-75 ms-1" id="brBadgeAgg">0</span>
                 </button>
             </li>
@@ -70,16 +70,16 @@
             <div class="tab-pane fade show active p-3" id="br-pane-swrl" role="tabpanel">
                 <p class="text-muted small mb-3">
                     <i class="bi bi-info-circle"></i>
-                    IF&ndash;THEN rules using the Semantic Web Rule Language.
+                    {{ _("IF–THEN rules using the Semantic Web Rule Language.") }}
                 </p>
                 <div class="text-center py-4 text-muted" id="swrlRulesSpinner">
                     <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                    <p class="mt-2 mb-0 small">Loading rules&hellip;</p>
+                    <p class="mt-2 mb-0 small">{{ _("Loading rules…") }}</p>
                 </div>
                 <div id="swrlRulesList" class="d-none">
                     <div class="text-center py-4 text-muted" id="noSwrlRulesMessage">
                         <i class="bi bi-lightning icon-lg"></i>
-                        <p class="mt-2 mb-0">No SWRL rules defined</p>
+                        <p class="mt-2 mb-0">{{ _("No SWRL rules defined") }}</p>
                     </div>
                 </div>
             </div>
@@ -88,13 +88,13 @@
             <div class="tab-pane fade p-3" id="br-pane-dt" role="tabpanel">
                 <p class="text-muted small mb-3">
                     <i class="bi bi-info-circle"></i>
-                    DMN-style tabular business rules with conditions and actions.
+                    {{ _("DMN-style tabular business rules with conditions and actions.") }}
                 </p>
                 <div id="dtList" class="br-rules-list">
                     <div class="text-center py-4 text-muted" id="dtEmpty">
                         <i class="bi bi-table fs-1 d-block mb-2"></i>
-                        <p class="mb-0">No decision tables defined</p>
-                        <small>{{ _("Click") }} <strong>Add Rule</strong> to create a decision table</small>
+                        <p class="mb-0">{{ _("No decision tables defined") }}</p>
+                        <small>{{ _("Click") }} <strong>{{ _("Add Rule") }}</strong> {{ _("to create a decision table") }}</small>
                     </div>
                 </div>
             </div>
@@ -103,13 +103,13 @@
             <div class="tab-pane fade p-3" id="br-pane-sparql" role="tabpanel">
                 <p class="text-muted small mb-3">
                     <i class="bi bi-info-circle"></i>
-                    SPARQL CONSTRUCT queries that infer new triples from graph patterns.
+                    {{ _("SPARQL CONSTRUCT queries that infer new triples from graph patterns.") }}
                 </p>
                 <div id="sparqlList" class="br-rules-list">
                     <div class="text-center py-4 text-muted" id="sparqlEmpty">
                         <i class="bi bi-braces fs-1 d-block mb-2"></i>
-                        <p class="mb-0">No SPARQL rules defined</p>
-                        <small>{{ _("Click") }} <strong>Add Rule</strong> to create a CONSTRUCT rule</small>
+                        <p class="mb-0">{{ _("No SPARQL rules defined") }}</p>
+                        <small>{{ _("Click") }} <strong>{{ _("Add Rule") }}</strong> {{ _("to create a CONSTRUCT rule") }}</small>
                     </div>
                 </div>
             </div>
@@ -118,13 +118,13 @@
             <div class="tab-pane fade p-3" id="br-pane-agg" role="tabpanel">
                 <p class="text-muted small mb-3">
                     <i class="bi bi-info-circle"></i>
-                    Statistical rules using GROUP BY / HAVING (COUNT, SUM, AVG&hellip;).
+                    {{ _("Statistical rules using GROUP BY / HAVING (COUNT, SUM, AVG…).") }}
                 </p>
                 <div id="aggList" class="br-rules-list">
                     <div class="text-center py-4 text-muted" id="aggEmpty">
                         <i class="bi bi-calculator fs-1 d-block mb-2"></i>
-                        <p class="mb-0">No aggregate rules defined</p>
-                        <small>{{ _("Click") }} <strong>Add Rule</strong> to create an aggregate rule</small>
+                        <p class="mb-0">{{ _("No aggregate rules defined") }}</p>
+                        <small>{{ _("Click") }} <strong>{{ _("Add Rule") }}</strong> {{ _("to create an aggregate rule") }}</small>
                     </div>
                 </div>
             </div>
@@ -139,7 +139,7 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-code-slash me-2"></i>SWRL Rules</h5>
+                <h5 class="modal-title"><i class="bi bi-code-slash me-2"></i>{{ _("SWRL Rules") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -160,7 +160,7 @@
                     </div>
                 </div>
                 <textarea class="form-control font-monospace small" id="brSwrlEditor" rows="18"
-                          placeholder="SWRL rules will appear here..."></textarea>
+                          placeholder="{{ _("SWRL rules will appear here...") }}"></textarea>
             </div>
         </div>
     </div>
@@ -172,16 +172,16 @@
         <div class="modal-content">
             <div class="modal-header py-2">
                 <h5 class="modal-title" id="swrlEditorTitle">
-                    <i class="bi bi-lightning me-2"></i>Add SWRL Rule
+                    <i class="bi bi-lightning me-2"></i>{{ _("Add SWRL Rule") }}
                 </h5>
                 <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-swrl-action="zoomIn" title="Zoom in">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-swrl-action="zoomIn" title="{{ _("Zoom in") }}">
                         <i class="bi bi-zoom-in"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-swrl-action="zoomOut" title="Zoom out">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-swrl-action="zoomOut" title="{{ _("Zoom out") }}">
                         <i class="bi bi-zoom-out"></i>
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" data-swrl-action="fitToView" title="Fit to view">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-swrl-action="fitToView" title="{{ _("Fit to view") }}">
                         <i class="bi bi-arrows-fullscreen"></i>
                     </button>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -192,41 +192,41 @@
                     <div class="swrl-graph-pane" id="swrlGraphContainer">
                         <div class="swrl-graph-hint" id="swrlGraphHint">
                             <i class="bi bi-hand-index me-1"></i>
-                            Click an entity or relationship to add it to the rule
+                            {{ _("Click an entity or relationship to add it to the rule") }}
                         </div>
                     </div>
                     <div class="swrl-rule-pane" id="swrlRulePane">
                         <div class="swrl-pane-scroll">
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold mb-1">Rule Name <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-semibold mb-1">{{ _("Rule Name") }} <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control form-control-sm" id="swrlRuleName"
-                                       placeholder="e.g., InferParentRelation">
+                                       placeholder="{{ _("e.g., InferParentRelation") }}">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label small fw-semibold mb-1">{{ _("Description") }}</label>
                                 <input type="text" class="form-control form-control-sm" id="swrlRuleDescription"
-                                       placeholder="Optional &mdash; describe what this rule does">
+                                       placeholder="{{ _("Optional — describe what this rule does") }}">
                             </div>
                             <hr class="my-2">
                             <div class="mb-3">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <span class="fw-semibold small swrl-if-heading">
-                                        <i class="bi bi-funnel me-1"></i> IF &mdash; Conditions
+                                        <i class="bi bi-funnel me-1"></i> {{ _("IF — Conditions") }}
                                     </span>
                                     <span class="badge swrl-badge-if-count" id="swrlIfCount">0</span>
                                 </div>
                                 <div id="swrlIfAtoms">
                                     <div class="text-muted small fst-italic py-2" id="swrlIfEmpty">
-                                        Click entities or relationships on the graph
+                                        {{ _("Click entities or relationships on the graph") }}
                                     </div>
                                 </div>
                                 <div class="swrl-conditions mt-2" id="swrlConditionsWrap">
                                     <div class="d-flex align-items-center justify-content-between mb-1">
                                         <span class="text-muted small">
-                                            <i class="bi bi-sliders2 me-1"></i>Attribute conditions
+                                            <i class="bi bi-sliders2 me-1"></i>{{ _("Attribute conditions") }}
                                         </span>
                                         <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2"
-                                                data-swrl-action="addConditionRow" title="Add an attribute condition (e.g. loyaltyPoints &ge; 1000)">
+                                                data-swrl-action="addConditionRow" title="{{ _("Add an attribute condition (e.g. loyaltyPoints ≥ 1000)") }}">
                                             <i class="bi bi-plus-lg"></i>
                                         </button>
                                     </div>
@@ -239,34 +239,34 @@
                             <div class="mb-3">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <span class="fw-semibold small swrl-then-heading">
-                                        <i class="bi bi-lightning-charge me-1"></i> THEN &mdash; Conclusions
+                                        <i class="bi bi-lightning-charge me-1"></i> {{ _("THEN — Conclusions") }}
                                     </span>
                                     <span class="badge swrl-badge-then-count" id="swrlThenCount">0</span>
                                 </div>
                                 <div id="swrlThenAtoms">
                                     <div class="text-muted small fst-italic py-2" id="swrlThenEmpty">
-                                        Click entities or relationships on the graph
+                                        {{ _("Click entities or relationships on the graph") }}
                                     </div>
                                 </div>
                             </div>
                             <hr class="my-2">
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold mb-1">Generated SWRL</label>
+                                <label class="form-label small fw-semibold mb-1">{{ _("Generated SWRL") }}</label>
                                 <div class="swrl-preview-block" id="swrlPreview">
-                                    <span class="text-muted fst-italic">Select elements to build the rule</span>
+                                    <span class="text-muted fst-italic">{{ _("Select elements to build the rule") }}</span>
                                 </div>
                             </div>
                             <div class="form-check form-switch mb-2">
                                 <input class="form-check-input" type="checkbox" id="swrlRawToggle">
-                                <label class="form-check-label small" for="swrlRawToggle">Advanced: edit raw SWRL</label>
+                                <label class="form-check-label small" for="swrlRawToggle">{{ _("Advanced: edit raw SWRL") }}</label>
                             </div>
                             <div id="swrlRawEditor" class="d-none">
                                 <div class="mb-2">
-                                    <label class="form-label small mb-1">Antecedent (IF)</label>
+                                    <label class="form-label small mb-1">{{ _("Antecedent (IF)") }}</label>
                                     <textarea class="form-control form-control-sm font-monospace" id="swrlRawAntecedent" rows="2"></textarea>
                                 </div>
                                 <div class="mb-2">
-                                    <label class="form-label small mb-1">Consequent (THEN)</label>
+                                    <label class="form-label small mb-1">{{ _("Consequent (THEN)") }}</label>
                                     <textarea class="form-control form-control-sm font-monospace" id="swrlRawConsequent" rows="2"></textarea>
                                 </div>
                             </div>
@@ -274,7 +274,7 @@
                         <div class="swrl-pane-footer">
                             <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                             <button type="button" class="btn btn-success btn-sm" id="swrlSaveBtn" data-swrl-action="saveRule">
-                                <i class="bi bi-check-lg me-1"></i> Save Rule
+                                <i class="bi bi-check-lg me-1"></i> {{ _("Save Rule") }}
                             </button>
                         </div>
                     </div>
@@ -285,10 +285,10 @@
 </div>
 <div class="swrl-context-menu d-none" id="swrlContextMenu">
     <div class="swrl-ctx-item swrl-ctx-if" data-swrl-ctx="if">
-        <i class="bi bi-plus-circle me-2"></i> Add to IF
+        <i class="bi bi-plus-circle me-2"></i> {{ _("Add to IF") }}
     </div>
     <div class="swrl-ctx-item swrl-ctx-then" data-swrl-ctx="then">
-        <i class="bi bi-plus-circle me-2"></i> Add to THEN
+        <i class="bi bi-plus-circle me-2"></i> {{ _("Add to THEN") }}
     </div>
     <div class="swrl-ctx-item swrl-ctx-remove d-none" data-swrl-ctx="remove">
         <i class="bi bi-x-circle me-2"></i> {{ _("Remove") }}
@@ -300,52 +300,48 @@
     <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="dtEditorTitle"><i class="bi bi-table me-2"></i>Add Decision Table</h5>
+                <h5 class="modal-title" id="dtEditorTitle"><i class="bi bi-table me-2"></i>{{ _("Add Decision Table") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="dtEditIndex" value="-1">
                 <div class="alert alert-info small py-2 mb-3">
                     <i class="bi bi-info-circle me-1"></i>
-                    A decision table checks every instance of the <strong>target entity</strong> against a grid of
-                    conditions. Each <strong>column</strong> reads one attribute of the instance; each
-                    <strong>row</strong> is a combination of conditions that must all hold. Matching instances are
-                    reported in Data Quality and Reasoning; with an <strong>output</strong>, reasoning can also write a
-                    value on them (e.g. <em>riskTier = high</em>).
+                    {{ _("A decision table checks every instance of the") }} <strong>{{ _("target entity") }}</strong> {{ _("against a grid of conditions. Each") }} <strong>{{ _("column") }}</strong> {{ _("reads one attribute of the instance; each") }}
+                    <strong>{{ _("row") }}</strong> {{ _("is a combination of conditions that must all hold. Matching instances are reported in Data Quality and Reasoning; with an") }} <strong>{{ _("output") }}</strong>{{ _(", reasoning can also write a value on them (e.g.") }} <em>riskTier = high</em>).
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-4">
                         <label class="form-label small fw-semibold" for="dtName">{{ _("Name") }} <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control form-control-sm" id="dtName" placeholder="e.g., RiskClassification">
+                        <input type="text" class="form-control form-control-sm" id="dtName" placeholder="{{ _("e.g., RiskClassification") }}">
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold" for="dtTargetClass">Target Entity <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-semibold" for="dtTargetClass">{{ _("Target Entity") }} <span class="text-danger">*</span></label>
                         <select class="form-select form-select-sm" id="dtTargetClass" aria-describedby="dtTargetClassHelp">
-                            <option value="">Select entity&hellip;</option>
+                            <option value="">{{ _("Select entity…") }}</option>
                         </select>
                         <div class="form-text small" id="dtTargetClassHelp">
-                            The entity whose instances are evaluated, e.g. <em>Customer</em>. Columns and output
-                            pick from its attributes.
+                            {{ _("The entity whose instances are evaluated, e.g.") }} <em>{{ _("Customer") }}</em>{{ _(". Columns and output pick from its attributes.") }}
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold" for="dtHitPolicy">Hit Policy</label>
+                        <label class="form-label small fw-semibold" for="dtHitPolicy">{{ _("Hit Policy") }}</label>
                         <select class="form-select form-select-sm" id="dtHitPolicy" aria-describedby="dtHitPolicyHelp">
-                            <option value="first">First (first matching row wins)</option>
-                            <option value="all">All (all matching rows fire)</option>
-                            <option value="unique">Unique (at most one row matches)</option>
+                            <option value="first">{{ _("First (first matching row wins)") }}</option>
+                            <option value="all">{{ _("All (all matching rows fire)") }}</option>
+                            <option value="unique">{{ _("Unique (at most one row matches)") }}</option>
                         </select>
                         <div class="form-text small" id="dtHitPolicyHelp">
-                            What happens when several rows match the same instance. Only used with <strong>OR</strong>
-                            and an output. <em>Unique</em> reports such an instance as a conflict and applies no output.
+                            {{ _("What happens when several rows match the same instance. Only used with") }} <strong>OR</strong>
+                            {{ _("and an output.") }} <em>{{ _("Unique") }}</em> {{ _("reports such an instance as a conflict and applies no output.") }}
                         </div>
                     </div>
                 </div>
                 <hr>
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                     <div class="d-flex flex-wrap align-items-center gap-2 column-gap-3">
-                        <strong class="small">Conditions &amp; Actions</strong>
-                        <div class="btn-group btn-group-sm" id="dtRowLogicToggle" role="group" aria-label="Row logic">
+                        <strong class="small">{{ _("Conditions & Actions") }}</strong>
+                        <div class="btn-group btn-group-sm" id="dtRowLogicToggle" role="group" aria-label="{{ _("Row logic") }}">
                             <input type="radio" class="btn-check" name="dtRowLogic" id="dtRowLogicOr" value="or"
                                    checked>
                             <label class="btn btn-outline-primary btn-sm py-0 px-2 br-row-logic-label" for="dtRowLogicOr">
@@ -357,7 +353,7 @@
                             </label>
                         </div>
                         <small class="text-muted br-row-logic-hint" id="dtRowLogicHint">
-                            An instance matches if it satisfies <strong>at least one</strong> row
+                            {{ _("An instance matches if it satisfies") }} <strong>{{ _("at least one") }}</strong> {{ _("row") }}
                         </small>
                     </div>
                     <div class="btn-group btn-group-sm">
@@ -365,7 +361,7 @@
                             <i class="bi bi-plus-circle me-1"></i>{{ _("Column") }}
                         </button>
                         <button type="button" class="btn btn-outline-secondary" data-br-action="dt-add-row">
-                            <i class="bi bi-plus-circle me-1"></i>Row
+                            <i class="bi bi-plus-circle me-1"></i>{{ _("Row") }}
                         </button>
                     </div>
                 </div>
@@ -376,47 +372,41 @@
                     </table>
                 </div>
                 <div class="form-text small" id="dtGridHelp">
-                    Pick an attribute in each column header, then an operator and a value per cell. Cells in a row are
-                    combined with AND; the OR / AND toggle combines rows. Numbers compare numerically; text comparisons
-                    (=, &ne;, starts, ends, contains) are case-insensitive. An empty value or <em>any</em> ignores the
-                    cell. A cell only requires its attribute when it holds a condition: instances missing that
-                    attribute still match <em>any</em> or empty cells.
+                    {{ _("Pick an attribute in each column header, then an operator and a value per cell. Cells in a row are combined with AND; the OR / AND toggle combines rows. Numbers compare numerically; text comparisons (=, ≠, starts, ends, contains) are case-insensitive. An empty value or") }} <em>{{ _("any") }}</em> {{ _("ignores the cell. A cell only requires its attribute when it holds a condition: instances missing that attribute still match") }} <em>{{ _("any") }}</em> {{ _("or empty cells.") }}
                 </div>
                 <div class="mt-3">
-                    <label class="form-label small fw-semibold" for="dtOutputAction">Output Action</label>
+                    <label class="form-label small fw-semibold" for="dtOutputAction">{{ _("Output Action") }}</label>
                     <div class="row g-2">
                         <div class="col-md-4">
                             <select class="form-select form-select-sm" id="dtOutputAction" aria-describedby="dtOutputHelp">
-                                <option value="set_value">Set value</option>
-                                <option value="assign_class">Assign entity</option>
+                                <option value="set_value">{{ _("Set value") }}</option>
+                                <option value="assign_class">{{ _("Assign entity") }}</option>
                             </select>
                         </div>
                         <div class="col-md-4" id="dtOutputPropertyGroup">
-                            <select class="form-select form-select-sm" id="dtOutputProperty" aria-label="Output property"
+                            <select class="form-select form-select-sm" id="dtOutputProperty" aria-label="{{ _("Output property") }}"
                                     aria-describedby="dtOutputHelp">
-                                <option value="">Output property&hellip;</option>
+                                <option value="">{{ _("Output property…") }}</option>
                             </select>
                         </div>
                         <div class="col-md-4" id="dtOutputValueGroup">
                             <input type="text" class="form-control form-control-sm" id="dtOutputValue"
-                                   placeholder="Value to set&hellip;" aria-label="Output value"
+                                   placeholder="{{ _("Value to set…") }}" aria-label="{{ _("Output value") }}"
                                    aria-describedby="dtOutputHelp">
                         </div>
                         <div class="col-md-4 d-none" id="dtOutputClassGroup">
-                            <select class="form-select form-select-sm" id="dtOutputClass" aria-label="Entity to assign"
+                            <select class="form-select form-select-sm" id="dtOutputClass" aria-label="{{ _("Entity to assign") }}"
                                     aria-describedby="dtOutputHelp">
-                                <option value="">Entity to assign&hellip;</option>
+                                <option value="">{{ _("Entity to assign…") }}</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-text small" id="dtOutputHelp">
-                        Optional, applied when reasoning materializes inferences. <em>Set value</em> writes the attribute
-                        on each matching instance (e.g. <em>riskTier = high</em>); <em>Assign entity</em> also types it
-                        as the chosen entity (e.g. <em>HighRiskCustomer</em>). Leave empty to only report matches.
+                        {{ _("Optional, applied when reasoning materializes inferences.") }} <em>{{ _("Set value") }}</em> {{ _("writes the attribute on each matching instance (e.g.") }} <em>riskTier = high</em>); <em>{{ _("Assign entity") }}</em> {{ _("also types it as the chosen entity (e.g.") }} <em>{{ _("HighRiskCustomer") }}</em>{{ _("). Leave empty to only report matches.") }}
                     </div>
                 </div>
                 <div class="alert alert-light border small mt-3 mb-0" id="dtPreview" aria-live="polite">
-                    <div class="fw-semibold mb-1"><i class="bi bi-lightbulb me-1"></i>What this table does</div>
+                    <div class="fw-semibold mb-1"><i class="bi bi-lightbulb me-1"></i>{{ _("What this table does") }}</div>
                     <div id="dtPreviewText"></div>
                     <ul class="text-warning-emphasis mt-1 mb-0 ps-3 d-none" id="dtPreviewWarning"></ul>
                 </div>
@@ -436,25 +426,25 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="sparqlEditorTitle"><i class="bi bi-braces me-2"></i>Add SPARQL Rule</h5>
+                <h5 class="modal-title" id="sparqlEditorTitle"><i class="bi bi-braces me-2"></i>{{ _("Add SPARQL Rule") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="sparqlEditIndex" value="-1">
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">{{ _("Name") }} <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control form-control-sm" id="sparqlName" placeholder="e.g., InferTransitiveRelation">
+                    <input type="text" class="form-control form-control-sm" id="sparqlName" placeholder="{{ _("e.g., InferTransitiveRelation") }}">
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold">{{ _("Description") }}</label>
-                    <input type="text" class="form-control form-control-sm" id="sparqlDescription" placeholder="Optional description">
+                    <input type="text" class="form-control form-control-sm" id="sparqlDescription" placeholder="{{ _("Optional description") }}">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">CONSTRUCT Query <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-semibold">{{ _("CONSTRUCT Query") }} <span class="text-danger">*</span></label>
                     <textarea class="form-control form-control-sm font-monospace" id="sparqlQuery" rows="10"
                               placeholder="CONSTRUCT { ?s <predicate> ?o }&#10;WHERE {&#10;  ?s a <Class> .&#10;  ?s <prop> ?o .&#10;}"></textarea>
                     <div class="form-text small">
-                        Use <code>CONSTRUCT { ... } WHERE { ... }</code> syntax. Variables start with <code>?</code>.
+                        {{ _("Use") }} <code>CONSTRUCT { ... } WHERE { ... }</code> {{ _("syntax. Variables start with") }} <code>?</code>.
                     </div>
                 </div>
                 <div id="sparqlValidationMsg" class="d-none"></div>
@@ -477,57 +467,53 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="aggEditorTitle"><i class="bi bi-calculator me-2"></i>Add Aggregate Rule</h5>
+                <h5 class="modal-title" id="aggEditorTitle"><i class="bi bi-calculator me-2"></i>{{ _("Add Aggregate Rule") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <input type="hidden" id="aggEditIndex" value="-1">
                 <div class="alert alert-info small py-2 mb-3">
                     <i class="bi bi-info-circle me-1"></i>
-                    An aggregate rule checks every instance of the <strong>target entity</strong>: it computes one
-                    number per instance (a count, sum, average, minimum or maximum over related values) and
-                    <strong>flags</strong> the instances where that number meets the condition. Flagged instances are
-                    reported as violations in Data Quality and Reasoning; with a <strong>Result entity</strong>,
-                    reasoning can also classify them.
+                    {{ _("An aggregate rule checks every instance of the") }} <strong>{{ _("target entity") }}</strong>{{ _(": it computes one number per instance (a count, sum, average, minimum or maximum over related values) and") }}
+                    <strong>{{ _("flags") }}</strong> {{ _("the instances where that number meets the condition. Flagged instances are reported as violations in Data Quality and Reasoning; with a") }} <strong>{{ _("Result entity") }}</strong>{{ _(", reasoning can also classify them.") }}
                 </div>
                 <div class="mb-3">
                     <label class="form-label small fw-semibold" for="aggName">{{ _("Name") }} <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control form-control-sm" id="aggName" placeholder="e.g., HighOrderCountCheck">
+                    <input type="text" class="form-control form-control-sm" id="aggName" placeholder="{{ _("e.g., HighOrderCountCheck") }}">
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold" for="aggTargetClass">Target Entity <span class="text-danger">*</span></label>
+                    <label class="form-label small fw-semibold" for="aggTargetClass">{{ _("Target Entity") }} <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm" id="aggTargetClass" aria-describedby="aggTargetClassHelp">
-                        <option value="">Select entity&hellip;</option>
+                        <option value="">{{ _("Select entity…") }}</option>
                     </select>
                     <div class="form-text small" id="aggTargetClassHelp">
-                        The entity whose instances are evaluated one by one, e.g. <em>Customer</em>.
+                        {{ _("The entity whose instances are evaluated one by one, e.g.") }} <em>{{ _("Customer") }}</em>.
                     </div>
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <label class="form-label small fw-semibold" for="aggGroupBy">Group-by Property</label>
+                        <label class="form-label small fw-semibold" for="aggGroupBy">{{ _("Group-by Property") }}</label>
                         <select class="form-select form-select-sm" id="aggGroupBy" aria-describedby="aggGroupByHelp">
-                            <option value="">(none)</option>
+                            <option value="">{{ _("(none)") }}</option>
                         </select>
                         <div class="form-text small" id="aggGroupByHelp">
-                            Relationship followed from each instance to the values being aggregated, e.g.
-                            <em>hasOrder</em>. Alone, it counts these links. Results are always grouped per instance.
+                            {{ _("Relationship followed from each instance to the values being aggregated, e.g.") }}
+                            <em>hasOrder</em>{{ _(". Alone, it counts these links. Results are always grouped per instance.") }}
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label small fw-semibold" for="aggAggProp">Aggregate Property</label>
+                        <label class="form-label small fw-semibold" for="aggAggProp">{{ _("Aggregate Property") }}</label>
                         <select class="form-select form-select-sm" id="aggAggProp" aria-describedby="aggAggPropHelp">
-                            <option value="">(none)</option>
+                            <option value="">{{ _("(none)") }}</option>
                         </select>
                         <div class="form-text small" id="aggAggPropHelp">
-                            Numeric attribute to aggregate, e.g. <em>amount</em>. With a Group-by property it is read on
-                            the linked entities; without one, on the instance itself.
+                            {{ _("Numeric attribute to aggregate, e.g.") }} <em>{{ _("amount") }}</em>{{ _(". With a Group-by property it is read on the linked entities; without one, on the instance itself.") }}
                         </div>
                     </div>
                 </div>
                 <div class="row g-3 mb-3">
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold" for="aggFunction">Function <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-semibold" for="aggFunction">{{ _("Function") }} <span class="text-danger">*</span></label>
                         <select class="form-select form-select-sm" id="aggFunction" aria-describedby="aggFunctionHelp">
                             <option value="count">COUNT</option>
                             <option value="sum">SUM</option>
@@ -536,41 +522,40 @@
                             <option value="max">MAX</option>
                         </select>
                         <div class="form-text small" id="aggFunctionHelp">
-                            COUNT counts values; SUM, AVG, MIN and MAX read them as numbers and ignore non-numeric ones.
+                            {{ _("COUNT counts values; SUM, AVG, MIN and MAX read them as numbers and ignore non-numeric ones.") }}
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold" for="aggOperator">Operator <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-semibold" for="aggOperator">{{ _("Operator") }} <span class="text-danger">*</span></label>
                         <select class="form-select form-select-sm" id="aggOperator">
-                            <option value="gt">&gt; Greater than</option>
-                            <option value="gte">&ge; Greater or equal</option>
-                            <option value="eq">= Equal</option>
-                            <option value="lt">&lt; Less than</option>
-                            <option value="lte">&le; Less or equal</option>
-                            <option value="neq">&ne; Not equal</option>
+                            <option value="gt">{{ _("> Greater than") }}</option>
+                            <option value="gte">{{ _("≥ Greater or equal") }}</option>
+                            <option value="eq">{{ _("= Equal") }}</option>
+                            <option value="lt">{{ _("< Less than") }}</option>
+                            <option value="lte">{{ _("≤ Less or equal") }}</option>
+                            <option value="neq">{{ _("≠ Not equal") }}</option>
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-semibold" for="aggThreshold">Threshold <span class="text-danger">*</span></label>
+                        <label class="form-label small fw-semibold" for="aggThreshold">{{ _("Threshold") }} <span class="text-danger">*</span></label>
                         <input type="number" class="form-control form-control-sm" id="aggThreshold" placeholder="e.g., 5"
                                aria-describedby="aggThresholdHelp">
                         <div class="form-text small" id="aggThresholdHelp">
-                            Value the computed number is compared to. Empty means 0.
+                            {{ _("Value the computed number is compared to. Empty means 0.") }}
                         </div>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold" for="aggResultClass">Result Entity <small class="text-muted">{{ _("(optional)") }}</small></label>
+                    <label class="form-label small fw-semibold" for="aggResultClass">{{ _("Result Entity") }} <small class="text-muted">{{ _("(optional)") }}</small></label>
                     <select class="form-select form-select-sm" id="aggResultClass" aria-describedby="aggResultClassHelp">
-                        <option value="">(none &mdash; violation only)</option>
+                        <option value="">{{ _("(none — violation only)") }}</option>
                     </select>
                     <div class="form-text small" id="aggResultClassHelp">
-                        When reasoning materializes inferences, each flagged instance is also typed as this entity
-                        (e.g. <em>VipCustomer</em>). Leave empty to only report violations.
+                        {{ _("When reasoning materializes inferences, each flagged instance is also typed as this entity (e.g.") }} <em>{{ _("VipCustomer") }}</em>{{ _("). Leave empty to only report violations.") }}
                     </div>
                 </div>
                 <div class="alert alert-light border small mb-0" id="aggPreview" aria-live="polite">
-                    <div class="fw-semibold mb-1"><i class="bi bi-lightbulb me-1"></i>What this rule does</div>
+                    <div class="fw-semibold mb-1"><i class="bi bi-lightbulb me-1"></i>{{ _("What this rule does") }}</div>
                     <div id="aggPreviewText"></div>
                     <div class="text-warning-emphasis mt-1 d-none" id="aggPreviewWarning"></div>
                 </div>
@@ -591,24 +576,23 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">
-                    <i class="bi bi-stars me-2 text-success"></i>Review Auto-generated Business Rules
+                    <i class="bi bi-stars me-2 text-success"></i>{{ _("Review Auto-generated Business Rules") }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <div class="alert alert-info small py-2 mb-3">
                     <i class="bi bi-info-circle me-1"></i>
-                    These rules were proposed by the AI from your uploaded documents and ontology design.
-                    Select the ones you want to keep &mdash; they are validated and added without overwriting existing rules.
+                    {{ _("These rules were proposed by the AI from your uploaded documents and ontology design. Select the ones you want to keep — they are validated and added without overwriting existing rules.") }}
                 </div>
                 <div id="brSuggestLoading" class="text-center py-4">
                     <div class="spinner-border spinner-border-sm text-secondary me-2"></div>
-                    <span id="brSuggestProgress">Generating business rules&hellip;</span>
+                    <span id="brSuggestProgress">{{ _("Generating business rules…") }}</span>
                 </div>
                 <div id="brSuggestError" class="text-danger text-center py-4" style="display:none"></div>
                 <div id="brSuggestEmpty" class="text-muted text-center py-4" style="display:none">
                     <i class="bi bi-emoji-neutral me-1"></i>
-                    No business rules could be proposed. Try adding documents or enriching the ontology design.
+                    {{ _("No business rules could be proposed. Try adding documents or enriching the ontology design.") }}
                 </div>
                 <div id="brSuggestList" style="display:none">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
@@ -618,7 +602,7 @@
                                     data-br-action="suggest-select-all">{{ _("Select all") }}</button>
                             <span class="text-muted">·</span>
                             <button class="btn btn-link btn-sm p-0 text-decoration-none"
-                                    data-br-action="suggest-select-none">None</button>
+                                    data-br-action="suggest-select-none">{{ _("None") }}</button>
                         </div>
                     </div>
                     <div id="brSuggestItems"></div>
@@ -628,7 +612,7 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-sm btn-primary d-none" id="brSuggestAcceptBtn"
                         data-br-action="suggest-accept">
-                    <i class="bi bi-check-lg me-1"></i> Add selected rules
+                    <i class="bi bi-check-lg me-1"></i> {{ _("Add selected rules") }}
                 </button>
             </div>
         </div>
@@ -640,21 +624,21 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-upload me-2"></i>Import SWRL Rules</h5>
+                <h5 class="modal-title"><i class="bi bi-upload me-2"></i>{{ _("Import SWRL Rules") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
                 <div class="alert alert-info small py-2">
-                    <i class="bi bi-info-circle"></i> Paste OntoBricks SWRL text or upload a
-                    <code>.swrl</code> / <code>.txt</code> file. Imported rules are
-                    <strong>appended</strong> to existing SWRL rules.
+                    <i class="bi bi-info-circle"></i> {{ _("Paste OntoBricks SWRL text or upload a") }}
+                    <code>.swrl</code> / <code>.txt</code> {{ _("file. Imported rules are") }}
+                    <strong>{{ _("appended") }}</strong> {{ _("to existing SWRL rules.") }}
                 </div>
                 <div class="mb-3">
-                    <label class="form-label fw-bold">Upload file</label>
+                    <label class="form-label fw-bold">{{ _("Upload file") }}</label>
                     <input type="file" class="form-control" id="brSwrlImportFile" accept=".swrl,.txt">
                 </div>
                 <div class="mb-0">
-                    <label class="form-label fw-bold">Or paste SWRL text</label>
+                    <label class="form-label fw-bold">{{ _("Or paste SWRL text") }}</label>
                     <textarea class="form-control font-monospace small" id="brSwrlImportText" rows="8"
                               placeholder="# Rule: Example&#10;Customer(?c) -> VIP(?c)"></textarea>
                 </div>

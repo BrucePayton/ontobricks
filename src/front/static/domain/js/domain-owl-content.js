@@ -15,7 +15,7 @@ window.loadOwlContent = async function() {
     }
     
     console.log('Loading OWL content...');
-    owlPreview.placeholder = 'Loading OWL content...';
+    owlPreview.placeholder = window.OB.i18n.t('Loading OWL content...');
     
     try {
         // Use the export-owl endpoint which generates OWL from the domain ontology
@@ -40,23 +40,23 @@ window.loadOwlContent = async function() {
 document.getElementById('regenerateOwlBtn')?.addEventListener('click', async function() {
     const btn = this;
     btn.disabled = true;
-    btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Generating...';
+    btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Generating...")) + "");
     
     try {
         const owlPreview = document.getElementById('owlPreview');
         owlPreview.value = '';
-        owlPreview.placeholder = 'Regenerating OWL...';
+        owlPreview.placeholder = window.OB.i18n.t('Regenerating OWL...');
         
         await window.loadOwlContent();
         
         if (owlPreview.value) {
-            showNotification('OWL regenerated successfully', 'success', 3000);
+            showNotification(window.OB.i18n.t('OWL regenerated successfully'), 'success', 3000);
         }
     } catch (error) {
         showNotification('Error regenerating OWL: ' + error.message, 'error');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Regenerate';
+        btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Regenerate")) + "");
     }
 });
 
@@ -64,11 +64,11 @@ document.getElementById('regenerateOwlBtn')?.addEventListener('click', async fun
 document.getElementById('copyOwlBtn')?.addEventListener('click', function() {
     const owlText = document.getElementById('owlPreview').value;
     if (!owlText || owlText.startsWith('<!-- OWL GENERATION ERROR -->')) {
-        showNotification('No valid OWL content to copy', 'warning');
+        showNotification(window.OB.i18n.t('No valid OWL content to copy'), 'warning');
         return;
     }
     navigator.clipboard.writeText(owlText).then(() => {
-        showNotification('OWL copied to clipboard', 'success', 3000);
+        showNotification(window.OB.i18n.t('OWL copied to clipboard'), 'success', 3000);
     });
 });
 
@@ -76,7 +76,7 @@ document.getElementById('copyOwlBtn')?.addEventListener('click', function() {
 document.getElementById('downloadOwlBtn')?.addEventListener('click', async function() {
     const owlText = document.getElementById('owlPreview').value;
     if (!owlText || owlText.startsWith('<!-- OWL GENERATION ERROR -->')) {
-        showNotification('No valid OWL content to download', 'warning');
+        showNotification(window.OB.i18n.t('No valid OWL content to download'), 'warning');
         return;
     }
     

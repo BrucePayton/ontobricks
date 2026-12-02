@@ -271,7 +271,7 @@ window.BusinessRulesModule = {
             });
             const data = await resp.json();
             if (data.success) {
-                if (typeof showNotification === 'function') showNotification('Rule saved', 'success');
+                if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('Rule saved'), 'success');
                 await this._loadRules(ruleType);
                 this._refreshAllBadges();
             } else {
@@ -280,7 +280,7 @@ window.BusinessRulesModule = {
             return data;
         } catch (e) {
             console.error(`BusinessRulesModule: save ${ruleType} failed`, e);
-            if (typeof showNotification === 'function') showNotification('Save failed', 'error');
+            if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('Save failed'), 'error');
         }
     },
 
@@ -301,7 +301,7 @@ window.BusinessRulesModule = {
             });
             const data = await resp.json();
             if (data.success) {
-                if (typeof showNotification === 'function') showNotification('Rule deleted', 'success');
+                if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('Rule deleted'), 'success');
                 await this._loadRules(ruleType);
                 this._refreshAllBadges();
             }
@@ -373,7 +373,7 @@ window.BusinessRulesModule = {
         if (enabled === false) card.style.opacity = '0.55';
 
         const enabledBadge = enabled === false
-            ? '<span class="badge bg-secondary me-1 br-disabled-badge">disabled</span>'
+            ? ("<span class=\"badge bg-secondary me-1 br-disabled-badge\">" + escapeHtml(window.OB.i18n.t("disabled")) + "</span>")
             : '';
 
         card.innerHTML =
@@ -385,8 +385,8 @@ window.BusinessRulesModule = {
             `  <button class="btn btn-outline-secondary" title="${enabled !== false ? 'Disable' : 'Enable'}">` +
             `    <i class="bi ${enabled !== false ? 'bi-toggle-on text-success' : 'bi-toggle-off text-danger'}"></i>` +
             `  </button>` +
-            `  <button class="btn btn-outline-secondary" title="Edit"><i class="bi bi-pencil"></i></button>` +
-            `  <button class="btn btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>` +
+            `  <button class="btn btn-outline-secondary" title="${escapeHtml(window.OB.i18n.t("Edit"))}"><i class="bi bi-pencil"></i></button>` +
+            `  <button class="btn btn-outline-danger" title="${escapeHtml(window.OB.i18n.t("Delete"))}"><i class="bi bi-trash"></i></button>` +
             `</div>`;
         const btns = card.querySelectorAll('button');
         btns[0].addEventListener('click', onToggle);
@@ -465,8 +465,8 @@ window.BusinessRulesModule = {
         if (!hint) return;
         const isAnd = this._dtGetRowLogic() === 'and';
         hint.innerHTML = isAnd
-            ? 'An instance matches only if it satisfies <strong>every</strong> row'
-            : 'An instance matches if it satisfies <strong>at least one</strong> row';
+            ? (("An instance matches only if it satisfies <strong>" + escapeHtml(window.OB.i18n.t("every")) + "</strong> ") + escapeHtml(window.OB.i18n.t("row")) + "")
+            : ("An instance matches if it satisfies <strong>" + escapeHtml(window.OB.i18n.t("at least one")) + "</strong> " + escapeHtml(window.OB.i18n.t("row")) + "");
     },
 
     _dtRenderGrid() {
@@ -481,7 +481,7 @@ window.BusinessRulesModule = {
         this._dtColumns.forEach((col, ci) => {
             hdr += `<th class="dt-col-header">` +
                 `<select class="form-select form-select-sm" data-dt-hdr-col="${ci}">` +
-                `<option value="">Property…</option>`;
+                `<option value="">${escapeHtml(window.OB.i18n.t("Property…"))}</option>`;
             for (const p of filteredProps) {
                 const pName = p.name || p.label || '';
                 hdr += `<option value="${this._esc(pName)}" ${pName === col.property ? 'selected' : ''}>${this._esc(pName)}</option>`;
@@ -515,7 +515,7 @@ window.BusinessRulesModule = {
                     `<input type="text" class="form-control form-control-sm dt-val-input" value="${this._esc(cond.value)}" data-dt-cell-val data-dt-r="${ri}" data-dt-c="${ci}">` +
                     `</div></td>`;
             });
-            tr += `<td class="text-center"><i class="bi bi-x-circle dt-remove-btn" data-dt-remove-row="${ri}" title="Remove row" role="button" tabindex="0"></i></td>`;
+            tr += `<td class="text-center"><i class="bi bi-x-circle dt-remove-btn" data-dt-remove-row="${ri}" title="${escapeHtml(window.OB.i18n.t("Remove row"))}" role="button" tabindex="0"></i></td>`;
             tr += '</tr>';
             tbody.innerHTML += tr;
         });
@@ -730,7 +730,7 @@ window.BusinessRulesModule = {
             msgEl.classList.remove('d-none');
             if (data.valid) {
                 msgEl.className = 'alert alert-success small py-2';
-                msgEl.textContent = 'Query syntax is valid.';
+                msgEl.textContent = window.OB.i18n.t('Query syntax is valid.');
             } else {
                 msgEl.className = 'alert alert-danger small py-2';
                 msgEl.textContent = (data.errors || []).join('; ') || 'Validation failed';
@@ -738,7 +738,7 @@ window.BusinessRulesModule = {
         } catch (e) {
             msgEl.classList.remove('d-none');
             msgEl.className = 'alert alert-danger small py-2';
-            msgEl.textContent = 'Validation request failed';
+            msgEl.textContent = window.OB.i18n.t('Validation request failed');
         }
     },
 
@@ -914,7 +914,7 @@ window.BusinessRulesModule = {
         if (emptyEl) emptyEl.style.display = 'none';
         if (listEl) listEl.style.display = 'none';
         if (acceptBtn) acceptBtn.classList.add('d-none');
-        if (progressEl) progressEl.textContent = 'Generating business rules…';
+        if (progressEl) progressEl.textContent = window.OB.i18n.t('Generating business rules…');
 
         this._suggestions = { swrl_rules: [], decision_tables: [], sparql_rules: [], aggregate_rules: [] };
         new bootstrap.Modal(document.getElementById('brSuggestModal')).show();
@@ -1055,7 +1055,7 @@ window.BusinessRulesModule = {
         });
 
         if (selectedCount === 0) {
-            if (typeof showNotification === 'function') showNotification('No rules selected', 'warning');
+            if (typeof showNotification === 'function') showNotification(window.OB.i18n.t('No rules selected'), 'warning');
             return;
         }
 

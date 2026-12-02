@@ -160,7 +160,7 @@
         if (extra?.ontologyChanged) {
             const badge = document.createElement('div');
             badge.className = 'assistant-changed-badge';
-            badge.innerHTML = '<i class="bi bi-check-circle-fill"></i> Ontology updated';
+            badge.innerHTML = ("<i class=\"bi bi-check-circle-fill\"></i> " + escapeHtml(window.OB.i18n.t("Ontology updated")) + "");
             body.appendChild(badge);
         }
 
@@ -201,7 +201,7 @@
         div.id = 'assistantThinking';
         div.innerHTML =
             '<div class="assistant-thinking-dots"><span></span><span></span><span></span></div>' +
-            '<span>Thinking…</span>';
+            ("<span>" + escapeHtml(window.OB.i18n.t("Thinking…")) + "</span>");
         container.appendChild(div);
         container.scrollTop = container.scrollHeight;
     }

@@ -3,8 +3,8 @@
 <div class="content-section">
     <div class="section-header d-flex justify-content-between align-items-center mb-4">
         <div class="me-auto">
-            <h4 class="mb-1"><i class="bi bi-box-arrow-in-down me-2"></i>Import R2RML</h4>
-            <p class="text-muted mb-0 small">Import an existing R2RML mapping file to populate entity and relationship mappings.</p>
+            <h4 class="mb-1"><i class="bi bi-box-arrow-in-down me-2"></i>{{ _("Import R2RML") }}</h4>
+            <p class="text-muted mb-0 small">{{ _("Import an existing R2RML mapping file to populate entity and relationship mappings.") }}</p>
         </div>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
                 title="{{ _("Open the mappings discussion") }}" onclick="openMappingDiscussion()">
@@ -13,22 +13,20 @@
     </div>
 
     <div class="ob-tab-content">
-        <h6 class="mb-2"><i class="bi bi-link-45deg"></i> Import R2RML Mapping</h6>
+        <h6 class="mb-2"><i class="bi bi-link-45deg"></i> {{ _("Import R2RML Mapping") }}</h6>
         <p class="text-muted small mb-3">
-            Import an <a href="https://www.w3.org/TR/r2rml/" target="_blank" rel="noopener">R2RML</a>
-            (RDB to RDF Mapping Language) file to load entity and relationship mappings
-            from an existing mapping definition. Supported formats: Turtle (.ttl) and RDF/XML (.rdf).
+            {{ _("Import an") }} <a href="https://www.w3.org/TR/r2rml/" target="_blank" rel="noopener">R2RML</a>
+            {{ _("(RDB to RDF Mapping Language) file to load entity and relationship mappings from an existing mapping definition. Supported formats: Turtle (.ttl) and RDF/XML (.rdf).") }}
         </p>
 
         <div class="alert alert-warning small py-2 mb-3">
             <i class="bi bi-exclamation-triangle me-1"></i>
-            Importing an R2RML file will <strong>replace</strong> the current entity and relationship mappings.
-            Make sure to save your domain first if you want to preserve the current state.
+            {{ _("Importing an R2RML file will") }} <strong>{{ _("replace") }}</strong> {{ _("the current entity and relationship mappings. Make sure to save your domain first if you want to preserve the current state.") }}
         </div>
 
         <div class="d-flex gap-2 flex-wrap">
             <button type="button" class="btn btn-outline-primary btn-sm" id="importR2rmlLocalBtn">
-                <i class="bi bi-hdd"></i> From Local File
+                <i class="bi bi-hdd"></i> {{ _("From Local File") }}
             </button>
         </div>
 

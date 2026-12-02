@@ -61,9 +61,9 @@ function setDesignerViewMode(viewOnly) {
     // Update description text
     if (descEl) {
         if (viewOnly) {
-            descEl.textContent = 'View your ontology visually. Click "Edit" to modify entities and relationships.';
+            descEl.textContent = window.OB.i18n.t('View your ontology visually. Click "Edit" to modify entities and relationships.');
         } else {
-            descEl.textContent = 'Design your ontology by creating entities and relationships visually. Changes are saved automatically.';
+            descEl.textContent = window.OB.i18n.t('Design your ontology by creating entities and relationships visually. Changes are saved automatically.');
         }
     }
     
@@ -466,7 +466,7 @@ async function autoSaveToRegistry() {
     try {
         console.log('[AUTO-SAVE] Saving design changes to registry...');
         if (typeof showNotification === 'function') {
-            showNotification('Auto-saving to registry…', 'info', 3000);
+            showNotification(window.OB.i18n.t('Auto-saving to registry…'), 'info', 3000);
         }
         const response = await fetch('/domain/save-to-uc', {
             method: 'POST',
@@ -479,7 +479,7 @@ async function autoSaveToRegistry() {
             registryDirty = false;
             console.log('[AUTO-SAVE] Registry save successful');
             if (typeof showNotification === 'function') {
-                showNotification('Design auto-saved to registry', 'success', 2500);
+                showNotification(window.OB.i18n.t('Design auto-saved to registry'), 'success', 2500);
             }
         } else {
             console.warn('[AUTO-SAVE] Registry save failed:', data.message);
@@ -1104,7 +1104,7 @@ function showCreateViewDialog() {
         <div class="form-check">
             <input type="checkbox" class="form-check-input" id="copyFromCurrent">
             <label class="form-check-label" for="copyFromCurrent">
-                Copy layout from current view
+                ${escapeHtml(window.OB.i18n.t("Copy layout from current view"))}
             </label>
         </div>
     ` : '';
@@ -1114,19 +1114,19 @@ function showCreateViewDialog() {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>Create New View</h5>
+                        <h5 class="modal-title"><i class="bi bi-plus-circle me-2"></i>${escapeHtml(window.OB.i18n.t("Create New View"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">View Name</label>
-                            <input type="text" class="form-control" id="newViewName" placeholder="Enter view name">
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("View Name"))}</label>
+                            <input type="text" class="form-control" id="newViewName" placeholder="${escapeHtml(window.OB.i18n.t("Enter view name"))}">
                         </div>
                         ${copyOptionHtml}
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary" id="confirmCreateView">Create View</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
+                        <button type="button" class="btn btn-primary" id="confirmCreateView">${escapeHtml(window.OB.i18n.t("Create View"))}</button>
                     </div>
                 </div>
             </div>
@@ -1142,7 +1142,7 @@ function showCreateViewDialog() {
         const copyFrom = (copyCheckbox && copyCheckbox.checked) ? currentDesignView : null;
         
         if (!name) {
-            showNotification('Please enter a view name', 'warning');
+            showNotification(window.OB.i18n.t('Please enter a view name'), 'warning');
             return;
         }
         
@@ -1283,7 +1283,7 @@ function showNewAssistantDialog() {
 
     const classes = (typeof OntologyState !== 'undefined' && OntologyState.config?.classes) || [];
     if (classes.length === 0) {
-        showNotification('No entities available in the ontology yet', 'warning');
+        showNotification(window.OB.i18n.t('No entities available in the ontology yet'), 'warning');
         return;
     }
 
@@ -1312,48 +1312,46 @@ function showNewAssistantDialog() {
             <div class="modal-dialog modal-dialog-centered modal-lg">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-magic me-2"></i>New Assistant — Build a Business View</h5>
+                        <h5 class="modal-title"><i class="bi bi-magic me-2"></i>${escapeHtml(window.OB.i18n.t("New Assistant — Build a Business View"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">View Name</label>
-                            <input type="text" class="form-control" id="assistantViewName" placeholder="Enter a name for the new business view">
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("View Name"))}</label>
+                            <input type="text" class="form-control" id="assistantViewName" placeholder="${escapeHtml(window.OB.i18n.t("Enter a name for the new business view"))}">
                         </div>
                         <div class="row g-3">
                             <div class="col-md-8">
                                 <label class="form-label d-flex justify-content-between align-items-center mb-1">
-                                    <span>Entities</span>
+                                    <span>${escapeHtml(window.OB.i18n.t("Entities"))}</span>
                                     <span class="small">
-                                        <a href="#" id="assistantSelectAll">Select all</a> ·
-                                        <a href="#" id="assistantSelectNone">None</a>
+                                        <a href="#" id="assistantSelectAll">${escapeHtml(window.OB.i18n.t("Select all"))}</a> ·
+                                        <a href="#" id="assistantSelectNone">${escapeHtml(window.OB.i18n.t("None"))}</a>
                                     </span>
                                 </label>
-                                <input type="text" class="form-control form-control-sm mb-2" id="assistantEntitySearch" placeholder="Filter entities…">
+                                <input type="text" class="form-control form-control-sm mb-2" id="assistantEntitySearch" placeholder="${escapeHtml(window.OB.i18n.t("Filter entities…"))}">
                                 <div class="list-group ob-assistant-entity-list">
                                     ${entityRows}
                                 </div>
-                                <div class="form-text"><span id="assistantSelectedCount">0</span> selected</div>
+                                <div class="form-text"><span id="assistantSelectedCount">0</span> ${escapeHtml(window.OB.i18n.t("selected"))}</div>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Neighbour depth</label>
+                                <label class="form-label">${escapeHtml(window.OB.i18n.t("Neighbour depth"))}</label>
                                 <select class="form-select" id="assistantDepth">
-                                    <option value="1">1 hop</option>
-                                    <option value="2" selected>2 hops</option>
-                                    <option value="3">3 hops</option>
+                                    <option value="1">${escapeHtml(window.OB.i18n.t("1 hop"))}</option>
+                                    <option value="2" selected>${escapeHtml(window.OB.i18n.t("2 hops"))}</option>
+                                    <option value="3">${escapeHtml(window.OB.i18n.t("3 hops"))}</option>
                                 </select>
                                 <p class="form-text mb-0">
-                                    The view will include the selected entities plus
-                                    every ontology neighbour reachable within the chosen
-                                    number of hops.
+                                    ${escapeHtml(window.OB.i18n.t("The view will include the selected entities plus every ontology neighbour reachable within the chosen number of hops."))}
                                 </p>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                         <button type="button" class="btn btn-primary" id="confirmAssistantView">
-                            <i class="bi bi-magic me-1"></i>Create View
+                            <i class="bi bi-magic me-1"></i>${escapeHtml(window.OB.i18n.t("Create View"))}
                         </button>
                     </div>
                 </div>
@@ -1401,11 +1399,11 @@ function showNewAssistantDialog() {
         const selected = getChecks().filter(c => c.checked).map(c => c.value);
 
         if (!name) {
-            showNotification('Please enter a view name', 'warning');
+            showNotification(window.OB.i18n.t('Please enter a view name'), 'warning');
             return;
         }
         if (selected.length === 0) {
-            showNotification('Please select at least one entity', 'warning');
+            showNotification(window.OB.i18n.t('Please select at least one entity'), 'warning');
             return;
         }
 
@@ -1499,22 +1497,22 @@ function showRenameViewDialog() {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>Rename View</h5>
+                        <h5 class="modal-title"><i class="bi bi-pencil me-2"></i>${escapeHtml(window.OB.i18n.t("Rename View"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Current Name</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Current Name"))}</label>
                             <input type="text" class="form-control" value="${currentDesignView}" disabled>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">New Name</label>
-                            <input type="text" class="form-control" id="renameViewName" placeholder="Enter new name">
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("New Name"))}</label>
+                            <input type="text" class="form-control" id="renameViewName" placeholder="${escapeHtml(window.OB.i18n.t("Enter new name"))}">
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-primary" id="confirmRenameView">Rename</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
+                        <button type="button" class="btn btn-primary" id="confirmRenameView">${escapeHtml(window.OB.i18n.t("Rename"))}</button>
                     </div>
                 </div>
             </div>
@@ -1528,7 +1526,7 @@ function showRenameViewDialog() {
         const newName = document.getElementById('renameViewName').value.trim();
         
         if (!newName) {
-            showNotification('Please enter a new name', 'warning');
+            showNotification(window.OB.i18n.t('Please enter a new name'), 'warning');
             return;
         }
         
@@ -1569,7 +1567,7 @@ function showDeleteViewDialog() {
     // Warn when this is the last remaining view.
     const viewCount = document.getElementById('designViewSelector')?.options.length || 0;
     const lastViewNote = viewCount <= 1
-        ? '<p class="text-warning small mb-0 mt-2"><i class="bi bi-exclamation-triangle me-1"></i>This is the last view — deleting it leaves no Business View until you create a new one.</p>'
+        ? ("<p class=\"text-warning small mb-0 mt-2\"><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("This is the last view — deleting it leaves no Business View until you create a new one.")) + "</p>")
         : '';
 
     const modalHtml = `
@@ -1577,17 +1575,17 @@ function showDeleteViewDialog() {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header bg-danger text-white">
-                        <h5 class="modal-title"><i class="bi bi-trash me-2"></i>Delete View</h5>
+                        <h5 class="modal-title"><i class="bi bi-trash me-2"></i>${escapeHtml(window.OB.i18n.t("Delete View"))}</h5>
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
-                        <p>Are you sure you want to delete the view <strong>"${currentDesignView}"</strong>?</p>
-                        <p class="text-muted mb-0">This action cannot be undone. The entities and relationships will still exist in the ontology.</p>
+                        <p>${escapeHtml(window.OB.i18n.t("Are you sure you want to delete the view"))} <strong>"${currentDesignView}"</strong>?</p>
+                        <p class="text-muted mb-0">${escapeHtml(window.OB.i18n.t("This action cannot be undone. The entities and relationships will still exist in the ontology."))}</p>
                         ${lastViewNote}
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-danger" id="confirmDeleteView">Delete View</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
+                        <button type="button" class="btn btn-danger" id="confirmDeleteView">${escapeHtml(window.OB.i18n.t("Delete View"))}</button>
                     </div>
                 </div>
             </div>
@@ -1611,7 +1609,7 @@ function showDeleteViewDialog() {
                 modal.hide();
                 currentDesignView = data.current_view;
                 await refreshViewList();
-                showNotification('View deleted', 'success', 2000);
+                showNotification(window.OB.i18n.t('View deleted'), 'success', 2000);
 
                 if (data.current_view) {
                     // Load the new current view
@@ -1705,7 +1703,7 @@ function showSaveIndicator(message) {
 async function loadOntologyIntoDesigner(showAlert = true) {
     if (!ontologyDesigner) {
         if (showAlert) {
-            showNotification('Designer not initialized. Please switch to the Design tab first.', 'warning');
+            showNotification(window.OB.i18n.t('Designer not initialized. Please switch to the Design tab first.'), 'warning');
         }
         return false;
     }
@@ -1987,7 +1985,7 @@ async function loadOntologyIntoDesigner(showAlert = true) {
         
         if (classes.length === 0) {
             if (showAlert) {
-                showNotification('No entities defined in the ontology. Please add entities in the Entities tab first.', 'info');
+                showNotification(window.OB.i18n.t('No entities defined in the ontology. Please add entities in the Entities tab first.'), 'info');
             }
             console.log('No classes to load into designer');
             isLoadingData = false;
@@ -2116,7 +2114,7 @@ async function loadOntologyIntoDesigner(showAlert = true) {
         return true;
     } else {
         if (showAlert) {
-            showNotification('No ontology loaded. Please load an ontology first from the General tab.', 'warning');
+            showNotification(window.OB.i18n.t('No ontology loaded. Please load an ontology first from the General tab.'), 'warning');
         }
         console.log('OntologyState not available');
         isLoadingData = false;
@@ -2130,7 +2128,7 @@ async function loadOntologyIntoDesigner(showAlert = true) {
 function createGroupFromView() {
     if (window.isActiveVersion === false) return;
     if (!ontologyDesigner) {
-        showNotification('No view is loaded.', 'warning');
+        showNotification(window.OB.i18n.t('No view is loaded.'), 'warning');
         return;
     }
 
@@ -2142,7 +2140,7 @@ function createGroupFromView() {
     ).filter(Boolean);
 
     if (memberNames.length === 0) {
-        showNotification('This view has no visible entities to group.', 'warning');
+        showNotification(window.OB.i18n.t('This view has no visible entities to group.'), 'warning');
         return;
     }
     const viewName = currentDesignView || 'default';
@@ -2160,35 +2158,35 @@ function createGroupFromView() {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-collection me-2"></i>Create Group from View</h5>
+                        <h5 class="modal-title"><i class="bi bi-collection me-2"></i>${escapeHtml(window.OB.i18n.t("Create Group from View"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Group Name</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Group Name"))}</label>
                             <input type="text" class="form-control" id="groupFromViewName"
-                                   value="${defaultGroupName}" placeholder="URI-safe identifier">
+                                   value="${defaultGroupName}" placeholder="${escapeHtml(window.OB.i18n.t("URI-safe identifier"))}">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Label</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Label"))}</label>
                             <input type="text" class="form-control" id="groupFromViewLabel"
-                                   value="${viewName}" placeholder="Display label">
+                                   value="${viewName}" placeholder="${escapeHtml(window.OB.i18n.t("Display label"))}">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Color</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Color"))}</label>
                             <input type="color" class="form-control form-control-color" id="groupFromViewColor" value="#4A90D9">
                         </div>
                         <div>
-                            <label class="form-label">Members (${memberNames.length} entities from this view)</label>
+                            <label class="form-label">${escapeHtml(window.OB.i18n.t("Members ("))}${memberNames.length} entities from this view)</label>
                             <div class="border rounded p-2" style="max-height:180px;overflow-y:auto;">
                                 ${entityListHtml}
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                         <button type="button" class="btn btn-warning" id="confirmCreateGroupFromView">
-                            <i class="bi bi-collection me-1"></i>Create Group
+                            <i class="bi bi-collection me-1"></i>${escapeHtml(window.OB.i18n.t("Create Group"))}
                         </button>
                     </div>
                 </div>
@@ -2204,7 +2202,7 @@ function createGroupFromView() {
         const color = document.getElementById('groupFromViewColor').value;
 
         if (!name) {
-            showNotification('Group name is required.', 'warning');
+            showNotification(window.OB.i18n.t('Group name is required.'), 'warning');
             return;
         }
 
@@ -2222,7 +2220,7 @@ function createGroupFromView() {
 
             if (data.success) {
                 modal.hide();
-                showNotification('Group "' + name + '" created with ' + memberNames.length + ' members.', 'success', 4000);
+                showNotification(window.OB.i18n.t('Group "') + name + '" created with ' + memberNames.length + ' members.', 'success', 4000);
             } else {
                 showNotification(data.message || 'Failed to create group.', 'error');
             }

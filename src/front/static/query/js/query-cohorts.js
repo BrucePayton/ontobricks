@@ -64,7 +64,7 @@ const CohortModule = {
     _populateClassSelect() {
         const sel = document.getElementById('cohortClassUri');
         if (!sel) return;
-        sel.innerHTML = '<option value="">— select an entity —</option>';
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("— select an entity —")) + "</option>");
         const classes = (this.classes || []).slice().sort((a, b) =>
             (a.label || a.name || a.uri || '').localeCompare(b.label || b.name || b.uri || '')
         );
@@ -199,7 +199,7 @@ const CohortModule = {
             );
             const name = r.label || r.id;
             const ucIcon = r.output && r.output.uc_table && r.output.uc_table.table_name
-                ? '<i class="bi bi-database-fill ms-1" title="UC table configured"></i>'
+                ? ("<i class=\"bi bi-database-fill ms-1\" title=\"" + escapeHtml(window.OB.i18n.t("UC table configured")) + "\"></i>")
                 : '';
             row.innerHTML = `
                 <button type="button" class="cohort-rule-item-main">
@@ -212,7 +212,7 @@ const CohortModule = {
                     </div>
                 </button>
                 ${onRunPage
-                    ? `<a class="cohort-rule-edit" title="View / edit rule definition"
+                    ? `<a class="cohort-rule-edit" title="${escapeHtml(window.OB.i18n.t("View / edit rule definition"))}"
                           href="/ontology/?section=cohorts&rule=${encodeURIComponent(r.id)}">
                            <i class="bi bi-pencil-square"></i>
                        </a>`
@@ -267,12 +267,12 @@ const CohortModule = {
             const onRunPage = !document.getElementById('cohortRuleLabel');
             body.innerHTML = onRunPage
                 ? `<div class="text-muted small fst-italic py-3">
-                       Pick a rule from the right pane and click
-                       <em>Preview cohorts</em>.
+                       ${escapeHtml(window.OB.i18n.t("Pick a rule from the right pane and click"))}
+                       <em>${escapeHtml(window.OB.i18n.t("Preview cohorts"))}</em>.
                    </div>`
                 : `<div class="text-muted small fst-italic py-3">
-                       No preview yet. Run <em>Preview cohorts</em> from the
-                       <strong>Build rule</strong> tab to see results here.
+                       ${escapeHtml(window.OB.i18n.t("No preview yet. Run"))} <em>${escapeHtml(window.OB.i18n.t("Preview cohorts"))}</em> ${escapeHtml(window.OB.i18n.t("from the"))}
+                       <strong>${escapeHtml(window.OB.i18n.t("Build rule"))}</strong> ${escapeHtml(window.OB.i18n.t("tab to see results here."))}
                    </div>`;
         }
         const explainResult = document.getElementById('cohortExplainResult');
@@ -296,8 +296,8 @@ const CohortModule = {
             el.innerHTML = `
                 <div class="alert alert-light border small mb-0">
                     <i class="bi bi-info-circle me-1"></i>
-                    No rule selected. Pick a saved rule from the
-                    <em>Saved rules</em> list on the right.
+                    ${escapeHtml(window.OB.i18n.t("No rule selected. Pick a saved rule from the"))}
+                    <em>${escapeHtml(window.OB.i18n.t("Saved rules"))}</em> ${escapeHtml(window.OB.i18n.t("list on the right."))}
                 </div>`;
             return;
         }
@@ -321,7 +321,7 @@ const CohortModule = {
         }
         const ucCell = outParts.length
             ? outParts.join(' + ')
-            : '<span class="text-muted">no outputs</span>';
+            : ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("no outputs")) + "</span>");
         // The bare rule id (snake-cased slug for legacy rules, camelCase
         // for new ones) used to render as a small code chip on the
         // right-hand side of the title row, but it duplicated the
@@ -625,7 +625,7 @@ const CohortModule = {
         list.innerHTML = '';
         const links = this.rule.links || [];
         if (!links.length) {
-            list.innerHTML = '<div class="text-muted small fst-italic">No linkage rules — every compatible pair will be linked directly.</div>';
+            list.innerHTML = ("<div class=\"text-muted small fst-italic\">" + escapeHtml(window.OB.i18n.t("No linkage rules — every compatible pair will be linked directly.")) + "</div>");
             return;
         }
         for (let i = 0; i < links.length; i++) {
@@ -706,9 +706,9 @@ const CohortModule = {
         const rootLabel = this._classLabelByUri(rootUri) || 'entity?';
         card.innerHTML = `
             <div class="cohort-link-card-header">
-                <span class="cohort-link-card-title">Path ${linkIdx + 1}</span>
+                <span class="cohort-link-card-title">${escapeHtml(window.OB.i18n.t("Path"))} ${linkIdx + 1}</span>
                 <button class="btn btn-sm btn-link text-danger p-0 cohort-link-del"
-                        title="Remove path">
+                        title="${escapeHtml(window.OB.i18n.t("Remove path"))}">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
@@ -718,12 +718,12 @@ const CohortModule = {
                     <span class="cohort-class-chip cohort-class-chip-root">
                         ${this._esc(rootLabel)}
                     </span>
-                    <span class="cohort-tree-root-hint">source</span>
+                    <span class="cohort-tree-root-hint">${escapeHtml(window.OB.i18n.t("source"))}</span>
                 </div>
                 <div class="cohort-tree-hops cohort-tree-hops-root"></div>
             </div>
             <button class="btn btn-sm btn-link cohort-hop-add ps-0 mt-1">
-                <i class="bi bi-plus-lg me-1"></i>Add hop
+                <i class="bi bi-plus-lg me-1"></i>${escapeHtml(window.OB.i18n.t("Add hop"))}
             </button>
         `;
         const rootHopList = card.querySelector('.cohort-tree-hops-root');
@@ -769,7 +769,7 @@ const CohortModule = {
             : 'cohort-class-chip';
         wrap.innerHTML = `
             <div class="cohort-tree-edge">
-                <span class="cohort-tree-edge-prefix">via</span>
+                <span class="cohort-tree-edge-prefix">${escapeHtml(window.OB.i18n.t("via"))}</span>
                 <select class="form-select form-select-sm cohort-input cohort-hop-via"
                         ${viaDisabled ? 'disabled' : ''}>
                     <option value="">${viaDisabled
@@ -800,11 +800,11 @@ const CohortModule = {
                         }).join('')}
                     </select>
                 </span>
-                ${isTerminal ? '<span class="cohort-hop-terminal-badge" title="Two members are linked when they reach the same instance of this entity">shared</span>' : ''}
+                ${isTerminal ? ("<span class=\"cohort-hop-terminal-badge\" title=\"" + escapeHtml(window.OB.i18n.t("Two members are linked when they reach the same instance of this entity")) + "\">" + escapeHtml(window.OB.i18n.t("shared")) + "</span>") : ''}
                 ${whereCount ? `<span class="cohort-hop-where-badge" title="${whereCount} where filter${whereCount === 1 ? '' : 's'} on this hop">
                     <i class="bi bi-funnel-fill"></i>${whereCount}
                 </span>` : ''}
-                ${hopIdx > 0 ? `<button class="btn btn-sm btn-link text-danger cohort-hop-del p-0 ms-auto" title="Remove hop">
+                ${hopIdx > 0 ? `<button class="btn btn-sm btn-link text-danger cohort-hop-del p-0 ms-auto" title="${escapeHtml(window.OB.i18n.t("Remove hop"))}">
                     <i class="bi bi-x-lg"></i>
                 </button>` : ''}
             </div>
@@ -839,17 +839,17 @@ const CohortModule = {
         const headerHtml = `
             <div class="cohort-hop-where-header">
                 <span class="cohort-hop-where-title">
-                    where this <strong>${this._esc(targetLabel)}</strong>…
+                    ${escapeHtml(window.OB.i18n.t("where this"))} <strong>${this._esc(targetLabel)}</strong>…
                 </span>
                 <div class="cohort-hop-where-actions">
                     <button class="btn btn-sm btn-link p-0 cohort-hop-where-add" data-type="value_equals" ${disabled ? 'disabled' : ''}>
-                        <i class="bi bi-plus-lg"></i> equals
+                        <i class="bi bi-plus-lg"></i> ${escapeHtml(window.OB.i18n.t("equals"))}
                     </button>
                     <button class="btn btn-sm btn-link p-0 cohort-hop-where-add" data-type="value_in" ${disabled ? 'disabled' : ''}>
-                        <i class="bi bi-plus-lg"></i> in any
+                        <i class="bi bi-plus-lg"></i> ${escapeHtml(window.OB.i18n.t("in any"))}
                     </button>
                     <button class="btn btn-sm btn-link p-0 cohort-hop-where-add" data-type="value_range" ${disabled ? 'disabled' : ''}>
-                        <i class="bi bi-plus-lg"></i> between
+                        <i class="bi bi-plus-lg"></i> ${escapeHtml(window.OB.i18n.t("between"))}
                     </button>
                 </div>
             </div>
@@ -859,7 +859,7 @@ const CohortModule = {
         const where = hop.where || [];
         if (!where.length) {
             list.innerHTML = `<div class="text-muted small fst-italic">
-                No filter — every ${this._esc(targetLabel)} reachable through <code>${this._esc(this._localName(hop.via) || '?')}</code> qualifies.
+                ${escapeHtml(window.OB.i18n.t("No filter — every"))} ${this._esc(targetLabel)} reachable through <code>${this._esc(this._localName(hop.via) || '?')}</code> ${escapeHtml(window.OB.i18n.t("qualifies."))}
             </div>`;
         } else {
             for (let w = 0; w < where.length; w++) {
@@ -882,32 +882,32 @@ const CohortModule = {
         }).join('');
         const propSelect = `
             <select class="form-select form-select-sm cohort-input cohort-hop-where-prop">
-                <option value="">— property —</option>
+                <option value="">${escapeHtml(window.OB.i18n.t("— property —"))}</option>
                 ${propOptions}
             </select>
         `;
         let inner = '';
         if (w.type === 'value_equals') {
-            inner = `${propSelect}<span class="cohort-row-label">equal to</span>
+            inner = `${propSelect}<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("equal to"))}</span>
                 <input type="text" class="form-control form-control-sm cohort-input cohort-hop-where-value"
-                       value="${this._esc(w.value ?? '')}" placeholder="value">
-                <button class="btn btn-sm btn-outline-secondary cohort-hop-where-sample" title="Sample values from graph">
+                       value="${this._esc(w.value ?? '')}" placeholder="${escapeHtml(window.OB.i18n.t("value"))}">
+                <button class="btn btn-sm btn-outline-secondary cohort-hop-where-sample" title="${escapeHtml(window.OB.i18n.t("Sample values from graph"))}">
                     <i class="bi bi-arrow-down-square"></i>
                 </button>`;
         } else if (w.type === 'value_in') {
-            inner = `${propSelect}<span class="cohort-row-label">in any of</span>
+            inner = `${propSelect}<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("in any of"))}</span>
                 <input type="text" class="form-control form-control-sm cohort-input cohort-hop-where-values"
-                       value="${this._esc((w.values || []).join(', '))}" placeholder="comma-separated values">`;
+                       value="${this._esc((w.values || []).join(', '))}" placeholder="${escapeHtml(window.OB.i18n.t("comma-separated values"))}">`;
         } else if (w.type === 'value_range') {
-            inner = `${propSelect}<span class="cohort-row-label">between</span>
+            inner = `${propSelect}<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("between"))}</span>
                 <input type="number" class="form-control form-control-sm cohort-input cohort-hop-where-min"
-                       value="${w.min ?? ''}" placeholder="min">
-                <span class="cohort-row-label">and</span>
+                       value="${w.min ?? ''}" placeholder="${escapeHtml(window.OB.i18n.t("min"))}">
+                <span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("and"))}</span>
                 <input type="number" class="form-control form-control-sm cohort-input cohort-hop-where-max"
-                       value="${w.max ?? ''}" placeholder="max">`;
+                       value="${w.max ?? ''}" placeholder="${escapeHtml(window.OB.i18n.t("max"))}">`;
         }
         row.innerHTML = `${inner}
-            <button class="btn btn-sm btn-link text-danger cohort-hop-where-del" title="Remove filter">
+            <button class="btn btn-sm btn-link text-danger cohort-hop-where-del" title="${escapeHtml(window.OB.i18n.t("Remove filter"))}">
                 <i class="bi bi-x-lg"></i>
             </button>`;
         const propEl = row.querySelector('.cohort-hop-where-prop');
@@ -972,7 +972,7 @@ const CohortModule = {
         list.innerHTML = '';
         const items = this.rule.compatibility || [];
         if (!items.length) {
-            list.innerHTML = '<div class="text-muted small fst-italic">No compatibility constraints — every member of the entity is eligible.</div>';
+            list.innerHTML = ("<div class=\"text-muted small fst-italic\">" + escapeHtml(window.OB.i18n.t("No compatibility constraints — every member of the entity is eligible.")) + "</div>");
             return;
         }
         for (let i = 0; i < items.length; i++) {
@@ -981,7 +981,7 @@ const CohortModule = {
             row.className = 'cohort-row';
             const propSelect = `
                 <select class="form-select form-select-sm cohort-input cohort-compat-prop" data-idx="${i}">
-                    <option value="">— property —</option>
+                    <option value="">${escapeHtml(window.OB.i18n.t("— property —"))}</option>
                     ${this._dataPropsForClass(this.rule.class_uri || '').map(p => {
                         const uri = p.uri || p.iri || p.id || '';
                         const lbl = p.label || p.name || uri;
@@ -991,29 +991,29 @@ const CohortModule = {
             `;
             let inner = '';
             if (cc.type === 'same_value') {
-                inner = `<span class="cohort-row-label">same value of</span>${propSelect}`;
+                inner = `<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("same value of"))}</span>${propSelect}`;
             } else if (cc.type === 'value_equals') {
-                inner = `${propSelect}<span class="cohort-row-label">equal to</span>
+                inner = `${propSelect}<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("equal to"))}</span>
                     <input type="text" class="form-control form-control-sm cohort-input cohort-compat-value"
-                           data-idx="${i}" value="${this._esc(cc.value ?? '')}" placeholder="value">
-                    <button class="btn btn-sm btn-outline-secondary cohort-sample" data-idx="${i}" title="Sample values from graph">
+                           data-idx="${i}" value="${this._esc(cc.value ?? '')}" placeholder="${escapeHtml(window.OB.i18n.t("value"))}">
+                    <button class="btn btn-sm btn-outline-secondary cohort-sample" data-idx="${i}" title="${escapeHtml(window.OB.i18n.t("Sample values from graph"))}">
                         <i class="bi bi-arrow-down-square"></i>
                     </button>`;
             } else if (cc.type === 'value_in') {
-                inner = `${propSelect}<span class="cohort-row-label">in any of</span>
+                inner = `${propSelect}<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("in any of"))}</span>
                     <input type="text" class="form-control form-control-sm cohort-input cohort-compat-values"
                            data-idx="${i}" value="${this._esc((cc.values || []).join(', '))}"
-                           placeholder="comma-separated values">`;
+                           placeholder="${escapeHtml(window.OB.i18n.t("comma-separated values"))}">`;
             } else if (cc.type === 'value_range') {
-                inner = `${propSelect}<span class="cohort-row-label">between</span>
+                inner = `${propSelect}<span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("between"))}</span>
                     <input type="number" class="form-control form-control-sm cohort-input cohort-compat-min"
-                           data-idx="${i}" value="${cc.min ?? ''}" placeholder="min">
-                    <span class="cohort-row-label">and</span>
+                           data-idx="${i}" value="${cc.min ?? ''}" placeholder="${escapeHtml(window.OB.i18n.t("min"))}">
+                    <span class="cohort-row-label">${escapeHtml(window.OB.i18n.t("and"))}</span>
                     <input type="number" class="form-control form-control-sm cohort-input cohort-compat-max"
-                           data-idx="${i}" value="${cc.max ?? ''}" placeholder="max">`;
+                           data-idx="${i}" value="${cc.max ?? ''}" placeholder="${escapeHtml(window.OB.i18n.t("max"))}">`;
             }
             row.innerHTML = `${inner}
-                <button class="btn btn-sm btn-link text-danger cohort-row-del" data-idx="${i}" title="Remove">
+                <button class="btn btn-sm btn-link text-danger cohort-row-del" data-idx="${i}" title="${escapeHtml(window.OB.i18n.t("Remove"))}">
                     <i class="bi bi-x-lg"></i>
                 </button>`;
             list.appendChild(row);
@@ -1137,7 +1137,7 @@ const CohortModule = {
         const stats = data.stats || {};
         const html = `
             <div class="cohort-preview-summary mb-2">
-                <div><strong>${cohorts.length}</strong> cohorts</div>
+                <div><strong>${cohorts.length}</strong> ${escapeHtml(window.OB.i18n.t("cohorts"))}</div>
                 <div class="small text-muted">
                     ${stats.grouped_member_count ?? 0} of ${stats.class_member_count ?? 0} members grouped
                     · ${stats.edge_count ?? 0} edges
@@ -1150,9 +1150,9 @@ const CohortModule = {
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <span class="badge bg-primary bg-opacity-75">#${c.idx}</span>
-                                <strong>${c.size}</strong> members
+                                <strong>${c.size}</strong> ${escapeHtml(window.OB.i18n.t("members"))}
                             </div>
-                            <code class="small text-muted" title="Cohort group hash">${this._esc(this._localName(c.id))}</code>
+                            <code class="small text-muted" title="${escapeHtml(window.OB.i18n.t("Cohort group hash"))}">${this._esc(this._localName(c.id))}</code>
                         </div>
                         <ul class="cohort-preview-members">
                             ${(c.members || []).slice(0, 5).map(m =>
@@ -1204,7 +1204,7 @@ const CohortModule = {
                 ${badge}
                 ${sub ? `<code class="cohort-preview-member-id">${this._esc(sub)}</code>` : ''}
                 ${uri ? `<span class="cohort-preview-member-uri"
-                              title="Entity URI — click to copy"
+                              title="${escapeHtml(window.OB.i18n.t("Entity URI — click to copy"))}"
                               data-copy="${this._esc(uri)}">(${this._esc(uri)})</span>` : ''}
             </li>
         `;
@@ -1221,7 +1221,7 @@ const CohortModule = {
                 try {
                     await navigator.clipboard.writeText(uri);
                     const prev = node.textContent;
-                    node.textContent = 'copied ✓';
+                    node.textContent = window.OB.i18n.t('copied ✓');
                     node.classList.add('copied');
                     setTimeout(() => {
                         node.textContent = prev;
@@ -1435,7 +1435,7 @@ const CohortModule = {
         this._renderProbeStatus(`
             <div class="text-success">
                 <i class="bi bi-magic me-1"></i>
-                Picked <code>${this._esc(fq || '(empty)')}</code>
+                ${escapeHtml(window.OB.i18n.t("Picked"))} <code>${this._esc(fq || '(empty)')}</code>
                 ${provenanceText ? `<span class="text-muted">(${this._esc(provenanceText)})</span>` : ''}
             </div>
         `);
@@ -1517,8 +1517,8 @@ const CohortModule = {
         `).join('');
         const okAll = resp.data.ok === true;
         const headline = okAll
-            ? '<div class="text-success mb-1"><i class="bi bi-shield-check me-1"></i>Write access looks good.</div>'
-            : '<div class="text-danger mb-1"><i class="bi bi-shield-exclamation me-1"></i>Write access has issues — see below.</div>';
+            ? ("<div class=\"text-success mb-1\"><i class=\"bi bi-shield-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Write access looks good.")) + "</div>")
+            : ("<div class=\"text-danger mb-1\"><i class=\"bi bi-shield-exclamation me-1\"></i>" + escapeHtml(window.OB.i18n.t("Write access has issues — see below.")) + "</div>");
         this._renderProbeStatus(headline + rowsHtml);
         this._notify(
             okAll ? 'Write access OK' : 'Write access has issues',
@@ -1600,7 +1600,7 @@ const CohortModule = {
             ? `<div class="form-check mb-2">
                    <input class="form-check-input" type="checkbox" id="cohortDoUC" checked>
                    <label class="form-check-label cohort-mat-label" for="cohortDoUC">
-                       <strong>Unity Catalog table</strong>
+                       <strong>${escapeHtml(window.OB.i18n.t("Unity Catalog table"))}</strong>
                        <span class="text-muted">— ${memberCount} row${memberCount === 1 ? '' : 's'} (one per cohort member)</span>
                        <div class="cohort-mat-target small text-muted mt-1">
                            <i class="bi bi-arrow-right me-1"></i>
@@ -1623,7 +1623,7 @@ const CohortModule = {
             ? `<div class="form-check mb-2">
                    <input class="form-check-input" type="checkbox" id="cohortDoGraph" checked>
                    <label class="form-check-label cohort-mat-label" for="cohortDoGraph">
-                       <strong>Graph triples</strong>
+                       <strong>${escapeHtml(window.OB.i18n.t("Graph triples"))}</strong>
                        <span class="text-muted">— ${totalTriples} triple${totalTriples === 1 ? '' : 's'}</span>
                        <div class="cohort-mat-breakdown small text-muted mt-1">
                            ${cohortCount} cohort${cohortCount === 1 ? '' : 's'} × 4 metadata
@@ -1631,7 +1631,7 @@ const CohortModule = {
                            + ${membershipTriples} membership triple${membershipTriples === 1 ? '' : 's'}
                        </div>
                        <div class="cohort-mat-target small text-muted mt-1">
-                           Membership predicate: <code>${inCohortPred}</code>
+                           ${escapeHtml(window.OB.i18n.t("Membership predicate:"))} <code>${inCohortPred}</code>
                        </div>
                    </label>
                </div>`
@@ -1640,7 +1640,7 @@ const CohortModule = {
             ${graphLine}${ucLine}
             <div class="text-muted small mt-2 border-top pt-2">
                 <i class="bi bi-arrow-repeat me-1"></i>
-                Replaces previous outputs for this rule (idempotent — old triples are deleted first).
+                ${escapeHtml(window.OB.i18n.t("Replaces previous outputs for this rule (idempotent — old triples are deleted first)."))}
             </div>
         `;
         new bootstrap.Modal('#cohortMaterializeModal').show();
@@ -1681,12 +1681,11 @@ const CohortModule = {
         if (!target) return;
         if (!(this.rule.links || []).length) {
             target.innerHTML = `<div class="text-muted">
-                No linkage rules — every compatible pair is linked directly,
-                so there's no path to trace.
+                ${escapeHtml(window.OB.i18n.t("No linkage rules — every compatible pair is linked directly, so there's no path to trace."))}
             </div>`;
             return;
         }
-        target.innerHTML = `<div class="text-muted">Computing trace…</div>`;
+        target.innerHTML = `<div class="text-muted">${escapeHtml(window.OB.i18n.t("Computing trace…"))}</div>`;
         try {
             const r = await fetch('/dtwin/cohorts/preview/path-trace', {
                 method: 'POST',
@@ -1715,12 +1714,12 @@ const CohortModule = {
         const survivors = data.survivor_count ?? 0;
         const links = data.links || [];
         const head = `<div class="cohort-trace-head small text-muted mb-2">
-            Stage 1: <strong>${memberCount}</strong> ${this._esc(this._localName(data.class_uri || ''))} members
-            → Stage 3a: <strong>${survivors}</strong> survivor${survivors === 1 ? '' : 's'}
+            ${escapeHtml(window.OB.i18n.t("Stage 1:"))} <strong>${memberCount}</strong> ${this._esc(this._localName(data.class_uri || ''))} members
+            → Stage 3a: <strong>${survivors}</strong> ${escapeHtml(window.OB.i18n.t("survivor"))}${survivors === 1 ? '' : 's'}
             after compatibility.
         </div>`;
         if (!links.length) {
-            return head + `<div class="text-muted small">No links to trace.</div>`;
+            return head + `<div class="text-muted small">${escapeHtml(window.OB.i18n.t("No links to trace."))}</div>`;
         }
         const cards = links.map((lt, i) => this._renderTraceLink(lt, i)).join('');
         return head + cards;
@@ -1732,7 +1731,7 @@ const CohortModule = {
         const totalEdges = lt.edge_count ?? 0;
         const summary = totalEdges > 0
             ? `<span class="badge bg-success bg-opacity-25 text-success">${totalEdges} edge${totalEdges === 1 ? '' : 's'}</span>`
-            : `<span class="badge bg-danger bg-opacity-25 text-danger">0 edges</span>`;
+            : `<span class="badge bg-danger bg-opacity-25 text-danger">${escapeHtml(window.OB.i18n.t("0 edges"))}</span>`;
         const rows = hops.map((h, k) => {
             const collapse = collapsedAt === k;
             const dropped = (h.dropped_type || 0) + (h.dropped_where || 0);
@@ -1758,7 +1757,7 @@ const CohortModule = {
         const diag = collapsedAt >= 0
             ? `<div class="cohort-trace-diag small mt-2">
                 <i class="bi bi-info-circle text-danger me-1"></i>
-                Path collapses at hop ${collapsedAt + 1}
+                ${escapeHtml(window.OB.i18n.t("Path collapses at hop"))} ${collapsedAt + 1}
                 (<code>${this._esc(this._localName(hops[collapsedAt].via) || '?')}</code>
                 → <code>${this._esc(this._localName(hops[collapsedAt].target_class) || '?')}</code>):
                 ${hops[collapsedAt].in_frontier === 0
@@ -1766,9 +1765,9 @@ const CohortModule = {
                     : hops[collapsedAt].neighbours_raw === 0
                         ? 'no neighbours found via this predicate. Check the predicate URI and whether your data actually uses it.'
                         : (hops[collapsedAt].dropped_type === hops[collapsedAt].neighbours_raw
-                            ? "every neighbour was rejected by <code>target_class</code>. The hop's target entity URI probably doesn't match the URIs used in <code>rdf:type</code> triples."
+                            ? ("every neighbour was rejected by <code>target_class</code>" + escapeHtml(window.OB.i18n.t(". The hop's target entity URI probably doesn't match the URIs used in")) + " <code>rdf:type</code> " + escapeHtml(window.OB.i18n.t("triples.")) + "")
                             : (hops[collapsedAt].dropped_where === (hops[collapsedAt].neighbours_raw - hops[collapsedAt].dropped_type)
-                                ? 'every neighbour was rejected by the hop <code>where</code> filter. Check the property URI, the literal value (case / type), and the <code>allow_missing</code> flag.'
+                                ? ("every neighbour was rejected by the hop <code>where</code> " + escapeHtml(window.OB.i18n.t("filter. Check the property URI, the literal value (case / type), and the")) + " <code>allow_missing</code> " + escapeHtml(window.OB.i18n.t("flag.")) + "")
                                 : 'a mix of filters dropped every neighbour — open the rule JSON and confirm each filter against actual data.')
                             )
                     }
@@ -1777,18 +1776,18 @@ const CohortModule = {
         return `<div class="cohort-trace-link card mb-2">
             <div class="card-body p-2">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <strong class="small">Path ${idx + 1}</strong>
+                    <strong class="small">${escapeHtml(window.OB.i18n.t("Path"))} ${idx + 1}</strong>
                     ${summary}
                 </div>
                 <table class="table table-sm cohort-trace-table mb-0 small">
                     <thead>
                         <tr class="text-muted">
                             <th>#</th>
-                            <th>hop</th>
-                            <th class="text-end" title="distinct nodes at hop entry">in</th>
-                            <th class="text-end" title="raw outbound (subject, predicate) edges">raw</th>
-                            <th class="text-end" title="rejected by target_class + where">drop</th>
-                            <th class="text-end" title="distinct surviving neighbours">out</th>
+                            <th>${escapeHtml(window.OB.i18n.t("hop"))}</th>
+                            <th class="text-end" title="${escapeHtml(window.OB.i18n.t("distinct nodes at hop entry"))}">${escapeHtml(window.OB.i18n.t("in"))}</th>
+                            <th class="text-end" title="${escapeHtml(window.OB.i18n.t("raw outbound (subject, predicate) edges"))}">${escapeHtml(window.OB.i18n.t("raw"))}</th>
+                            <th class="text-end" title="${escapeHtml(window.OB.i18n.t("rejected by target_class + where"))}">${escapeHtml(window.OB.i18n.t("drop"))}</th>
+                            <th class="text-end" title="${escapeHtml(window.OB.i18n.t("distinct surviving neighbours"))}">${escapeHtml(window.OB.i18n.t("out"))}</th>
                         </tr>
                     </thead>
                     <tbody>${rows}</tbody>
@@ -1824,18 +1823,16 @@ const CohortModule = {
             html = `<div class="text-muted small">${this._esc(data.reason || 'Not in target entity.')}</div>`;
         } else if (data.in_cohort) {
             html = `<div class="small">
-                <strong>${this._esc(this._localName(target))}</strong> is in cohort #${data.in_cohort.idx}
+                <strong>${this._esc(this._localName(target))}</strong> ${escapeHtml(window.OB.i18n.t("is in cohort #"))}${data.in_cohort.idx}
                 (size ${data.in_cohort.size}).
             </div>`;
         } else {
             const failing = data.failing_constraints || [];
             html = `<div class="small">
-                <strong>${this._esc(this._localName(target))}</strong> did not end up in any cohort.
+                <strong>${this._esc(this._localName(target))}</strong> ${escapeHtml(window.OB.i18n.t("did not end up in any cohort."))}
                 ${failing.length ? `<ul class="mb-0">${failing.map(f =>
-                    `<li>${this._esc(f.type)} on <code>${this._esc(this._localName(f.property))}</code>:
-                     actual <code>${this._esc(String(f.actual ?? '∅'))}</code>,
-                     expected <code>${this._esc(JSON.stringify(f.expected))}</code></li>`
-                ).join('')}</ul>` : '<div class="text-muted">No incompatibilities — likely no edge to a cohort.</div>'}
+                    `<li>${this._esc(f.type)} on <code>${this._esc(this._localName(f.property))}</code>${escapeHtml(window.OB.i18n.t(": actual"))} <code>${this._esc(String(f.actual ?? '∅'))}</code>${escapeHtml(window.OB.i18n.t(", expected"))} <code>${this._esc(JSON.stringify(f.expected))}</code></li>`
+                ).join('')}</ul>` : ("<div class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("No incompatibilities — likely no edge to a cohort.")) + "</div>")}
             </div>`;
         }
         document.getElementById('cohortExplainResult').innerHTML = html;
@@ -1863,7 +1860,7 @@ const CohortModule = {
         const customEl = modalEl.querySelector('#cohortSampleValuesCustom');
         const metaEl = modalEl.querySelector('#cohortSampleValuesMeta');
         const applyBtn = modalEl.querySelector('#cohortSampleValuesApplyBtn');
-        listEl.innerHTML = '<div class="text-muted small fst-italic px-2 py-3">Loading…</div>';
+        listEl.innerHTML = ("<div class=\"text-muted small fst-italic px-2 py-3\">" + escapeHtml(window.OB.i18n.t("Loading…")) + "</div>");
         filterEl.value = '';
         customEl.value = currentValue || '';
         metaEl.textContent = metaLabel || `${property} on ${classUri}`;
@@ -1881,7 +1878,7 @@ const CohortModule = {
             const data = await r.json();
             values = (data.values || []).map(v => String(v));
         } catch (e) {
-            listEl.innerHTML = `<div class="text-danger small px-2 py-3">Failed to load values: ${this._esc(e.message || e)}</div>`;
+            listEl.innerHTML = `<div class="text-danger small px-2 py-3">${escapeHtml(window.OB.i18n.t("Failed to load values:"))} ${this._esc(e.message || e)}</div>`;
         }
 
         const renderList = () => {
@@ -1890,7 +1887,7 @@ const CohortModule = {
                 ? values.filter(v => v.toLowerCase().includes(needle))
                 : values;
             if (!visible.length) {
-                listEl.innerHTML = '<div class="text-muted small fst-italic px-2 py-3">No values match.</div>';
+                listEl.innerHTML = ("<div class=\"text-muted small fst-italic px-2 py-3\">" + escapeHtml(window.OB.i18n.t("No values match.")) + "</div>");
                 return;
             }
             listEl.innerHTML = visible.map(v => {

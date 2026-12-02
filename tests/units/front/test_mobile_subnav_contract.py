@@ -1,5 +1,7 @@
 """Responsive contract for the level-2 contextual navigation."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 import re
 
@@ -14,7 +16,7 @@ EDIT_LOCK_JS = REPO_ROOT / "src/front/static/global/js/edit-lock.js"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def _mobile_block(css: str) -> str:

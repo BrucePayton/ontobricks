@@ -67,16 +67,16 @@ const RelColumnMappingState = {
         const saveBtn = document.getElementById('saveRelationshipMapping');
         
         if (this.sourceIdColumn && this.targetIdColumn) {
-            statusEl.innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> Source: ' + this.sourceIdColumn + ' | Target: ' + this.targetIdColumn + '</span>';
+            statusEl.innerHTML = ("<span class=\"text-success\"><i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("Source:")) + " ") + this.sourceIdColumn + ' | Target: ' + this.targetIdColumn + '</span>';
             saveBtn.disabled = false;
         } else if (this.sourceIdColumn) {
-            statusEl.innerHTML = '<span class="text-warning"><i class="bi bi-exclamation-circle"></i> Target ID required</span>';
+            statusEl.innerHTML = ("<span class=\"text-warning\"><i class=\"bi bi-exclamation-circle\"></i> " + escapeHtml(window.OB.i18n.t("Target ID required")) + "</span>");
             saveBtn.disabled = true;
         } else if (this.targetIdColumn) {
-            statusEl.innerHTML = '<span class="text-warning"><i class="bi bi-exclamation-circle"></i> Source ID required</span>';
+            statusEl.innerHTML = ("<span class=\"text-warning\"><i class=\"bi bi-exclamation-circle\"></i> " + escapeHtml(window.OB.i18n.t("Source ID required")) + "</span>");
             saveBtn.disabled = true;
         } else {
-            statusEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> Source & Target required</span>';
+            statusEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Source & Target required")) + "</span>");
             saveBtn.disabled = true;
         }
     },
@@ -93,14 +93,14 @@ const RelColumnMappingState = {
             
             if (mapping) {
                 if (mapping.type === 'source') {
-                    badgeHtml = `<span class="badge bg-primary mapping-badge"><i class="bi bi-box-arrow-right"></i> Source</span>`;
+                    badgeHtml = `<span class="badge bg-primary mapping-badge"><i class="bi bi-box-arrow-right"></i> ${escapeHtml(window.OB.i18n.t("Source"))}</span>`;
                 } else if (mapping.type === 'target') {
-                    badgeHtml = `<span class="badge bg-success mapping-badge"><i class="bi bi-box-arrow-in-right"></i> Target</span>`;
+                    badgeHtml = `<span class="badge bg-success mapping-badge"><i class="bi bi-box-arrow-in-right"></i> ${escapeHtml(window.OB.i18n.t("Target"))}</span>`;
                 } else if (mapping.type === 'attribute') {
                     badgeHtml = `<span class="badge bg-secondary mapping-badge"><i class="bi bi-list"></i> ${mapping.label}</span>`;
                 }
             } else {
-                badgeHtml = `<span class="badge bg-light text-muted mapping-badge border">Click to map</span>`;
+                badgeHtml = `<span class="badge bg-light text-muted mapping-badge border">${escapeHtml(window.OB.i18n.t("Click to map"))}</span>`;
             }
             
             // Build dropdown menu
@@ -118,16 +118,16 @@ const RelColumnMappingState = {
                     <div class="column-mapping">${badgeHtml}</div>
                     <div class="mapping-dropdown">
                         <div class="dropdown-item ${this.sourceIdColumn === col ? 'active' : ''}" data-action="source">
-                            <i class="bi bi-box-arrow-right text-primary"></i> Set as Source ID
+                            <i class="bi bi-box-arrow-right text-primary"></i> ${escapeHtml(window.OB.i18n.t("Set as Source ID"))}
                         </div>
                         <div class="dropdown-item ${this.targetIdColumn === col ? 'active' : ''}" data-action="target">
-                            <i class="bi bi-box-arrow-in-right text-success"></i> Set as Target ID
+                            <i class="bi bi-box-arrow-in-right text-success"></i> ${escapeHtml(window.OB.i18n.t("Set as Target ID"))}
                         </div>
                         <hr class="my-1">
-                        ${attrOptions.length > 0 ? attrOptions : '<div class="dropdown-item text-muted disabled">No attributes defined</div>'}
+                        ${attrOptions.length > 0 ? attrOptions : ("<div class=\"dropdown-item text-muted disabled\">" + escapeHtml(window.OB.i18n.t("No attributes defined")) + "</div>")}
                         <hr class="my-1">
                         <div class="dropdown-item text-danger" data-action="clear">
-                            <i class="bi bi-x-circle"></i> Clear mapping
+                            <i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Clear mapping"))}
                         </div>
                     </div>
                 </th>
@@ -139,11 +139,11 @@ const RelColumnMappingState = {
             tbody.innerHTML = this.rows.map(row => {
                 return '<tr>' + this.columns.map(col => {
                     const val = row[col];
-                    return `<td>${val !== null && val !== undefined ? val : '<em class="text-muted">null</em>'}</td>`;
+                    return `<td>${val !== null && val !== undefined ? val : ("<em class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("null")) + "</em>")}</td>`;
                 }).join('') + '</tr>';
             }).join('');
         } else {
-            tbody.innerHTML = `<tr><td colspan="${this.columns.length}" class="text-center text-muted">No data</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="${this.columns.length}" class="text-center text-muted">${escapeHtml(window.OB.i18n.t("No data"))}</td></tr>`;
         }
         
         // Attach click handlers to headers
@@ -240,8 +240,8 @@ function populateRelationshipClassSelects() {
     const sourceSelect = document.getElementById('modalRelSourceClass');
     const targetSelect = document.getElementById('modalRelTargetClass');
     
-    sourceSelect.innerHTML = '<option value="">Select source entity...</option>';
-    targetSelect.innerHTML = '<option value="">Select target entity...</option>';
+    sourceSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select source entity...")) + "</option>");
+    targetSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select target entity...")) + "</option>");
     
     MappingState.config.entities.forEach(mapping => {
         const optionSource = document.createElement('option');
@@ -388,7 +388,7 @@ function openRelationshipMappingModal(propertyUri, propertyName) {
             showRelMappingSummary();
             // Open Mapping tab for existing mappings
             switchToRelTab('rel-mapping-tab');
-            document.getElementById('queryStatus').innerHTML = '<span class="text-muted"><i class="bi bi-info-circle"></i> Run query to see results & edit mappings</span>';
+            document.getElementById('queryStatus').innerHTML = ("<span class=\"text-muted\"><i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("Run query to see results & edit mappings")) + "</span>");
         }
     } else {
         document.getElementById('modalRelSqlQuery').value = '';
@@ -408,19 +408,19 @@ function resetRelationshipModal() {
     RelColumnMappingState.reset();
     document.getElementById('relResultsMappingHeader').innerHTML = '';
     document.getElementById('relResultsMappingBody').innerHTML = '';
-    document.getElementById('relQueryResultCount').textContent = '0 rows';
-    document.getElementById('relMappingStatus').innerHTML = '<span class="text-danger"><i class="bi bi-x-circle"></i> Source & Target required</span>';
+    document.getElementById('relQueryResultCount').textContent = window.OB.i18n.t('0 rows');
+    document.getElementById('relMappingStatus').innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle\"></i> " + escapeHtml(window.OB.i18n.t("Source & Target required")) + "</span>");
     document.getElementById('relMappingSummaryView').style.display = 'block';
     document.getElementById('relMappingGridView').style.display = 'none';
     
     const sourceDisplay = document.getElementById('sourceEntityDisplay');
     const targetDisplay = document.getElementById('targetEntityDisplay');
     if (sourceDisplay) {
-        sourceDisplay.textContent = 'Source';
+        sourceDisplay.textContent = window.OB.i18n.t('Source');
         sourceDisplay.classList.remove('text-warning');
     }
     if (targetDisplay) {
-        targetDisplay.textContent = 'Target';
+        targetDisplay.textContent = window.OB.i18n.t('Target');
         targetDisplay.classList.remove('text-warning');
     }
     
@@ -471,7 +471,7 @@ function viewRelationshipMapping(propertyUri, propertyName) {
         if (!modal) return;
         
         document.querySelector('#addRelationshipMappingModal .modal-title').innerHTML = 
-            '<i class="bi bi-eye"></i> View Relationship Mapping: <span id="modalPropertyName">' + propertyName + '</span>';
+            ("<i class=\"bi bi-eye\"></i> " + escapeHtml(window.OB.i18n.t("View Relationship Mapping:")) + " <span id=\"modalPropertyName\">") + propertyName + '</span>';
         
         modal.querySelectorAll('input, textarea, select').forEach(el => el.disabled = true);
         
@@ -489,7 +489,7 @@ function viewRelationshipMapping(propertyUri, propertyName) {
         
         const summaryBtn = document.getElementById('relGoToSqlFromSummaryBtn');
         if (summaryBtn) {
-            summaryBtn.innerHTML = '<i class="bi bi-lock"></i> Read-only mode';
+            summaryBtn.innerHTML = ("<i class=\"bi bi-lock\"></i> " + escapeHtml(window.OB.i18n.t("Read-only mode")) + "");
             summaryBtn.className = 'btn btn-outline-secondary btn-sm';
             summaryBtn.disabled = true;
             summaryBtn.style.display = 'inline-block';
@@ -503,7 +503,7 @@ async function removeRelationshipMappingByProperty(propertyUri) {
     
     const confirmed = await showConfirmDialog({
         title: 'Remove Mapping',
-        message: `Are you sure you want to remove the mapping for "<strong>${mapping.property_label}</strong>"?<br><br>The property will move back to the unmapped list.`,
+        message: `Are you sure you want to remove the mapping for "<strong>${mapping.property_label}</strong>"?<br><br>${escapeHtml(window.OB.i18n.t("The property will move back to the unmapped list."))}`,
         confirmText: 'Remove',
         confirmClass: 'btn-danger',
         icon: 'trash'
@@ -525,15 +525,15 @@ document.getElementById('testQueryBtn')?.addEventListener('click', async functio
     const sqlQuery = document.getElementById('modalRelSqlQuery').value.trim();
     
     if (!sqlQuery) {
-        showNotification('Please enter a SQL query first', 'warning');
+        showNotification(window.OB.i18n.t('Please enter a SQL query first'), 'warning');
         return;
     }
     
     const btn = this;
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Running...';
+    btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Running...")) + "");
     btn.disabled = true;
-    document.getElementById('queryStatus').textContent = 'Executing query...';
+    document.getElementById('queryStatus').textContent = window.OB.i18n.t('Executing query...');
     
     try {
         const response = await fetch('/mapping/test-query', {
@@ -580,7 +580,7 @@ document.getElementById('testQueryBtn')?.addEventListener('click', async functio
             enableRelTab('rel-mapping-tab');
             switchToRelTab('rel-mapping-tab');
             
-            document.getElementById('queryStatus').innerHTML = '<span class="text-success"><i class="bi bi-check-circle"></i> Query successful</span>';
+            document.getElementById('queryStatus').innerHTML = ("<span class=\"text-success\"><i class=\"bi bi-check-circle\"></i> " + escapeHtml(window.OB.i18n.t("Query successful")) + "</span>");
             showNotification(`Query returned ${result.row_count} row(s) with ${result.columns.length} column(s)`, 'success', 3000);
         } else {
             const reason = [result.message, result.detail].filter(Boolean).join(' — ');
@@ -588,7 +588,7 @@ document.getElementById('testQueryBtn')?.addEventListener('click', async functio
             showNotification('Query failed: ' + (reason || 'Unknown error'), 'error');
         }
     } catch (error) {
-        document.getElementById('queryStatus').innerHTML = `<span class="text-danger"><i class="bi bi-x-circle"></i> Error: ${error.message}</span>`;
+        document.getElementById('queryStatus').innerHTML = `<span class="text-danger"><i class="bi bi-x-circle"></i> ${escapeHtml(window.OB.i18n.t("Error:"))} ${error.message}</span>`;
         showNotification('Error testing query: ' + error.message, 'error');
     } finally {
         btn.innerHTML = originalText;
@@ -616,12 +616,12 @@ document.getElementById('saveRelationshipMapping')?.addEventListener('click', fu
     const sqlQuery = stripLimitClause(sqlQueryRaw);
     
     if (!sqlQuery) {
-        showNotification('Please provide a SQL query', 'warning');
+        showNotification(window.OB.i18n.t('Please provide a SQL query'), 'warning');
         return;
     }
     
     if (!RelColumnMappingState.sourceIdColumn || !RelColumnMappingState.targetIdColumn) {
-        showNotification('Please select both Source ID and Target ID columns', 'warning');
+        showNotification(window.OB.i18n.t('Please select both Source ID and Target ID columns'), 'warning');
         switchToRelTab('rel-mapping-tab');
         return;
     }
@@ -689,13 +689,13 @@ document.getElementById('addRelationshipMappingModal')?.addEventListener('hidden
     
     const summaryBtn = document.getElementById('relGoToSqlFromSummaryBtn');
     if (summaryBtn) {
-        summaryBtn.innerHTML = '<i class="bi bi-play-fill"></i> Run Query to Edit Mappings';
+        summaryBtn.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("Run Query to Edit Mappings")) + "");
         summaryBtn.className = 'btn btn-dark btn-sm';
         summaryBtn.disabled = false;
     }
     
     document.querySelector('#addRelationshipMappingModal .modal-title').innerHTML = 
-        '<i class="bi bi-arrow-left-right"></i> Map Relationship: <span id="modalPropertyName"></span>';
+        ("<i class=\"bi bi-arrow-left-right\"></i> " + escapeHtml(window.OB.i18n.t("Map Relationship:")) + " <span id=\"modalPropertyName\"></span>");
 });
 
 // ==========================================================================

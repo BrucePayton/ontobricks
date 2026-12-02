@@ -571,7 +571,7 @@
         const events = (d.events || []).slice().reverse(); // newest first
         const items = events.length
             ? events.map(timelineItem).join('')
-            : '<div class="text-muted small">No activity yet.</div>';
+            : ("<div class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No activity yet.")) + "</div>");
         return '<div class="card review-card"><div class="card-body">' +
             ("<h6 class=\"card-title\"><i class=\"bi bi-clock-history me-2\"></i>" + escapeHtml(window.OB.i18n.t("Audit trail")) + "</h6>") +
             '<div class="review-timeline">' + items + '</div></div></div>';

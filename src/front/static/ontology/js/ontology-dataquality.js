@@ -20,55 +20,56 @@ window.DataQualityModule = {
     /** Dimensions where a rule may be guarded by conditions. */
     CONDITION_CATEGORIES: ['conformance', 'consistency'],
 
-    CONSTRAINT_FIELDS: {
+    get CONSTRAINT_FIELDS() {
+        return {
         completeness: `
             <div class="alert alert-light small py-2 mb-3">
-                <i class="bi bi-info-circle"></i> The selected property must exist and not be null for every entity of the target class.
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("The selected property must exist and not be null for every entity of the target class."))}
             </div>`,
         cardinality: `
             <div class="alert alert-light small py-2 mb-3">
-                <i class="bi bi-info-circle"></i> Set min and/or max number of values for the property.
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Set min and/or max number of values for the property."))}
             </div>
             <div class="row mb-3">
                 <div class="col-6">
-                    <label class="form-label">Min count</label>
+                    <label class="form-label">${escapeHtml(window.OB.i18n.t("Min count"))}</label>
                     <input type="number" class="form-control" id="dqParamMinCount" min="0" value="">
                 </div>
                 <div class="col-6">
-                    <label class="form-label">Max count</label>
+                    <label class="form-label">${escapeHtml(window.OB.i18n.t("Max count"))}</label>
                     <input type="number" class="form-control" id="dqParamMaxCount" min="0" value="">
                 </div>
             </div>`,
         uniqueness: `
             <div class="alert alert-light small py-2 mb-3">
-                <i class="bi bi-info-circle"></i> Each value of this property must be unique across all instances.
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Each value of this property must be unique across all instances."))}
             </div>
             <div class="mb-3">
-                <label class="form-label">Uniqueness type</label>
+                <label class="form-label">${escapeHtml(window.OB.i18n.t("Uniqueness type"))}</label>
                 <select class="form-select" id="dqParamUniquenessType">
-                    <option value="functional">Functional (max 1 value per subject)</option>
-                    <option value="inverseFunctional">Inverse Functional (each value maps to one subject)</option>
+                    <option value="functional">${escapeHtml(window.OB.i18n.t("Functional (max 1 value per subject)"))}</option>
+                    <option value="inverseFunctional">${escapeHtml(window.OB.i18n.t("Inverse Functional (each value maps to one subject)"))}</option>
                 </select>
             </div>`,
         consistency: `
             <div class="alert alert-light small py-2 mb-3">
-                <i class="bi bi-info-circle"></i> Values of this property must be of a specific type.
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Values of this property must be of a specific type."))}
             </div>
             <div class="mb-3">
-                <label class="form-label">Constraint type</label>
+                <label class="form-label">${escapeHtml(window.OB.i18n.t("Constraint type"))}</label>
                 <select class="form-select" id="dqParamConsistencyType" onchange="DataQualityModule.onConsistencyTypeChange()">
-                    <option value="sh:class">Target entity (sh:class)</option>
-                    <option value="sh:datatype">Datatype (sh:datatype)</option>
+                    <option value="sh:class">${escapeHtml(window.OB.i18n.t("Target entity (sh:class)"))}</option>
+                    <option value="sh:datatype">${escapeHtml(window.OB.i18n.t("Datatype (sh:datatype)"))}</option>
                 </select>
             </div>
             <div class="mb-3" id="dqConsistencyValueGroup">
-                <label class="form-label">Target entity</label>
+                <label class="form-label">${escapeHtml(window.OB.i18n.t("Target entity"))}</label>
                 <select class="form-select" id="dqParamTargetType">
-                    <option value="">Select...</option>
+                    <option value="">${escapeHtml(window.OB.i18n.t("Select..."))}</option>
                 </select>
             </div>
             <div class="mb-3" id="dqConsistencyDatatypeGroup" style="display:none">
-                <label class="form-label">Datatype</label>
+                <label class="form-label">${escapeHtml(window.OB.i18n.t("Datatype"))}</label>
                 <select class="form-select" id="dqParamDatatype">
                     <option value="string">xsd:string</option>
                     <option value="integer">xsd:integer</option>
@@ -82,37 +83,37 @@ window.DataQualityModule = {
             </div>`,
         conformance: `
             <div class="alert alert-light small py-2 mb-3">
-                <i class="bi bi-info-circle"></i> Values must match a pattern, range, or set of allowed values.
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Values must match a pattern, range, or set of allowed values."))}
             </div>
             <div class="mb-3">
-                <label class="form-label">Constraint type</label>
+                <label class="form-label">${escapeHtml(window.OB.i18n.t("Constraint type"))}</label>
                 <select class="form-select" id="dqParamConformanceType" onchange="DataQualityModule.onConformanceTypeChange()">
-                    <option value="sh:pattern">Regex pattern (sh:pattern)</option>
-                    <option value="sh:hasValue">Fixed value (sh:hasValue)</option>
-                    <option value="sh:minInclusive">Numeric range</option>
-                    <option value="sh:minLength">String length</option>
+                    <option value="sh:pattern">${escapeHtml(window.OB.i18n.t("Regex pattern (sh:pattern)"))}</option>
+                    <option value="sh:hasValue">${escapeHtml(window.OB.i18n.t("Fixed value (sh:hasValue)"))}</option>
+                    <option value="sh:minInclusive">${escapeHtml(window.OB.i18n.t("Numeric range"))}</option>
+                    <option value="sh:minLength">${escapeHtml(window.OB.i18n.t("String length"))}</option>
                 </select>
             </div>
             <div id="dqConformancePatternGroup">
                 <div class="mb-3">
-                    <label class="form-label">Pattern (regex)</label>
+                    <label class="form-label">${escapeHtml(window.OB.i18n.t("Pattern (regex)"))}</label>
                     <input type="text" class="form-control font-monospace" id="dqParamPattern" placeholder="^[A-Z].*">
                 </div>
             </div>
             <div id="dqConformanceValueGroup" style="display:none">
                 <div class="mb-3">
-                    <label class="form-label">Value</label>
-                    <input type="text" class="form-control" id="dqParamHasValue" placeholder="Expected value">
+                    <label class="form-label">${escapeHtml(window.OB.i18n.t("Value"))}</label>
+                    <input type="text" class="form-control" id="dqParamHasValue" placeholder="${escapeHtml(window.OB.i18n.t("Expected value"))}">
                 </div>
             </div>
             <div id="dqConformanceRangeGroup" style="display:none">
                 <div class="row mb-3">
                     <div class="col-6">
-                        <label class="form-label">Min (inclusive)</label>
+                        <label class="form-label">${escapeHtml(window.OB.i18n.t("Min (inclusive)"))}</label>
                         <input type="number" class="form-control" id="dqParamRangeMin" step="any">
                     </div>
                     <div class="col-6">
-                        <label class="form-label">Max (inclusive)</label>
+                        <label class="form-label">${escapeHtml(window.OB.i18n.t("Max (inclusive)"))}</label>
                         <input type="number" class="form-control" id="dqParamRangeMax" step="any">
                     </div>
                 </div>
@@ -120,26 +121,27 @@ window.DataQualityModule = {
             <div id="dqConformanceLengthGroup" style="display:none">
                 <div class="row mb-3">
                     <div class="col-6">
-                        <label class="form-label">Min length</label>
+                        <label class="form-label">${escapeHtml(window.OB.i18n.t("Min length"))}</label>
                         <input type="number" class="form-control" id="dqParamLenMin" min="0">
                     </div>
                     <div class="col-6">
-                        <label class="form-label">Max length</label>
+                        <label class="form-label">${escapeHtml(window.OB.i18n.t("Max length"))}</label>
                         <input type="number" class="form-control" id="dqParamLenMax" min="0">
                     </div>
                 </div>
             </div>`,
         structural: `
             <div class="alert alert-light small py-2 mb-3">
-                <i class="bi bi-info-circle"></i> Graph-level structural rules.
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Graph-level structural rules."))}
             </div>
             <div class="mb-3">
-                <label class="form-label">Rule type</label>
+                <label class="form-label">${escapeHtml(window.OB.i18n.t("Rule type"))}</label>
                 <select class="form-select" id="dqParamStructuralType">
-                    <option value="noOrphans">No orphan entities</option>
-                    <option value="closed">Closed shape (no unexpected properties)</option>
+                    <option value="noOrphans">${escapeHtml(window.OB.i18n.t("No orphan entities"))}</option>
+                    <option value="closed">${escapeHtml(window.OB.i18n.t("Closed shape (no unexpected properties)"))}</option>
                 </select>
             </div>`,
+        };
     },
 
     init() {
@@ -191,7 +193,7 @@ window.DataQualityModule = {
                 if (catShapes.length) {
                     list.innerHTML = catShapes.map(s => this._renderShapeCard(s)).join('');
                 } else {
-                    list.innerHTML = `<div class="text-muted small text-center py-3">No ${c.label.toLowerCase()} rules</div>`;
+                    list.innerHTML = `<div class="text-muted small text-center py-3">${escapeHtml(window.OB.i18n.t("No"))} ${c.label.toLowerCase()} rules</div>`;
                 }
             }
         });
@@ -203,7 +205,7 @@ window.DataQualityModule = {
         const opacity = enabled ? '' : 'opacity-50';
         const conditions = shape.conditions || [];
         const guard = conditions.length
-            ? `<div class="text-muted small mt-1"><span class="badge bg-secondary bg-opacity-25 text-body-secondary">IF</span>
+            ? `<div class="text-muted small mt-1"><span class="badge bg-secondary bg-opacity-25 text-body-secondary">${escapeHtml(window.OB.i18n.t("IF"))}</span>
                    ${this._escHtml(ConditionRowsModule.summarize(conditions, shape.condition_logic))}</div>`
             : '';
 
@@ -213,7 +215,7 @@ window.DataQualityModule = {
                 <div class="flex-grow-1">
                     <div class="d-flex align-items-center gap-2 mb-1">
                         <span class="badge ${cat.badge} bg-opacity-75 small">
-                            <i class="bi ${cat.icon} me-1"></i>${cat.label}
+                            <i class="bi ${cat.icon} me-1"></i>${escapeHtml(window.OB.i18n.t(cat.label))}
                         </span>
                         ${shape.target_class ? `<span class="text-muted small">${shape.target_class}</span>` : ''}
                         ${shape.property_path ? `<span class="text-muted small">· ${shape.property_path}</span>` : ''}
@@ -231,11 +233,11 @@ window.DataQualityModule = {
                         <i class="bi ${enabled ? 'bi-toggle-on text-success' : 'bi-toggle-off text-danger'}"></i>
                     </button>
                     <button class="btn btn-outline-secondary btn-sm" onclick="DataQualityModule.editShape('${shape.id}')"
-                            title="Edit">
+                            title="${escapeHtml(window.OB.i18n.t("Edit"))}">
                         <i class="bi bi-pencil"></i>
                     </button>
                     <button class="btn btn-outline-danger btn-sm" onclick="DataQualityModule.deleteShape('${shape.id}')"
-                            title="Delete">
+                            title="${escapeHtml(window.OB.i18n.t("Delete"))}">
                         <i class="bi bi-trash"></i>
                     </button>
                 </div>
@@ -260,7 +262,7 @@ window.DataQualityModule = {
         const category = this._getActiveTabCategory();
         document.getElementById('dqEditShapeId').value = '';
         document.getElementById('dqShapeModalTitle').innerHTML =
-            '<i class="bi bi-shield-plus me-2"></i>Add Data Quality Rule';
+            ("<i class=\"bi bi-shield-plus me-2\"></i>" + escapeHtml(window.OB.i18n.t("Add Data Quality Rule")) + "");
         document.getElementById('dqCategory').value = category;
         document.getElementById('dqMessage').value = '';
         const andRadio = document.getElementById('dqCondLogicAnd');
@@ -278,7 +280,7 @@ window.DataQualityModule = {
         if (!shape) return;
         document.getElementById('dqEditShapeId').value = shapeId;
         document.getElementById('dqShapeModalTitle').innerHTML =
-            '<i class="bi bi-pencil me-2"></i>Edit Data Quality Rule';
+            ("<i class=\"bi bi-pencil me-2\"></i>" + escapeHtml(window.OB.i18n.t("Edit Data Quality Rule")) + "");
         document.getElementById('dqCategory').value = shape.category || 'completeness';
         document.getElementById('dqMessage').value = shape.message || '';
         this.onCategoryChange();
@@ -650,7 +652,7 @@ window.DataQualityModule = {
         const message = document.getElementById('dqMessage').value || '';
 
         if (!clsUri && cat !== 'structural') {
-            el.innerHTML = '<span class="text-muted fst-italic">Configure the rule to see SHACL output</span>';
+            el.innerHTML = ("<span class=\"text-muted fst-italic\">" + escapeHtml(window.OB.i18n.t("Configure the rule to see SHACL output")) + "</span>");
             return;
         }
 
@@ -797,7 +799,7 @@ window.DataQualityModule = {
 
     _populateTargetClassSelect(selectedUri) {
         const sel = document.getElementById('dqTargetClass');
-        sel.innerHTML = '<option value="">Select entity...</option>';
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select entity...")) + "</option>");
         this.ontologyClasses.forEach(cls => {
             const emoji = cls.emoji ? cls.emoji + ' ' : '';
             const uri = cls.uri || cls.name;
@@ -808,7 +810,7 @@ window.DataQualityModule = {
         if (document.getElementById('dqCategory').value === 'consistency') {
             const tgt = document.getElementById('dqParamTargetType');
             if (tgt) {
-                tgt.innerHTML = '<option value="">Select...</option>';
+                tgt.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select...")) + "</option>");
                 this.ontologyClasses.forEach(cls => {
                     const uri = cls.uri || cls.name;
                     tgt.innerHTML += `<option value="${uri}">${cls.name}</option>`;
@@ -855,7 +857,7 @@ window.DataQualityModule = {
         }
         if (className && !properties.length) {
             const kind = relationshipsOnly ? 'relationship' : attributesOnly ? 'attribute' : 'property';
-            sel.innerHTML += `<option value="" disabled>No ${kind} declared on ${className}</option>`;
+            sel.innerHTML += `<option value="" disabled>${escapeHtml(window.OB.i18n.t("No"))} ${kind} declared on ${className}</option>`;
         }
 
         if (selectedUri && sel.selectedIndex <= 0) {
@@ -960,7 +962,7 @@ window.DataQualityModule = {
             });
             if (!resp.ok) {
                 const text = await resp.text();
-                showNotification('Server error (' + resp.status + '): ' + (text || 'unknown'), 'error');
+                showNotification(window.OB.i18n.t('Server error (') + resp.status + '): ' + (text || 'unknown'), 'error');
                 return;
             }
             const data = await resp.json();
@@ -968,7 +970,7 @@ window.DataQualityModule = {
                 this.shapes = data.shapes || [];
                 this.renderAll();
                 bootstrap.Modal.getInstance(document.getElementById('dqShapeModal'))?.hide();
-                showNotification('Rule saved', 'success');
+                showNotification(window.OB.i18n.t('Rule saved'), 'success');
             } else {
                 showNotification(data.message || 'Save failed', 'error');
             }
@@ -1127,7 +1129,7 @@ window.DataQualityModule = {
             turtle = await fileInput.files[0].text();
         }
         if (!turtle) {
-            showNotification('Please provide SHACL Turtle content', 'warning');
+            showNotification(window.OB.i18n.t('Please provide SHACL Turtle content'), 'warning');
             return;
         }
         try {
@@ -1139,7 +1141,7 @@ window.DataQualityModule = {
             });
             if (!resp.ok) {
                 const text = await resp.text();
-                showNotification('Server error (' + resp.status + '): ' + (text || 'unknown'), 'error');
+                showNotification(window.OB.i18n.t('Server error (') + resp.status + '): ' + (text || 'unknown'), 'error');
                 return;
             }
             const data = await resp.json();
@@ -1260,7 +1262,7 @@ window.DataQualityModule = {
                 <div class="flex-grow-1 min-w-0">
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
                         <span class="badge ${cat.badge} bg-opacity-75">
-                            <i class="bi ${cat.icon} me-1"></i>${cat.label}
+                            <i class="bi ${cat.icon} me-1"></i>${escapeHtml(window.OB.i18n.t(cat.label))}
                         </span>
                         ${s.target_class
                             ? `<span class="text-muted small fw-semibold">${this._escHtml(s.target_class)}</span>`
@@ -1293,7 +1295,7 @@ window.DataQualityModule = {
         });
 
         if (selected.length === 0) {
-            showNotification('No rules selected', 'warning');
+            showNotification(window.OB.i18n.t('No rules selected'), 'warning');
             return;
         }
 

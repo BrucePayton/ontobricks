@@ -434,9 +434,11 @@ def _format_graphql_entity(lines: list[str], entity: dict, indent: int = 0) -> N
     prefix = " " * indent
     for key, value in entity.items():
         if value is None:
+            lines.append(f"{prefix}{key}: null (unknown; not zero)")
             continue
         if isinstance(value, list):
             if not value:
+                lines.append(f"{prefix}{key}: [] (no returned relationships)")
                 continue
             if isinstance(value[0], dict):
                 lines.append(f"{prefix}{key}:")
@@ -476,6 +478,8 @@ def format_graphql_response(data: dict, domain_name: str) -> str:
         if isinstance(field_data, list):
             lines.append(f"\n{field_name} ({len(field_data)} results)")
             lines.append("-" * 40)
+            if not field_data:
+                lines.append("No matches for this query; this does not prove absence from the graph. Check filters, source-language names, and related entities before concluding absence.")
             for i, item in enumerate(field_data):
                 if isinstance(item, dict):
                     _format_graphql_entity(lines, item, indent=2)

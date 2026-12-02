@@ -5,16 +5,16 @@
         <div>
             <h4 class="mb-1"><i class="bi bi-journal-text me-2"></i>{{ _("Audit trail") }}</h4>
             <p class="text-muted mb-0 small">
-                Ontology and mapping edits recorded for this domain, newest first.
+                {{ _("Ontology and mapping edits recorded for this domain, newest first.") }}
             </p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <select class="form-select form-select-sm audit-version-filter" id="auditVersionFilter"
-                    title="Filter by version" aria-label="Filter by version">
-                <option value="">All versions</option>
+                    title="{{ _("Filter by version") }}" aria-label="{{ _("Filter by version") }}">
+                <option value="">{{ _("All versions") }}</option>
             </select>
             <button type="button" class="btn btn-sm btn-outline-secondary" id="btnReloadAudit"
-                    title="Reload audit trail from the registry">
+                    title="{{ _("Reload audit trail from the registry") }}">
                 <i class="bi bi-arrow-counterclockwise me-1"></i> {{ _("Refresh") }}
             </button>
         </div>
@@ -23,8 +23,7 @@
     <div class="alert alert-info d-flex align-items-start gap-2 py-2 px-3 small mb-3" role="note">
         <i class="bi bi-info-circle-fill mt-1"></i>
         <div>
-            Edits appear here after you <strong>Save the domain to the registry</strong>.
-            Each row names the asset; edits show the previous value and the new value.
+            {{ _("Edits appear here after you") }} <strong>{{ _("Save the domain to the registry") }}</strong>{{ _(". Each row names the asset; edits show the previous value and the new value.") }}
         </div>
     </div>
 
@@ -60,7 +59,7 @@
                             data-bs-toggle="tab" data-bs-target="#audit-pane-build"
                             type="button" role="tab"
                             aria-controls="audit-pane-build" aria-selected="false">
-                        <i class="bi bi-hdd-stack me-1"></i>Builds
+                        <i class="bi bi-hdd-stack me-1"></i>{{ _("Builds") }}
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
@@ -78,7 +77,7 @@
                     <div id="auditOntologyBody">
                         <div class="text-center text-muted small py-5">
                             <span class="spinner-border spinner-border-sm me-1"></span>
-                            Loading audit trail&hellip;
+                            {{ _("Loading audit trail…") }}
                         </div>
                     </div>
                 </div>

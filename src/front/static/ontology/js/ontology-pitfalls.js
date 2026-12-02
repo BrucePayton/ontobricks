@@ -78,13 +78,13 @@ window.PitfallsModule = (function () {
             html += `
                 <div class="col-12 col-md-6">
                     <div class="small fw-semibold text-muted mb-1">
-                        <i class="bi ${meta.icon} me-1"></i>${cat}
+                        <i class="bi ${meta.icon} me-1"></i>${escapeHtml(window.OB.i18n.t(cat))}
                     </div>`;
             for (const e of entries) {
-                const desc = e.description ? e.description.replace(/"/g, '&quot;') : '';
+                const desc = e.description ? escapeHtml(window.OB.i18n.t(e.description)) : '';
                 const speedTag = isFast(e.pitfall_id)
-                    ? '<i class="bi bi-lightning-fill text-warning ms-1" title="Fast check (no ML required)" style="font-size:.7em"></i>'
-                    : '<i class="bi bi-cpu text-info ms-1" title="Requires ML dependencies" style="font-size:.7em"></i>';
+                    ? ("<i class=\"bi bi-lightning-fill text-warning ms-1\" title=\"" + escapeHtml(window.OB.i18n.t("Fast check (no ML required)")) + "\" style=\"font-size:.7em\"></i>")
+                    : ("<i class=\"bi bi-cpu text-info ms-1\" title=\"" + escapeHtml(window.OB.i18n.t("Requires ML dependencies")) + "\" style=\"font-size:.7em\"></i>");
                 const infoIcon = desc
                     ? `<i class="bi bi-info-circle text-muted ms-1"
                           data-bs-toggle="tooltip" data-bs-placement="right"
@@ -98,7 +98,7 @@ window.PitfallsModule = (function () {
                                id="pf-${e.pitfall_id}" value="${e.pitfall_id}"
                                onchange="PitfallsModule._onCheckChange()">
                         <label class="form-check-label small mb-0" for="pf-${e.pitfall_id}">
-                            <span class="badge ${meta.badge} me-1" style="font-size:.65em">${e.pitfall_id}</span>${e.title}${speedTag}${infoIcon}
+                            <span class="badge ${meta.badge} me-1" style="font-size:.65em">${e.pitfall_id}</span>${escapeHtml(window.OB.i18n.t(e.title))}${speedTag}${infoIcon}
                         </label>
                     </div>`;
             }
@@ -123,7 +123,7 @@ window.PitfallsModule = (function () {
 
     function _updateSelectedCount() {
         const el = document.getElementById('pitfallsSelectedCount');
-        if (el) el.textContent = `${_selectedPatterns.size} selected`;
+        if (el) el.textContent = window.OB.i18n.t('{count} selected', {count: _selectedPatterns.size});
     }
 
     function _setCheckboxes(ids) {
@@ -146,11 +146,11 @@ window.PitfallsModule = (function () {
 
     function run() {
         if (_selectedPatterns.size === 0) {
-            showNotification('Please select at least one pitfall pattern to run the analysis.', 'warning');
+            showNotification(window.OB.i18n.t('Please select at least one pitfall pattern to run the analysis.'), 'warning');
             return;
         }
 
-        _showProgress(0, 'Starting analysis…', `${_selectedPatterns.size} pattern(s) selected`);
+        _showProgress(0, 'Starting analysis…', window.OB.i18n.t('{count} selected', {count: _selectedPatterns.size}));
         _hideResults();
 
         const patterns = Array.from(_selectedPatterns);
@@ -243,7 +243,7 @@ window.PitfallsModule = (function () {
     // ── Render results ────────────────────────────────────────────────────────
 
     function _renderResults(result) {
-        if (!result) { _showError('No result data.'); return; }
+        if (!result) { _showError(window.OB.i18n.t('No result data.')); return; }
 
         const grouped = result.grouped_results || {};
         const meta = result.metadata || {};
@@ -269,16 +269,16 @@ window.PitfallsModule = (function () {
         if (totalIssues === 0) {
             bannerEl.className = 'alert alert-success d-flex align-items-center gap-3 mb-3';
             iconEl.className = 'bi bi-check-circle-fill fs-4';
-            titleEl.textContent = 'No pitfalls detected';
+            titleEl.textContent = window.OB.i18n.t('No pitfalls detected');
         } else {
             bannerEl.className = 'alert alert-warning d-flex align-items-center gap-3 mb-3';
             iconEl.className = 'bi bi-exclamation-triangle-fill fs-4';
-            titleEl.textContent = `${totalIssues} warning${totalIssues !== 1 ? 's' : ''} found`;
+            titleEl.textContent = window.OB.i18n.t(totalIssues === 1 ? '{count} warning found' : '{count} warnings found', {count: totalIssues});
         }
-        detailEl.textContent =
-            `${meta.classes || 0} entities · ${meta.object_properties || 0} object properties · ` +
-            `${meta.datatype_properties || 0} datatype properties · ` +
-            `${result.selected_pitfalls.length} patterns checked`;
+        detailEl.textContent = window.OB.i18n.t(
+            '{classes} entities · {objects} object properties · {datatypes} datatype properties · {patterns} patterns checked',
+            {classes: meta.classes || 0, objects: meta.object_properties || 0,
+                datatypes: meta.datatype_properties || 0, patterns: result.selected_pitfalls.length});
 
         // Accordion
         const accordion = document.getElementById('pitfallsAccordion');
@@ -300,7 +300,7 @@ window.PitfallsModule = (function () {
                     <button class="accordion-button ${catTotal === 0 ? 'collapsed' : ''}" type="button"
                             data-bs-toggle="collapse" data-bs-target="#${catId}">
                         <i class="bi ${catMeta.icon} me-2"></i>
-                        ${category}
+                        ${escapeHtml(window.OB.i18n.t(category))}
                         <span class="badge ${catMeta.badge} ms-2">${catTotal}</span>
                     </button>
                 </h2>
@@ -328,21 +328,21 @@ window.PitfallsModule = (function () {
 
         let bodyHtml = '';
         if (hasError) {
-            bodyHtml = `<div class="alert alert-warning small py-1 mb-0"><i class="bi bi-exclamation-circle me-1"></i>${result.error}</div>`;
+            bodyHtml = `<div class="alert alert-warning small py-1 mb-0"><i class="bi bi-exclamation-circle me-1"></i>${escapeHtml(window.OB.i18n.t(result.error))}</div>`;
         } else if (count === 0) {
-            bodyHtml = `<span class="text-muted small"><i class="bi bi-check-circle text-success me-1"></i>No warnings found</span>`;
+            bodyHtml = `<span class="text-muted small"><i class="bi bi-check-circle text-success me-1"></i>${escapeHtml(window.OB.i18n.t("No warnings found"))}</span>`;
         } else {
             let listHtml = '<ul class="list-unstyled mb-0 small">';
             const visible = items.slice(0, 10);
             for (const item of visible) {
                 const label = item.class_label || item.child_label || item.property_label ||
                               item.p1_label || item.class_1_label || item.short_label || JSON.stringify(item);
-                const extra = item.parent_label ? ` → <span class="text-muted">${item.parent_label}</span>` :
-                              item.class_2_label ? ` ≈ <span class="text-muted">${item.class_2_label}</span>` : '';
-                listHtml += `<li class="py-1 border-bottom"><i class="bi bi-dot me-1 text-warning"></i>${label}${extra}</li>`;
+                const extra = item.parent_label ? ` → <span class="text-muted">${escapeHtml(item.parent_label)}</span>` :
+                              item.class_2_label ? ` ≈ <span class="text-muted">${escapeHtml(item.class_2_label)}</span>` : '';
+                listHtml += `<li class="py-1 border-bottom"><i class="bi bi-dot me-1 text-warning"></i>${escapeHtml(label)}${extra}</li>`;
             }
             if (items.length > 10) {
-                listHtml += `<li class="text-muted small pt-1">… and ${items.length - 10} more</li>`;
+                listHtml += `<li class="text-muted small pt-1">${escapeHtml(window.OB.i18n.t('… and {count} more', {count: items.length - 10}))}</li>`;
             }
             listHtml += '</ul>';
             bodyHtml = listHtml;
@@ -353,7 +353,7 @@ window.PitfallsModule = (function () {
                  style="cursor:pointer" onclick="this.nextElementSibling.classList.toggle('d-none')">
                 <span class="small fw-semibold">
                     <span class="badge ${catMeta.badge} me-1" style="font-size:.65em">${pitfallId}</span>
-                    ${title}
+                    ${escapeHtml(window.OB.i18n.t(title))}
                 </span>
                 <span class="badge ${count > 0 ? 'bg-warning text-dark' : 'bg-success'}">${count}</span>
             </div>
@@ -379,8 +379,8 @@ window.PitfallsModule = (function () {
             bar.style.width = p + '%';
             bar.textContent = p + '%';
         }
-        if (msgEl) msgEl.textContent = msg || '';
-        if (detailEl) detailEl.textContent = detail || '';
+        if (msgEl) msgEl.textContent = window.OB.i18n.t(msg || '');
+        if (detailEl) detailEl.textContent = window.OB.i18n.t(detail || '');
         if (runBtn) runBtn.disabled = true;
     }
 
@@ -419,8 +419,8 @@ window.PitfallsModule = (function () {
             emptyEl.classList.remove('d-none');
             emptyEl.innerHTML = `
                 <i class="bi bi-exclamation-triangle-fill display-6 mb-3 d-block text-danger"></i>
-                <p class="fw-semibold text-danger">Analysis error</p>
-                <p class="small text-muted">${msg}</p>`;
+                <p class="fw-semibold text-danger">${escapeHtml(window.OB.i18n.t("Analysis error"))}</p>
+                <p class="small text-muted">${escapeHtml(window.OB.i18n.t(msg))}</p>`;
         }
         _hideProgress();
         // Switch to Results tab to show the error

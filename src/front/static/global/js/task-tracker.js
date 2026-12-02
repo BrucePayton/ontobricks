@@ -132,7 +132,7 @@ async function fetchTasks() {
 function notifyTaskTransition(task) {
     const name = escapeHtml(task.name || 'Task');
     const duration = computeTaskDuration(task);
-    const durSuffix = duration ? ` <span class="text-muted small">(in ${duration})</span>` : '';
+    const durSuffix = duration ? ` <span class="text-muted small">${escapeHtml(window.OB.i18n.t("(in"))} ${duration})</span>` : '';
     let type = 'info';
     let body;
     const runUrl = task.result && task.result.run_page_url;
@@ -141,14 +141,14 @@ function notifyTaskTransition(task) {
         : '';
     if (task.status === 'completed') {
         type = 'success';
-        body = `Task <strong>${name}</strong> completed${durSuffix}${runLink}`;
+        body = `Task <strong>${name}</strong> ${escapeHtml(window.OB.i18n.t("completed"))}${durSuffix}${runLink}`;
     } else if (task.status === 'failed') {
         type = 'error';
         const err = task.error || task.message || 'Unknown error';
-        body = `Task <strong>${name}</strong> failed${durSuffix}: ${escapeHtml(err)}${runLink}`;
+        body = `Task <strong>${name}</strong> ${escapeHtml(window.OB.i18n.t("failed"))}${durSuffix}: ${escapeHtml(err)}${runLink}`;
     } else if (task.status === 'cancelled') {
         type = 'warning';
-        body = `Task <strong>${name}</strong> cancelled${durSuffix}`;
+        body = `Task <strong>${name}</strong> ${escapeHtml(window.OB.i18n.t("cancelled"))}${durSuffix}`;
     } else {
         return;
     }
@@ -172,14 +172,14 @@ async function cancelTask(taskId) {
         const data = await response.json();
         
         if (data.success) {
-            showNotification('Task cancelled', 'info');
+            showNotification(window.OB.i18n.t('Task cancelled'), 'info');
             fetchTasks();
         } else {
             showNotification(data.message || 'Failed to cancel task', 'warning');
         }
     } catch (error) {
         console.error('[TaskTracker] Error cancelling task:', error);
-        showNotification('Error cancelling task', 'error');
+        showNotification(window.OB.i18n.t('Error cancelling task'), 'error');
     }
 }
 
@@ -265,7 +265,7 @@ function updateTaskDropdown() {
         container.innerHTML = `
             <div class="text-center text-muted py-4">
                 <i class="bi bi-inbox fs-3 d-block mb-2"></i>
-                <small>No active tasks</small>
+                <small>${escapeHtml(window.OB.i18n.t("No active tasks"))}</small>
             </div>
         `;
         return;

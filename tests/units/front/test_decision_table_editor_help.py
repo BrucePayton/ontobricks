@@ -1,5 +1,7 @@
 """Decision table editor — inline explanations and live plain-English preview."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 import json
 import shutil
 import subprocess
@@ -31,7 +33,7 @@ def _describe(**dt):
 
 
 def _modal_html():
-    html = HTML.read_text(encoding="utf-8")
+    html = read_ui_source(HTML)
     start = html.index('id="dtEditorModal"')
     return html[start : html.index("<!-- ═══ SPARQL Rule Editor Modal", start)]
 
@@ -77,7 +79,7 @@ def test_modal_has_live_preview_region():
     assert 'aria-live="polite"' in modal
     assert 'id="dtPreviewText"' in modal
     assert 'id="dtPreviewWarning"' in modal
-    js = JS.read_text(encoding="utf-8")
+    js = read_ui_source(JS)
     assert "el.closest('#dtEditorModal')" in js
     assert "this._dtRenderPreview();" in js
     assert "An instance matches only if it satisfies <strong>every</strong> row" in js

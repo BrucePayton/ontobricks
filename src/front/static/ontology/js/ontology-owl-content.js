@@ -10,16 +10,16 @@
 document.getElementById('regenerateOwl')?.addEventListener('click', async function() {
     const btn = this;
     btn.disabled = true;
-    btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Generating...';
+    btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Generating...")) + "");
     
     try {
         await autoGenerateOwl();
-        showNotification('OWL regenerated successfully', 'success', 3000);
+        showNotification(window.OB.i18n.t('OWL regenerated successfully'), 'success', 3000);
     } catch (error) {
         showNotification('Error regenerating OWL: ' + error.message, 'error');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Regenerate';
+        btn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Regenerate")) + "");
     }
 });
 
@@ -27,17 +27,17 @@ document.getElementById('regenerateOwl')?.addEventListener('click', async functi
 document.getElementById('copyOwl')?.addEventListener('click', function() {
     const owlText = document.getElementById('owlPreview').value;
     if (!owlText || owlText.startsWith('<!-- OWL GENERATION ERROR -->')) {
-        showNotification('No valid OWL content to copy', 'warning');
+        showNotification(window.OB.i18n.t('No valid OWL content to copy'), 'warning');
         return;
     }
     navigator.clipboard.writeText(owlText).then(() => {
-        showNotification('OWL copied to clipboard', 'success', 3000);
+        showNotification(window.OB.i18n.t('OWL copied to clipboard'), 'success', 3000);
     });
 });
 
 function _downloadOwlText(owlText) {
     if (!owlText || owlText.startsWith('<!-- OWL GENERATION ERROR -->')) {
-        showNotification('No valid OWL content to download', 'warning');
+        showNotification(window.OB.i18n.t('No valid OWL content to download'), 'warning');
         return false;
     }
 
@@ -63,7 +63,7 @@ document.getElementById('mapDownloadOwl')?.addEventListener('click', async funct
     const btn = this;
     btn.disabled = true;
     const original = btn.innerHTML;
-    btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i> Generating...';
+    btn.innerHTML = ("<i class=\"bi bi-hourglass-split me-1\"></i> " + escapeHtml(window.OB.i18n.t("Generating...")) + "");
     try {
         if (typeof autoGenerateOwl === 'function') {
             await autoGenerateOwl();

@@ -48,7 +48,7 @@ function _renderAssignmentLink(containerId, type, name) {
             container.innerHTML = `
                 <div class="mb-2 small">
                     <a href="/mapping/?${params.toString()}" title="View mapping for ${escapeHtml(name)}">
-                        <i class="bi bi-link-45deg"></i> View Mapping
+                        <i class="bi bi-link-45deg"></i> ${escapeHtml(window.OB.i18n.t("View Mapping"))}
                     </a>
                 </div>`;
         }
@@ -178,7 +178,7 @@ function createDetailPanel(panelContainer) {
     // Create resize handle
     const resizeHandle = document.createElement('div');
     resizeHandle.className = 'detail-panel-resize-handle';
-    resizeHandle.title = 'Drag to resize panels';
+    resizeHandle.title = window.OB.i18n.t('Drag to resize panels');
     resizeHandle.innerHTML = '<div class="resize-handle-bar"></div>';
 
     // Create panel
@@ -187,7 +187,7 @@ function createDetailPanel(panelContainer) {
 
     panelDiv.innerHTML = `
         <div class="panel-header">
-            <h6 id="sharedPanelTitle"><span id="sharedPanelItemName">Select Item</span></h6>
+            <h6 id="sharedPanelTitle"><span id="sharedPanelItemName">${escapeHtml(window.OB.i18n.t("Select Item"))}</span></h6>
         </div>
         <div class="panel-body" id="sharedPanelBody"></div>
     `;
@@ -231,7 +231,7 @@ function renderPanelPlaceholder(panel) {
 
     const heading = target.querySelector('#sharedPanelTitle');
     if (heading) {
-        heading.innerHTML = '<span id="sharedPanelItemName">Select Item</span>';
+        heading.innerHTML = ("<span id=\"sharedPanelItemName\">" + escapeHtml(window.OB.i18n.t("Select Item")) + "</span>");
     }
 
     const body = target.querySelector('#sharedPanelBody');
@@ -239,7 +239,7 @@ function renderPanelPlaceholder(panel) {
         body.innerHTML = `
             <div class="panel-placeholder">
                 <i class="bi bi-cursor"></i>
-                <p class="small mb-0">Click on an entity or<br>relationship to view details</p>
+                <p class="small mb-0">${escapeHtml(window.OB.i18n.t("Click on an entity or"))}<br>${escapeHtml(window.OB.i18n.t("relationship to view details"))}</p>
             </div>
         `;
     }
@@ -248,7 +248,7 @@ function renderPanelPlaceholder(panel) {
 function renderFormTabsNav(tabs, activeTab) {
     const items = tabs.map(({ id, icon, label }) => {
         const selected = activeTab === id;
-        return `<li class="nav-item" role="presentation"><a class="nav-link form-tab-link${selected ? ' active' : ''}" data-form-tab="${id}" href="#" role="tab" aria-selected="${selected}" onclick="event.preventDefault(); switchFormTab(this)"><i class="bi ${icon} me-1"></i>${label}</a></li>`;
+        return `<li class="nav-item" role="presentation"><a class="nav-link form-tab-link${selected ? ' active' : ''}" data-form-tab="${id}" href="#" role="tab" aria-selected="${selected}" onclick="event.preventDefault(); switchFormTab(this)"><i class="bi ${icon} me-1"></i>${escapeHtml(window.OB.i18n.t(label))}</a></li>`;
     }).join('');
     return `<ul class="nav nav-tabs ob-tabs ob-tabs--compact form-tabs-nav" role="tablist">${items}</ul>`;
 }
@@ -272,30 +272,30 @@ function _effectChipHtml(key) {
     const tone = chip.tone === 'warning'
         ? 'bg-warning-subtle text-warning-emphasis'
         : 'bg-secondary-subtle text-secondary';
-    return `<span class="badge entity-effect-chip ${tone} border fw-normal"><i class="bi ${chip.icon} me-1"></i>${chip.label}</span>`;
+    return `<span class="badge entity-effect-chip ${tone} border fw-normal"><i class="bi ${chip.icon} me-1"></i>${escapeHtml(window.OB.i18n.t(chip.label))}</span>`;
 }
 
 function panelSectionHeader({ targetId, icon, title, chip = '', subtitle = '', help = '', onAdd = '', menu = null, viewOnly = false, labelFor = '' }) {
     let add = '';
     if (!viewOnly && menu) {
         add = `<div class="dropdown">
-                <button type="button" class="btn btn-sm btn-outline-primary py-0 px-1" data-bs-toggle="dropdown" aria-expanded="false" data-panel-passive><i class="bi bi-plus"></i> Add</button>
+                <button type="button" class="btn btn-sm btn-outline-primary py-0 px-1" data-bs-toggle="dropdown" aria-expanded="false" data-panel-passive><i class="bi bi-plus"></i> ${escapeHtml(window.OB.i18n.t("Add"))}</button>
                 <ul class="dropdown-menu dropdown-menu-end">${menu.map(item =>
-                    `<li><button type="button" class="dropdown-item" onclick="${item.onclick}"><i class="bi ${item.icon} me-2"></i>${escapeHtml(item.label)}</button></li>`
+                    `<li><button type="button" class="dropdown-item" onclick="${item.onclick}"><i class="bi ${item.icon} me-2"></i>${escapeHtml(window.OB.i18n.t(item.label))}</button></li>`
                 ).join('')}</ul>
             </div>`;
     } else if (!viewOnly && onAdd) {
-        add = `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-1" data-section-add-for="${targetId}" onclick="${onAdd}"><i class="bi bi-plus"></i> Add</button>`;
+        add = `<button type="button" class="btn btn-sm btn-outline-primary py-0 px-1" data-section-add-for="${targetId}" onclick="${onAdd}"><i class="bi bi-plus"></i> ${escapeHtml(window.OB.i18n.t("Add"))}</button>`;
     }
-    const heading = `<i class="bi ${icon} me-1"></i>${escapeHtml(title)}`;
+    const heading = `<i class="bi ${icon} me-1"></i>${escapeHtml(window.OB.i18n.t(title))}`;
     const titleHtml = labelFor
         ? `<label class="panel-section-title" for="${labelFor}">${heading}</label>`
         : `<span class="panel-section-title">${heading}</span>`;
     const helpBtn = help
-        ? `<button type="button" class="btn btn-link btn-sm p-0 panel-section-help" title="${escapeHtml(help)}" aria-label="About ${escapeHtml(title)}: ${escapeHtml(help)}" data-panel-passive><i class="bi bi-info-circle"></i></button>`
+        ? `<button type="button" class="btn btn-link btn-sm p-0 panel-section-help" title="${escapeHtml(window.OB.i18n.t(help))}" aria-label="About ${escapeHtml(window.OB.i18n.t(title))}: ${escapeHtml(window.OB.i18n.t(help))}" data-panel-passive><i class="bi bi-info-circle"></i></button>`
         : '';
     const subtitleHtml = (subtitle || help)
-        ? `<div class="panel-section-subtitle">${escapeHtml(subtitle)} ${helpBtn}</div>`
+        ? `<div class="panel-section-subtitle">${escapeHtml(window.OB.i18n.t(subtitle))} ${helpBtn}</div>`
         : '';
     return `
         <div class="panel-section-header">
@@ -311,14 +311,14 @@ function panelSectionHeader({ targetId, icon, title, chip = '', subtitle = '', h
 
 function panelEmptyState(text, addLabel, onAdd, viewOnly) {
     const action = !viewOnly && onAdd
-        ? `<button type="button" class="btn btn-link btn-sm p-0" onclick="${onAdd}"><i class="bi bi-plus"></i> ${escapeHtml(addLabel)}</button>`
+        ? `<button type="button" class="btn btn-link btn-sm p-0" onclick="${onAdd}"><i class="bi bi-plus"></i> ${escapeHtml(window.OB.i18n.t(addLabel))}</button>`
         : '';
-    return `<div class="panel-empty-state"><span>${escapeHtml(text)}</span>${action}</div>`;
+    return `<div class="panel-empty-state"><span>${escapeHtml(window.OB.i18n.t(text))}</span>${action}</div>`;
 }
 
 function panelItemRow({ icon, iconTone = 'text-primary', title, badge = '', meta = '', removeOnclick = '', removeTitle = 'Remove', viewOnly = false, body = '' }) {
     const remove = !viewOnly && removeOnclick
-        ? `<button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" onclick="${removeOnclick}" title="${escapeHtml(removeTitle)}" aria-label="${escapeHtml(removeTitle)}"><i class="bi bi-x"></i></button>`
+        ? `<button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" onclick="${removeOnclick}" title="${escapeHtml(window.OB.i18n.t(removeTitle))}" aria-label="${escapeHtml(window.OB.i18n.t(removeTitle))}"><i class="bi bi-x"></i></button>`
         : '';
     const metaHtml = meta ? `<div class="panel-item-meta">${escapeHtml(meta)}</div>` : '';
     return `
@@ -352,8 +352,8 @@ function _updatePanelSection(targetId, { count = null, single = false } = {}) {
     const add = root.querySelector(`[data-section-add-for="${targetId}"]`);
     if (add && single) {
         add.innerHTML = count
-            ? '<i class="bi bi-arrow-repeat"></i> Change'
-            : '<i class="bi bi-plus"></i> Add';
+            ? ("<i class=\"bi bi-arrow-repeat\"></i> " + escapeHtml(window.OB.i18n.t("Change")) + "")
+            : ("<i class=\"bi bi-plus\"></i> " + escapeHtml(window.OB.i18n.t("Add")) + "");
     }
 }
 
@@ -593,7 +593,7 @@ async function openEntityPanel(options = {}) {
         return;
     }
     
-    panel.querySelector('#sharedPanelTitle').innerHTML = '<i class="bi bi-plus-circle"></i> <span id="sharedPanelItemName">Add Entity</span>';
+    panel.querySelector('#sharedPanelTitle').innerHTML = ("<i class=\"bi bi-plus-circle\"></i> <span id=\"sharedPanelItemName\">" + escapeHtml(window.OB.i18n.t("Add Entity")) + "</span>");
     await renderEntityForm(panel, null);
     attachDirtyTracking();
 }
@@ -731,7 +731,7 @@ async function renderEntityForm(panel, cls, viewOnly = false) {
         }
     }
 
-    let groupOptions = '<option value="">-- None --</option>';
+    let groupOptions = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("-- None --")) + "</option>");
     let currentGroup = '';
     try {
         const gRes = await fetch('/ontology/groups/list', { credentials: 'same-origin' });
@@ -763,26 +763,26 @@ async function renderEntityForm(panel, cls, viewOnly = false) {
 
             <div class="form-tab-pane ${_eTab === 'details' ? 'active' : ''}" data-form-tab-content="details">
                 <div class="mb-3">
-                    <label for="sharedEntityName" class="form-label">Icon and name <span class="text-danger">*</span></label>
+                    <label for="sharedEntityName" class="form-label">${escapeHtml(window.OB.i18n.t("Icon and name"))} <span class="text-danger">*</span></label>
                     <div class="panel-identity-row">
                         <div class="input-group input-group-sm panel-identity-icon">
-                            <input type="text" class="form-control" id="sharedEntityIcon" value="${escapeHtml(emoji)}" ${disabled} maxlength="2" aria-label="Icon">
-                            <button type="button" class="btn btn-outline-secondary" id="sharedEntityEmojiBtn" ${disabled} aria-label="Pick an icon"><i class="bi bi-emoji-smile"></i></button>
+                            <input type="text" class="form-control" id="sharedEntityIcon" value="${escapeHtml(emoji)}" ${disabled} maxlength="2" aria-label="${escapeHtml(window.OB.i18n.t("Icon"))}">
+                            <button type="button" class="btn btn-outline-secondary" id="sharedEntityEmojiBtn" ${disabled} aria-label="${escapeHtml(window.OB.i18n.t("Pick an icon"))}"><i class="bi bi-emoji-smile"></i></button>
                         </div>
                         <input type="text" class="form-control form-control-sm" id="sharedEntityName" value="${escapeHtml(cls?.name || '')}" ${disabled} required>
                     </div>
                     <div id="sharedEntityEmojiPickerMount"></div>
                 </div>
                 <div class="mb-3">
-                    <label for="sharedEntityLabel" class="form-label">Label</label>
-                    <input type="text" class="form-control form-control-sm" id="sharedEntityLabel" value="${escapeHtml(cls?.label || cls?.name || '')}" ${disabled} placeholder="Defaults to name if empty">
+                    <label for="sharedEntityLabel" class="form-label">${escapeHtml(window.OB.i18n.t("Label"))}</label>
+                    <input type="text" class="form-control form-control-sm" id="sharedEntityLabel" value="${escapeHtml(cls?.label || cls?.name || '')}" ${disabled} placeholder="${escapeHtml(window.OB.i18n.t("Defaults to name if empty"))}">
                 </div>
                 <div class="mb-3">
-                    <label for="sharedEntityDescription" class="form-label">Description</label>
+                    <label for="sharedEntityDescription" class="form-label">${escapeHtml(window.OB.i18n.t("Description"))}</label>
                     <textarea class="form-control form-control-sm" id="sharedEntityDescription" rows="2" ${disabled}>${escapeHtml(cls?.comment || cls?.description || '')}</textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="sharedEntityGroup" class="form-label">Group</label>
+                    <label for="sharedEntityGroup" class="form-label">${escapeHtml(window.OB.i18n.t("Group"))}</label>
                     <select class="form-select form-select-sm" id="sharedEntityGroup" ${disabled}
                         data-entity="${escapeHtml(cls?.name || '')}"
                         data-prev-group="${escapeHtml(currentGroup)}"
@@ -816,7 +816,7 @@ async function renderEntityForm(panel, cls, viewOnly = false) {
                     ${panelSectionHeader({ targetId: 'sharedEntityParent', icon: 'bi-diagram-2', title: 'Inherits from', labelFor: 'sharedEntityParent',
                         subtitle: 'The parent’s attributes and relationships apply here too.' })}
                     <select class="form-select form-select-sm" id="sharedEntityParent" ${disabled} onchange="onSharedEntityParentChange()">
-                        <option value="">-- None --</option>
+                        <option value="">${escapeHtml(window.OB.i18n.t("-- None --"))}</option>
                         ${parentOptions}
                     </select>
                     <div id="sharedEntityInheritedRelations" class="panel-inherited"></div>
@@ -826,14 +826,14 @@ async function renderEntityForm(panel, cls, viewOnly = false) {
                         subtitle: 'Entities with exactly the same instances.' })}
                     <select id="sharedEntityEquivalentTo" class="d-none" multiple aria-hidden="true" tabindex="-1">${otherClassOptions}</select>
                     <div id="sharedEntityEquivalentToChips" class="panel-axiom-chips"></div>
-                    ${!viewOnly ? `<select class="form-select form-select-sm panel-axiom-add" id="sharedEntityEquivalentToAdd" aria-label="Add an equivalent entity" onchange="addSharedAxiomChip('sharedEntityEquivalentTo', this)"></select>` : ''}
+                    ${!viewOnly ? `<select class="form-select form-select-sm panel-axiom-add" id="sharedEntityEquivalentToAdd" aria-label="${escapeHtml(window.OB.i18n.t("Add an equivalent entity"))}" onchange="addSharedAxiomChip('sharedEntityEquivalentTo', this)"></select>` : ''}
                 </section>
                 <section class="panel-section">
                     ${panelSectionHeader({ targetId: 'sharedEntityDisjointWith', icon: 'bi-x-circle', title: 'Disjoint with',
                         subtitle: 'No instance can belong to both.' })}
                     <select id="sharedEntityDisjointWith" class="d-none" multiple aria-hidden="true" tabindex="-1">${otherClassOptions}</select>
                     <div id="sharedEntityDisjointWithChips" class="panel-axiom-chips"></div>
-                    ${!viewOnly ? `<select class="form-select form-select-sm panel-axiom-add" id="sharedEntityDisjointWithAdd" aria-label="Add a disjoint entity" onchange="addSharedAxiomChip('sharedEntityDisjointWith', this)"></select>` : ''}
+                    ${!viewOnly ? `<select class="form-select form-select-sm panel-axiom-add" id="sharedEntityDisjointWithAdd" aria-label="${escapeHtml(window.OB.i18n.t("Add a disjoint entity"))}" onchange="addSharedAxiomChip('sharedEntityDisjointWith', this)"></select>` : ''}
                 </section>
                 <section class="panel-section">
                     ${panelSectionHeader({ targetId: 'sharedEntityBridges', icon: 'bi-signpost-2', title: 'Bridges',
@@ -843,7 +843,7 @@ async function renderEntityForm(panel, cls, viewOnly = false) {
             </div>
 
             <div class="form-tab-pane ${_eTab === 'behaviour' ? 'active' : ''}" data-form-tab-content="behaviour">
-                <div class="panel-pane-intro">What the Knowledge Graph can run on one entity.</div>
+                <div class="panel-pane-intro">${escapeHtml(window.OB.i18n.t("What the Knowledge Graph can run on one entity."))}</div>
                 <section class="panel-section">
                     ${panelSectionHeader({ targetId: 'sharedEntityActions', icon: 'bi-lightning-charge', title: 'Functions', chip: 'result',
                         subtitle: 'Run on demand; the result is shown to the user.',
@@ -930,13 +930,13 @@ function renderSharedAxiomChips(selectId, viewOnly) {
         ? selected.map(o => `
             <span class="panel-axiom-chip">${escapeHtml(o.textContent.trim())}${viewOnly ? '' :
                 `<button type="button" class="btn-close" onclick="removeSharedAxiomChip('${selectId}', ${options.indexOf(o)})" aria-label="Remove ${escapeHtml(o.value)}"></button>`}</span>`).join('')
-        : `<span class="panel-axiom-none">None</span>`;
+        : `<span class="panel-axiom-none">${escapeHtml(window.OB.i18n.t("None"))}</span>`;
     _updatePanelSection(selectId, { count: selected.length });
 
     const add = panelGetById(`${selectId}Add`);
     if (!add) return;
     const free = options.filter(o => !o.selected);
-    add.innerHTML = `<option value="">+ Add entity…</option>` +
+    add.innerHTML = `<option value="">${escapeHtml(window.OB.i18n.t("+ Add entity…"))}</option>` +
         free.map(o => `<option value="${options.indexOf(o)}">${escapeHtml(o.textContent.trim())}</option>`).join('');
     add.disabled = free.length === 0;
 }
@@ -972,13 +972,13 @@ function renderSharedEntityAttributes(viewOnly = false) {
         <div class="panel-attr-row panel-attr-row--inherited">
             <i class="bi bi-lock panel-item-icon" aria-hidden="true"></i>
             <span class="panel-attr-name">${escapeHtml(attr.name || '')}</span>
-            <span class="panel-attr-origin">inherited</span>
+            <span class="panel-attr-origin">${escapeHtml(window.OB.i18n.t("inherited"))}</span>
         </div>`).join('');
     const ownHtml = own.map((attr, idx) => `
         <div class="panel-attr-row">
             <i class="bi bi-tag panel-item-icon" aria-hidden="true"></i>
-            <input type="text" class="form-control form-control-sm panel-inline-field" value="${escapeHtml(attr.name || '')}" ${viewOnly ? 'disabled' : ''} placeholder="Attribute name" aria-label="Attribute name" onchange="updateSharedEntityAttribute(${idx}, this.value)">
-            ${!viewOnly ? `<button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" onclick="removeSharedEntityAttribute(${idx})" title="Remove attribute" aria-label="Remove attribute"><i class="bi bi-x"></i></button>` : ''}
+            <input type="text" class="form-control form-control-sm panel-inline-field" value="${escapeHtml(attr.name || '')}" ${viewOnly ? 'disabled' : ''} placeholder="${escapeHtml(window.OB.i18n.t("Attribute name"))}" aria-label="${escapeHtml(window.OB.i18n.t("Attribute name"))}" onchange="updateSharedEntityAttribute(${idx}, this.value)">
+            ${!viewOnly ? `<button type="button" class="btn btn-sm btn-outline-danger py-0 px-1" onclick="removeSharedEntityAttribute(${idx})" title="${escapeHtml(window.OB.i18n.t("Remove attribute"))}" aria-label="${escapeHtml(window.OB.i18n.t("Remove attribute"))}"><i class="bi bi-x"></i></button>` : ''}
         </div>`).join('');
     container.innerHTML = `<div class="panel-list">${inheritedHtml}${ownHtml}</div>`;
 }
@@ -1063,13 +1063,13 @@ function renderSharedInheritedRelations(cls) {
     }
     box.style.display = '';
     box.innerHTML = `
-        <div class="panel-inherited-title">Inherited relationships</div>
+        <div class="panel-inherited-title">${escapeHtml(window.OB.i18n.t("Inherited relationships"))}</div>
         ${inherited.map(r => `
             <button type="button" class="btn btn-link btn-sm panel-inherited-link" data-panel-passive
                 onclick="editPropertyByName(${escapeHtml(JSON.stringify(r.name))})">
                 <i class="bi bi-arrow-right-short" aria-hidden="true"></i>${escapeHtml(r.label || r.name)}
                 <span class="text-muted">→ ${escapeHtml(r.range || '')}</span>
-                <span class="panel-attr-origin">from ${escapeHtml(r.inheritedFrom || '')}</span>
+                <span class="panel-attr-origin">${escapeHtml(window.OB.i18n.t("from"))} ${escapeHtml(r.inheritedFrom || '')}</span>
             </button>`).join('')}
     `;
 }
@@ -1115,7 +1115,7 @@ function onSharedEntityGroupChange(entityName, newGroup, previousGroup) {
         })
         .catch(err => {
             console.error('[SharedPanel] Group update failed:', err);
-            showNotification('Could not update group membership', 'error');
+            showNotification(window.OB.i18n.t('Could not update group membership'), 'error');
         });
 }
 
@@ -1142,7 +1142,7 @@ function renderSharedEntityDashboard(viewOnly = false) {
         if (mappings.length > 0) {
             mappingsHtml = `
                 <div class="panel-item-sub">
-                    <div class="panel-item-sub-label">Parameters</div>
+                    <div class="panel-item-sub-label">${escapeHtml(window.OB.i18n.t("Parameters"))}</div>
                     ${mappings.map(([param, mapping]) => {
                         // Handle both old format (string) and new format (object)
                         const attrName = typeof mapping === 'object' ? mapping.attribute : mapping;
@@ -1158,7 +1158,7 @@ function renderSharedEntityDashboard(viewOnly = false) {
                 </div>
             `;
         }
-        const openLink = `<a href="${escapeHtml(sharedPanelDashboardUrl)}" target="_blank" rel="noopener" class="panel-item-link">Open <i class="bi bi-box-arrow-up-right"></i></a>`;
+        const openLink = `<a href="${escapeHtml(sharedPanelDashboardUrl)}" target="_blank" rel="noopener" class="panel-item-link">${escapeHtml(window.OB.i18n.t("Open"))} <i class="bi bi-box-arrow-up-right"></i></a>`;
         container.innerHTML = panelItemRow({
             icon: 'bi-speedometer2', title: dashboardName, badge: openLink,
             removeOnclick: 'removeSharedEntityDashboard()', removeTitle: 'Remove dashboard', viewOnly,
@@ -1243,24 +1243,24 @@ function renderSharedEntityDataset(viewOnly = false) {
 
     container.innerHTML = sharedPanelDatasets.map((ds, idx) => {
         const meta = _datasetTypeMeta(ds.type);
-        const badge = `<span class="panel-kind-badge">${meta.label}</span>`;
+        const badge = `<span class="panel-kind-badge">${escapeHtml(window.OB.i18n.t(meta.label))}</span>`;
         const fullName = ds.fullName || `${ds.catalog}.${ds.schema}.${ds.asset}`;
         const keyColHtml = !viewOnly
             ? `<div class="panel-key-row">
-                 <label class="panel-item-sub-label mb-0" for="datasetKeyColumnSelect-${idx}" title="Column matched against the entity ID">Key column</label>
+                 <label class="panel-item-sub-label mb-0" for="datasetKeyColumnSelect-${idx}" title="${escapeHtml(window.OB.i18n.t("Column matched against the entity ID"))}">${escapeHtml(window.OB.i18n.t("Key column"))}</label>
                  <select class="form-select form-select-sm"
                          id="datasetKeyColumnSelect-${idx}"
                          onchange="onDatasetKeyColumnChange(${idx}, this.value)"
                          disabled>
-                   <option value="">Loading columns…</option>
+                   <option value="">${escapeHtml(window.OB.i18n.t("Loading columns…"))}</option>
                  </select>
                  <button type="button"
                          class="btn btn-sm btn-outline-secondary d-none"
                          id="datasetKeyColumnRetry-${idx}"
-                         onclick="retryDatasetKeyColumns(${idx})">Retry</button>
+                         onclick="retryDatasetKeyColumns(${idx})">${escapeHtml(window.OB.i18n.t("Retry"))}</button>
                </div>`
             : (ds.key_column
-                ? `<div class="panel-key-row"><span class="panel-item-sub-label">Key column</span><code>${escapeHtml(ds.key_column)}</code></div>`
+                ? `<div class="panel-key-row"><span class="panel-item-sub-label">${escapeHtml(window.OB.i18n.t("Key column"))}</span><code>${escapeHtml(ds.key_column)}</code></div>`
                 : '');
         const descHtml = !viewOnly
             ? `<div class="panel-desc-row">
@@ -1268,8 +1268,8 @@ function renderSharedEntityDataset(viewOnly = false) {
                  <button type="button"
                          class="btn btn-sm btn-link p-0"
                          id="datasetDescriptionFromUcBtn-${idx}"
-                         title="Fill from the Data Assets table description"
-                         aria-label="Fill from the Data Assets table description"
+                         title="${escapeHtml(window.OB.i18n.t("Fill from the Data Assets table description"))}"
+                         aria-label="${escapeHtml(window.OB.i18n.t("Fill from the Data Assets table description"))}"
                          onclick="loadDatasetDescriptionFromDataSource(${idx})">
                    <i class="bi bi-database-down"></i>
                  </button>
@@ -1441,7 +1441,7 @@ function onDatasetDescriptionChange(index, value) {
 async function loadDatasetDescriptionFromDataSource(index) {
     const ds = sharedPanelDatasets[index];
     if (!ds?.catalog || !ds?.schema || !ds?.asset) {
-        showNotification('No dataset selected', 'warning', 2500);
+        showNotification(window.OB.i18n.t('No dataset selected'), 'warning', 2500);
         return;
     }
     const btn = panelGetById(`datasetDescriptionFromUcBtn-${index}`);
@@ -1460,7 +1460,7 @@ async function loadDatasetDescriptionFromDataSource(index) {
         const data = await resp.json();
         if (_datasetKey(sharedPanelDatasets[index]) !== datasetKey) return;
         if (!data.success || !data.has_metadata || !data.metadata?.tables?.length) {
-            showNotification('No Data Assets loaded for this domain', 'info', 3000);
+            showNotification(window.OB.i18n.t('No Data Assets loaded for this domain'), 'info', 3000);
             return;
         }
         const match = data.metadata.tables.find(table => {
@@ -1471,22 +1471,22 @@ async function loadDatasetDescriptionFromDataSource(index) {
                 || shortName === String(ds.asset || '').toLowerCase();
         });
         if (!match) {
-            showNotification('Dataset not found in Data Assets', 'info', 3000);
+            showNotification(window.OB.i18n.t('Dataset not found in Data Assets'), 'info', 3000);
             return;
         }
         const comment = String(match.comment || match.description || '').trim();
         if (!comment) {
-            showNotification('No table description in Data Assets for this dataset', 'info', 3000);
+            showNotification(window.OB.i18n.t('No table description in Data Assets for this dataset'), 'info', 3000);
             return;
         }
         onDatasetDescriptionChange(index, comment);
         const input = panelGetById(`datasetDescriptionInput-${index}`);
         if (input) input.value = comment;
-        showNotification('Description loaded from Data Assets', 'success', 2500);
+        showNotification(window.OB.i18n.t('Description loaded from Data Assets'), 'success', 2500);
     } catch (err) {
         console.error('[Dataset] Error loading Data Assets description:', err);
         if (_datasetKey(sharedPanelDatasets[index]) === datasetKey) {
-            showNotification('Failed to load Data Assets description', 'danger', 3000);
+            showNotification(window.OB.i18n.t('Failed to load Data Assets description'), 'danger', 3000);
         }
     } finally {
         if (btn && _datasetKey(sharedPanelDatasets[index]) === datasetKey) {
@@ -1533,27 +1533,27 @@ async function openDatasetSelectorModal() {
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-table me-2"></i>Select a Unity Catalog table, view, or metric view</h5>
+                        <h5 class="modal-title"><i class="bi bi-table me-2"></i>${escapeHtml(window.OB.i18n.t("Select a Unity Catalog table, view, or metric view"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="row g-2 mb-3">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Catalog</label>
+                                <label class="form-label small fw-semibold">${escapeHtml(window.OB.i18n.t("Catalog"))}</label>
                                 <select class="form-select form-select-sm" id="datasetCatalogSelect" onchange="_datasetOnCatalogChange()">
-                                    <option value="">Loading...</option>
+                                    <option value="">${escapeHtml(window.OB.i18n.t("Loading..."))}</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Schema</label>
+                                <label class="form-label small fw-semibold">${escapeHtml(window.OB.i18n.t("Schema"))}</label>
                                 <select class="form-select form-select-sm" id="datasetSchemaSelect" onchange="_datasetOnSchemaChange()" disabled>
-                                    <option value="">Select a catalog first</option>
+                                    <option value="">${escapeHtml(window.OB.i18n.t("Select a catalog first"))}</option>
                                 </select>
                             </div>
                         </div>
-                        <input type="text" class="form-control form-control-sm mb-2" id="datasetAssetSearch" placeholder="Search tables, views, and metric views..." oninput="_filterDatasetAssets()" disabled>
+                        <input type="text" class="form-control form-control-sm mb-2" id="datasetAssetSearch" placeholder="${escapeHtml(window.OB.i18n.t("Search tables, views, and metric views..."))}" oninput="_filterDatasetAssets()" disabled>
                         <div id="datasetAssetList" class="list-group" style="max-height: 320px; overflow-y: auto;">
-                            <div class="text-muted p-3 text-center">Select a catalog and schema to list assets</div>
+                            <div class="text-muted p-3 text-center">${escapeHtml(window.OB.i18n.t("Select a catalog and schema to list assets"))}</div>
                         </div>
                     </div>
                 </div>
@@ -1571,12 +1571,12 @@ async function openDatasetSelectorModal() {
         const sel = document.getElementById('datasetCatalogSelect');
         if (!sel) return;
         const catalogs = data.catalogs || [];
-        sel.innerHTML = '<option value="">Select a catalog...</option>' +
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a catalog...")) + "</option>") +
             catalogs.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
     } catch (err) {
         console.error('[Dataset] Error loading catalogs:', err);
         const sel = document.getElementById('datasetCatalogSelect');
-        if (sel) sel.innerHTML = '<option value="">Failed to load catalogs</option>';
+        if (sel) sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Failed to load catalogs")) + "</option>");
     }
 }
 
@@ -1588,14 +1588,14 @@ async function _datasetOnCatalogChange() {
     const searchInput = document.getElementById('datasetAssetSearch');
     if (searchInput) searchInput.disabled = true;
     const list = document.getElementById('datasetAssetList');
-    if (list) list.innerHTML = '<div class="text-muted p-3 text-center">Select a schema to list assets</div>';
+    if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("Select a schema to list assets")) + "</div>");
     if (catalog) {
         await _datasetLoadSchemas(catalog);
     } else {
         const schemaSel = document.getElementById('datasetSchemaSelect');
         if (schemaSel) {
             schemaSel.disabled = true;
-            schemaSel.innerHTML = '<option value="">Select a catalog first</option>';
+            schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a catalog first")) + "</option>");
         }
     }
 }
@@ -1604,12 +1604,12 @@ async function _datasetLoadSchemas(catalog, preSchema = '') {
     const schemaSel = document.getElementById('datasetSchemaSelect');
     if (!schemaSel) return;
     schemaSel.disabled = true;
-    schemaSel.innerHTML = '<option value="">Loading...</option>';
+    schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading...")) + "</option>");
     try {
         const resp = await fetch(`/settings/schemas/${encodeURIComponent(catalog)}`, { credentials: 'same-origin' });
         const data = await resp.json();
         const schemas = data.schemas || [];
-        schemaSel.innerHTML = '<option value="">Select a schema...</option>' +
+        schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a schema...")) + "</option>") +
             schemas.map(s => `<option value="${escapeHtml(s)}"${s === preSchema ? ' selected' : ''}>${escapeHtml(s)}</option>`).join('');
         schemaSel.disabled = false;
         if (preSchema) {
@@ -1618,7 +1618,7 @@ async function _datasetLoadSchemas(catalog, preSchema = '') {
         }
     } catch (err) {
         console.error('[Dataset] Error loading schemas:', err);
-        schemaSel.innerHTML = '<option value="">Failed to load schemas</option>';
+        schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Failed to load schemas")) + "</option>");
     }
 }
 
@@ -1629,13 +1629,13 @@ async function _datasetOnSchemaChange() {
         await _datasetLoadAssets(_datasetSelCatalog, schema);
     } else {
         const list = document.getElementById('datasetAssetList');
-        if (list) list.innerHTML = '<div class="text-muted p-3 text-center">Select a schema to list assets</div>';
+        if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("Select a schema to list assets")) + "</div>");
     }
 }
 
 async function _datasetLoadAssets(catalog, schema) {
     const list = document.getElementById('datasetAssetList');
-    if (list) list.innerHTML = '<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary"></div> Loading assets...</div>';
+    if (list) list.innerHTML = ("<div class=\"text-center py-3\"><div class=\"spinner-border spinner-border-sm text-primary\"></div> " + escapeHtml(window.OB.i18n.t("Loading assets...")) + "</div>");
     try {
         const resp = await fetch(`/settings/uc-assets?catalog=${encodeURIComponent(catalog)}&schema=${encodeURIComponent(schema)}`, { credentials: 'same-origin' });
         const data = await resp.json();
@@ -1643,13 +1643,13 @@ async function _datasetLoadAssets(catalog, schema) {
         const searchInput = document.getElementById('datasetAssetSearch');
         if (searchInput) searchInput.disabled = _datasetAllAssets.length === 0;
         if (!_datasetAllAssets.length) {
-            if (list) list.innerHTML = '<div class="text-muted p-3 text-center">No tables, views, or metric views found in this schema</div>';
+            if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("No tables, views, or metric views found in this schema")) + "</div>");
             return;
         }
         _renderDatasetAssetList(_datasetAllAssets);
     } catch (err) {
         console.error('[Dataset] Error loading assets:', err);
-        if (list) list.innerHTML = '<div class="text-danger p-2"><i class="bi bi-exclamation-triangle"></i> Failed to load assets</div>';
+        if (list) list.innerHTML = ("<div class=\"text-danger p-2\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Failed to load assets")) + "</div>");
     }
 }
 
@@ -1661,9 +1661,9 @@ function _renderDatasetAssetList(assets) {
         const type = _datasetAssetType(a.table_type);
         const meta = _datasetTypeMeta(type);
         const already = linked.has(`${_datasetSelCatalog}.${_datasetSelSchema}.${a.name}`);
-        const badge = `<span class="badge ${meta.badgeClass}">${meta.label}</span>`;
+        const badge = `<span class="badge ${meta.badgeClass}">${escapeHtml(window.OB.i18n.t(meta.label))}</span>`;
         const disabledAttr = already ? 'disabled' : '';
-        const note = already ? '<small class="text-muted">Already linked</small>' : (
+        const note = already ? ("<small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Already linked")) + "</small>") : (
             a.comment ? `<small class="text-muted">${escapeHtml(String(a.comment).substring(0, 80))}</small>` : ''
         );
         return `
@@ -1742,12 +1742,12 @@ async function _ucFillCatalogSelect(selectId) {
         const sel = document.getElementById(selectId);
         if (!sel) return;
         const catalogs = data.catalogs || [];
-        sel.innerHTML = '<option value="">Select a catalog...</option>' +
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a catalog...")) + "</option>") +
             catalogs.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
     } catch (err) {
         console.error('[UCPicker] Error loading catalogs:', err);
         const sel = document.getElementById(selectId);
-        if (sel) sel.innerHTML = '<option value="">Failed to load catalogs</option>';
+        if (sel) sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Failed to load catalogs")) + "</option>");
     }
 }
 
@@ -1758,17 +1758,17 @@ async function _ucFillSchemaSelect(catalog, selectId) {
     const schemaSel = document.getElementById(selectId);
     if (!schemaSel) return;
     schemaSel.disabled = true;
-    schemaSel.innerHTML = '<option value="">Loading...</option>';
+    schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading...")) + "</option>");
     try {
         const resp = await fetch(`/settings/schemas/${encodeURIComponent(catalog)}`, { credentials: 'same-origin' });
         const data = await resp.json();
         const schemas = data.schemas || [];
-        schemaSel.innerHTML = '<option value="">Select a schema...</option>' +
+        schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a schema...")) + "</option>") +
             schemas.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
         schemaSel.disabled = false;
     } catch (err) {
         console.error('[UCPicker] Error loading schemas:', err);
-        schemaSel.innerHTML = '<option value="">Failed to load schemas</option>';
+        schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Failed to load schemas")) + "</option>");
     }
 }
 
@@ -1808,7 +1808,7 @@ function _ucOutputBadge(fn) {
     const count = _ucOutputCount(fn);
     if (count === null) {
         return '<span class="badge bg-light text-muted border" ' +
-            'title="Unity Catalog did not report this function\'s result columns">' +
+            ("title=\"" + escapeHtml(window.OB.i18n.t("Unity Catalog did not report this function's result columns")) + "\">") +
             'outputs unknown</span>';
     }
     return `<span class="badge bg-light text-dark border" title="Returns ${count} value${count === 1 ? '' : 's'}">` +
@@ -1928,16 +1928,16 @@ async function openJobSelectorModal() {
             <div class="modal-dialog modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header py-2">
-                        <h6 class="modal-title"><i class="bi bi-play-circle me-2"></i>Add Databricks Job</h6>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h6 class="modal-title"><i class="bi bi-play-circle me-2"></i>${escapeHtml(window.OB.i18n.t("Add Databricks Job"))}</h6>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="${escapeHtml(window.OB.i18n.t("Close"))}"></button>
                     </div>
                     <div class="modal-body">
                         <input type="search" class="form-control form-control-sm mb-2" id="jobSelectorQuery"
-                               placeholder="Filter by name…" oninput="_jobSelectorReload()">
+                               placeholder="${escapeHtml(window.OB.i18n.t("Filter by name…"))}" oninput="_jobSelectorReload()">
                         <div id="jobSelectorList" class="border rounded p-2" style="max-height: 240px; overflow-y: auto;">
-                            <small class="text-muted">Loading…</small>
+                            <small class="text-muted">${escapeHtml(window.OB.i18n.t("Loading…"))}</small>
                         </div>
-                        <div class="form-text small">Only jobs that declare an <code>entity_id</code> parameter are listed. OntoBricks starts the job; Spark still uses the job run-as identity.</div>
+                        <div class="form-text small">${escapeHtml(window.OB.i18n.t("Only jobs that declare an"))} <code>entity_id</code> ${escapeHtml(window.OB.i18n.t("parameter are listed. OntoBricks starts the job; Spark still uses the job run-as identity."))}</div>
                     </div>
                 </div>
             </div>
@@ -1955,13 +1955,13 @@ async function _jobSelectorReload() {
     const list = document.getElementById('jobSelectorList');
     if (!list) return;
     const q = (document.getElementById('jobSelectorQuery')?.value || '').trim();
-    list.innerHTML = '<small class="text-muted">Loading…</small>';
+    list.innerHTML = ("<small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Loading…")) + "</small>");
     try {
         const resp = await fetch('/settings/jobs?q=' + encodeURIComponent(q), { credentials: 'same-origin' });
         const data = await resp.json();
         const jobs = (data.success && data.jobs) ? data.jobs : [];
         if (!jobs.length) {
-            list.innerHTML = '<small class="text-muted">No jobs with an entity_id parameter</small>';
+            list.innerHTML = ("<small class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("No jobs with an entity_id parameter")) + "</small>");
             return;
         }
         list.innerHTML = jobs.map(job => {
@@ -1969,12 +1969,12 @@ async function _jobSelectorReload() {
             const name = job.name || ('job-' + id);
             return `<button type="button" class="btn btn-sm btn-outline-secondary w-100 text-start mb-1" onclick="_jobSelectJob(${id}, this.dataset.name)" data-name="${escapeHtml(name)}">
                 <span class="fw-semibold">${escapeHtml(name)}</span>
-                <small class="text-muted d-block">job:${id}</small>
+                <small class="text-muted d-block">${escapeHtml(window.OB.i18n.t("job:"))}${id}</small>
             </button>`;
         }).join('');
     } catch (err) {
         console.error('[SharedPanel] Failed to list jobs', err);
-        list.innerHTML = '<small class="text-danger">Failed to list jobs</small>';
+        list.innerHTML = ("<small class=\"text-danger\">" + escapeHtml(window.OB.i18n.t("Failed to list jobs")) + "</small>");
     }
 }
 
@@ -2019,32 +2019,31 @@ async function openActionSelectorModal() {
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-lightning-charge me-2"></i>Select a Unity Catalog Function</h5>
+                        <h5 class="modal-title"><i class="bi bi-lightning-charge me-2"></i>${escapeHtml(window.OB.i18n.t("Select a Unity Catalog Function"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-info py-2 px-3 small">
                             <i class="bi bi-info-circle me-1"></i>
-                            The function must accept <strong>exactly one parameter</strong>: the ID of the
-                            entity to act on. Functions with a different signature cannot be selected.
+                            ${escapeHtml(window.OB.i18n.t("The function must accept"))} <strong>${escapeHtml(window.OB.i18n.t("exactly one parameter"))}</strong>${escapeHtml(window.OB.i18n.t(": the ID of the entity to act on. Functions with a different signature cannot be selected."))}
                         </div>
                         <div class="row g-2 mb-3">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Catalog</label>
+                                <label class="form-label small fw-semibold">${escapeHtml(window.OB.i18n.t("Catalog"))}</label>
                                 <select class="form-select form-select-sm" id="actionCatalogSelect" onchange="_actionOnCatalogChange()">
-                                    <option value="">Loading...</option>
+                                    <option value="">${escapeHtml(window.OB.i18n.t("Loading..."))}</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Schema</label>
+                                <label class="form-label small fw-semibold">${escapeHtml(window.OB.i18n.t("Schema"))}</label>
                                 <select class="form-select form-select-sm" id="actionSchemaSelect" onchange="_actionOnSchemaChange()" disabled>
-                                    <option value="">Select a catalog first</option>
+                                    <option value="">${escapeHtml(window.OB.i18n.t("Select a catalog first"))}</option>
                                 </select>
                             </div>
                         </div>
-                        <input type="text" class="form-control form-control-sm mb-2" id="actionFunctionSearch" placeholder="Search functions..." oninput="_filterActionFunctions()" disabled>
+                        <input type="text" class="form-control form-control-sm mb-2" id="actionFunctionSearch" placeholder="${escapeHtml(window.OB.i18n.t("Search functions..."))}" oninput="_filterActionFunctions()" disabled>
                         <div id="actionFunctionList" class="list-group" style="max-height: 320px; overflow-y: auto;">
-                            <div class="text-muted p-3 text-center">Select a catalog and schema to list functions</div>
+                            <div class="text-muted p-3 text-center">${escapeHtml(window.OB.i18n.t("Select a catalog and schema to list functions"))}</div>
                         </div>
                     </div>
                 </div>
@@ -2067,14 +2066,14 @@ async function _actionOnCatalogChange() {
     const searchInput = document.getElementById('actionFunctionSearch');
     if (searchInput) searchInput.disabled = true;
     const list = document.getElementById('actionFunctionList');
-    if (list) list.innerHTML = '<div class="text-muted p-3 text-center">Select a schema to list functions</div>';
+    if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("Select a schema to list functions")) + "</div>");
     if (catalog) {
         await _ucFillSchemaSelect(catalog, 'actionSchemaSelect');
     } else {
         const schemaSel = document.getElementById('actionSchemaSelect');
         if (schemaSel) {
             schemaSel.disabled = true;
-            schemaSel.innerHTML = '<option value="">Select a catalog first</option>';
+            schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a catalog first")) + "</option>");
         }
     }
 }
@@ -2086,25 +2085,25 @@ async function _actionOnSchemaChange() {
         await _actionLoadFunctions(_actionSelCatalog, schema);
     } else {
         const list = document.getElementById('actionFunctionList');
-        if (list) list.innerHTML = '<div class="text-muted p-3 text-center">Select a schema to list functions</div>';
+        if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("Select a schema to list functions")) + "</div>");
     }
 }
 
 async function _actionLoadFunctions(catalog, schema) {
     const list = document.getElementById('actionFunctionList');
-    if (list) list.innerHTML = '<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary"></div> Loading functions...</div>';
+    if (list) list.innerHTML = ("<div class=\"text-center py-3\"><div class=\"spinner-border spinner-border-sm text-primary\"></div> " + escapeHtml(window.OB.i18n.t("Loading functions...")) + "</div>");
     try {
         _actionAllFunctions = await _ucFetchFunctions(catalog, schema);
         const searchInput = document.getElementById('actionFunctionSearch');
         if (searchInput) searchInput.disabled = _actionAllFunctions.length === 0;
         if (!_actionAllFunctions.length) {
-            if (list) list.innerHTML = '<div class="text-muted p-3 text-center">No functions found in this schema</div>';
+            if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("No functions found in this schema")) + "</div>");
             return;
         }
         _renderActionFunctionList(_actionAllFunctions);
     } catch (err) {
         console.error('[Action] Error loading functions:', err);
-        if (list) list.innerHTML = '<div class="text-danger p-2"><i class="bi bi-exclamation-triangle"></i> Failed to load functions</div>';
+        if (list) list.innerHTML = ("<div class=\"text-danger p-2\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Failed to load functions")) + "</div>");
     }
 }
 
@@ -2115,12 +2114,12 @@ function _renderActionFunctionList(functions) {
         // Only single-parameter functions are eligible: the one argument is the entity ID.
         const eligible = Number(fn.param_count) === 1;
         const badge = fn.returns_table
-            ? '<span class="badge bg-info text-dark">Table</span>'
-            : '<span class="badge bg-secondary">Scalar</span>';
+            ? ("<span class=\"badge bg-info text-dark\">" + escapeHtml(window.OB.i18n.t("Table")) + "</span>")
+            : ("<span class=\"badge bg-secondary\">" + escapeHtml(window.OB.i18n.t("Scalar")) + "</span>");
         const params = (fn.input_params || []).join(', ');
         const hint = eligible
             ? `<small class="text-muted">${escapeHtml(fn.comment ? String(fn.comment).substring(0, 80) : `(${params})`)}</small>`
-            : `<small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>Needs exactly 1 parameter (has ${Number(fn.param_count) || 0})</small>`;
+            : `<small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>${escapeHtml(window.OB.i18n.t("Needs exactly 1 parameter (has"))} ${Number(fn.param_count) || 0})</small>`;
         return `
             <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2"
                     ${eligible ? `onclick='_actionSelectFunction(${JSON.stringify(fn).replace(/'/g, "&#39;")})'` : 'disabled'}>
@@ -2227,7 +2226,7 @@ async function openBusinessRuleSelectorModal() {
     const className = panelGetById('sharedEntityName')?.value.trim() || sharedPanelOriginalName || '';
     const parentName = panelGetById('sharedEntityParent')?.value || '';
     if (!className) {
-        showNotification('Enter the entity name first', 'warning');
+        showNotification(window.OB.i18n.t('Enter the entity name first'), 'warning');
         return;
     }
 
@@ -2236,25 +2235,25 @@ async function openBusinessRuleSelectorModal() {
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-diagram-3 me-2"></i>Select inference rules (SWRL)</h5>
+                        <h5 class="modal-title"><i class="bi bi-diagram-3 me-2"></i>${escapeHtml(window.OB.i18n.t("Select inference rules (SWRL)"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-info py-2 px-3 small">
                             <i class="bi bi-info-circle me-1"></i>
-                            Only SWRL rules that reference <strong>${escapeHtml(className)}</strong> or one of its parents are listed.
+                            ${escapeHtml(window.OB.i18n.t("Only SWRL rules that reference"))} <strong>${escapeHtml(className)}</strong> ${escapeHtml(window.OB.i18n.t("or one of its parents are listed."))}
                         </div>
                         <div class="d-flex gap-2 mb-2">
-                            <input type="text" class="form-control form-control-sm" id="businessRuleSearch" placeholder="Search rules..." oninput="_renderBusinessRuleCandidates()">
-                            <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" onclick="_toggleAllBusinessRules()">Select all</button>
+                            <input type="text" class="form-control form-control-sm" id="businessRuleSearch" placeholder="${escapeHtml(window.OB.i18n.t("Search rules..."))}" oninput="_renderBusinessRuleCandidates()">
+                            <button type="button" class="btn btn-sm btn-outline-secondary text-nowrap" onclick="_toggleAllBusinessRules()">${escapeHtml(window.OB.i18n.t("Select all"))}</button>
                         </div>
                         <div id="businessRuleList" class="list-group" style="max-height: 340px; overflow-y: auto;">
-                            <div class="text-muted p-3 text-center">Loading rules...</div>
+                            <div class="text-muted p-3 text-center">${escapeHtml(window.OB.i18n.t("Loading rules..."))}</div>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-sm btn-primary" onclick="_addSelectedBusinessRules()"><i class="bi bi-plus me-1"></i>Add selected</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="_addSelectedBusinessRules()"><i class="bi bi-plus me-1"></i>${escapeHtml(window.OB.i18n.t("Add selected"))}</button>
                     </div>
                 </div>
             </div>
@@ -2281,7 +2280,7 @@ function _renderBusinessRuleCandidates() {
     const list = document.getElementById('businessRuleList');
     if (!list) return;
     if (!_businessRuleCandidates.length) {
-        list.innerHTML = '<div class="text-muted p-3 text-center">No SWRL rule references this entity or its parents.</div>';
+        list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("No SWRL rule references this entity or its parents.")) + "</div>");
         return;
     }
     const q = (document.getElementById('businessRuleSearch')?.value || '').toLowerCase();
@@ -2295,7 +2294,7 @@ function _renderBusinessRuleCandidates() {
                     <input class="form-check-input mt-1" type="checkbox" value="${escapeHtml(r.name)}" ${disabled ? 'disabled' : ''} ${checked.has(r.name) ? 'checked' : ''}>
                     <span class="flex-grow-1">
                         <span class="fw-semibold">${escapeHtml(r.name)}</span>
-                        ${disabled ? '<span class="badge bg-secondary ms-1">Disabled</span>' : ''}
+                        ${disabled ? ("<span class=\"badge bg-secondary ms-1\">" + escapeHtml(window.OB.i18n.t("Disabled")) + "</span>") : ''}
                         ${r.description ? `<small class="d-block">${escapeHtml(r.description)}</small>` : ''}
                         <code class="small d-block text-break">${escapeHtml(r.antecedent || '')} &rarr; ${escapeHtml(r.consequent || '')}</code>
                     </span>
@@ -2312,7 +2311,7 @@ function _toggleAllBusinessRules() {
 function _addSelectedBusinessRules() {
     const names = Array.from(document.querySelectorAll('#businessRuleList input[type=checkbox]:checked')).map(i => i.value);
     if (!names.length) {
-        showNotification('Select at least one rule', 'warning');
+        showNotification(window.OB.i18n.t('Select at least one rule'), 'warning');
         return;
     }
     names.forEach(name => {
@@ -2361,7 +2360,7 @@ function renderSharedEntityVirtualAttributes(viewOnly = false) {
                 ? `<span>${escapeHtml(attr.label || attr.name || '')}</span>`
                 : `<input type="text" class="form-control form-control-sm panel-inline-field"
                           value="${escapeHtml(attr.label || attr.name || '')}"
-                          placeholder="Display label" aria-label="Display label for ${escapeHtml(attr.name || '')}"
+                          placeholder="${escapeHtml(window.OB.i18n.t("Display label"))}" aria-label="Display label for ${escapeHtml(attr.name || '')}"
                           oninput="onVirtualAttributeLabelChange(${idx}, ${aIdx}, this.value)">`;
             return `
                 <div class="panel-attr-row">
@@ -2407,7 +2406,7 @@ async function removeSharedEntityVirtualAttribute(index) {
     const count = (group.attributes || []).length;
     const confirmed = await showConfirmDialog({
         title: 'Remove virtual attributes',
-        message: `Remove <strong>${escapeHtml(group.function || group.fullName)}</strong> and its ${count} virtual attribute${count === 1 ? '' : 's'}?`,
+        message: `Remove <strong>${escapeHtml(group.function || group.fullName)}</strong> ${escapeHtml(window.OB.i18n.t("and its"))} ${count} virtual attribute${count === 1 ? '' : 's'}?`,
         confirmText: 'Remove',
         confirmClass: 'btn-danger',
         icon: 'trash'
@@ -2489,32 +2488,31 @@ async function openVirtualAttributeSelectorModal() {
             <div class="modal-dialog modal-lg modal-dialog-centered">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title"><i class="bi bi-magic me-2"></i>Select a Unity Catalog Function</h5>
+                        <h5 class="modal-title"><i class="bi bi-magic me-2"></i>${escapeHtml(window.OB.i18n.t("Select a Unity Catalog Function"))}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div class="alert alert-info py-2 px-3 small">
                             <i class="bi bi-info-circle me-1"></i>
-                            The function must accept <strong>exactly one parameter</strong>: the ID of the
-                            entity. One virtual attribute is created per returned column.
+                            ${escapeHtml(window.OB.i18n.t("The function must accept"))} <strong>${escapeHtml(window.OB.i18n.t("exactly one parameter"))}</strong>${escapeHtml(window.OB.i18n.t(": the ID of the entity. One virtual attribute is created per returned column."))}
                         </div>
                         <div class="row g-2 mb-3">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Catalog</label>
+                                <label class="form-label small fw-semibold">${escapeHtml(window.OB.i18n.t("Catalog"))}</label>
                                 <select class="form-select form-select-sm" id="vaCatalogSelect" onchange="_vaOnCatalogChange()">
-                                    <option value="">Loading...</option>
+                                    <option value="">${escapeHtml(window.OB.i18n.t("Loading..."))}</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Schema</label>
+                                <label class="form-label small fw-semibold">${escapeHtml(window.OB.i18n.t("Schema"))}</label>
                                 <select class="form-select form-select-sm" id="vaSchemaSelect" onchange="_vaOnSchemaChange()" disabled>
-                                    <option value="">Select a catalog first</option>
+                                    <option value="">${escapeHtml(window.OB.i18n.t("Select a catalog first"))}</option>
                                 </select>
                             </div>
                         </div>
-                        <input type="text" class="form-control form-control-sm mb-2" id="vaFunctionSearch" placeholder="Search functions..." oninput="_filterVaFunctions()" disabled>
+                        <input type="text" class="form-control form-control-sm mb-2" id="vaFunctionSearch" placeholder="${escapeHtml(window.OB.i18n.t("Search functions..."))}" oninput="_filterVaFunctions()" disabled>
                         <div id="vaFunctionList" class="list-group va-function-list">
-                            <div class="text-muted p-3 text-center">Select a catalog and schema to list functions</div>
+                            <div class="text-muted p-3 text-center">${escapeHtml(window.OB.i18n.t("Select a catalog and schema to list functions"))}</div>
                         </div>
                     </div>
                 </div>
@@ -2537,14 +2535,14 @@ async function _vaOnCatalogChange() {
     const searchInput = document.getElementById('vaFunctionSearch');
     if (searchInput) searchInput.disabled = true;
     const list = document.getElementById('vaFunctionList');
-    if (list) list.innerHTML = '<div class="text-muted p-3 text-center">Select a schema to list functions</div>';
+    if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("Select a schema to list functions")) + "</div>");
     if (catalog) {
         await _ucFillSchemaSelect(catalog, 'vaSchemaSelect');
     } else {
         const schemaSel = document.getElementById('vaSchemaSelect');
         if (schemaSel) {
             schemaSel.disabled = true;
-            schemaSel.innerHTML = '<option value="">Select a catalog first</option>';
+            schemaSel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a catalog first")) + "</option>");
         }
     }
 }
@@ -2556,25 +2554,25 @@ async function _vaOnSchemaChange() {
         await _vaLoadFunctions(_vaSelCatalog, schema);
     } else {
         const list = document.getElementById('vaFunctionList');
-        if (list) list.innerHTML = '<div class="text-muted p-3 text-center">Select a schema to list functions</div>';
+        if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("Select a schema to list functions")) + "</div>");
     }
 }
 
 async function _vaLoadFunctions(catalog, schema) {
     const list = document.getElementById('vaFunctionList');
-    if (list) list.innerHTML = '<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary"></div> Loading functions...</div>';
+    if (list) list.innerHTML = ("<div class=\"text-center py-3\"><div class=\"spinner-border spinner-border-sm text-primary\"></div> " + escapeHtml(window.OB.i18n.t("Loading functions...")) + "</div>");
     try {
         _vaAllFunctions = await _ucFetchFunctions(catalog, schema);
         const searchInput = document.getElementById('vaFunctionSearch');
         if (searchInput) searchInput.disabled = _vaAllFunctions.length === 0;
         if (!_vaAllFunctions.length) {
-            if (list) list.innerHTML = '<div class="text-muted p-3 text-center">No functions found in this schema</div>';
+            if (list) list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("No functions found in this schema")) + "</div>");
             return;
         }
         _renderVaFunctionList(_vaAllFunctions);
     } catch (err) {
         console.error('[VirtualAttribute] Error loading functions:', err);
-        if (list) list.innerHTML = '<div class="text-danger p-2"><i class="bi bi-exclamation-triangle"></i> Failed to load functions</div>';
+        if (list) list.innerHTML = ("<div class=\"text-danger p-2\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Failed to load functions")) + "</div>");
     }
 }
 
@@ -2589,16 +2587,16 @@ function _renderVaFunctionList(functions) {
         const alreadyAssigned = assigned.has(fullName);
         const eligible = singleParam && !alreadyAssigned;
         const badge = fn.returns_table
-            ? '<span class="badge bg-info text-dark">Table</span>'
-            : '<span class="badge bg-secondary">Scalar</span>';
+            ? ("<span class=\"badge bg-info text-dark\">" + escapeHtml(window.OB.i18n.t("Table")) + "</span>")
+            : ("<span class=\"badge bg-secondary\">" + escapeHtml(window.OB.i18n.t("Scalar")) + "</span>");
         const returns = fn.returns_table
             ? (fn.return_columns || []).map(c => `${c.name}${c.data_type ? ` ${c.data_type}` : ''}`).join(', ')
             : (fn.return_type || '');
         let hint;
         if (!singleParam) {
-            hint = `<small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>Needs exactly 1 parameter (has ${Number(fn.param_count) || 0})</small>`;
+            hint = `<small class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>${escapeHtml(window.OB.i18n.t("Needs exactly 1 parameter (has"))} ${Number(fn.param_count) || 0})</small>`;
         } else if (alreadyAssigned) {
-            hint = '<small class="text-warning"><i class="bi bi-check2-circle me-1"></i>Already assigned to this entity</small>';
+            hint = ("<small class=\"text-warning\"><i class=\"bi bi-check2-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Already assigned to this entity")) + "</small>");
         } else {
             // The output count is what the user is really choosing here: it is
             // the number of virtual attributes the function will create.
@@ -2606,7 +2604,7 @@ function _renderVaFunctionList(functions) {
             const creates = count === null
                 ? ''
                 : ` — creates ${count} attribute${count === 1 ? '' : 's'}`;
-            hint = `<small class="text-muted">returns: ${escapeHtml(returns || 'unknown')}${creates}</small>`;
+            hint = `<small class="text-muted">${escapeHtml(window.OB.i18n.t("returns:"))} ${escapeHtml(returns || 'unknown')}${creates}</small>`;
         }
         return `
             <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2"
@@ -2724,19 +2722,19 @@ async function openBridgeSelectorModal() {
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">
-                            <i class="bi bi-signpost-2 me-2"></i>Add Bridge to Another Domain
+                            <i class="bi bi-signpost-2 me-2"></i>${escapeHtml(window.OB.i18n.t("Add Bridge to Another Domain"))}
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
                         <div id="bridgeSelectorLoading" class="text-center py-4">
                             <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-                            <span class="ms-2">Loading registry domains...</span>
+                            <span class="ms-2">${escapeHtml(window.OB.i18n.t("Loading registry domains..."))}</span>
                         </div>
                         <div id="bridgeSelectorContent" style="display: none;">
                             <!-- Step 1: Project selection -->
                             <div id="bridgeStepDomain">
-                                <label class="form-label fw-semibold">Select a domain</label>
+                                <label class="form-label fw-semibold">${escapeHtml(window.OB.i18n.t("Select a domain"))}</label>
                                 <div id="bridgeDomainList" class="list-group" style="max-height: 300px; overflow-y: auto;"></div>
                             </div>
                             <!-- Step 2: Class selection (hidden initially) -->
@@ -2747,8 +2745,8 @@ async function openBridgeSelectorModal() {
                                     </button>
                                     <span class="fw-semibold" id="bridgeSelectedDomainName"></span>
                                 </div>
-                                <label class="form-label fw-semibold">Select a target entity</label>
-                                <input type="text" class="form-control form-control-sm mb-2" id="bridgeClassSearch" placeholder="Search classes..." oninput="_filterBridgeClasses()">
+                                <label class="form-label fw-semibold">${escapeHtml(window.OB.i18n.t("Select a target entity"))}</label>
+                                <input type="text" class="form-control form-control-sm mb-2" id="bridgeClassSearch" placeholder="${escapeHtml(window.OB.i18n.t("Search classes..."))}" oninput="_filterBridgeClasses()">
                                 <div id="bridgeClassList" class="list-group" style="max-height: 280px; overflow-y: auto;"></div>
                             </div>
                             <!-- Step 3: Label (hidden initially) -->
@@ -2760,11 +2758,11 @@ async function openBridgeSelectorModal() {
                                     <span id="bridgeSummary" class="fw-semibold"></span>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="bridgeLabelInput" class="form-label">Label <small class="text-muted">(optional)</small></label>
-                                    <input type="text" class="form-control form-control-sm" id="bridgeLabelInput" placeholder="e.g. Same as Client in DomainB">
+                                    <label for="bridgeLabelInput" class="form-label">${escapeHtml(window.OB.i18n.t("Label"))} <small class="text-muted">${escapeHtml(window.OB.i18n.t("(optional)"))}</small></label>
+                                    <input type="text" class="form-control form-control-sm" id="bridgeLabelInput" placeholder="${escapeHtml(window.OB.i18n.t("e.g. Same as Client in DomainB"))}">
                                 </div>
                                 <button type="button" class="btn btn-primary w-100" onclick="_bridgeConfirm()">
-                                    <i class="bi bi-check-lg me-1"></i>Add Bridge
+                                    <i class="bi bi-check-lg me-1"></i>${escapeHtml(window.OB.i18n.t("Add Bridge"))}
                                 </button>
                             </div>
                         </div>
@@ -2787,7 +2785,7 @@ async function openBridgeSelectorModal() {
         const list = document.getElementById('bridgeDomainList');
         const bridgeRows = data.domains || data.projects || [];
         if (!data.success || !bridgeRows.length) {
-            list.innerHTML = '<div class="text-muted p-3 text-center">No other domains found in the registry</div>';
+            list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("No other domains found in the registry")) + "</div>");
             return;
         }
 
@@ -2805,7 +2803,7 @@ async function openBridgeSelectorModal() {
     } catch (err) {
         console.error('[Bridges] Error loading domains:', err);
         document.getElementById('bridgeSelectorLoading').innerHTML =
-            '<div class="text-danger"><i class="bi bi-exclamation-triangle"></i> Failed to load domains</div>';
+            ("<div class=\"text-danger\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Failed to load domains")) + "</div>");
     }
 }
 
@@ -2820,7 +2818,7 @@ async function _bridgeSelectDomain(domainName) {
     document.getElementById('bridgeSelectedDomainName').textContent = domainName;
 
     const list = document.getElementById('bridgeClassList');
-    list.innerHTML = '<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary"></div> Loading classes...</div>';
+    list.innerHTML = ("<div class=\"text-center py-3\"><div class=\"spinner-border spinner-border-sm text-primary\"></div> " + escapeHtml(window.OB.i18n.t("Loading classes...")) + "</div>");
 
     try {
         const resp = await fetch(`/ontology/bridges/domains/${encodeURIComponent(domainName)}/classes`, { credentials: 'same-origin' });
@@ -2828,13 +2826,13 @@ async function _bridgeSelectDomain(domainName) {
         _bridgeAllClasses = (data.success && data.classes) ? data.classes : [];
 
         if (!_bridgeAllClasses.length) {
-            list.innerHTML = '<div class="text-muted p-3 text-center">No classes found in this domain</div>';
+            list.innerHTML = ("<div class=\"text-muted p-3 text-center\">" + escapeHtml(window.OB.i18n.t("No classes found in this domain")) + "</div>");
             return;
         }
         _renderBridgeClassList(_bridgeAllClasses);
     } catch (err) {
         console.error('[Bridges] Error loading classes:', err);
-        list.innerHTML = '<div class="text-danger p-2"><i class="bi bi-exclamation-triangle"></i> Failed to load classes</div>';
+        list.innerHTML = ("<div class=\"text-danger p-2\"><i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Failed to load classes")) + "</div>");
     }
 }
 
@@ -2892,7 +2890,7 @@ function _bridgeConfirm() {
         (b.target_domain || b.target_project) === _bridgePendingDomain && b.target_class_uri === _bridgePendingClass.uri
     );
     if (duplicate) {
-        showNotification('This bridge already exists', 'warning');
+        showNotification(window.OB.i18n.t('This bridge already exists'), 'warning');
         return;
     }
 
@@ -2941,7 +2939,7 @@ async function openDashboardSelectorModal() {
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">
-                            <i class="bi bi-speedometer2 me-2"></i>Select Dashboard
+                            <i class="bi bi-speedometer2 me-2"></i>${escapeHtml(window.OB.i18n.t("Select Dashboard"))}
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
@@ -2969,19 +2967,19 @@ async function openDashboardSelectorModal() {
                                         </g>
                                     </g>
                                 </svg>
-                                <span class="ob-spinner-label">Loading dashboards from Databricks...</span>
+                                <span class="ob-spinner-label">${escapeHtml(window.OB.i18n.t("Loading dashboards from Databricks..."))}</span>
                             </div>
                         </div>
                         <div id="dashboardSelectorContent" style="display: none;">
                             <div class="mb-3">
-                                <input type="text" class="form-control" id="dashboardSearchInput" placeholder="Search dashboards...">
+                                <input type="text" class="form-control" id="dashboardSearchInput" placeholder="${escapeHtml(window.OB.i18n.t("Search dashboards..."))}">
                             </div>
                             <div id="dashboardSelectorList" class="list-group" style="max-height: 400px; overflow-y: auto;">
                                 <!-- Dashboard list will be populated here -->
                             </div>
                             <div id="dashboardSelectorEmpty" class="text-center py-4 text-muted" style="display: none;">
                                 <i class="bi bi-inbox fs-1"></i>
-                                <p class="mt-2">No dashboards found</p>
+                                <p class="mt-2">${escapeHtml(window.OB.i18n.t("No dashboards found"))}</p>
                             </div>
                             <div id="dashboardSelectorError" class="alert alert-warning mt-3" style="display: none;">
                                 <i class="bi bi-exclamation-triangle me-2"></i>
@@ -2989,15 +2987,15 @@ async function openDashboardSelectorModal() {
                             </div>
                         </div>
                         <div class="mt-3 pt-3 border-top">
-                            <label class="form-label small text-muted">Or enter dashboard URL manually:</label>
+                            <label class="form-label small text-muted">${escapeHtml(window.OB.i18n.t("Or enter dashboard URL manually:"))}</label>
                             <div class="input-group">
                                 <input type="url" class="form-control form-control-sm" id="dashboardManualUrl" placeholder="https://...">
-                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="applyManualDashboardUrl()">Apply</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="applyManualDashboardUrl()">${escapeHtml(window.OB.i18n.t("Apply"))}</button>
                             </div>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                     </div>
                 </div>
             </div>
@@ -3206,7 +3204,7 @@ function showParameterMappingUI(parameters, dashboardName) {
     
     // Build attribute options HTML
     const attrOptionsHtml = `
-        <option value="">-- Not Mapped --</option>
+        <option value="">${escapeHtml(window.OB.i18n.t("-- Not Mapped --"))}</option>
         ${availableAttrs.map(attr => `
             <option value="${attr.value}">${attr.name} (${attr.description})</option>
         `).join('')}
@@ -3236,22 +3234,22 @@ function showParameterMappingUI(parameters, dashboardName) {
     contentEl.innerHTML = `
         <div class="alert alert-info mb-3">
             <i class="bi bi-info-circle me-2"></i>
-            <strong>${escapeHtml(dashboardName)}</strong> has ${parameters.length} parameter(s).
+            <strong>${escapeHtml(dashboardName)}</strong> ${escapeHtml(window.OB.i18n.t("has"))} ${parameters.length} parameter(s).
             Map them to entity attributes to filter the dashboard data.
         </div>
         
-        <h6 class="mb-3"><i class="bi bi-link-45deg me-2"></i>Parameter Mapping</h6>
+        <h6 class="mb-3"><i class="bi bi-link-45deg me-2"></i>${escapeHtml(window.OB.i18n.t("Parameter Mapping"))}</h6>
         
         <div class="mb-3">
             ${paramMappingHtml}
         </div>
         
-        ${parameters.length === 0 ? '<p class="text-muted small">No parameters found in this dashboard.</p>' : ''}
+        ${parameters.length === 0 ? ("<p class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No parameters found in this dashboard.")) + "</p>") : ''}
         
         <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
             <button type="button" class="btn btn-primary" onclick="applyDashboardWithMappings('${escapeHtml(dashboardName)}')">
-                <i class="bi bi-check-lg me-1"></i>Apply
+                <i class="bi bi-check-lg me-1"></i>${escapeHtml(window.OB.i18n.t("Apply"))}
             </button>
         </div>
     `;
@@ -3308,7 +3306,7 @@ function applyManualDashboardUrl() {
     const url = input?.value.trim();
     
     if (!url) {
-        showNotification('Please enter a dashboard URL', 'warning');
+        showNotification(window.OB.i18n.t('Please enter a dashboard URL'), 'warning');
         return;
     }
     
@@ -3316,7 +3314,7 @@ function applyManualDashboardUrl() {
     try {
         new URL(url);
     } catch {
-        showNotification('Please enter a valid URL', 'warning');
+        showNotification(window.OB.i18n.t('Please enter a valid URL'), 'warning');
         return;
     }
     
@@ -3337,7 +3335,7 @@ async function saveSharedEntity(options = {}) {
     const disjointWith = disjointWithSelect ? Array.from(disjointWithSelect.selectedOptions).map(opt => opt.value) : [];
     const equivalentTo = equivalentToSelect ? Array.from(equivalentToSelect.selectedOptions).map(opt => opt.value) : [];
     
-    if (!name) { showNotification('Please enter an entity name', 'warning'); return; }
+    if (!name) { showNotification(window.OB.i18n.t('Please enter an entity name'), 'warning'); return; }
 
     // Same stale-index guard as saveSharedRelationship: skip when only non-name fields changed.
     const duplicateEntity = (name !== sharedPanelOriginalName || sharedPanelEditIndex < 0)
@@ -3384,10 +3382,10 @@ async function saveSharedEntity(options = {}) {
             OntologyState.config.classes.forEach(c => { if (c.parent === oldName) c.parent = name; });
             OntologyState.config.properties.forEach(p => { if (p.domain === oldName) p.domain = name; if (p.range === oldName) p.range = name; });
         }
-        showNotification('Entity updated', 'success', 2000);
+        showNotification(window.OB.i18n.t('Entity updated'), 'success', 2000);
     } else {
         OntologyState.config.classes.push(classData);
-        showNotification('Entity added', 'success', 2000);
+        showNotification(window.OB.i18n.t('Entity added'), 'success', 2000);
     }
     
     await window.saveConfigToSession({ keepalive: options.keepalive });
@@ -3511,7 +3509,7 @@ async function openRelationshipPanel(options = {}) {
         return;
     }
     
-    panel.querySelector('#sharedPanelTitle').innerHTML = '<i class="bi bi-plus-circle"></i> <span id="sharedPanelItemName">Add Relationship</span>';
+    panel.querySelector('#sharedPanelTitle').innerHTML = ("<i class=\"bi bi-plus-circle\"></i> <span id=\"sharedPanelItemName\">" + escapeHtml(window.OB.i18n.t("Add Relationship")) + "</span>");
     await renderRelationshipForm(panel, null);
     attachDirtyTracking();
 }
@@ -3587,12 +3585,12 @@ function _relDirectionOption(value, icon, viewOnly) {
     return `
         <button type="button" class="rel-direction-option" data-direction="${value}"
                 role="radio" aria-checked="false" ${viewOnly ? 'disabled' : ''}>
-            <span class="rel-direction-node" data-rel-node="domain">Source</span>
+            <span class="rel-direction-node" data-rel-node="domain">${escapeHtml(window.OB.i18n.t("Source"))}</span>
             <span class="rel-direction-arrow">
                 <span class="rel-direction-name" data-rel-node="name"></span>
                 <i class="bi ${icon}"></i>
             </span>
-            <span class="rel-direction-node" data-rel-node="range">Target</span>
+            <span class="rel-direction-node" data-rel-node="range">${escapeHtml(window.OB.i18n.t("Target"))}</span>
         </button>
     `;
 }
@@ -3678,87 +3676,87 @@ async function renderRelationshipForm(panel, prop, viewOnly = false) {
 
             <div class="form-tab-pane ${_rTab === 'details' ? 'active' : ''}" data-form-tab-content="details">
                 <div class="mb-3">
-                    <label for="sharedRelName" class="form-label">Name <span class="text-danger">*</span></label>
+                    <label for="sharedRelName" class="form-label">${escapeHtml(window.OB.i18n.t("Name"))} <span class="text-danger">*</span></label>
                     <input type="text" class="form-control form-control-sm" id="sharedRelName" value="${escapeHtml(prop?.name || '')}" ${disabled} required>
                 </div>
                 <div class="mb-3">
-                    <label for="sharedRelLabel" class="form-label">Label</label>
-                    <input type="text" class="form-control form-control-sm" id="sharedRelLabel" value="${escapeHtml(prop?.label || prop?.name || '')}" ${disabled} placeholder="Defaults to name if empty">
+                    <label for="sharedRelLabel" class="form-label">${escapeHtml(window.OB.i18n.t("Label"))}</label>
+                    <input type="text" class="form-control form-control-sm" id="sharedRelLabel" value="${escapeHtml(prop?.label || prop?.name || '')}" ${disabled} placeholder="${escapeHtml(window.OB.i18n.t("Defaults to name if empty"))}">
                 </div>
                 <div class="mb-3">
-                    <label for="sharedRelDomain" class="form-label">Source (Domain) <span class="text-danger">*</span></label>
+                    <label for="sharedRelDomain" class="form-label">${escapeHtml(window.OB.i18n.t("Source (Domain)"))} <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm" id="sharedRelDomain" ${disabled} required>
-                        <option value="">-- Select --</option>${classOptions}
+                        <option value="">${escapeHtml(window.OB.i18n.t("-- Select --"))}</option>${classOptions}
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label for="sharedRelRange" class="form-label">Target (Range) <span class="text-danger">*</span></label>
+                    <label for="sharedRelRange" class="form-label">${escapeHtml(window.OB.i18n.t("Target (Range)"))} <span class="text-danger">*</span></label>
                     <select class="form-select form-select-sm" id="sharedRelRange" ${disabled} required>
-                        <option value="">-- Select --</option>${classOptions}
+                        <option value="">${escapeHtml(window.OB.i18n.t("-- Select --"))}</option>${classOptions}
                     </select>
                 </div>
                 <div class="mb-3">
-                    <label class="form-label">Direction</label>
+                    <label class="form-label">${escapeHtml(window.OB.i18n.t("Direction"))}</label>
                     <input type="hidden" id="sharedRelDirection" value="${escapeHtml(prop?.direction || 'forward')}">
-                    <div class="rel-direction-picker" id="sharedRelDirectionPicker" role="radiogroup" aria-label="Relationship direction">
+                    <div class="rel-direction-picker" id="sharedRelDirectionPicker" role="radiogroup" aria-label="${escapeHtml(window.OB.i18n.t("Relationship direction"))}">
                         ${_relDirectionOption('forward', 'bi-arrow-right', viewOnly)}
                         ${_relDirectionOption('reverse', 'bi-arrow-left', viewOnly)}
                     </div>
-                    <div class="form-text small mt-1">Which way the triple is written — the canvas draws the arrowhead on the side it points to</div>
+                    <div class="form-text small mt-1">${escapeHtml(window.OB.i18n.t("Which way the triple is written — the canvas draws the arrowhead on the side it points to"))}</div>
                 </div>
                 <div class="mb-3">
-                    <label for="sharedRelDescription" class="form-label">Description</label>
+                    <label for="sharedRelDescription" class="form-label">${escapeHtml(window.OB.i18n.t("Description"))}</label>
                     <textarea class="form-control form-control-sm" id="sharedRelDescription" rows="2" ${disabled}>${escapeHtml(prop?.comment || prop?.description || '')}</textarea>
                 </div>
             </div>
 
             <div class="form-tab-pane ${_rTab === 'constraints' ? 'active' : ''}" data-form-tab-content="constraints">
                 <div class="mb-3">
-                    <label class="form-label small text-muted mb-1">Cardinality</label>
+                    <label class="form-label small text-muted mb-1">${escapeHtml(window.OB.i18n.t("Cardinality"))}</label>
                     <div class="row g-2">
                         <div class="col-6">
                             <div class="input-group input-group-sm">
-                                <span class="input-group-text">Min</span>
+                                <span class="input-group-text">${escapeHtml(window.OB.i18n.t("Min"))}</span>
                                 <input type="number" class="form-control" id="sharedRelMinCard" 
                                        value="${minCard}" min="0" placeholder="0" ${disabled}>
                             </div>
-                            <div class="form-text small">Minimum number of values required per subject (0 = optional)</div>
+                            <div class="form-text small">${escapeHtml(window.OB.i18n.t("Minimum number of values required per subject (0 = optional)"))}</div>
                         </div>
                         <div class="col-6">
                             <div class="input-group input-group-sm">
-                                <span class="input-group-text">Max</span>
+                                <span class="input-group-text">${escapeHtml(window.OB.i18n.t("Max"))}</span>
                                 <input type="number" class="form-control" id="sharedRelMaxCard" 
                                        value="${maxCard}" min="0" placeholder="*" ${disabled}>
                             </div>
-                            <div class="form-text small">Maximum number of values allowed; leave empty for unlimited (*)</div>
+                            <div class="form-text small">${escapeHtml(window.OB.i18n.t("Maximum number of values allowed; leave empty for unlimited (*)"))}</div>
                         </div>
                     </div>
                 </div>
                 <div class="mb-2">
-                    <label class="form-label small text-muted mb-1">Property Characteristics</label>
+                    <label class="form-label small text-muted mb-1">${escapeHtml(window.OB.i18n.t("Property Characteristics"))}</label>
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="checkbox" id="sharedRelFunctional" 
                                ${isFunctional ? 'checked' : ''} ${disabled}>
-                        <label class="form-check-label small fw-semibold" for="sharedRelFunctional">Functional</label>
-                        <div class="form-text small mt-0">Each subject can have at most one value for this relationship (forces Max cardinality to 1)</div>
+                        <label class="form-check-label small fw-semibold" for="sharedRelFunctional">${escapeHtml(window.OB.i18n.t("Functional"))}</label>
+                        <div class="form-text small mt-0">${escapeHtml(window.OB.i18n.t("Each subject can have at most one value for this relationship (forces Max cardinality to 1)"))}</div>
                     </div>
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="checkbox" id="sharedRelInverseFunctional" 
                                ${isInverseFunctional ? 'checked' : ''} ${disabled}>
-                        <label class="form-check-label small fw-semibold" for="sharedRelInverseFunctional">Inverse Functional</label>
-                        <div class="form-text small mt-0">Each target value can be linked back to at most one subject (this relationship is one-to-one on the target side)</div>
+                        <label class="form-check-label small fw-semibold" for="sharedRelInverseFunctional">${escapeHtml(window.OB.i18n.t("Inverse Functional"))}</label>
+                        <div class="form-text small mt-0">${escapeHtml(window.OB.i18n.t("Each target value can be linked back to at most one subject (this relationship is one-to-one on the target side)"))}</div>
                     </div>
                     <div class="form-check mb-2">
                         <input class="form-check-input" type="checkbox" id="sharedRelSymmetric" 
                                ${isSymmetric ? 'checked' : ''} ${disabled}>
-                        <label class="form-check-label small fw-semibold" for="sharedRelSymmetric">Symmetric</label>
-                        <div class="form-text small mt-0">If A is related to B, then B is automatically related to A too (the relationship reads the same in both directions)</div>
+                        <label class="form-check-label small fw-semibold" for="sharedRelSymmetric">${escapeHtml(window.OB.i18n.t("Symmetric"))}</label>
+                        <div class="form-text small mt-0">${escapeHtml(window.OB.i18n.t("If A is related to B, then B is automatically related to A too (the relationship reads the same in both directions)"))}</div>
                     </div>
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="sharedRelTransitive" 
                                ${isTransitive ? 'checked' : ''} ${disabled}>
-                        <label class="form-check-label small fw-semibold" for="sharedRelTransitive">Transitive</label>
-                        <div class="form-text small mt-0">If A is related to B, and B is related to C, then A is automatically related to C (chains propagate through the relationship)</div>
+                        <label class="form-check-label small fw-semibold" for="sharedRelTransitive">${escapeHtml(window.OB.i18n.t("Transitive"))}</label>
+                        <div class="form-text small mt-0">${escapeHtml(window.OB.i18n.t("If A is related to B, and B is related to C, then A is automatically related to C (chains propagate through the relationship)"))}</div>
                     </div>
                 </div>
             </div>
@@ -3822,7 +3820,7 @@ async function saveSharedRelationship(options = {}) {
     const isSymmetric = panelGetById('sharedRelSymmetric')?.checked || false;
     const isTransitive = panelGetById('sharedRelTransitive')?.checked || false;
     
-    if (!name) { showNotification('Please enter a relationship name', 'warning'); return; }
+    if (!name) { showNotification(window.OB.i18n.t('Please enter a relationship name'), 'warning'); return; }
 
     // When the name is unchanged (direction/domain/range edit) the entry cannot be a
     // duplicate of itself — skip the index-based check, which can be stale when
@@ -3831,8 +3829,8 @@ async function saveSharedRelationship(options = {}) {
         && (OntologyState.config.properties || []).some((p, i) => p.name === name && i !== sharedPanelEditIndex);
     if (duplicateRel) { showNotification(`A relationship named "${name}" already exists`, 'warning'); return; }
 
-    if (!domain) { showNotification('Please select a source entity', 'warning'); return; }
-    if (!range) { showNotification('Please select a target entity', 'warning'); return; }
+    if (!domain) { showNotification(window.OB.i18n.t('Please select a source entity'), 'warning'); return; }
+    if (!range) { showNotification(window.OB.i18n.t('Please select a target entity'), 'warning'); return; }
     
     // Build constraints object for server-side storage ONLY
     const constraints = {};
@@ -3869,10 +3867,10 @@ async function saveSharedRelationship(options = {}) {
         // Preserve server-assigned URI so the backend prune doesn't orphan mappings.
         if (existingProperty.uri) propertyData.uri = existingProperty.uri;
         OntologyState.config.properties[sharedPanelEditIndex] = propertyData;
-        showNotification('Relationship updated', 'success', 2000);
+        showNotification(window.OB.i18n.t('Relationship updated'), 'success', 2000);
     } else {
         OntologyState.config.properties.push(propertyData);
-        showNotification('Relationship added', 'success', 2000);
+        showNotification(window.OB.i18n.t('Relationship added'), 'success', 2000);
     }
     
     await window.saveConfigToSession({ keepalive: options.keepalive });
@@ -4156,7 +4154,7 @@ async function openMetadataAttributePicker() {
     document.getElementById('metaAttrFooter').style.display = 'none';
     
     const tableList = document.getElementById('metaAttrTableList');
-    tableList.innerHTML = '<div class="text-muted small p-2"><i class="bi bi-hourglass-split me-1"></i>Loading data assets...</div>';
+    tableList.innerHTML = ("<div class=\"text-muted small p-2\"><i class=\"bi bi-hourglass-split me-1\"></i>" + escapeHtml(window.OB.i18n.t("Loading data assets...")) + "</div>");
     
     metaAttrPickerModal.show();
     
@@ -4165,7 +4163,7 @@ async function openMetadataAttributePicker() {
         const data = await response.json();
         
         if (!data.success || !data.has_metadata || !data.metadata?.tables?.length) {
-            tableList.innerHTML = '<div class="text-muted small p-2"><i class="bi bi-exclamation-circle me-1"></i>No data assets loaded. Load data assets in Domain settings first.</div>';
+            tableList.innerHTML = ("<div class=\"text-muted small p-2\"><i class=\"bi bi-exclamation-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("No data assets loaded. Load data assets in Domain settings first.")) + "</div>");
             return;
         }
         
@@ -4185,7 +4183,7 @@ function renderMetaAttrTableList() {
     const tables = metaAttrMetadata?.tables || [];
     
     if (tables.length === 0) {
-        tableList.innerHTML = '<div class="text-muted small p-2">No tables available</div>';
+        tableList.innerHTML = ("<div class=\"text-muted small p-2\">" + escapeHtml(window.OB.i18n.t("No tables available")) + "</div>");
         return;
     }
     
@@ -4227,7 +4225,7 @@ function metaAttrSelectTable(tableName) {
     const table = tables.find(t => (t.full_name || t.name) === tableName);
     
     if (!table || !table.columns?.length) {
-        showNotification('No columns found for this table', 'warning');
+        showNotification(window.OB.i18n.t('No columns found for this table'), 'warning');
         return;
     }
     
@@ -4253,7 +4251,7 @@ function metaAttrSelectTable(tableName) {
         const alreadyExists = allAttrs.has(camelName.toLowerCase());
         const disabled = alreadyExists ? 'disabled' : '';
         const labelClass = alreadyExists ? 'text-muted' : '';
-        const badge = alreadyExists ? '<span class="badge bg-info ms-1" style="font-size: 0.6rem;">exists</span>' : '';
+        const badge = alreadyExists ? ("<span class=\"badge bg-info ms-1\" style=\"font-size: 0.6rem;\">" + escapeHtml(window.OB.i18n.t("exists")) + "</span>") : '';
         
         html += `
             <label class="list-group-item list-group-item-action py-1 px-2 d-flex align-items-start gap-2 ${labelClass}" style="cursor: ${alreadyExists ? 'default' : 'pointer'};">
@@ -4338,7 +4336,7 @@ function metaAttrApplySelection() {
     const selectedNames = Object.keys(metaAttrSelectedColumns);
     
     if (selectedNames.length === 0) {
-        showNotification('No columns selected', 'warning');
+        showNotification(window.OB.i18n.t('No columns selected'), 'warning');
         return;
     }
     
@@ -4366,6 +4364,6 @@ function metaAttrApplySelection() {
     if (addedCount > 0) {
         showNotification(`Added ${addedCount} attribute(s) from data assets`, 'success', 2000);
     } else {
-        showNotification('All selected columns already exist as attributes', 'info', 2000);
+        showNotification(window.OB.i18n.t('All selected columns already exist as attributes'), 'info', 2000);
     }
 }

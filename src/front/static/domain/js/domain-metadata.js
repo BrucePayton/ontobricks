@@ -21,13 +21,13 @@ function objectKindMeta(objectKind) {
             return {
                 icon: 'bi-graph-up-arrow',
                 iconClass: 'text-info',
-                badge: '<span class="badge bg-info ms-1">Metric View</span>',
+                badge: ("<span class=\"badge bg-info ms-1\">" + escapeHtml(window.OB.i18n.t("Metric View")) + "</span>"),
             };
         case 'view':
             return {
                 icon: 'bi-eye',
                 iconClass: 'text-secondary',
-                badge: '<span class="badge bg-secondary ms-1">View</span>',
+                badge: ("<span class=\"badge bg-secondary ms-1\">" + escapeHtml(window.OB.i18n.t("View")) + "</span>"),
             };
         case 'table':
         default:
@@ -148,7 +148,7 @@ async function loadMetadataStatus() {
     const previewDiv = document.getElementById('metadataPreview');
     
     statusDiv.className = 'alert alert-secondary mb-4';
-    statusText.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Loading data assets…';
+    statusText.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-2\" role=\"status\"></span>" + escapeHtml(window.OB.i18n.t("Loading data assets…")) + "");
     
     try {
         const response = await fetch('/domain/metadata', { credentials: 'same-origin' });
@@ -170,7 +170,7 @@ async function loadMetadataStatus() {
             
             statusDiv.className = 'alert alert-success mb-4';
             statusText.innerHTML = `
-                <strong>Data assets loaded:</strong> 
+                <strong>${escapeHtml(window.OB.i18n.t("Data assets loaded:"))}</strong>
                 ${locationDisplay ? `<strong>${locationDisplay}</strong> - ` : ''}
                 ${tableCount} table${tableCount !== 1 ? 's' : ''}
             `;
@@ -191,7 +191,7 @@ async function loadMetadataStatus() {
             metadataCache = null;
             tableSelections = {};
             statusDiv.className = 'alert alert-secondary mb-4';
-            statusText.innerHTML = '<i class="bi bi-info-circle"></i> No data assets loaded';
+            statusText.innerHTML = ("<i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("No data assets loaded")) + "");
             previewDiv.classList.add('d-none');
             const warningEl = document.getElementById('metadataDescriptionWarning');
             if (warningEl) warningEl.style.display = 'none';
@@ -201,7 +201,7 @@ async function loadMetadataStatus() {
     } catch (error) {
         console.error('Error loading metadata status:', error);
         statusDiv.className = 'alert alert-warning mb-4';
-        statusText.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Error loading data assets status';
+        statusText.innerHTML = ("<i class=\"bi bi-exclamation-triangle\"></i> " + escapeHtml(window.OB.i18n.t("Error loading data assets status")) + "");
     }
 }
 
@@ -212,7 +212,7 @@ async function loadMetadataFromUC() {
     const schema = location.schema;
     
     if (!catalog || !schema) {
-        showNotification('Please select catalog and schema first', 'warning');
+        showNotification(window.OB.i18n.t('Please select catalog and schema first'), 'warning');
         return;
     }
     
@@ -231,7 +231,7 @@ async function loadMetadataFromUC() {
     
     loadBtn.disabled = true;
     progressDiv.classList.remove('d-none');
-    statusSpan.textContent = 'Fetching table list from Unity Catalog...';
+    statusSpan.textContent = window.OB.i18n.t('Fetching table list from Unity Catalog...');
     
     try {
         // Step 1: Get list of tables (lightweight)
@@ -308,7 +308,7 @@ function showTableSelectionModal(catalog, schema, perms) {
         infoSpan.innerHTML += ` <span class="badge bg-info">${existingCount} already loaded</span>`;
     }
     const remaining = _remainingImportSlots();
-    infoSpan.innerHTML += ` <span class="badge bg-secondary">Import limit ${dataAssetsImportLimit} (${remaining} slot${remaining !== 1 ? 's' : ''} left)</span>`;
+    infoSpan.innerHTML += ` <span class="badge bg-secondary">${escapeHtml(window.OB.i18n.t("Import limit"))} ${dataAssetsImportLimit} (${remaining} slot${remaining !== 1 ? 's' : ''} left)</span>`;
     if (newCount > remaining) {
         infoSpan.innerHTML += ` <span class="badge bg-warning text-dark">${newCount - remaining} new asset(s) skipped</span>`;
     }
@@ -324,18 +324,18 @@ function showTableSelectionModal(catalog, schema, perms) {
             const selUnk  = perms.can_select === null;
 
             const listBadge = listOk
-                ? '<span class="badge bg-success me-1"><i class="bi bi-check-circle me-1"></i>List tables: OK</span>'
-                : '<span class="badge bg-danger me-1"><i class="bi bi-x-circle me-1"></i>List tables: denied</span>';
+                ? ("<span class=\"badge bg-success me-1\"><i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("List tables: OK")) + "</span>")
+                : ("<span class=\"badge bg-danger me-1\"><i class=\"bi bi-x-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("List tables: denied")) + "</span>");
 
             const selBadge = selUnk
-                ? '<span class="badge bg-secondary me-1"><i class="bi bi-dash-circle me-1"></i>SELECT: n/a</span>'
+                ? ("<span class=\"badge bg-secondary me-1\"><i class=\"bi bi-dash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("SELECT: n/a")) + "</span>")
                 : selOk
-                    ? '<span class="badge bg-success me-1"><i class="bi bi-check-circle me-1"></i>SELECT data: OK</span>'
-                    : '<span class="badge bg-warning text-dark me-1"><i class="bi bi-exclamation-triangle me-1"></i>SELECT data: denied</span>';
+                    ? ("<span class=\"badge bg-success me-1\"><i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("SELECT data: OK")) + "</span>")
+                    : ("<span class=\"badge bg-warning text-dark me-1\"><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("SELECT data: denied")) + "</span>");
 
             permBanner.innerHTML = `
                 <div class="d-flex align-items-center flex-wrap gap-1">
-                    <small class="text-muted me-1">Service principal permissions:</small>
+                    <small class="text-muted me-1">${escapeHtml(window.OB.i18n.t("Service principal permissions:"))}</small>
                     ${listBadge}${selBadge}
                     ${perms.permission_warning
                         ? `<small class="text-warning ms-1"><i class="bi bi-exclamation-triangle me-1"></i>${perms.permission_warning}</small>`
@@ -350,8 +350,8 @@ function showTableSelectionModal(catalog, schema, perms) {
     allAvailableTables.forEach(table => {
         const isSelected = importTableSelections[table.name] === true;
         const statusBadge = table.already_loaded 
-            ? '<span class="badge bg-info">Already loaded</span>' 
-            : '<span class="badge bg-success">New</span>';
+            ? ("<span class=\"badge bg-info\">" + escapeHtml(window.OB.i18n.t("Already loaded")) + "</span>")
+            : ("<span class=\"badge bg-success\">" + escapeHtml(window.OB.i18n.t("New")) + "</span>");
         const kind = objectKindMeta(table.object_kind);
         
         html += `
@@ -371,7 +371,7 @@ function showTableSelectionModal(catalog, schema, perms) {
         `;
     });
     
-    tbody.innerHTML = html || '<tr><td colspan="3" class="text-center text-muted">No tables found</td></tr>';
+    tbody.innerHTML = html || ("<tr><td colspan=\"3\" class=\"text-center text-muted\">" + escapeHtml(window.OB.i18n.t("No tables found")) + "</td></tr>");
     
     updateImportSelectionCount();
     updateSelectAllImportCheckbox();
@@ -479,7 +479,7 @@ function updateImportSelectionCount() {
     
     if (importBtn) {
         importBtn.disabled = selectedCount === 0;
-        importBtn.innerHTML = `<i class="bi bi-download"></i> Add ${selectedCount} asset${selectedCount !== 1 ? 's' : ''}`;
+        importBtn.innerHTML = `<i class="bi bi-download"></i> ${escapeHtml(window.OB.i18n.t("Add"))} ${selectedCount} asset${selectedCount !== 1 ? 's' : ''}`;
     }
 }
 
@@ -503,7 +503,7 @@ async function importSelectedTables() {
         .map(([name]) => name);
     
     if (selectedTables.length === 0) {
-        showNotification('No tables selected for import', 'warning');
+        showNotification(window.OB.i18n.t('No tables selected for import'), 'warning');
         return;
     }
 
@@ -564,7 +564,7 @@ async function importSelectedTables() {
         const taskId = startResult.task_id;
         sessionStorage.setItem(METADATA_LOAD_TASK_KEY, taskId);
         
-        showNotification('Data assets loading started...', 'info');
+        showNotification(window.OB.i18n.t('Data assets loading started...'), 'info');
         
         // Trigger refresh of task tracker
         if (typeof refreshTasks === 'function') refreshTasks();
@@ -595,17 +595,17 @@ function buildColumnDiffHtml(diff) {
 
     return Object.entries(diff).map(([table, tableDiff]) => {
         const added = (tableDiff.added || []).map(c => row(
-            '<span class="badge bg-success">Added</span>',
+            ("<span class=\"badge bg-success\">" + escapeHtml(window.OB.i18n.t("Added")) + "</span>"),
             c.name,
             escapeHtml(c.type || '')
         ));
         const removed = (tableDiff.removed || []).map(c => row(
-            '<span class="badge bg-danger">Removed</span>',
+            ("<span class=\"badge bg-danger\">" + escapeHtml(window.OB.i18n.t("Removed")) + "</span>"),
             c.name,
             escapeHtml(c.type || '')
         ));
         const typeChanged = (tableDiff.type_changed || []).map(c => row(
-            '<span class="badge bg-warning text-dark">Type changed</span>',
+            ("<span class=\"badge bg-warning text-dark\">" + escapeHtml(window.OB.i18n.t("Type changed")) + "</span>"),
             c.name,
             `${escapeHtml(c.old_type || '')} &rarr; ${escapeHtml(c.new_type || '')}`
         ));
@@ -696,7 +696,7 @@ async function monitorMetadataTask(taskId, taskType, btn, progressDiv, statusSpa
                 // persisted — the merge is a full overwrite with no undo.
                 const diff = task.result?.diff || {};
                 if (Object.keys(diff).length && !await confirmMetadataDiff(diff)) {
-                    showNotification('Metadata changes discarded', 'info');
+                    showNotification(window.OB.i18n.t('Metadata changes discarded'), 'info');
                     await loadMetadataStatus();
                     if (typeof refreshTasks === 'function') refreshTasks();
                     break;
@@ -746,7 +746,7 @@ async function monitorMetadataTask(taskId, taskType, btn, progressDiv, statusSpa
                 if (progressDiv) progressDiv.classList.add('d-none');
                 if (btn) btn.disabled = false;
                 
-                showNotification('Operation was cancelled', 'warning');
+                showNotification(window.OB.i18n.t('Operation was cancelled'), 'warning');
                 if (typeof refreshTasks === 'function') refreshTasks();
                 break;
             }
@@ -757,7 +757,7 @@ async function monitorMetadataTask(taskId, taskType, btn, progressDiv, statusSpa
             if (progressDiv) progressDiv.classList.add('d-none');
             if (btn) btn.disabled = false;
             
-            showNotification('Error monitoring task', 'error');
+            showNotification(window.OB.i18n.t('Error monitoring task'), 'error');
             break;
         }
     }
@@ -801,23 +801,23 @@ function displayMetadataPreview(metadata) {
                     <strong>${displayName}</strong>
                     ${objectKindMeta(table.object_kind).badge}
                 </td>
-                <td class="meta-cursor-pointer" data-meta-action="open-ds-modal" data-table-index="${index}" title="Click to change data asset">
+                <td class="meta-cursor-pointer" data-meta-action="open-ds-modal" data-table-index="${index}" title="${escapeHtml(window.OB.i18n.t("Click to change data asset"))}">
                     ${dataSource
                         ? `<code>${dataSource}</code>`
-                        : '<span class="text-muted fst-italic">Click to set...</span>'}
+                        : ("<span class=\"text-muted fst-italic\">" + escapeHtml(window.OB.i18n.t("Click to set...")) + "</span>")}
                 </td>
                 <td class="meta-cursor-pointer" data-meta-action="table-details" data-table-index="${index}">
                     <span class="badge bg-secondary">${columnCount}</span>
                 </td>
                 <td class="text-center">${selectCell}</td>
                 <td class="table-comment-cell meta-cursor-pointer" data-meta-action="table-details" data-table-index="${index}">
-                    <span class="table-comment-text" id="tableComment_${index}">${tableComment || '<span class="text-muted fst-italic">Click to add description...</span>'}</span>
+                    <span class="table-comment-text" id="tableComment_${index}">${tableComment || ("<span class=\"text-muted fst-italic\">" + escapeHtml(window.OB.i18n.t("Click to add description...")) + "</span>")}</span>
                 </td>
             </tr>
         `;
     });
     
-    tbody.innerHTML = html || '<tr><td colspan="6" class="text-center text-muted">No tables found</td></tr>';
+    tbody.innerHTML = html || ("<tr><td colspan=\"6\" class=\"text-center text-muted\">" + escapeHtml(window.OB.i18n.t("No tables found")) + "</td></tr>");
     previewDiv.classList.remove('d-none');
     
     updateSelectionCount();
@@ -827,11 +827,11 @@ function displayMetadataPreview(metadata) {
 function renderSelectPermCell(table) {
     // can_select may be undefined for metadata loaded before this field existed
     if (table.can_select === undefined || table.can_select === null) {
-        return '<span class="text-muted" title="Unknown — refresh with Update from UC">'
+        return ("<span class=\"text-muted\" title=\"" + escapeHtml(window.OB.i18n.t("Unknown — refresh with Update from UC")) + "\">")
             + '<i class="bi bi-dash-circle"></i></span>';
     }
     if (table.can_select) {
-        return '<span class="text-success" title="Service principal can SELECT this table">'
+        return ("<span class=\"text-success\" title=\"" + escapeHtml(window.OB.i18n.t("Service principal can SELECT this table")) + "\">")
             + '<i class="bi bi-check-circle-fill"></i></span>';
     }
     const reason = (table.select_error || 'SELECT not permitted')
@@ -892,7 +892,7 @@ function updateSelectionCount() {
     if (removeBtn) {
         if (markedCount > 0) {
             removeBtn.classList.remove('d-none');
-            removeBtn.innerHTML = `<i class="bi bi-trash"></i> Remove ${markedCount} Selected Table${markedCount !== 1 ? 's' : ''}`;
+            removeBtn.innerHTML = `<i class="bi bi-trash"></i> ${escapeHtml(window.OB.i18n.t("Remove"))} ${markedCount} Selected Table${markedCount !== 1 ? 's' : ''}`;
         } else {
             removeBtn.classList.add('d-none');
         }
@@ -977,7 +977,7 @@ async function confirmRemovalWithImpact(identifiers, plain) {
             ${plain.message}
             <div class="alert alert-danger mt-3 mb-0">
                 <i class="bi bi-exclamation-triangle me-2"></i>
-                <strong>Warning:</strong> ${affectedTables} of these data asset(s)
+                <strong>${escapeHtml(window.OB.i18n.t("Warning:"))}</strong> ${affectedTables} of these data asset(s)
                 are still mapped by ${mappingCount} entity/relationship mapping(s).
                 Removing them leaves those mappings pointing at a missing table,
                 which will fail at build time. Generated R2RML/SQL will be cleared.
@@ -990,7 +990,7 @@ async function confirmRemovalWithImpact(identifiers, plain) {
 
 async function removeSelectedTables() {
     if (!metadataCache) {
-        showNotification('No data assets loaded', 'warning');
+        showNotification(window.OB.i18n.t('No data assets loaded'), 'warning');
         return;
     }
     
@@ -1004,7 +1004,7 @@ async function removeSelectedTables() {
     const toRemoveCount = tablesToRemove.length;
     
     if (toRemoveCount === 0) {
-        showNotification('No tables selected for removal', 'info');
+        showNotification(window.OB.i18n.t('No tables selected for removal'), 'info');
         return;
     }
     
@@ -1037,7 +1037,7 @@ async function removeSelectedTables() {
             const data = await response.json();
             
             if (data.success) {
-                showNotification('Data assets cleared', 'success');
+                showNotification(window.OB.i18n.t('Data assets cleared'), 'success');
                 metadataCache = null;
                 tableSelections = {};
                 await loadMetadataStatus();
@@ -1077,7 +1077,7 @@ async function removeSelectedTables() {
 
 async function saveMetadataChanges(silent = false) {
     if (!metadataCache) {
-        if (!silent) showNotification('No data assets to save', 'warning');
+        if (!silent) showNotification(window.OB.i18n.t('No data assets to save'), 'warning');
         return;
     }
     
@@ -1085,7 +1085,7 @@ async function saveMetadataChanges(silent = false) {
     const allTables = metadataCache.tables || [];
     
     if (allTables.length === 0) {
-        if (!silent) showNotification('No tables to save', 'warning');
+        if (!silent) showNotification(window.OB.i18n.t('No tables to save'), 'warning');
         return;
     }
     
@@ -1142,13 +1142,13 @@ function showTableDetails(tableIndex) {
                     <input type="text" class="form-control form-control-sm column-comment-input" 
                            data-col-index="${colIndex}"
                            value="${colComment.replace(/"/g, '&quot;')}" 
-                           placeholder="Enter column description...">
+                           placeholder="${escapeHtml(window.OB.i18n.t("Enter column description..."))}">
                 </td>
             </tr>
         `;
     });
     
-    tbody.innerHTML = html || '<tr><td colspan="3" class="text-center text-muted">No columns found</td></tr>';
+    tbody.innerHTML = html || ("<tr><td colspan=\"3\" class=\"text-center text-muted\">" + escapeHtml(window.OB.i18n.t("No columns found")) + "</td></tr>");
     
     // Show modal
     const modal = new bootstrap.Modal(document.getElementById('tableDetailsModal'));
@@ -1186,7 +1186,7 @@ async function saveTableDetails() {
 
     // Persist immediately — the modal Save button is the only save affordance.
     await saveMetadataChanges(true);
-    showNotification('Table details saved', 'success', 2000);
+    showNotification(window.OB.i18n.t('Table details saved'), 'success', 2000);
 }
 
 async function clearMetadata() {
@@ -1213,7 +1213,7 @@ async function clearMetadata() {
             metadataCache = null;
             tableSelections = {};
             currentEditingTableIndex = null;
-            showNotification('Data assets cleared', 'success');
+            showNotification(window.OB.i18n.t('Data assets cleared'), 'success');
             await loadMetadataStatus();
         } else {
             showNotification('Error: ' + data.message, 'error');
@@ -1269,7 +1269,7 @@ async function confirmDataSourceChange() {
     const schema = location.schema;
     
     if (!catalog || !schema) {
-        showNotification('Please select a catalog and schema', 'warning');
+        showNotification(window.OB.i18n.t('Please select a catalog and schema'), 'warning');
         return;
     }
     
@@ -1308,7 +1308,7 @@ async function confirmDataSourceChange() {
 
 async function updateMappingsFromMetadata() {
     if (!metadataCache || !metadataCache.tables || metadataCache.tables.length === 0) {
-        showNotification('No data assets loaded', 'warning');
+        showNotification(window.OB.i18n.t('No data assets loaded'), 'warning');
         return;
     }
     
@@ -1325,7 +1325,7 @@ async function updateMappingsFromMetadata() {
     const btn = document.getElementById('updateMappingsBtn');
     const originalHtml = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Updating...';
+    btn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Updating...")) + "");
     
     try {
         const response = await fetch('/domain/metadata/update-mappings', {
@@ -1355,7 +1355,7 @@ async function updateMetadataFromUC() {
     console.log('[Metadata] Update from UC called');
     
     if (!metadataCache || !metadataCache.tables || metadataCache.tables.length === 0) {
-        showNotification('No data assets loaded to update', 'warning');
+        showNotification(window.OB.i18n.t('No data assets loaded to update'), 'warning');
         return;
     }
     
@@ -1365,14 +1365,14 @@ async function updateMetadataFromUC() {
     const isSelectionUpdate = selectedNames.length > 0;
     
     if (tablesToUpdate.length === 0) {
-        showNotification('No tables to update', 'warning');
+        showNotification(window.OB.i18n.t('No tables to update'), 'warning');
         return;
     }
     
     const updateBtn = document.getElementById('updateMetadataBtn');
     const originalHtml = updateBtn.innerHTML;
     updateBtn.disabled = true;
-    updateBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> Updating...';
+    updateBtn.innerHTML = ("<i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Updating...")) + "");
     
     try {
         // Start async task
@@ -1507,7 +1507,7 @@ function checkMetadataDescriptions(metadata) {
 
     const collapseId = 'metaDescQualityDetails';
     const tableRows = tablesNoDesc.map(t =>
-        `<li><i class="bi bi-table text-muted me-1"></i><code>${t}</code> — no table description</li>`
+        `<li><i class="bi bi-table text-muted me-1"></i><code>${t}</code> ${escapeHtml(window.OB.i18n.t("— no table description"))}</li>`
     ).join('');
 
     warningEl.innerHTML = `
@@ -1516,11 +1516,11 @@ function checkMetadataDescriptions(metadata) {
                 <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0"></i>
                 <div class="flex-grow-1">
                     <strong>${tablesNoDesc.length} table(s) and ${columnsNoDescCount} column(s) are missing descriptions.</strong>
-                    <span class="ms-1 text-muted small">Adding descriptions improves AI mapping accuracy.</span>
+                    <span class="ms-1 text-muted small">${escapeHtml(window.OB.i18n.t("Adding descriptions improves AI mapping accuracy."))}</span>
                     ${tablesNoDesc.length > 0 ? `
                     <button class="btn btn-link btn-sm py-0 px-1 ms-1 text-warning-emphasis text-decoration-none"
                             type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}">
-                        <i class="bi bi-chevron-down" style="font-size:0.75rem;"></i> Show tables
+                        <i class="bi bi-chevron-down" style="font-size:0.75rem;"></i> ${escapeHtml(window.OB.i18n.t("Show tables"))}
                     </button>
                     <div class="collapse mt-2" id="${collapseId}">
                         <ul class="list-unstyled mb-0 small" style="max-height:160px;overflow-y:auto;">

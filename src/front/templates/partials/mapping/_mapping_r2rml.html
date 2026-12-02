@@ -26,14 +26,14 @@
                 </g>
             </g>
         </svg>
-        <span class="ob-spinner-label">Loading R2RML content...</span>
+        <span class="ob-spinner-label">{{ _("Loading R2RML content...") }}</span>
     </div>
 </div>
 
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div class="me-auto">
-        <h4 class="mb-1"><i class="bi bi-link-45deg me-2"></i>R2RML Content (Turtle Format)</h4>
-        <p class="text-muted mb-0 small">Generated R2RML mapping from current mappings</p>
+        <h4 class="mb-1"><i class="bi bi-link-45deg me-2"></i>{{ _("R2RML Content (Turtle Format)") }}</h4>
+        <p class="text-muted mb-0 small">{{ _("Generated R2RML mapping from current mappings") }}</p>
     </div>
     <div class="d-flex align-items-center gap-2">
         <button type="button" class="btn btn-sm btn-outline-secondary" id="copyR2RMLBtn">
@@ -42,8 +42,8 @@
         <button type="button" class="btn btn-sm btn-outline-secondary" id="downloadR2RMLBtn">
             <i class="bi bi-download me-1"></i> {{ _("Download") }}
         </button>
-        <button type="button" class="btn btn-sm btn-outline-primary" id="regenerateR2RMLBtn" title="Regenerate R2RML from current mappings">
-            <i class="bi bi-arrow-clockwise me-1"></i> Regenerate
+        <button type="button" class="btn btn-sm btn-outline-primary" id="regenerateR2RMLBtn" title="{{ _("Regenerate R2RML from current mappings") }}">
+            <i class="bi bi-arrow-clockwise me-1"></i> {{ _("Regenerate") }}
         </button>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
                 title="{{ _("Open the mappings discussion") }}" onclick="openMappingDiscussion()">
@@ -57,7 +57,7 @@
             <i class="bi bi-info-circle"></i> <span id="r2rmlStatusText"></span>
         </div>
         <textarea class="form-control font-monospace flex-grow-1 ob-code-editor-surface" id="r2rmlPreview" readonly 
-                  placeholder="R2RML will be generated when you create entity and relationship mappings..."></textarea>
+                  placeholder="{{ _("R2RML will be generated when you create entity and relationship mappings...") }}"></textarea>
     </div>
 </div>
 </div>

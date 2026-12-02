@@ -20,11 +20,11 @@ function updateVersionStatus(editable, version, isLatest) {
 
     if (editable) {
         if (alert) alert.className = 'alert alert-success mb-0';
-        if (text) text.innerHTML = `<strong>Version ${version}</strong> is a <strong>Draft</strong>. You can modify ontology and mappings.`;
+        if (text) text.innerHTML = `<strong>${escapeHtml(window.OB.i18n.t("Version"))} ${version}</strong> ${escapeHtml(window.OB.i18n.t("is a"))} <strong>${escapeHtml(window.OB.i18n.t("Draft"))}</strong>${escapeHtml(window.OB.i18n.t(". You can modify ontology and mappings."))}`;
         if (saveBtn) saveBtn.disabled = false;
     } else {
         if (alert) alert.className = 'alert alert-warning mb-0';
-        if (text) text.innerHTML = `<strong>Version ${version}</strong> is <strong>read-only</strong>. Set it back to Draft to make changes.`;
+        if (text) text.innerHTML = `<strong>${escapeHtml(window.OB.i18n.t("Version"))} ${version}</strong> ${escapeHtml(window.OB.i18n.t("is"))} <strong>${escapeHtml(window.OB.i18n.t("read-only"))}</strong>${escapeHtml(window.OB.i18n.t(". Set it back to Draft to make changes."))}`;
         if (saveBtn) saveBtn.disabled = true;
     }
     if (versionBtn) {

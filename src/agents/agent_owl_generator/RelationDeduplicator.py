@@ -50,7 +50,10 @@ class RelationDeduplicator:
     def semantic_key(cls, relation: Dict[str, Any]) -> Hashable:
         domain = str(relation.get("domain") or "")
         range_ = str(relation.get("range") or "")
-        raw = cls.tokens(relation.get("label") or "")
+        label = relation.get("local_name") or relation.get("name") or relation.get("label") or ""
+        raw = cls.tokens(label)
+        if not raw:
+            return (domain, range_, str(label).strip().casefold())
         core_tokens = [t for t in raw if t not in _COPULAS]
         if len(core_tokens) > 1 and core_tokens[-1] in _INVERSE_MARKERS:
             core_tokens = core_tokens[:-1]
@@ -88,8 +91,8 @@ class RelationDeduplicator:
             if key in taken:
                 continue
             current = winners.get(key)
-            if current is None or cls.voice_score(rel.get("label") or "") > cls.voice_score(
-                current.get("label") or ""
+            if current is None or cls.voice_score(rel.get("local_name") or rel.get("label") or "") > cls.voice_score(
+                current.get("local_name") or current.get("label") or ""
             ):
                 winners[key] = rel
         return list(winners.values())

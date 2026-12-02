@@ -78,13 +78,14 @@
 
         function _renderStepRow(step, idx, runningMessage, task) {
             const cfg = _stepConfig(step.status);
-            const desc = _escape(step.description || step.name || "Step " + (idx + 1));
+            const desc = _escape(step.description ? window.OB.i18n.t(step.description)
+                : step.name || window.OB.i18n.t('Step {number}', {number: idx + 1}));
 
             let detailHtml = "";
             if (step.status === "running" && runningMessage) {
-                detailHtml = '<div class="sync-step-detail">' + _escape(runningMessage) + "</div>";
+                detailHtml = '<div class="sync-step-detail">' + _escape(window.OB.i18n.t(runningMessage)) + "</div>";
             } else if (step.status === "skipped") {
-                detailHtml = '<div class="sync-step-detail text-muted">Not needed for this build</div>';
+                detailHtml = ("<div class=\"sync-step-detail text-muted\">" + escapeHtml(window.OB.i18n.t("Not needed for this build")) + "</div>");
             } else if (step.status === "failed" && runningMessage) {
                 detailHtml = '<div class="sync-step-detail text-danger">' + _escape(runningMessage) + "</div>";
             }
@@ -200,11 +201,11 @@
             card.classList.remove("d-none");
             if (list) {
                 list.innerHTML =
-                    '<div class="text-muted small py-2"><i class="bi bi-hourglass-split me-1"></i>Waiting for the build to start…</div>';
+                    ("<div class=\"text-muted small py-2\"><i class=\"bi bi-hourglass-split me-1\"></i>" + escapeHtml(window.OB.i18n.t("Waiting for the build to start…")) + "</div>");
             }
             if (total) total.textContent = "";
             if (badge) {
-                badge.textContent = "running";
+                badge.textContent = window.OB.i18n.t("running");
                 badge.className = "badge bg-primary ms-1";
             }
             lastTask = null;
@@ -229,7 +230,7 @@
 
             const steps = Array.isArray(task.steps) ? task.steps : [];
             if (steps.length === 0) {
-                list.innerHTML = '<div class="text-muted small py-2">No build steps reported.</div>';
+                list.innerHTML = ("<div class=\"text-muted small py-2\">" + escapeHtml(window.OB.i18n.t("No build steps reported.")) + "</div>");
                 return;
             }
 
@@ -242,20 +243,20 @@
 
             if (total) {
                 const dur = _computeTaskDuration(task);
-                total.textContent = dur ? "Total: " + dur : "";
+                total.textContent = dur ? window.OB.i18n.t('Total: {duration}', {duration: dur}) : "";
             }
             if (badge) {
                 if (task.status === "completed") {
-                    badge.textContent = "done";
+                    badge.textContent = window.OB.i18n.t("done");
                     badge.className = "badge bg-success ms-1";
                 } else if (task.status === "failed") {
-                    badge.textContent = "failed";
+                    badge.textContent = window.OB.i18n.t("failed");
                     badge.className = "badge bg-danger ms-1";
                 } else if (task.status === "cancelled") {
-                    badge.textContent = "cancelled";
+                    badge.textContent = window.OB.i18n.t("cancelled");
                     badge.className = "badge bg-warning text-dark ms-1";
                 } else {
-                    badge.textContent = "running";
+                    badge.textContent = window.OB.i18n.t("running");
                     badge.className = "badge bg-primary ms-1";
                 }
             }
@@ -264,7 +265,7 @@
         function exportLog() {
             if (!lastTask) {
                 if (typeof showNotification === "function") {
-                    showNotification("No build log to export yet", "warning");
+                    showNotification(window.OB.i18n.t("No build log to export yet"), "warning");
                 }
                 return;
             }

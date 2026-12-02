@@ -92,7 +92,7 @@
         if (!sel) return;
         // Default the dropdown to the current version (if any), else "All".
         _version = (current && versions.indexOf(current) !== -1) ? current : '';
-        sel.innerHTML = '<option value="">All versions</option>' +
+        sel.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("All versions")) + "</option>") +
             versions.map((v) => '<option value="' + esc(v) + '"' +
                 (v === _version ? ' selected' : '') + '>v' + esc(v) +
                 (v === current ? ' (current)' : '') + '</option>').join('');
@@ -134,7 +134,7 @@
         ].filter(Boolean);
         if (!bodies.length) return;
         const loading = '<div class="text-center text-muted small py-5">' +
-            '<span class="spinner-border spinner-border-sm me-1"></span> Loading audit trail&hellip;</div>';
+            ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading audit trail…")) + "</div>");
         bodies.forEach((el) => { el.innerHTML = loading; });
         try {
             const resp = await fetch('/domain/audit-trail', { credentials: 'same-origin' });
@@ -156,7 +156,7 @@
             populateVersions(_cache.versions, _cache.current);
             renderTimeline();
         } catch (err) {
-            const fail = '<div class="alert alert-danger small mb-0">Network error: ' +
+            const fail = ("<div class=\"alert alert-danger small mb-0\">" + escapeHtml(window.OB.i18n.t("Network error:")) + " ") +
                 esc(String(err)) + '</div>';
             bodies.forEach((el) => { el.innerHTML = fail; });
         }
@@ -536,7 +536,7 @@
             { icon: isRemoveAction(c.action) ? 'trash' : 'pencil-square',
               cls: 'text-primary', label: prettyAction(c.action) };
         const agent = (c.source === 'agent')
-            ? '<span class="badge bg-info-subtle text-info-emphasis" title="Change made by the AI assistant">' +
+            ? ("<span class=\"badge bg-info-subtle text-info-emphasis\" title=\"" + escapeHtml(window.OB.i18n.t("Change made by the AI assistant")) + "\">") +
               '<i class="bi bi-robot me-1"></i>AI</span>'
             : '';
         const time = '<span class="audit-time">' + fmtTime(c.occurred_at || c.created_at) + '</span>';
@@ -544,7 +544,7 @@
         const marker = isRemoveAction(c.action) ? 'audit-marker-remove' : 'audit-marker-change';
         if (c.action === 'agent_auto_map_run') {
             const head = '<div class="audit-head">' +
-                '<span class="audit-asset">Auto-map</span>' + agent + time + '</div>';
+                ("<span class=\"audit-asset\">" + escapeHtml(window.OB.i18n.t("Auto-map")) + "</span>") + agent + time + '</div>';
             return node(
                 marker,
                 meta.icon,
@@ -575,7 +575,7 @@
             ? '<div class="audit-comment text-danger">' + esc(run.error) + '</div>'
             : (run.message ? '<div class="audit-comment oc-md">' + renderMarkdown(run.message) + '</div>' : '');
         const detailsBtn = '<button type="button" class="btn btn-sm btn-outline-primary audit-details" ' +
-            'data-run-idx="' + idx + '" title="View build run details">' +
+            'data-run-idx="' + idx + ("\" title=\"" + escapeHtml(window.OB.i18n.t("View build run details")) + "\">") +
             '<i class="bi bi-eye"></i></button>';
         const head = '<div class="audit-head">' +
             '<span class="audit-title ' + cfg[0] + '">' + esc(cfg[2]) + '</span>' +
@@ -592,7 +592,7 @@
         const sha = m.commit_sha
             ? (m.commit_url
                 ? '<a class="audit-chip" href="' + esc(m.commit_url) + '" target="_blank" rel="noopener" ' +
-                  'title="Open the commit on GitHub"><i class="bi bi-git me-1"></i>' + esc(m.commit_sha.slice(0, 7)) + '</a>'
+                  ("title=\"" + escapeHtml(window.OB.i18n.t("Open the commit on GitHub")) + "\"><i class=\"bi bi-git me-1\"></i>") + esc(m.commit_sha.slice(0, 7)) + '</a>'
                 : '<span class="audit-chip">' + esc(m.commit_sha.slice(0, 7)) + '</span>')
             : '';
         const tag = m.tag ? '<span class="audit-chip"><i class="bi bi-tag me-1"></i>' + esc(m.tag) + '</span>' : '';

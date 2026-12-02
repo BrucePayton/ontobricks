@@ -13,6 +13,7 @@ import httpx
 
 from agents.tools.context import ToolContext
 from shared.config.constants import HTTP_USER_AGENT
+from shared import LanguageContext
 
 _DEFAULT_TIMEOUT = 60
 
@@ -25,10 +26,11 @@ def loopback_client(ctx: ToolContext, *, timeout: int = _DEFAULT_TIMEOUT) -> htt
     same active session *and* passes the ``PermissionMiddleware`` on
     the deployed app.
     """
+    language_headers = {"Accept-Language": LanguageContext.current()} if LanguageContext.current() else {}
     return httpx.Client(
         base_url=ctx.dtwin_base_url or "http://localhost:8000",
         cookies=ctx.dtwin_session_cookies or {},
-        headers={"User-Agent": HTTP_USER_AGENT, **(ctx.dtwin_session_headers or {})},
+        headers={"User-Agent": HTTP_USER_AGENT, **(ctx.dtwin_session_headers or {}), **language_headers},
         timeout=timeout,
         follow_redirects=False,
     )

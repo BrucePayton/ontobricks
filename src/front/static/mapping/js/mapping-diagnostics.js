@@ -30,7 +30,7 @@
         var n = Number(rowCount);
         var label = n.toLocaleString() + (n === 1 ? ' row' : ' rows');
         var cls = n > 0 ? 'diag-count-badge' : 'diag-count-badge diag-count-empty';
-        return '<span class="' + cls + '" title="Rows returned by the source query">' +
+        return '<span class="' + cls + ("\" title=\"" + escapeHtml(window.OB.i18n.t("Rows returned by the source query")) + "\">") +
             '<i class="bi bi-table"></i> ' + _escapeHtml(label) + '</span>';
     }
 
@@ -46,7 +46,7 @@
         var n = (checks || []).filter(_isDrift).length;
         if (!n) return '';
         return '<span class="badge bg-warning text-dark ms-2" ' +
-            'title="Bound column(s) no longer exist in the source table">' +
+            ("title=\"" + escapeHtml(window.OB.i18n.t("Bound column(s) no longer exist in the source table")) + "\">") +
             '<i class="bi bi-database-exclamation"></i> ' + n + ' drifted</span>';
     }
 
@@ -98,9 +98,9 @@
                 '<i class="bi bi-chevron-down diag-chevron ms-auto"></i>' +
             '</div>' +
             '<div id="' + id + '" class="collapse diag-item-body">' +
-                '<div class="diag-detail-row"><strong>Entity URI:</strong> ' + _escapeHtml(ent.ontology_class) + '</div>' +
-                '<div class="diag-detail-row"><strong>Source:</strong> <code>' + _escapeHtml(ent.source) + '</code></div>' +
-                '<div class="diag-detail-row"><strong>Available columns:</strong> ' + _escapeHtml(colsStr) + '</div>' +
+                ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Entity URI:")) + "</strong> ") + _escapeHtml(ent.ontology_class) + '</div>' +
+                ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Source:")) + "</strong> <code>") + _escapeHtml(ent.source) + '</code></div>' +
+                ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Available columns:")) + "</strong> ") + _escapeHtml(colsStr) + '</div>' +
                 _renderChecks(ent.checks) +
             '</div>' +
         '</div>';
@@ -132,10 +132,10 @@
             '</div>' +
             '<div id="' + id + '" class="collapse diag-item-body">' +
                 (perm.table
-                    ? '<div class="diag-detail-row"><strong>Table:</strong> <code>' + _escapeHtml(perm.table) + '</code></div>'
+                    ? ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Table:")) + "</strong> <code>") + _escapeHtml(perm.table) + '</code></div>'
                     : '') +
                 (refs
-                    ? '<div class="diag-detail-row"><strong>Referenced by:</strong> ' + _escapeHtml(refs) + '</div>'
+                    ? ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Referenced by:")) + "</strong> ") + _escapeHtml(refs) + '</div>'
                     : '') +
                 inner +
             '</div>' +
@@ -157,9 +157,9 @@
                 '<i class="bi bi-chevron-down diag-chevron ms-auto"></i>' +
             '</div>' +
             '<div id="' + id + '" class="collapse diag-item-body">' +
-                '<div class="diag-detail-row"><strong>Property URI:</strong> ' + _escapeHtml(rel.property) + '</div>' +
-                '<div class="diag-detail-row"><strong>Source:</strong> ' + _escapeHtml(rel.source_class) +
-                    ' &rarr; <strong>Target:</strong> ' + _escapeHtml(rel.target_class) + '</div>' +
+                ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Property URI:")) + "</strong> ") + _escapeHtml(rel.property) + '</div>' +
+                ("<div class=\"diag-detail-row\"><strong>" + escapeHtml(window.OB.i18n.t("Source:")) + "</strong> ") + _escapeHtml(rel.source_class) +
+                    (" &rarr; <strong>" + escapeHtml(window.OB.i18n.t("Target:")) + "</strong> ") + _escapeHtml(rel.target_class) + '</div>' +
                 _renderChecks(rel.checks) +
             '</div>' +
         '</div>';
@@ -205,16 +205,16 @@
             var perms = (data.permissions || []).filter(_hasIssues);
 
             document.getElementById('diagEntitiesBody').innerHTML =
-                entities.map(_renderEntityRow).join('') || '<p class="text-muted p-3">No entity mapping issues.</p>';
+                entities.map(_renderEntityRow).join('') || ("<p class=\"text-muted p-3\">" + escapeHtml(window.OB.i18n.t("No entity mapping issues.")) + "</p>");
             _updateBadge('diagEntityBadge', entities);
 
             document.getElementById('diagRelationshipsBody').innerHTML =
-                rels.map(_renderRelRow).join('') || '<p class="text-muted p-3">No relationship mapping issues.</p>';
+                rels.map(_renderRelRow).join('') || ("<p class=\"text-muted p-3\">" + escapeHtml(window.OB.i18n.t("No relationship mapping issues.")) + "</p>");
             _updateBadge('diagRelBadge', rels);
 
             document.getElementById('diagPermissionsBody').innerHTML =
                 perms.map(_renderPermissionRow).join('') ||
-                '<p class="text-muted p-3">No source table permission issues.</p>';
+                ("<p class=\"text-muted p-3\">" + escapeHtml(window.OB.i18n.t("No source table permission issues.")) + "</p>");
             _updateBadge('diagPermBadge', perms);
 
             _showSection('diagKpiTiles', true);

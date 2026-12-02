@@ -77,13 +77,13 @@
         var mod = _isMac() ? 'Cmd' : 'Ctrl';
         el.innerHTML =
             '<div class="ob-shortcut-card">' +
-            '<h6><i class="bi bi-keyboard me-2"></i>Keyboard Shortcuts</h6>' +
+            ("<h6><i class=\"bi bi-keyboard me-2\"></i>" + escapeHtml(window.OB.i18n.t("Keyboard Shortcuts")) + "</h6>") +
             '<table class="table table-sm mb-0">' +
-            '<tr><td><kbd>' + mod + '+S</kbd></td><td>Save domain</td></tr>' +
-            '<tr><td><kbd>' + mod + '+K</kbd></td><td>Focus sidebar search (if available)</td></tr>' +
-            '<tr><td><kbd>?</kbd></td><td>Show / hide this overlay</td></tr>' +
+            '<tr><td><kbd>' + mod + ("+S</kbd></td><td>" + escapeHtml(window.OB.i18n.t("Save domain")) + "</td></tr>") +
+            '<tr><td><kbd>' + mod + ("+K</kbd></td><td>" + escapeHtml(window.OB.i18n.t("Focus sidebar search (if available)")) + "</td></tr>") +
+            ("<tr><td><kbd>?</kbd></td><td>" + escapeHtml(window.OB.i18n.t("Show / hide this overlay")) + "</td></tr>") +
             '</table>' +
-            '<div class="text-muted small mt-2">Press <kbd>Esc</kbd> or <kbd>?</kbd> to close</div>' +
+            (("<div class=\"text-muted small mt-2\">" + escapeHtml(window.OB.i18n.t("Press")) + " <kbd>Esc</kbd> ") + escapeHtml(window.OB.i18n.t("or")) + (" <kbd>?</kbd> " + escapeHtml(window.OB.i18n.t("to close")) + "</div>")) +
             '</div>';
         document.body.appendChild(el);
         el.addEventListener('click', function (ev) {

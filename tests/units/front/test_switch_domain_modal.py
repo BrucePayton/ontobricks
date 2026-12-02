@@ -7,6 +7,8 @@ save-before-switch option is disabled.
 
 from __future__ import annotations
 
+from tests.units.front._source_helpers import read_ui_source
+
 import re
 from pathlib import Path
 
@@ -16,7 +18,7 @@ NAVBAR_JS = REPO_ROOT / "src/front/static/global/js/navbar.js"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def test_permissions_css_exempts_switch_version_select_from_read_only_gate():

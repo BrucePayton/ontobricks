@@ -221,11 +221,11 @@ function applyBaseUriMode() {
         baseUriEl.readOnly = true;
         baseUriEl.style.backgroundColor = '#e9ecef';
         updateAutoBaseUri();
-        if (hintEl) hintEl.innerHTML = 'Auto-generated from <a href="/settings">Settings</a> default domain and domain name.';
+        if (hintEl) hintEl.innerHTML = '<a href="/settings">' + escapeHtml(window.OB.i18n.t('Generated from the default domain in Settings and the domain name.')) + '</a>';
     } else {
         baseUriEl.readOnly = false;
         baseUriEl.style.backgroundColor = '';
-        if (hintEl) hintEl.innerHTML = 'Enter a custom base URI for all ontology entities.';
+        if (hintEl) hintEl.textContent = window.OB.i18n.t('Enter a custom base URI for all ontology entities.');
     }
 }
 
@@ -279,17 +279,17 @@ async function saveDomainInfo() {
     const materializationEl = document.getElementById('domainLakehouseMaterialization');
 
     if (!nameEl || !descEl || !authorEl) {
-        showNotification('Form fields not found', 'error');
+        showNotification(window.OB.i18n.t('Form fields not found'), 'error');
         return;
     }
 
     const domainName = nameEl.value.trim();
     if (!domainName) {
-        showNotification('Domain name is required', 'warning');
+        showNotification(window.OB.i18n.t('Domain name is required'), 'warning');
         return;
     }
     if (!/^[A-Z][a-zA-Z0-9]*$/.test(domainName)) {
-        showNotification('Domain Name must be CamelCase and alphanumeric only', 'warning');
+        showNotification(window.OB.i18n.t('Domain Name must be CamelCase and alphanumeric only'), 'warning');
         return;
     }
 
@@ -323,7 +323,7 @@ async function saveDomainInfo() {
         };
     
     try {
-        showNotification('Saving domain info...', 'info', 1000);
+        showNotification(window.OB.i18n.t('Saving domain info...'), 'info', 1000);
         
         const response = await fetch('/domain/info', {
             method: 'POST',
@@ -335,7 +335,7 @@ async function saveDomainInfo() {
         const data = await response.json();
         
         if (data.success) {
-            showNotification('Domain info saved successfully!', 'success');
+            showNotification(window.OB.i18n.t('Domain info saved successfully!'), 'success');
             window.OB?.updateLlmAvailability(
                 Boolean((data.info?.llm_endpoint || '').trim())
             );
@@ -393,7 +393,7 @@ async function handleDomainFileUpload(input) {
         const data = await response.json();
         
         if (data.success) {
-            showNotification('Domain loaded successfully!', 'success');
+            showNotification(window.OB.i18n.t('Domain loaded successfully!'), 'success');
             if (typeof invalidateDomainCaches === 'function') invalidateDomainCaches();
             setTimeout(() => location.reload(), 1000);
         } else {
@@ -427,7 +427,7 @@ async function newDomain() {
         const data = await response.json();
         
         if (data.success) {
-            showNotification('New domain started!', 'success');
+            showNotification(window.OB.i18n.t('New domain started!'), 'success');
             if (typeof invalidateDomainCaches === 'function') invalidateDomainCaches();
             setTimeout(() => location.reload(), 1000);
         } else {

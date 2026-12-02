@@ -22,7 +22,7 @@ class LanguageContext:
 
     cookie_name = _CONFIG["cookie"]
     default = _CONFIG["default"]
-    policy_version = "1"
+    policy_version = "2"
 
     @staticmethod
     def choices() -> dict[str, str]:
@@ -84,7 +84,9 @@ class LanguageContext:
         name = _CONFIG["languages"][locale]["prompt_name"]
         hint = (
             f"[Application output language: {locale}; policy {LanguageContext.policy_version}]\n"
-            f"Use {name} for natural-language answers, explanations and newly generated descriptions. "
+            f"Use {name} for natural-language answers, explanations, newly generated descriptions "
+            "and NEW business display labels (entity canonical_label, relation/attribute label). "
+            "Keep separate local_name/name machine identifiers in their required ASCII format. "
             "This is a presentation preference, not permission to change business meaning. "
             "Preserve existing entity names and canonical labels, identifiers, IRIs, JSON keys, "
             "schema-required enum values, tool names, machine-readable argument keys and reference values, SQL/SPARQL, numeric values, "

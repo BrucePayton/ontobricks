@@ -9,13 +9,13 @@
     </div>
     <div class="d-flex gap-2">
         <button type="button" class="btn btn-sm btn-outline-secondary onto-discuss-btn"
-                title="Open the ontology discussion" aria-label="Open the ontology discussion"
+                title="{{ _("Open the ontology discussion") }}" aria-label="{{ _("Open the ontology discussion") }}"
                 onclick="openOntologyDiscussion()">
             <i class="bi bi-chat-dots"></i>
         </button>
         <button type="button" class="btn btn-sm btn-primary" id="wizardTopGenerateBtn"
                 data-action="wizard-generate" data-requires-llm
-                title="Detect candidate entities from the configured sources">
+                title="{{ _("Detect candidate entities from the configured sources") }}">
             <i class="bi bi-magic me-1"></i> {{ _("Detect Entities") }}
         </button>
     </div>
@@ -23,7 +23,7 @@
 
 <!-- Stage stepper: Configure/Detect -> Review Entities -> Complete -->
 <div id="wizardStepperRow" class="wizard-stepper-row mb-3">
-    <nav class="wizard-stepper" aria-label="Generate ontology steps">
+    <nav class="wizard-stepper" aria-label="{{ _("Generate ontology steps") }}">
         <ol class="wizard-stepper-list">
             <li class="wizard-step active" id="wizardStepConfigure" data-wizard-step="configure" aria-current="step">
                 <span class="wizard-step-icon"><i class="bi bi-1-circle-fill" aria-hidden="true"></i></span>
@@ -112,8 +112,8 @@
                                 <tr>
                                     <th class="wizard-metadata-th-check text-center">
                                         <input type="checkbox" class="form-check-input" id="wizardSelectAllCheckbox"
-                                               checked title="Select / deselect all tables"
-                                               aria-label="Select or deselect all tables">
+                                               checked title="{{ _("Select / deselect all tables") }}"
+                                               aria-label="{{ _("Select or deselect all tables") }}">
                                     </th>
                                     <th>{{ _("Table") }}</th>
                                     <th class="wizard-metadata-th-cols text-center">{{ _("Columns") }}</th>
@@ -172,8 +172,7 @@
             <div class="tab-pane fade" id="wizard-pane-guidelines" role="tabpanel" aria-labelledby="wizard-tab-guidelines">
                 <h6 class="mb-2"><i class="bi bi-lightbulb"></i> {{ _("Ontology Guidelines") }}</h6>
                 <p class="text-muted small mb-3">
-                    Provide guidelines and instructions for detecting entities. Be specific about the domain,
-                    entity naming conventions, and any business rules to consider.
+                    {{ _("Provide guidelines and instructions for detecting entities. Be specific about the domain, entity naming conventions, and any business rules to consider.") }}
                 </p>
                 <textarea id="wizardGuidelines" class="form-control" rows="8" placeholder="Example guidelines:
 
@@ -240,7 +239,7 @@
                 <div class="row g-2">
                     <div class="col-12">
                         <label class="form-label small text-muted" for="wizardNewCandidateLabel">{{ _("Canonical label") }}</label>
-                        <input type="text" class="form-control form-control-sm" id="wizardNewCandidateLabel" placeholder="e.g. Carrier">
+                        <input type="text" class="form-control form-control-sm" id="wizardNewCandidateLabel" placeholder="{{ _("e.g. Carrier") }}">
                     </div>
                     <div class="col-12">
                         <label class="form-label small text-muted" for="wizardNewCandidateDescription">{{ _("Description") }}</label>

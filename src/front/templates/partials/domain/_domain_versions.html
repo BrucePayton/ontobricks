@@ -3,38 +3,38 @@
         <div>
             <h4 class="mb-1"><i class="bi bi-clock-history me-2"></i>{{ _("Versions") }}</h4>
             <p class="text-muted mb-0 small">
-                Review version history, lifecycle, and available actions.
+                {{ _("Review version history, lifecycle, and available actions.") }}
             </p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <button type="button" class="btn btn-sm btn-outline-secondary"
                     id="btnReloadVersion"
-                    title="Reload the current version from the registry">
-                <i class="bi bi-arrow-counterclockwise me-1"></i>Reload Saved
+                    title="{{ _("Reload the current version from the registry") }}">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>{{ _("Reload Saved") }}
             </button>
             <button type="button" class="btn btn-sm btn-primary"
                     id="btnAddVersion"
-                    title="Create a new version from the current state">
-                <i class="bi bi-plus-circle me-1"></i>New Version
+                    title="{{ _("Create a new version from the current state") }}">
+                <i class="bi bi-plus-circle me-1"></i>{{ _("New Version") }}
             </button>
         </div>
     </div>
 
     <section class="dm-versions-workspace card"
              aria-labelledby="versionsListHeading">
-        <h5 id="versionsListHeading" class="visually-hidden">Saved versions</h5>
+        <h5 id="versionsListHeading" class="visually-hidden">{{ _("Saved versions") }}</h5>
         <div id="versionsLoading" class="dm-versions-state text-center py-5">
             <div class="spinner-border text-primary" role="status">
-                <span class="visually-hidden">Loading versions</span>
+                <span class="visually-hidden">{{ _("Loading versions") }}</span>
             </div>
-            <p class="text-muted mt-2 mb-0 small">Loading versions…</p>
+            <p class="text-muted mt-2 mb-0 small">{{ _("Loading versions…") }}</p>
         </div>
         <div id="versionsEmpty"
              class="dm-versions-state text-center py-5 ob-hidden">
             <i class="bi bi-clock-history text-muted fs-1"></i>
-            <p class="text-muted mt-2 mb-1">No versions found</p>
+            <p class="text-muted mt-2 mb-1">{{ _("No versions found") }}</p>
             <p class="text-muted small mb-0">
-                Save the domain to start tracking versions.
+                {{ _("Save the domain to start tracking versions.") }}
             </p>
         </div>
         <div id="versionsError"

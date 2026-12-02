@@ -3,35 +3,35 @@
 
     <div class="section-header d-flex justify-content-between align-items-center mb-3">
         <div>
-            <h4 class="mb-1"><i class="bi bi-graph-up-arrow me-2"></i>Graph Analytics{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
-            <p class="text-muted mb-0 small">Centrality &amp; structural metrics: PageRank, betweenness, degree, closeness, clustering</p>
+            <h4 class="mb-1"><i class="bi bi-graph-up-arrow me-2"></i>{{ _("Graph Analytics") }}{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
+            <p class="text-muted mb-0 small">{{ _("Centrality & structural metrics: PageRank, betweenness, degree, closeness, clustering") }}</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <div class="d-flex align-items-center gap-1">
-                <span class="small text-muted">Top</span>
+                <span class="small text-muted">{{ _("Top") }}</span>
                 <input type="number" class="form-control form-control-sm" id="analyticsTopN"
                        value="10" min="3" max="50" style="width:62px"
-                       onchange="analyticsRenderDetailTable()" title="Top N nodes in table">
-                <span class="small text-muted">nodes</span>
+                       onchange="analyticsRenderDetailTable()" title="{{ _("Top N nodes in table") }}">
+                <span class="small text-muted">{{ _("nodes") }}</span>
             </div>
             <div class="form-check form-switch form-check-inline mb-0 analytics-logscale-switch">
                 <input class="form-check-input" type="checkbox" role="switch"
                        id="analyticsLogScale" checked onchange="analyticsToggleLogScale()">
                 <label class="form-check-label small text-muted" for="analyticsLogScale"
-                       title="Draw the distribution counts on a logarithmic axis — makes the heavy tail visible">
-                    Log scale
+                       title="{{ _("Draw the distribution counts on a logarithmic axis — makes the heavy tail visible") }}">
+                    {{ _("Log scale") }}
                 </label>
             </div>
             <button type="button" class="btn btn-sm btn-outline-primary" id="analyticsComputeBtn" onclick="analyticsOpenScope()">
-                <i class="bi bi-arrow-clockwise me-1"></i>Run Analysis
+                <i class="bi bi-arrow-clockwise me-1"></i>{{ _("Run Analysis") }}
             </button>
             <button type="button" class="btn btn-sm btn-outline-secondary d-none"
                     id="analyticsInterpretBtn" data-requires-llm
-                    onclick="analyticsInterpret()" title="Ask AI to interpret the results">
-                <i class="bi bi-stars me-1"></i>Interpret
+                    onclick="analyticsInterpret()" title="{{ _("Ask AI to interpret the results") }}">
+                <i class="bi bi-stars me-1"></i>{{ _("Interpret") }}
             </button>
             <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-                    title="Open the Knowledge Graph discussion" onclick="openTwinDiscussion()">
+                    title="{{ _("Open the Knowledge Graph discussion") }}" onclick="openTwinDiscussion()">
                 <i class="bi bi-chat-dots"></i>
             </button>
         </div>
@@ -40,7 +40,7 @@
     <!-- Spinner -->
     <div id="analyticsSpinner" class="text-center py-4 d-none">
         <div class="spinner-border text-primary" role="status"></div>
-        <p class="text-muted small mt-2">Computing metrics — this may take a moment for large graphs…</p>
+        <p class="text-muted small mt-2">{{ _("Computing metrics — this may take a moment for large graphs…") }}</p>
     </div>
 
     <!-- Error placeholder (only shown on failure) -->
@@ -77,22 +77,22 @@
             <div class="ob-kpi-tile tile-success">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-diagram-2"></i></div>
                 <div class="ob-kpi-tile-value" id="aStatComponents">—</div>
-                <div class="ob-kpi-tile-label">Components</div>
+                <div class="ob-kpi-tile-label">{{ _("Components") }}</div>
             </div>
             <div class="ob-kpi-tile">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-node-plus"></i></div>
                 <div class="ob-kpi-tile-value" id="aStatAvgDegree">—</div>
-                <div class="ob-kpi-tile-label">Avg Degree</div>
+                <div class="ob-kpi-tile-label">{{ _("Avg Degree") }}</div>
             </div>
             <div class="ob-kpi-tile tile-muted">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-grid-3x3"></i></div>
                 <div class="ob-kpi-tile-value" id="aStatDensity">—</div>
-                <div class="ob-kpi-tile-label">Density</div>
+                <div class="ob-kpi-tile-label">{{ _("Density") }}</div>
             </div>
             <div class="ob-kpi-tile tile-muted">
                 <div class="ob-kpi-tile-icon"><i class="bi bi-stopwatch"></i></div>
                 <div class="ob-kpi-tile-value" id="aStatElapsed">—</div>
-                <div class="ob-kpi-tile-label">Computed in</div>
+                <div class="ob-kpi-tile-label">{{ _("Computed in") }}</div>
             </div>
         </div>
 
@@ -102,21 +102,21 @@
                 <button class="nav-link active" id="atab-btn-dashboard" data-bs-toggle="tab"
                         data-bs-target="#atab-dashboard" type="button" role="tab"
                         aria-controls="atab-dashboard" aria-selected="true">
-                    <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                    <i class="bi bi-speedometer2 me-1"></i>{{ _("Dashboard") }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="atab-btn-health" data-bs-toggle="tab"
                         data-bs-target="#atab-health" type="button" role="tab"
                         aria-controls="atab-health" aria-selected="false">
-                    <i class="bi bi-activity me-1 text-info"></i>Data Model Health
+                    <i class="bi bi-activity me-1 text-info"></i>{{ _("Data Model Health") }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="atab-btn-insights" data-bs-toggle="tab"
                         data-bs-target="#atab-insights" type="button" role="tab"
                         aria-controls="atab-insights" aria-selected="false">
-                    <i class="bi bi-stars me-1 text-warning"></i>AI Insights
+                    <i class="bi bi-stars me-1 text-warning"></i>{{ _("AI Insights") }}
                 </button>
             </li>
         </ul>
@@ -136,9 +136,9 @@
                 <!-- Node detail — all five metrics per node -->
                 <div class="card mt-3">
                     <div class="card-header py-2 small fw-semibold d-flex justify-content-between align-items-center">
-                        <span><i class="bi bi-table me-1"></i>Node detail — all metrics</span>
+                        <span><i class="bi bi-table me-1"></i>{{ _("Node detail — all metrics") }}</span>
                         <span class="text-muted fw-normal analytics-detail-hint">
-                            Click a row to open it in the Graph Viewer
+                            {{ _("Click a row to open it in the Graph Viewer") }}
                         </span>
                     </div>
                     <div class="card-body p-0">
@@ -148,12 +148,12 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th class="text-center ps-3" style="width:32px">#</th>
-                                        <th>Node</th>
+                                        <th>{{ _("Node") }}</th>
                                         <th class="text-end text-primary">PageRank</th>
-                                        <th class="text-end text-success">Degree</th>
-                                        <th class="text-end text-danger">Betweenness</th>
-                                        <th class="text-end text-info">Closeness</th>
-                                        <th class="text-end text-warning pe-3">Clustering</th>
+                                        <th class="text-end text-success">{{ _("Degree") }}</th>
+                                        <th class="text-end text-danger">{{ _("Betweenness") }}</th>
+                                        <th class="text-end text-info">{{ _("Closeness") }}</th>
+                                        <th class="text-end text-warning pe-3">{{ _("Clustering") }}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="pagerankDetailBody"></tbody>
@@ -168,10 +168,9 @@
                 <div id="analyticsHealthCard" class="card mt-1 border-0 shadow-sm d-none">
                     <div class="card-header bg-white py-2 d-flex align-items-center gap-2">
                         <i class="bi bi-activity text-info fs-5"></i>
-                        <span class="fw-semibold small">Data Model Health</span>
+                        <span class="fw-semibold small">{{ _("Data Model Health") }}</span>
                         <span class="ms-auto text-muted small" style="font-size:0.75rem">
-                            Entity types that behave as flat/time-series datasets.
-                            Consider excluding them from graph sync or replacing with aggregated facts.
+                            {{ _("Entity types that behave as flat/time-series datasets. Consider excluding them from graph sync or replacing with aggregated facts.") }}
                         </span>
                     </div>
                     <div class="card-body p-0">
@@ -179,11 +178,11 @@
                             <table class="table table-sm table-hover mb-0" style="font-size:0.82rem">
                                 <thead class="table-light">
                                     <tr>
-                                        <th class="ps-3">Entity Type</th>
+                                        <th class="ps-3">{{ _("Entity Type") }}</th>
                                         <th class="text-end">{{ _("Count") }}</th>
-                                        <th class="text-end">Avg Degree</th>
-                                        <th class="text-end" title="Distinct relationship predicates (entity-to-entity). 0 = fully isolated.">Rel. Predicates <i class="bi bi-info-circle text-muted" style="font-size:0.75rem"></i></th>
-                                        <th>Flags</th>
+                                        <th class="text-end">{{ _("Avg Degree") }}</th>
+                                        <th class="text-end" title="{{ _("Distinct relationship predicates (entity-to-entity). 0 = fully isolated.") }}">{{ _("Rel. Predicates") }} <i class="bi bi-info-circle text-muted" style="font-size:0.75rem"></i></th>
+                                        <th>{{ _("Flags") }}</th>
                                     </tr>
                                 </thead>
                                 <tbody id="analyticsHealthBody"></tbody>
@@ -193,7 +192,7 @@
                 </div>
                 <div id="analyticsHealthEmpty" class="text-center text-muted small py-5 d-none">
                     <i class="bi bi-check-circle text-success fs-4 d-block mb-2"></i>
-                    All entity types look healthy — no flat or isolated types detected.
+                    {{ _("All entity types look healthy — no flat or isolated types detected.") }}
                 </div>
             </div>
 
@@ -205,19 +204,19 @@
                         <button type="button" class="btn btn-sm btn-outline-secondary d-none ms-auto"
                                 id="analyticsAuditBtn"
                                 onclick="analyticsAddToAuditTrail()"
-                                title="Save these insights as a comment in the audit trail">
-                            <i class="bi bi-journal-plus me-1"></i>Add to audit trail
+                                title="{{ _("Save these insights as a comment in the audit trail") }}">
+                            <i class="bi bi-journal-plus me-1"></i>{{ _("Add to audit trail") }}
                         </button>
                     </div>
                     <div id="analyticsInsightsBody">
                         <div class="text-center text-muted small py-5">
                             <i class="bi bi-stars fs-3 d-block mb-2 text-warning-emphasis"></i>
-                            {{ _("Click") }} <strong>Interpret</strong> in the toolbar to generate AI insights.
+                            {{ _("Click") }} <strong>{{ _("Interpret") }}</strong> {{ _("in the toolbar to generate AI insights.") }}
                         </div>
                     </div>
                     <div id="analyticsInsightsSpinner" class="text-center py-3 d-none">
                         <div class="spinner-border spinner-border-sm text-warning" role="status"></div>
-                        <span class="ms-2 small text-muted">Interpreting results…</span>
+                        <span class="ms-2 small text-muted">{{ _("Interpreting results…") }}</span>
                     </div>
                 </div>
             </div>
@@ -236,25 +235,23 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title fw-semibold" id="analyticsScopeModalLabel">
-                    <i class="bi bi-funnel me-2"></i>Analysis scope
+                    <i class="bi bi-funnel me-2"></i>{{ _("Analysis scope") }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ _("Close") }}"></button>
             </div>
             <div class="modal-body">
-                <label class="form-label small fw-semibold" for="analyticsTypeSelect">Entity Type</label>
+                <label class="form-label small fw-semibold" for="analyticsTypeSelect">{{ _("Entity Type") }}</label>
                 <select id="analyticsTypeSelect" class="form-select form-select-sm">
-                    <option value="">All types (full graph)</option>
+                    <option value="">{{ _("All types (full graph)") }}</option>
                 </select>
                 <p class="form-text small mb-0">
-                    Restricts the analysis to one entity type. Centrality is then
-                    computed on that subgraph, so scores are not comparable with a
-                    full-graph run.
+                    {{ _("Restricts the analysis to one entity type. Centrality is then computed on that subgraph, so scores are not comparable with a full-graph run.") }}
                 </p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">{{ _("Cancel") }}</button>
                 <button type="button" class="btn btn-primary btn-sm" id="analyticsScopeRunBtn" onclick="analyticsCompute()">
-                    <i class="bi bi-arrow-clockwise me-1"></i>Run Analysis
+                    <i class="bi bi-arrow-clockwise me-1"></i>{{ _("Run Analysis") }}
                 </button>
             </div>
         </div>
@@ -266,7 +263,7 @@
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title fw-semibold" id="analyticsMetricModalLabel">Metric</h5>
+                <h5 class="modal-title fw-semibold" id="analyticsMetricModalLabel">{{ _("Metric") }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body" id="analyticsMetricModalBody"></div>

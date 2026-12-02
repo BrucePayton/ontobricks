@@ -1,6 +1,7 @@
 """Source contracts for inherited outgoing relations (Studio, Mapping, panels)."""
 
 from pathlib import Path
+from tests.units.front._source_helpers import read_ui_source
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -41,7 +42,7 @@ def test_studio_map_pushes_inherited_outgoing_links():
 
 
 def test_entity_panel_lists_inherited_outgoing_relations():
-    js = PANEL_JS.read_text(encoding="utf-8")
+    js = read_ui_source(PANEL_JS)
     assert 'id="sharedEntityInheritedRelations"' in js
     assert "outgoingRelationsForClass(" in js
     assert "Inherited relationships" in js

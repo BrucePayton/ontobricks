@@ -54,23 +54,23 @@
             '<div class="offcanvas-header border-bottom align-items-start">' +
             '<div class="flex-grow-1 me-2">' +
             '<h6 class="offcanvas-title mb-0" id="ocCommentsTitle">' +
-            '<i class="bi bi-chat-dots me-2"></i>Discussion</h6>' +
+            ("<i class=\"bi bi-chat-dots me-2\"></i>" + escapeHtml(window.OB.i18n.t("Discussion")) + "</h6>") +
             '<div class="small text-muted" data-oc-anchor></div>' +
             '</div>' +
             '<button type="button" class="btn btn-sm btn-outline-success me-2" ' +
-            'data-oc-new-task title="Create a task">' +
-            '<i class="bi bi-check2-square me-1"></i>New task</button>' +
-            '<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>' +
+            ("data-oc-new-task title=\"" + escapeHtml(window.OB.i18n.t("Create a task")) + "\">") +
+            ("<i class=\"bi bi-check2-square me-1\"></i>" + escapeHtml(window.OB.i18n.t("New task")) + "</button>") +
+            ("<button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"offcanvas\" aria-label=\"" + escapeHtml(window.OB.i18n.t("Close")) + "\"></button>") +
             '</div>' +
             '<div class="offcanvas-body d-flex flex-column p-0">' +
             '<div class="oc-newtask-box border-bottom p-3 d-none" data-oc-newtask></div>' +
             '<div class="oc-comments-list flex-grow-1 p-3" data-oc-list></div>' +
             '<div class="oc-comments-compose border-top p-3" data-oc-compose>' +
             '<textarea class="form-control form-control-sm mb-2" rows="2" ' +
-            'data-oc-input data-collab placeholder="Write a comment..."></textarea>' +
+            ("data-oc-input data-collab placeholder=\"" + escapeHtml(window.OB.i18n.t("Write a comment...")) + "\"></textarea>") +
             '<div class="d-flex justify-content-end">' +
             '<button type="button" class="btn btn-sm btn-primary" data-oc-send>' +
-            '<i class="bi bi-send me-1"></i>Comment</button>' +
+            ("<i class=\"bi bi-send me-1\"></i>" + escapeHtml(window.OB.i18n.t("Comment")) + "</button>") +
             '</div></div>' +
             '</div>';
         document.body.appendChild(el);
@@ -126,7 +126,7 @@
         if (list) {
             list.innerHTML =
                 '<div class="text-center text-muted small py-4">' +
-                '<span class="spinner-border spinner-border-sm me-1"></span> Loading...</div>';
+                ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading...")) + "</div>");
         }
         const anchor = el.querySelector('[data-oc-anchor]');
         if (anchor) anchor.innerHTML = '';
@@ -175,7 +175,7 @@
         const list = el.querySelector('[data-oc-list]');
         list.innerHTML =
             '<div class="text-center text-muted small py-4">' +
-            '<span class="spinner-border spinner-border-sm me-1"></span> Loading...</div>';
+            ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading...")) + "</div>");
         const url = '/comments/' + encodeURIComponent(ctx.folder) + '/' +
             encodeURIComponent(ctx.version);
         try {
@@ -190,7 +190,7 @@
             renderList(list, comments);
             lastListSig = listSignature(comments);
         } catch (err) {
-            list.innerHTML = '<div class="alert alert-danger small mb-0">Network error: ' +
+            list.innerHTML = ("<div class=\"alert alert-danger small mb-0\">" + escapeHtml(window.OB.i18n.t("Network error:")) + " ") +
                 esc(String(err)) + '</div>';
         }
     }
@@ -264,9 +264,9 @@
             '<div class="oc-replies">' + replyHtml + '</div>' +
             '<div class="oc-thread-tools">' +
             '<button type="button" class="btn btn-link btn-sm p-0 me-3" data-reply="' + escAttr(root.id) + '">' +
-            '<i class="bi bi-reply me-1"></i>Reply</button>' +
+            ("<i class=\"bi bi-reply me-1\"></i>" + escapeHtml(window.OB.i18n.t("Reply")) + "</button>") +
             '<button type="button" class="btn btn-link btn-sm p-0 me-3" data-task="' + escAttr(root.id) + '">' +
-            '<i class="bi bi-check2-square me-1"></i>Create task</button>' +
+            ("<i class=\"bi bi-check2-square me-1\"></i>" + escapeHtml(window.OB.i18n.t("Create task")) + "</button>") +
             '<button type="button" class="btn btn-link btn-sm p-0 text-muted" data-resolve="' + escAttr(root.id) + '" ' +
             'data-resolved="' + (root.resolved ? '1' : '0') + '">' +
             '<i class="bi bi-' + (root.resolved ? 'arrow-counterclockwise' : 'check-circle') + ' me-1"></i>' +
@@ -287,7 +287,7 @@
             '<div class="oc-bubble-head">' +
             '<span class="oc-author">' + esc(actor) + '</span>' +
             '<span class="oc-time">' + formatTime(c.created_at) + '</span>' +
-            (c.resolved && !isReply ? '<span class="badge bg-success-subtle text-success border ms-2">Resolved</span>' : '') +
+            (c.resolved && !isReply ? ("<span class=\"badge bg-success-subtle text-success border ms-2\">" + escapeHtml(window.OB.i18n.t("Resolved")) + "</span>") : '') +
             '</div>' +
             '<div class="oc-text oc-md">' + renderMarkdown(parsed.text) + '</div>' +
             tagsHtml(parsed.tags) +
@@ -315,9 +315,9 @@
         box.style.display = '';
         box.innerHTML =
             '<textarea class="form-control form-control-sm mb-2" rows="2" ' +
-            'data-collab placeholder="Write a reply..."></textarea>' +
+            ("data-collab placeholder=\"" + escapeHtml(window.OB.i18n.t("Write a reply...")) + "\"></textarea>") +
             '<div class="d-flex justify-content-end">' +
-            '<button type="button" class="btn btn-sm btn-outline-primary">Reply</button></div>';
+            ("<button type=\"button\" class=\"btn btn-sm btn-outline-primary\">" + escapeHtml(window.OB.i18n.t("Reply")) + "</button></div>");
         const ta = box.querySelector('textarea');
         box.querySelector('button').addEventListener('click', () => {
             postComment((ta.value || '').trim(), rootId, ta, box);
@@ -338,30 +338,30 @@
             return '<option value="' + escAttr(m.principal) + '">' + label + '</option>';
         }).join('');
         const cancel = withCancel
-            ? '<button type="button" class="btn btn-sm btn-outline-secondary" data-tk-cancel>Cancel</button>'
+            ? ("<button type=\"button\" class=\"btn btn-sm btn-outline-secondary\" data-tk-cancel>" + escapeHtml(window.OB.i18n.t("Cancel")) + "</button>")
             : '';
         const copyBtn = commentText
             ? '<button type="button" class="btn btn-link btn-sm p-0 ms-1 text-muted" data-tk-copy ' +
-              'title="Copy comment text as task name" ' +
+              ("title=\"" + escapeHtml(window.OB.i18n.t("Copy comment text as task name")) + "\" ") +
               'data-tk-copy-text="' + escAttr(commentText) + '">' +
-              '<i class="bi bi-clipboard me-1"></i>Copy from comment</button>'
+              ("<i class=\"bi bi-clipboard me-1\"></i>" + escapeHtml(window.OB.i18n.t("Copy from comment")) + "</button>")
             : '';
         return '<div class="oc-task-form border rounded p-2">' +
             '<div class="small fw-medium mb-2"><i class="bi bi-check2-square me-1"></i>' +
             esc(heading) + '</div>' +
             '<div class="d-flex align-items-center gap-1 mb-2">' +
-            '<input type="text" class="form-control form-control-sm flex-grow-1" data-tk-title data-collab placeholder="Task title">' +
+            ("<input type=\"text\" class=\"form-control form-control-sm flex-grow-1\" data-tk-title data-collab placeholder=\"" + escapeHtml(window.OB.i18n.t("Task title")) + "\">") +
             copyBtn + '</div>' +
             '<div class="d-flex align-items-center justify-content-between mb-1">' +
-            '<label class="form-label small text-muted mb-0">Assignee</label>' +
+            ("<label class=\"form-label small text-muted mb-0\">" + escapeHtml(window.OB.i18n.t("Assignee")) + "</label>") +
             '<button type="button" class="btn btn-link btn-sm p-0" data-tk-me>' +
-            '<i class="bi bi-person-check me-1"></i>Assign to me</button>' +
+            ("<i class=\"bi bi-person-check me-1\"></i>" + escapeHtml(window.OB.i18n.t("Assign to me")) + "</button>") +
             '</div>' +
             '<select class="form-select form-select-sm mb-2" data-tk-assignee data-collab>' +
-            '<option value="">Assign to...</option>' + opts + '</select>' +
-            '<input type="date" class="form-control form-control-sm mb-2" data-tk-due data-collab title="Due date (optional)">' +
+            ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Assign to...")) + "</option>") + opts + '</select>' +
+            ("<input type=\"date\" class=\"form-control form-control-sm mb-2\" data-tk-due data-collab title=\"" + escapeHtml(window.OB.i18n.t("Due date (optional)")) + "\">") +
             '<div class="d-flex justify-content-end gap-2">' + cancel +
-            '<button type="button" class="btn btn-sm btn-success" data-tk-create>Create task</button>' +
+            ("<button type=\"button\" class=\"btn btn-sm btn-success\" data-tk-create>" + escapeHtml(window.OB.i18n.t("Create task")) + "</button>") +
             '</div></div>';
     }
 

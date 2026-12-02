@@ -7,6 +7,8 @@ Knowledge Graph can run on one entity, each with an effect chip) and Links
 panel width, hence the one abbreviation.
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -20,7 +22,7 @@ _ORDER = ("details", "attributes", "model", "behaviour", "links")
 
 
 def _js() -> str:
-    return PANELS_JS.read_text(encoding="utf-8")
+    return read_ui_source(PANELS_JS)
 
 
 def _pane(js: str, tab: str) -> str:
@@ -128,7 +130,7 @@ def test_relationship_rail_says_general_not_details():
 
 
 def test_designer_context_menu_mirrors_the_entity_rail():
-    js = MAP_JS.read_text(encoding="utf-8")
+    js = read_ui_source(MAP_JS)
     assert "['details', 'attributes', 'model', 'behaviour', 'links'].forEach(tab =>" in js
     menu = js[js.index("function showMapContextMenu(") : js.index("function showMapRelationshipContextMenu(")]
     for tab, label in (
@@ -144,9 +146,9 @@ def test_designer_context_menu_mirrors_the_entity_rail():
 
 
 def test_graph_explorer_calls_swrl_triggers_inference_rules():
-    sigma = SIGMA_JS.read_text(encoding="utf-8")
+    sigma = read_ui_source(SIGMA_JS)
     assert "'<div class=\"ctx-header\">Inference rules</div>'" in sigma
-    assert "'Inference rules (' + nodeRules.length + ')'" in sigma
+    assert "'Inference rules (' + nodeRules.length" in sigma
     assert "Business rules" not in sigma
-    details = DETAILS_JS.read_text(encoding="utf-8")
+    details = read_ui_source(DETAILS_JS)
     assert '<i class="bi bi-diagram-3"></i> Inference rules</h6>' in details

@@ -4,17 +4,17 @@
 
 <div class="section-header d-flex justify-content-between align-items-start mb-2">
     <div>
-        <h4 class="mb-1"><i class="bi bi-chat-dots me-2"></i>Graph Chat{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
+        <h4 class="mb-1"><i class="bi bi-chat-dots me-2"></i>{{ _("Graph Chat") }}{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
         <p class="text-muted mb-0 small">
-            Chat with your graph viewer in natural language
+            {{ _("Chat with your graph viewer in natural language") }}
         </p>
     </div>
     <div class="graph-chat-header-actions d-flex align-items-center gap-2">
-        <button id="chatClearBtnTop" class="btn btn-sm btn-outline-danger" title="Clear the current conversation">
-            <i class="bi bi-trash3 me-1"></i>Clear chat
+        <button id="chatClearBtnTop" class="btn btn-sm btn-outline-danger" title="{{ _("Clear the current conversation") }}">
+            <i class="bi bi-trash3 me-1"></i>{{ _("Clear chat") }}
         </button>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-                title="Open the Knowledge Graph discussion" onclick="openTwinDiscussion()">
+                title="{{ _("Open the Knowledge Graph discussion") }}" onclick="openTwinDiscussion()">
             <i class="bi bi-chat-dots"></i>
         </button>
     </div>
@@ -26,16 +26,16 @@
             <div class="assistant-welcome-icon">
                 <img data-brand-icon src="{{ ui_branding_for().logo_url }}" alt="{{ ui_branding_for().app_title }}" width="40" height="40">
             </div>
-            <p>Ask questions about your graph viewer in natural language.<br>
-               I can list entity types, describe specific entities, run GraphQL or SPARQL queries.</p>
+            <p>{{ _("Ask questions about your graph viewer in natural language.") }}<br>
+               {{ _("I can list entity types, describe specific entities, run GraphQL or SPARQL queries.") }}</p>
             <div class="assistant-suggestions">
                 <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                         data-message="List all entity types in this graph viewer with their instance counts.">
-                    <i class="bi bi-list-ul me-1"></i>List entity types
+                    <i class="bi bi-list-ul me-1"></i>{{ _("List entity types") }}
                 </button>
                 <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                         data-message="Show me the GraphQL schema for this domain.">
-                    <i class="bi bi-braces-asterisk me-1"></i>GraphQL schema
+                    <i class="bi bi-braces-asterisk me-1"></i>{{ _("GraphQL schema") }}
                 </button>
                 <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                         data-message="Give me the current status of the triple store.">
@@ -43,7 +43,7 @@
                 </button>
                 <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                         data-message="Pick any entity in the graph and describe it including its attributes and relationships.">
-                    <i class="bi bi-box me-1"></i>Describe an entity
+                    <i class="bi bi-box me-1"></i>{{ _("Describe an entity") }}
                 </button>
             </div>
         </div>
@@ -52,17 +52,17 @@
     <div class="assistant-input-area graph-chat-input-area">
         <div class="assistant-input-wrapper">
             <textarea id="chatInput" class="form-control border-0" data-requires-llm-submit
-                      placeholder="Ask a question about your graph viewer…" rows="1" autocomplete="off"></textarea>
-            <button id="chatSendBtn" class="btn" data-requires-llm title="Send message" disabled>
+                      placeholder="{{ _("Ask a question about your graph viewer…") }}" rows="1" autocomplete="off"></textarea>
+            <button id="chatSendBtn" class="btn" data-requires-llm title="{{ _("Send message") }}" disabled>
                 <i class="bi bi-send-fill"></i>
             </button>
         </div>
         <div class="assistant-input-hint">
             <span class="graph-chat-hint-kbds">
-                <kbd>Enter</kbd> to send &middot; <kbd>Shift</kbd>+<kbd>Enter</kbd> for newline
+                <kbd>{{ _("Enter") }}</kbd> {{ _("to send ·") }} <kbd>Shift</kbd>+<kbd>{{ _("Enter") }}</kbd> {{ _("for newline") }}
             </span>
             <span class="graph-chat-hint-controls">
-                <span class="graph-chat-limit" title="Relationship traversal depth used when describing entities (1 = direct links only, 2 = neighbors of neighbors)">
+                <span class="graph-chat-limit" title="{{ _("Relationship traversal depth used when describing entities (1 = direct links only, 2 = neighbors of neighbors)") }}">
                     <i class="bi bi-diagram-3"></i>
                     <label for="chatDepth">{{ _("Depth") }}</label>
                     <select id="chatDepth" class="form-select form-select-sm">
@@ -71,9 +71,9 @@
                         <option value="3">3</option>
                     </select>
                 </span>
-                <span class="graph-chat-limit" title="Maximum number of user+assistant turns kept per domain in this session">
+                <span class="graph-chat-limit" title="{{ _("Maximum number of user+assistant turns kept per domain in this session") }}">
                     <i class="bi bi-gear-fill"></i>
-                    <label for="chatHistoryLimit">Keep last</label>
+                    <label for="chatHistoryLimit">{{ _("Keep last") }}</label>
                     <select id="chatHistoryLimit" class="form-select form-select-sm">
                         <option value="5">5</option>
                         <option value="10">10</option>
@@ -81,10 +81,10 @@
                         <option value="50">50</option>
                         <option value="100">100</option>
                     </select>
-                    <span>turns</span>
+                    <span>{{ _("turns") }}</span>
                 </span>
                 <button class="btn btn-link btn-sm p-0 assistant-clear-btn" id="chatClearBtn">
-                    <i class="bi bi-trash3 me-1"></i>Clear chat
+                    <i class="bi bi-trash3 me-1"></i>{{ _("Clear chat") }}
                 </button>
             </span>
         </div>

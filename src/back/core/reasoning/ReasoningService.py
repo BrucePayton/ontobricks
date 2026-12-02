@@ -146,7 +146,7 @@ class ReasoningService:
                 False,
                 lambda rn=dt_names: self.run_decision_tables(materialize=mat, rule_names=rn),
                 False,
-                {"tables_count": "decision_tables_count"},
+                {"tables_count": "decision_tables_count", "error": "decision_tables_error"},
             ),
             (
                 "sparql_rules",

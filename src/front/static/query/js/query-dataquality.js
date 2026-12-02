@@ -224,7 +224,7 @@ window.DQExecModule = {
         const table = this._getTripleStoreTable();
         if (!table) {
             showNotification(
-                'The triple-store VIEW is not available. Build the Knowledge Graph first.',
+                window.OB.i18n.t('The triple-store VIEW is not available. Build the Knowledge Graph first.'),
                 'warning'
             );
             return;
@@ -237,7 +237,7 @@ window.DQExecModule = {
         // decision tables or aggregate rules, so either selection can stand
         // alone.
         if (!shapeIds.length && !dimensions.length) {
-            showNotification('Select at least one rule or dimension to run.', 'warning');
+            showNotification(window.OB.i18n.t('Select at least one rule or dimension to run.'), 'warning');
             return;
         }
 
@@ -249,7 +249,7 @@ window.DQExecModule = {
         document.getElementById('dqExecProgressBar').style.width = '0%';
         document.getElementById('dqExecProgressBar').textContent = '0%';
         document.getElementById('dqExecProgressBar').classList.add('progress-bar-animated', 'progress-bar-striped');
-        document.getElementById('dqExecProgressStep').textContent = 'Starting data quality checks...';
+        document.getElementById('dqExecProgressStep').textContent = window.OB.i18n.t('Starting data quality checks...');
         const spinner = document.querySelector('#dqExecProgressArea .spinner-border');
         if (spinner) spinner.classList.remove('d-none');
         this._renderProgressLog({ log_entries: [], status: 'pending' });
@@ -279,7 +279,7 @@ window.DQExecModule = {
             }
         } catch (e) {
             console.error('[DQExec] Error:', e);
-            this._showError('Error starting data quality checks');
+            this._showError(window.OB.i18n.t('Error starting data quality checks'));
         }
     },
 
@@ -340,7 +340,7 @@ window.DQExecModule = {
         }
         const entries = (task && task.log_entries) || [];
         if (!entries.length) {
-            el.innerHTML = '<div class="small text-muted">Waiting for activity…</div>';
+            el.innerHTML = ("<div class=\"small text-muted\">" + escapeHtml(window.OB.i18n.t("Waiting for activity…")) + "</div>");
             return;
         }
         const active = task.status === 'running' || task.status === 'pending';
@@ -381,7 +381,7 @@ window.DQExecModule = {
             if (countEl) countEl.textContent = catResults.length;
 
             if (!catResults.length) {
-                container.innerHTML = '<div class="text-muted small py-1">No rules in this category</div>';
+                container.innerHTML = ("<div class=\"text-muted small py-1\">" + escapeHtml(window.OB.i18n.t("No rules in this category")) + "</div>");
                 if (scoreEl) scoreEl.innerHTML = '';
                 if (accordionItem) accordionItem.classList.add('opacity-50');
                 if (collapseEl) collapseEl.classList.remove('show');
@@ -415,10 +415,10 @@ window.DQExecModule = {
         const shapeId = r.shape_id || '';
         const sidEnc = encodeURIComponent(shapeId || '');
         const sqlBtn = r.sql
-            ? `<button type="button" class="btn btn-outline-secondary btn-sm py-0 px-1" data-dq-result="sql" data-shape-id="${sidEnc}" title="View SQL"><i class="bi bi-code-slash"></i></button>`
+            ? `<button type="button" class="btn btn-outline-secondary btn-sm py-0 px-1" data-dq-result="sql" data-shape-id="${sidEnc}" title="${escapeHtml(window.OB.i18n.t("View SQL"))}"><i class="bi bi-code-slash"></i></button>`
             : '';
         const violBtn = violCount > 0
-            ? `<button type="button" class="btn btn-outline-danger btn-sm py-0 px-1" data-dq-result="viol" data-shape-id="${sidEnc}" title="View violations"><i class="bi bi-list-ul"></i> ${violCount}</button>`
+            ? `<button type="button" class="btn btn-outline-danger btn-sm py-0 px-1" data-dq-result="viol" data-shape-id="${sidEnc}" title="${escapeHtml(window.OB.i18n.t("View violations"))}"><i class="bi bi-list-ul"></i> ${violCount}</button>`
             : '';
 
         // A check that could not run reports no violations, which must not be
@@ -485,7 +485,7 @@ window.DQExecModule = {
             const tr = document.createElement('tr');
             tr.innerHTML = vals.map(v => `<td class="small">${this._escHtml(String(v))}</td>`).join('')
                 + '<td class="small text-center">'
-                + '<a href="#" class="text-primary dq-kg-link" title="Search in Graph Viewer">'
+                + ("<a href=\"#\" class=\"text-primary dq-kg-link\" title=\"" + escapeHtml(window.OB.i18n.t("Search in Graph Viewer")) + "\">")
                 + '<i class="bi bi-diagram-3"></i></a></td>';
             tr.querySelector('.dq-kg-link').addEventListener('click', (e) => {
                 e.preventDefault();

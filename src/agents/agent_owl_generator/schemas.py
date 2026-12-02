@@ -89,6 +89,7 @@ DETECTION_RESPONSE_FORMAT: Dict[str, Any] = {
                         "type": "object",
                         "properties": {
                             "canonical_label": {"type": "string"},
+                            "local_name": {"type": "string"},
                             "description": {"type": "string"},
                             "type_hint": {
                                 "type": "string",
@@ -113,6 +114,7 @@ DETECTION_RESPONSE_FORMAT: Dict[str, Any] = {
                         },
                         "required": [
                             "canonical_label",
+                            "local_name",
                             "description",
                             "type_hint",
                             "evidence",
@@ -267,6 +269,7 @@ def parse_detection_payload(
         try:
             entity = GenerateEntity.new_candidate(
                 label,
+                local_name=str(item.get("local_name", "") or ""),
                 description=str(item.get("description", "") or ""),
                 type_hint=type_hint,
                 evidence=_coerce_evidence(item.get("evidence")),
@@ -350,11 +353,12 @@ def build_relations_response_format(closed_ids: Iterable[str]) -> Dict[str, Any]
                             "type": "object",
                             "properties": {
                                 "label": {"type": "string"},
+                                "local_name": {"type": "string"},
                                 "domain": _closed_id_enum(closed_ids),
                                 "range": _closed_id_enum(closed_ids),
                                 "evidence": {"type": ["string", "null"]},
                             },
-                            "required": ["label", "domain", "range", "evidence"],
+                            "required": ["label", "local_name", "domain", "range", "evidence"],
                             "additionalProperties": False,
                         },
                     }
@@ -385,11 +389,12 @@ def build_attributes_response_format(closed_ids: Iterable[str]) -> Dict[str, Any
                             "type": "object",
                             "properties": {
                                 "label": {"type": "string"},
+                                "local_name": {"type": "string"},
                                 "domain": _closed_id_enum(closed_ids),
                                 "datatype": {"type": "string"},
                                 "evidence": {"type": ["string", "null"]},
                             },
-                            "required": ["label", "domain", "datatype", "evidence"],
+                            "required": ["label", "local_name", "domain", "datatype", "evidence"],
                             "additionalProperties": False,
                         },
                     }
@@ -458,6 +463,9 @@ def _require_list(data: Dict[str, Any], key: str) -> List[Dict[str, Any]]:
 
 
 def _require_fields(item: Dict[str, Any], fields: Sequence[str], kind: str) -> None:
+    local_name = item.get("local_name", "")
+    if local_name and not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", str(local_name)):
+        raise SchemaValidationError(f"{kind} local_name must be an ASCII identifier")
     for field_name in fields:
         value = item.get(field_name)
         if value is None or (isinstance(value, str) and not value.strip()):

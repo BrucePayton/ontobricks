@@ -64,15 +64,15 @@ function renderVirtualAttributeSection(entityUri, groups) {
         html += '<div class="entity-detail-item"><button type="button" ' +
             'class="btn btn-sm btn-outline-secondary w-100" ' +
             'onclick="computeVirtualAttributes(\'' + safeUri + '\')" ' +
-            'title="Run every virtual attribute function on this entity">' +
-            '<i class="bi bi-calculator-fill me-1"></i>Compute all</button></div>';
+            ("title=\"" + escapeHtml(window.OB.i18n.t("Run every virtual attribute function on this entity")) + "\">") +
+            ("<i class=\"bi bi-calculator-fill me-1\"></i>" + escapeHtml(window.OB.i18n.t("Compute all")) + "</button></div>");
     }
     return html;
 }
 
 function _vaFormatValue(value, esc) {
-    if (value === undefined) return '<span class="text-muted">not computed</span>';
-    if (value === null || value === '') return '<span class="text-muted">null</span>';
+    if (value === undefined) return ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("not computed")) + "</span>");
+    if (value === null || value === '') return ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("null")) + "</span>");
     return esc(String(value));
 }
 
@@ -105,7 +105,7 @@ async function computeVirtualAttributes(entityUri, fullName, groupIndex) {
     targets.forEach(function (btn) {
         btn.disabled = true;
         btn.dataset.vaLabel = btn.innerHTML;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Computing…';
+        btn.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span>" + escapeHtml(window.OB.i18n.t("Computing…")) + "");
     });
 
     let url = '/dtwin/nodes/virtual-attributes?entity_uri=' + encodeURIComponent(entityUri);
@@ -126,7 +126,7 @@ async function computeVirtualAttributes(entityUri, fullName, groupIndex) {
     } finally {
         targets.forEach(function (btn) {
             btn.disabled = false;
-            btn.innerHTML = btn.dataset.vaLabel || '<i class="bi bi-calculator me-1"></i>Compute';
+            btn.innerHTML = btn.dataset.vaLabel || ("<i class=\"bi bi-calculator me-1\"></i>" + escapeHtml(window.OB.i18n.t("Compute")) + "");
         });
     }
 }
@@ -161,7 +161,7 @@ function _vaApplyResults(entityUri, groups) {
         const status = document.getElementById('vaStatus-' + gIdx);
         if (status) status.innerHTML = _vaStatusHtml(_vaCache[_vaCacheKey(entityUri, fullName)], esc);
         const btn = document.getElementById('vaBtn-' + gIdx);
-        if (btn) btn.dataset.vaLabel = '<i class="bi bi-calculator me-1"></i>Recompute';
+        if (btn) btn.dataset.vaLabel = ("<i class=\"bi bi-calculator me-1\"></i>" + escapeHtml(window.OB.i18n.t("Recompute")) + "");
     });
 
     if (typeof showNotification === 'function') {
@@ -171,7 +171,7 @@ function _vaApplyResults(entityUri, groups) {
                 'warning', 4000
             );
         } else if (groups.length) {
-            showNotification('Virtual attributes computed', 'success', 2000);
+            showNotification(window.OB.i18n.t('Virtual attributes computed'), 'success', 2000);
         }
     }
 }

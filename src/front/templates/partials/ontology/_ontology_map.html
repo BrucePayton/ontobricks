@@ -3,35 +3,35 @@
 <!-- JS: /static/ontology/js/ontology-map.js, /static/ontology/js/ontology-assistant.js -->
 <div class="section-header d-flex justify-content-between align-items-center">
     <div>
-        <h4 class="mb-1"><i class="bi bi-pencil me-2"></i>Ontology Studio</h4>
-        <p class="text-muted mb-0 small">Interactive force-directed graph of your ontology</p>
+        <h4 class="mb-1"><i class="bi bi-pencil me-2"></i>{{ _("Ontology Studio") }}</h4>
+        <p class="text-muted mb-0 small">{{ _("Interactive force-directed graph of your ontology") }}</p>
     </div>
     <div class="d-flex align-items-center gap-2">
-        <div class="btn-group btn-group-sm" role="group" aria-label="Zoom and view">
-            <button class="btn btn-outline-secondary" id="mapZoomIn" title="Zoom In" aria-label="Zoom in">
+        <div class="btn-group btn-group-sm" role="group" aria-label="{{ _("Zoom and view") }}">
+            <button class="btn btn-outline-secondary" id="mapZoomIn" title="{{ _("Zoom In") }}" aria-label="{{ _("Zoom in") }}">
                 <i class="bi bi-zoom-in"></i>
             </button>
-            <button class="btn btn-outline-secondary" id="mapZoomOut" title="Zoom Out" aria-label="Zoom out">
+            <button class="btn btn-outline-secondary" id="mapZoomOut" title="{{ _("Zoom Out") }}" aria-label="{{ _("Zoom out") }}">
                 <i class="bi bi-zoom-out"></i>
             </button>
-            <button class="btn btn-outline-secondary" id="mapResetView" title="Reset View" aria-label="Reset view">
+            <button class="btn btn-outline-secondary" id="mapResetView" title="{{ _("Reset View") }}" aria-label="{{ _("Reset view") }}">
                 <i class="bi bi-arrows-fullscreen"></i>
             </button>
         </div>
-        <div class="btn-group btn-group-sm" role="group" aria-label="Layout and display">
-            <button class="btn btn-outline-secondary" id="mapResetLayout" title="Reset Layout (Auto-arrange)" aria-label="Reset layout">
+        <div class="btn-group btn-group-sm" role="group" aria-label="{{ _("Layout and display") }}">
+            <button class="btn btn-outline-secondary" id="mapResetLayout" title="{{ _("Reset Layout (Auto-arrange)") }}" aria-label="{{ _("Reset layout") }}">
                 <i class="bi bi-shuffle"></i>
             </button>
-            <button class="btn btn-outline-secondary active" id="mapToggleInheritance" title="Show/hide inheritance links" aria-label="Show or hide inheritance links" aria-pressed="true">
+            <button class="btn btn-outline-secondary active" id="mapToggleInheritance" title="{{ _("Show/hide inheritance links") }}" aria-label="{{ _("Show or hide inheritance links") }}" aria-pressed="true">
                 <i class="bi bi-diagram-3"></i>
             </button>
-            <button class="btn btn-outline-secondary active" id="mapToggleGrid" title="Hide dot grid" aria-label="Show or hide the canvas dot grid" aria-pressed="true">
+            <button class="btn btn-outline-secondary active" id="mapToggleGrid" title="{{ _("Hide dot grid") }}" aria-label="{{ _("Show or hide the canvas dot grid") }}" aria-pressed="true">
                 <i class="bi bi-grid-3x3-gap"></i>
             </button>
-            <button class="btn btn-outline-secondary" id="mapToggleSelect" title="Select entities (or hold Ctrl/Cmd)" aria-label="Select entities (or hold Ctrl/Cmd)" aria-pressed="false">
+            <button class="btn btn-outline-secondary" id="mapToggleSelect" title="{{ _("Select entities (or hold Ctrl/Cmd)") }}" aria-label="{{ _("Select entities (or hold Ctrl/Cmd)") }}" aria-pressed="false">
                 <i class="bi bi-bounding-box"></i>
             </button>
-            <button class="btn btn-outline-secondary" id="mapSearchBtn" title="Search entity" aria-label="Search entity">
+            <button class="btn btn-outline-secondary" id="mapSearchBtn" title="{{ _("Search entity") }}" aria-label="{{ _("Search entity") }}">
                 <i class="bi bi-search"></i>
             </button>
         </div>
@@ -39,21 +39,21 @@
              out of the groups above: a hidden member would leave its neighbour with a
              squared edge. -->
         <button type="button" class="btn btn-sm btn-outline-secondary ontology-edit-btn" id="mapImportEntity"
-                title="Import entities from another domain" aria-label="Import entities from another domain">
-            <i class="bi bi-box-arrow-in-down me-1"></i> Import entity
+                title="{{ _("Import entities from another domain") }}" aria-label="{{ _("Import entities from another domain") }}">
+            <i class="bi bi-box-arrow-in-down me-1"></i> {{ _("Import entity") }}
         </button>
         <button class="btn btn-sm btn-outline-secondary" id="mapAutoAssignIcons" data-requires-llm
-                title="Auto-map icons based on entity names" aria-label="Auto-assign icons">
+                title="{{ _("Auto-map icons based on entity names") }}" aria-label="{{ _("Auto-assign icons") }}">
             <i class="bi bi-emoji-smile"></i>
         </button>
         <button class="btn btn-sm btn-outline-secondary" id="mapToggleAssistant" data-requires-llm
-                title="Ontology assistant" aria-label="Open the ontology assistant">
+                title="{{ _("Ontology assistant") }}" aria-label="{{ _("Open the ontology assistant") }}">
             <i class="bi bi-stars"></i>
         </button>
-        <button class="btn btn-sm btn-outline-primary" id="mapDiscuss" title="Open the ontology discussion (optionally tag an entity/relationship)" aria-label="Open the ontology discussion">
+        <button class="btn btn-sm btn-outline-primary" id="mapDiscuss" title="{{ _("Open the ontology discussion (optionally tag an entity/relationship)") }}" aria-label="{{ _("Open the ontology discussion") }}">
             <i class="bi bi-chat-dots"></i>
         </button>
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="mapDownloadOwl" title="Export the generated OWL (Turtle)" aria-label="Export OWL">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="mapDownloadOwl" title="{{ _("Export the generated OWL (Turtle)") }}" aria-label="{{ _("Export OWL") }}">
             <i class="bi bi-download me-1"></i> {{ _("Export") }}
         </button>
     </div>
@@ -87,7 +87,7 @@
                                 </g>
                             </g>
                         </svg>
-                        <span class="ob-spinner-label">Loading ontology model...</span>
+                        <span class="ob-spinner-label">{{ _("Loading ontology model...") }}</span>
                     </div>
                 </div>
             </div>
@@ -95,15 +95,15 @@
         <!-- Entity Search Popup -->
         <div id="mapSearchPopup" class="map-search-popup map-search-popup--hidden">
             <div class="map-search-popup-header">
-                <span><i class="bi bi-search me-1"></i>Find Entity</span>
+                <span><i class="bi bi-search me-1"></i>{{ _("Find Entity") }}</span>
                 <button type="button" class="btn-close btn-close-sm" id="mapSearchClose" title="{{ _("Close") }}"></button>
             </div>
             <div class="map-search-popup-body">
                 <select id="mapSearchSelect" class="form-select form-select-sm">
-                    <option value="" disabled selected>Select an entity…</option>
+                    <option value="" disabled selected>{{ _("Select an entity…") }}</option>
                 </select>
                 <button class="btn btn-sm btn-primary w-100 mt-2" id="mapSearchGo">
-                    <i class="bi bi-search me-1"></i>Focus
+                    <i class="bi bi-search me-1"></i>{{ _("Focus") }}
                 </button>
             </div>
         </div>
@@ -111,7 +111,7 @@
         <!-- Floating AI Assistant Popup -->
         <div id="assistantPopup" class="assistant-popup">
             <div class="assistant-popup-header">
-                <span class="assistant-popup-title"><i class="bi bi-chat-dots me-1"></i>AI Assistant</span>
+                <span class="assistant-popup-title"><i class="bi bi-chat-dots me-1"></i>{{ _("AI Assistant") }}</span>
                 <button type="button" class="btn btn-sm btn-outline-secondary assistant-popup-close" id="assistantPopupClose" title="{{ _("Close") }}">
                     <i class="bi bi-x-lg"></i>
                 </button>
@@ -119,19 +119,19 @@
             <div class="assistant-messages" id="assistantMessages">
                 <div class="assistant-welcome">
                     <div class="assistant-welcome-icon"><img data-brand-icon src="{{ ui_branding_for().logo_url }}" alt="{{ ui_branding_for().app_title }}" width="40" height="40"></div>
-                    <p>Modify your ontology with natural language:</p>
+                    <p>{{ _("Modify your ontology with natural language:") }}</p>
                     <div class="assistant-suggestions">
                         <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                                 data-message="Show me all entities and their attributes">
-                            <i class="bi bi-list-ul me-1"></i>List entities
+                            <i class="bi bi-list-ul me-1"></i>{{ _("List entities") }}
                         </button>
                         <button class="btn btn-sm btn-outline-primary assistant-suggestion" data-requires-llm
                                 data-message="Show me all relationships">
-                            <i class="bi bi-arrow-left-right me-1"></i>List relationships
+                            <i class="bi bi-arrow-left-right me-1"></i>{{ _("List relationships") }}
                         </button>
                         <button class="btn btn-sm btn-outline-danger assistant-suggestion" data-requires-llm
                                 data-message="Remove all the entities that have no relationship and no inheritance">
-                            <i class="bi bi-trash me-1"></i>Clean orphans
+                            <i class="bi bi-trash me-1"></i>{{ _("Clean orphans") }}
                         </button>
                     </div>
                 </div>
@@ -139,14 +139,14 @@
             <div class="assistant-input-area">
                 <div class="assistant-input-wrapper">
                     <textarea id="assistantInput" class="form-control" data-requires-llm-submit
-                              placeholder="Ask me to modify your ontology…" rows="1"></textarea>
+                              placeholder="{{ _("Ask me to modify your ontology…") }}" rows="1"></textarea>
                     <button id="assistantSendBtn" class="btn btn-primary" data-requires-llm
-                            title="Send message" disabled>
+                            title="{{ _("Send message") }}" disabled>
                         <i class="bi bi-send-fill"></i>
                     </button>
                 </div>
                 <div class="assistant-input-hint text-muted small mt-1">
-                    <kbd>Enter</kbd> to send &middot; <button class="btn btn-link btn-sm p-0 text-muted assistant-clear-btn" id="assistantClearBtn">Clear chat</button>
+                    <kbd>{{ _("Enter") }}</kbd> {{ _("to send ·") }} <button class="btn btn-link btn-sm p-0 text-muted assistant-clear-btn" id="assistantClearBtn">{{ _("Clear chat") }}</button>
                 </div>
             </div>
         </div>

@@ -91,7 +91,7 @@ async function loadApiDomains() {
         });
         const data = await resp.json();
 
-        select.innerHTML = '<option value="">Select a domain...</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select a domain...")) + "</option>");
         const domainRows = data.domains || [];
         if (data.success && domainRows.length) {
             for (const p of domainRows) {
@@ -111,7 +111,7 @@ async function loadApiDomains() {
             await loadApiVersions(chosen);
         }
     } catch (_) {
-        select.innerHTML = '<option value="">Could not load domains</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Could not load domains")) + "</option>");
     }
 }
 
@@ -119,7 +119,7 @@ async function loadApiVersions(domainSlug) {
     const select = document.getElementById('apiDomainVersion');
     if (!select) return;
 
-    select.innerHTML = '<option value="">latest</option>';
+    select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("latest")) + "</option>");
     if (!domainSlug) return;
 
     try {
@@ -135,7 +135,7 @@ async function loadApiVersions(domainSlug) {
 
         const latestPublished = publishedVersions[0].version;
         select.innerHTML =
-            '<option value="">latest PUBLISHED (v' +
+            ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("latest PUBLISHED (v")) + "") +
             escHtml(latestPublished) +
             ')</option>';
         for (const v of publishedVersions) {
@@ -186,9 +186,9 @@ function syncApiDomainCapabilities() {
     if (status) {
         if (!hasSelection) {
             status.textContent =
-                'Select an API-exposed domain to inspect its backend availability.';
+                window.OB.i18n.t('Select an API-exposed domain to inspect its backend availability.');
         } else if (graphless) {
-            status.textContent = 'No Backend · Ontology only';
+            status.textContent = window.OB.i18n.t('No Backend · Ontology only');
         } else if (hasGraph) {
             status.textContent =
                 `${formatGraphBackend(option.dataset.graphBackend)} · Graph ready`;
@@ -255,7 +255,7 @@ async function tryApiEndpoint(path, btnEl) {
     if (!responseDiv) return;
 
     btnEl.disabled = true;
-    btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Loading…';
+    btnEl.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading…")) + "");
     responseDiv.classList.remove('d-none');
     responseDiv.innerHTML = '';
 
@@ -273,8 +273,8 @@ async function tryApiEndpoint(path, btnEl) {
             `<div class="d-flex align-items-center gap-2 mb-1 small">` +
             `<span style="color:${statusColor};font-weight:600">${resp.status} ${resp.statusText}</span>` +
             `<span class="text-muted">${elapsed}s</span>` +
-            `<button class="btn btn-sm btn-outline-secondary ms-auto ob-api-copy-btn" title="Copy to clipboard">` +
-            `<i class="bi bi-clipboard"></i> Copy</button></div>` +
+            `<button class="btn btn-sm btn-outline-secondary ms-auto ob-api-copy-btn" title="${escapeHtml(window.OB.i18n.t("Copy to clipboard"))}">` +
+            `<i class="bi bi-clipboard"></i> ${escapeHtml(window.OB.i18n.t("Copy"))}</button></div>` +
             `<pre>${escHtml(jsonText)}</pre>`;
 
         responseDiv.querySelector('.ob-api-copy-btn').addEventListener('click', function () {
@@ -282,11 +282,11 @@ async function tryApiEndpoint(path, btnEl) {
         });
     } catch (err) {
         responseDiv.innerHTML =
-            `<div class="text-danger small mb-1">Request failed</div>` +
+            `<div class="text-danger small mb-1">${escapeHtml(window.OB.i18n.t("Request failed"))}</div>` +
             `<pre>${escHtml(String(err))}</pre>`;
     } finally {
         btnEl.disabled = false;
-        btnEl.innerHTML = '<i class="bi bi-play-fill"></i> Try it';
+        btnEl.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("Try it")) + "");
     }
 }
 
@@ -314,14 +314,14 @@ async function tryFindEndpoint(btnEl) {
         const responseDiv = card.querySelector('.ob-api-response');
         if (responseDiv) {
             responseDiv.classList.remove('d-none');
-            responseDiv.innerHTML = '<div class="text-warning small">Provide at least Entity type or Search value</div>';
+            responseDiv.innerHTML = ("<div class=\"text-warning small\">" + escapeHtml(window.OB.i18n.t("Provide at least Entity type or Search value")) + "</div>");
         }
         return;
     }
 
     const path = '/api/v1/digitaltwin/triples/find?' + params.toString();
     await tryApiEndpoint(path, btnEl);
-    btnEl.innerHTML = '<i class="bi bi-play-fill"></i> Run search';
+    btnEl.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("Run search")) + "");
 }
 
 function clearFindForm() {
@@ -361,7 +361,7 @@ async function tryTriplesEndpoint(btnEl) {
     const qs = params.toString();
     const path = '/api/v1/digitaltwin/triples' + (qs ? '?' + qs : '');
     await tryApiEndpoint(path, btnEl);
-    btnEl.innerHTML = '<i class="bi bi-play-fill"></i> Run query';
+    btnEl.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("Run query")) + "");
 }
 
 function clearTriplesForm() {
@@ -388,7 +388,7 @@ function getGraphqlDomainSlug() {
 function openGraphiQL() {
     const domainSlug = getGraphqlDomainSlug();
     if (!domainSlug) {
-        showNotification('Enter a domain name first.', 'warning');
+        showNotification(window.OB.i18n.t('Enter a domain name first.'), 'warning');
         return;
     }
     window.open(GRAPHQL_EXTERNAL_PREFIX + '/' + encodeURIComponent(domainSlug), '_blank');
@@ -397,13 +397,13 @@ function openGraphiQL() {
 async function tryGraphqlQuery(btnEl) {
     const domainSlug = getGraphqlDomainSlug();
     if (!domainSlug) {
-        showNotification('Enter a domain name first.', 'warning');
+        showNotification(window.OB.i18n.t('Enter a domain name first.'), 'warning');
         return;
     }
 
     const queryText = document.getElementById('apiGraphqlQuery')?.value?.trim();
     if (!queryText) {
-        showNotification('Enter a GraphQL query.', 'warning');
+        showNotification(window.OB.i18n.t('Enter a GraphQL query.'), 'warning');
         return;
     }
 
@@ -412,7 +412,7 @@ async function tryGraphqlQuery(btnEl) {
     if (!responseDiv) return;
 
     btnEl.disabled = true;
-    btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Running…';
+    btnEl.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Running…")) + "");
     responseDiv.classList.remove('d-none');
     responseDiv.innerHTML = '';
 
@@ -435,8 +435,8 @@ async function tryGraphqlQuery(btnEl) {
             `<div class="d-flex align-items-center gap-2 mb-1 small">` +
             `<span style="color:${statusColor};font-weight:600">${resp.status} ${resp.statusText}</span>` +
             `<span class="text-muted">${elapsed}s</span>` +
-            `<button class="btn btn-sm btn-outline-secondary ms-auto ob-api-copy-btn" title="Copy to clipboard">` +
-            `<i class="bi bi-clipboard"></i> Copy</button></div>` +
+            `<button class="btn btn-sm btn-outline-secondary ms-auto ob-api-copy-btn" title="${escapeHtml(window.OB.i18n.t("Copy to clipboard"))}">` +
+            `<i class="bi bi-clipboard"></i> ${escapeHtml(window.OB.i18n.t("Copy"))}</button></div>` +
             `<pre>${escHtml(jsonText)}</pre>`;
 
         responseDiv.querySelector('.ob-api-copy-btn').addEventListener('click', function () {
@@ -444,18 +444,18 @@ async function tryGraphqlQuery(btnEl) {
         });
     } catch (err) {
         responseDiv.innerHTML =
-            `<div class="text-danger small mb-1">Request failed</div>` +
+            `<div class="text-danger small mb-1">${escapeHtml(window.OB.i18n.t("Request failed"))}</div>` +
             `<pre>${escHtml(String(err))}</pre>`;
     } finally {
         btnEl.disabled = false;
-        btnEl.innerHTML = '<i class="bi bi-play-fill"></i> Run query';
+        btnEl.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("Run query")) + "");
     }
 }
 
 async function tryGraphqlSchema(btnEl) {
     const domainSlug = getGraphqlDomainSlug();
     if (!domainSlug) {
-        showNotification('Enter a domain name first.', 'warning');
+        showNotification(window.OB.i18n.t('Enter a domain name first.'), 'warning');
         return;
     }
     const path = GRAPHQL_EXTERNAL_PREFIX + '/' + encodeURIComponent(domainSlug) + '/schema';
@@ -465,7 +465,7 @@ async function tryGraphqlSchema(btnEl) {
     if (!responseDiv) return;
 
     btnEl.disabled = true;
-    btnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Loading…';
+    btnEl.innerHTML = ("<span class=\"spinner-border spinner-border-sm me-1\"></span> " + escapeHtml(window.OB.i18n.t("Loading…")) + "");
     responseDiv.classList.remove('d-none');
     responseDiv.innerHTML = '';
 
@@ -481,8 +481,8 @@ async function tryGraphqlSchema(btnEl) {
             `<div class="d-flex align-items-center gap-2 mb-1 small">` +
             `<span style="color:${statusColor};font-weight:600">${resp.status} ${resp.statusText}</span>` +
             `<span class="text-muted">${elapsed}s</span>` +
-            `<button class="btn btn-sm btn-outline-secondary ms-auto ob-api-copy-btn" title="Copy to clipboard">` +
-            `<i class="bi bi-clipboard"></i> Copy</button></div>` +
+            `<button class="btn btn-sm btn-outline-secondary ms-auto ob-api-copy-btn" title="${escapeHtml(window.OB.i18n.t("Copy to clipboard"))}">` +
+            `<i class="bi bi-clipboard"></i> ${escapeHtml(window.OB.i18n.t("Copy"))}</button></div>` +
             `<pre>${escHtml(sdl)}</pre>`;
 
         responseDiv.querySelector('.ob-api-copy-btn').addEventListener('click', function () {
@@ -490,11 +490,11 @@ async function tryGraphqlSchema(btnEl) {
         });
     } catch (err) {
         responseDiv.innerHTML =
-            `<div class="text-danger small mb-1">Request failed</div>` +
+            `<div class="text-danger small mb-1">${escapeHtml(window.OB.i18n.t("Request failed"))}</div>` +
             `<pre>${escHtml(String(err))}</pre>`;
     } finally {
         btnEl.disabled = false;
-        btnEl.innerHTML = '<i class="bi bi-play-fill"></i> View schema';
+        btnEl.innerHTML = ("<i class=\"bi bi-play-fill\"></i> " + escapeHtml(window.OB.i18n.t("View schema")) + "");
     }
 }
 
@@ -507,7 +507,7 @@ function copyApiResult(btnEl, text) {
         const icon = btnEl.querySelector('i');
         const origHtml = btnEl.innerHTML;
         icon.className = 'bi bi-check2';
-        btnEl.innerHTML = '<i class="bi bi-check2"></i> Copied';
+        btnEl.innerHTML = ("<i class=\"bi bi-check2\"></i> " + escapeHtml(window.OB.i18n.t("Copied")) + "");
         setTimeout(() => { btnEl.innerHTML = origHtml; }, 1500);
     });
 }

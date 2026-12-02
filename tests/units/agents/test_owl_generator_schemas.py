@@ -190,6 +190,7 @@ class TestDetectionResponseFormat:
         ]["candidate_entities"]["items"]
         assert set(items["properties"]) == {
             "canonical_label",
+            "local_name",
             "description",
             "type_hint",
             "evidence",
@@ -577,7 +578,7 @@ class TestRelationsResponseFormat:
         assert item["properties"]["domain"]["enum"] == ["cand-6", "cls-Customer-a1"]
         assert item["properties"]["range"]["enum"] == ["cand-6", "cls-Customer-a1"]
         assert item["additionalProperties"] is False
-        assert set(item["required"]) == {"label", "domain", "range", "evidence"}
+        assert set(item["required"]) == {"label", "local_name", "domain", "range", "evidence"}
 
     def test_domain_and_range_enums_are_distinct_objects(self):
         # Two separately-mutable schema objects, never the same dict
@@ -593,7 +594,7 @@ class TestAttributesResponseFormat:
         item = rf["json_schema"]["schema"]["properties"]["attributes"]["items"]
         assert item["properties"]["domain"]["enum"] == ["cand-6", "cls-Customer-a1"]
         assert item["additionalProperties"] is False
-        assert set(item["required"]) == {"label", "domain", "datatype", "evidence"}
+        assert set(item["required"]) == {"label", "local_name", "domain", "datatype", "evidence"}
 
 
 class TestAxiomsResponseFormat:

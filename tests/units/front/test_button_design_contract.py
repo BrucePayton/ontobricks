@@ -6,6 +6,8 @@ Bootstrap's legacy radius, section headers that could not wrap, and the two
 button "design islands" (the ontology assistant FAB and the Graph Chat).
 """
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 import re
 
@@ -24,7 +26,7 @@ TEMPLATES_DIR = REPO_ROOT / "src/front/templates"
 
 
 def _read(path: Path) -> str:
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def _strip_comments(css_text: str) -> str:
@@ -249,7 +251,7 @@ def test_lakehouse_save_is_on_the_section_title_row():
     assert "Lakehouse" in header_html
     assert 'id="btnApplyDeltaWarehouse"' in header_html
     assert re.search(
-        r'<i class="bi bi-check-circle me-1"></i>\s*\{\{ _\("Save"\) \}\}', header_html
+        r'<i class="bi bi-check-circle me-1"></i>\s*Save', header_html
     )
     assert "> Apply" not in header_html
     controls = re.search(

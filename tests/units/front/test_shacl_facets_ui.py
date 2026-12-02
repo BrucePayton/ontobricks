@@ -1,5 +1,7 @@
 """Graph Explorer contracts for entity SHACL facets (SPEC §3.5)."""
 
+from tests.units.front._source_helpers import read_ui_source
+
 import re
 from pathlib import Path
 
@@ -21,7 +23,7 @@ pytestmark = pytest.mark.unit
 def _read(path: Path) -> str:
     if not path.exists():
         pytest.fail(f"{path.relative_to(REPO_ROOT)} does not exist yet")
-    return path.read_text(encoding="utf-8")
+    return read_ui_source(path)
 
 
 def _function_body(js: str, name: str) -> str:

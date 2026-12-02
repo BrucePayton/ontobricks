@@ -131,7 +131,7 @@
         }
         if (window.OB && typeof window.OB.annotateRoleNavBadge === 'function') {
             window.OB.annotateRoleNavBadge(
-                'This version is being edited by ' + holderLabel(data) + ' (read-only).'
+                window.OB.i18n.t('This version is being edited by {name} (read-only).', {name: holderLabel(data)})
             );
         }
     }
@@ -145,9 +145,7 @@
         msg.className = 'edit-lock-msg';
         msg.innerHTML =
             '<i class="bi bi-lock-fill me-1"></i>' +
-            'This version is being edited by <strong>' +
-            escapeHtml(holderLabel(data)) +
-            '</strong> — you have read-only access until they close the domain.';
+            escapeHtml(window.OB.i18n.t('This version is being edited by {name} — you have read-only access until they close the domain.', {name: holderLabel(data)}));
         banner.appendChild(msg);
 
         var actions = document.createElement('span');
@@ -157,7 +155,7 @@
             var takeover = document.createElement('button');
             takeover.type = 'button';
             takeover.className = 'btn btn-sm btn-warning';
-            takeover.innerHTML = '<i class="bi bi-unlock me-1"></i>Take over editing';
+            takeover.innerHTML = ("<i class=\"bi bi-unlock me-1\"></i>" + escapeHtml(window.OB.i18n.t("Take over editing")) + "");
             takeover.addEventListener('click', takeOver);
             actions.appendChild(takeover);
         }
@@ -165,7 +163,7 @@
         var dismiss = document.createElement('button');
         dismiss.type = 'button';
         dismiss.className = 'btn btn-sm btn-outline-secondary';
-        dismiss.setAttribute('aria-label', 'Dismiss');
+        dismiss.setAttribute('aria-label', window.OB.i18n.t('Dismiss'));
         dismiss.innerHTML = '<i class="bi bi-x-lg"></i>';
         dismiss.addEventListener('click', function () {
             banner.remove();
@@ -179,9 +177,7 @@
     var resumeTip = null;
 
     function expiredTooltipText() {
-        return 'Your editing session expired after a period of inactivity — you ' +
-            'now have read-only access and saving is disabled. Click Resume ' +
-            'editing to reconnect (you regain editing if no one else has taken over).';
+        return window.OB.i18n.t('Your editing session expired after a period of inactivity — you now have read-only access and saving is disabled. Click Resume editing to reconnect (you regain editing if no one else has taken over).');
     }
 
     function onResumeEditingClick() {
@@ -203,7 +199,7 @@
         btn.className = 'ob-subnav-resume-btn';
         btn.innerHTML =
             '<i class="bi bi-arrow-clockwise"></i>' +
-            '<span class="ob-subnav-label">Resume editing</span>';
+            ("<span class=\"ob-subnav-label\">" + escapeHtml(window.OB.i18n.t("Resume editing")) + "</span>");
         btn.setAttribute('aria-label', expiredTooltipText());
         btn.addEventListener('click', onResumeEditingClick);
         saveBtn.parentNode.insertBefore(btn, saveBtn);
@@ -394,22 +390,18 @@
               '<div class="modal-content">' +
                 '<div class="modal-header bg-warning-subtle">' +
                   '<h5 class="modal-title">' +
-                    '<i class="bi bi-hourglass-split me-2"></i>Still editing?' +
+                    ("<i class=\"bi bi-hourglass-split me-2\"></i>" + escapeHtml(window.OB.i18n.t("Still editing?")) + "") +
                   '</h5>' +
                 '</div>' +
                 '<div class="modal-body">' +
-                  '<p class="mb-2">You have been inactive for a while. To avoid ' +
-                  'locking other users out of this version, your editing session ' +
-                  'is about to be released and you will be <strong>disconnected ' +
-                  'from the project</strong> (read-only access).</p>' +
-                  '<p class="mb-0">Editing will be released in ' +
-                  '<strong id="editLockIdleCountdown">--</strong> unless you ' +
-                  'continue.</p>' +
+                  '<p class="mb-2">' + escapeHtml(window.OB.i18n.t('You have been inactive for a while. Your editing session will be released so others can edit this version. You will retain read-only access.')) + '</p>' +
+                  '<p class="mb-0">' + escapeHtml(window.OB.i18n.t('Time until editing is released:')) +
+                  ' <strong id="editLockIdleCountdown">--</strong></p>' +
                 '</div>' +
                 '<div class="modal-footer">' +
                   '<button type="button" class="btn btn-warning" ' +
                     'id="editLockIdleKeep">' +
-                    '<i class="bi bi-pencil-square me-1"></i>Keep editing' +
+                    ("<i class=\"bi bi-pencil-square me-1\"></i>" + escapeHtml(window.OB.i18n.t("Keep editing")) + "") +
                   '</button>' +
                 '</div>' +
               '</div>' +
@@ -471,8 +463,7 @@
     }
 
     function leaseTooltipText() {
-        return 'Editing lock — renews while you work. Released in ' +
-            fmtMMSS(remainingSeconds()) + ' if you stay inactive.';
+        return window.OB.i18n.t('Editing lock — renews while you work. Released in {time} if you stay inactive.', {time: fmtMMSS(remainingSeconds())});
     }
 
     function setupLeaseTooltip() {

@@ -25,7 +25,7 @@ pytestmark = pytest.mark.skipif(
 
 _HARNESS = """
 const fs = require('fs');
-global.window = { __TRIPLESTORE_CONFIG: __CONFIG__ };
+global.window = { __TRIPLESTORE_CONFIG: __CONFIG__, OB: {i18n: {t: (key) => key}} };
 global.showNotification = (message) => { notifications.push(message); };
 const notifications = [];
 let sent = null;
@@ -53,6 +53,10 @@ global.fetch = async (url, options) => {
     return { json: async () => ({ success: false, message: 'stopped in the test' }) };
 };
 
+document.documentElement = {dataset: {}};
+document.addEventListener = () => {};
+eval(fs.readFileSync('src/front/static/global/js/utils.js', 'utf8'));
+showNotification = (message) => notifications.push(message);
 eval(fs.readFileSync(__SOURCE__, 'utf8'));
 const dq = window.DQExecModule;
 dq._shapesLoaded = true;

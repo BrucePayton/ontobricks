@@ -123,12 +123,12 @@ const UCLocationWidget = (function() {
                         <i class="bi bi-database"></i>
                     </span>
                     <input type="text" class="form-control" id="${widgetId}_display" 
-                           readonly placeholder="No location set" 
+                           readonly placeholder="${escapeHtml(window.OB.i18n.t("No location set"))}"
                            style="background-color: #ffffff; cursor: pointer;"
                            onclick="UCLocationWidget.openModal('${widgetId}')">
                     <button type="button" class="btn btn-outline-secondary" 
                             onclick="UCLocationWidget.openModal('${widgetId}')"
-                            title="Change Catalog.Schema">
+                            title="${escapeHtml(window.OB.i18n.t("Change Catalog.Schema"))}">
                         <i class="bi bi-pencil-square"></i>
                     </button>
                 </div>
@@ -153,7 +153,7 @@ const UCLocationWidget = (function() {
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title">
-                                <i class="bi bi-database me-2"></i>Select Catalog & Schema
+                                <i class="bi bi-database me-2"></i>${escapeHtml(window.OB.i18n.t("Select Catalog & Schema"))}
                             </h5>
                             <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                         </div>
@@ -161,36 +161,36 @@ const UCLocationWidget = (function() {
                             <!-- Use domain registry location option -->
                             <div id="ucLocationDomainOption" class="border rounded d-flex align-items-center mb-3 p-2 bg-light" style="display: none !important;">
                                 <div class="flex-grow-1">
-                                    <strong><i class="bi bi-box"></i> Domain Location:</strong>
+                                    <strong><i class="bi bi-box"></i> ${escapeHtml(window.OB.i18n.t("Domain Location:"))}</strong>
                                     <span id="ucLocationDomainValue" class="fw-semibold ms-1">-</span>
                                 </div>
                                 <button type="button" class="btn btn-sm btn-primary" id="ucLocationUseDomainBtn">
-                                    Use This
+                                    ${escapeHtml(window.OB.i18n.t("Use This"))}
                                 </button>
                             </div>
                             
                             <div class="row g-3">
                                 <!-- Catalog Selection -->
                                 <div class="col-12">
-                                    <label for="ucLocationModalCatalog" class="form-label">Catalog</label>
+                                    <label for="ucLocationModalCatalog" class="form-label">${escapeHtml(window.OB.i18n.t("Catalog"))}</label>
                                     <select class="form-select" id="ucLocationModalCatalog">
-                                        <option value="">Loading catalogs...</option>
+                                        <option value="">${escapeHtml(window.OB.i18n.t("Loading catalogs..."))}</option>
                                     </select>
                                 </div>
                                 
                                 <!-- Schema Selection -->
                                 <div class="col-12">
-                                    <label for="ucLocationModalSchema" class="form-label">Schema</label>
+                                    <label for="ucLocationModalSchema" class="form-label">${escapeHtml(window.OB.i18n.t("Schema"))}</label>
                                     <select class="form-select" id="ucLocationModalSchema" disabled>
-                                        <option value="">Select catalog first</option>
+                                        <option value="">${escapeHtml(window.OB.i18n.t("Select catalog first"))}</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${escapeHtml(window.OB.i18n.t("Cancel"))}</button>
                             <button type="button" class="btn btn-primary" id="ucLocationModalConfirm" disabled>
-                                <i class="bi bi-check-lg"></i> Select
+                                <i class="bi bi-check-lg"></i> ${escapeHtml(window.OB.i18n.t("Select"))}
                             </button>
                         </div>
                     </div>
@@ -218,12 +218,12 @@ const UCLocationWidget = (function() {
         const catalog = catalogSelect.value;
         
         // Reset schema
-        schemaSelect.innerHTML = '<option value="">Loading schemas...</option>';
+        schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading schemas...")) + "</option>");
         schemaSelect.disabled = true;
         confirmBtn.disabled = true;
         
         if (!catalog) {
-            schemaSelect.innerHTML = '<option value="">Select catalog first</option>';
+            schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select catalog first")) + "</option>");
             return;
         }
         
@@ -231,13 +231,13 @@ const UCLocationWidget = (function() {
         const schemas = await loadSchemas(catalog);
         
         if (schemas.length > 0) {
-            schemaSelect.innerHTML = '<option value="">Select schema...</option>';
+            schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select schema...")) + "</option>");
             schemas.forEach(schema => {
                 schemaSelect.innerHTML += `<option value="${schema}">${schema}</option>`;
             });
             schemaSelect.disabled = false;
         } else {
-            schemaSelect.innerHTML = '<option value="">No schemas available</option>';
+            schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No schemas available")) + "</option>");
         }
     }
     
@@ -344,8 +344,8 @@ const UCLocationWidget = (function() {
         const domainValue = document.getElementById('ucLocationDomainValue');
         
         // Reset state
-        catalogSelect.innerHTML = '<option value="">Loading catalogs...</option>';
-        schemaSelect.innerHTML = '<option value="">Select catalog first</option>';
+        catalogSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading catalogs...")) + "</option>");
+        schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select catalog first")) + "</option>");
         schemaSelect.disabled = true;
         confirmBtn.disabled = true;
         
@@ -369,7 +369,7 @@ const UCLocationWidget = (function() {
         
         // Populate catalogs
         if (catalogs.length > 0) {
-            catalogSelect.innerHTML = '<option value="">Select catalog...</option>';
+            catalogSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select catalog...")) + "</option>");
             catalogs.forEach(catalog => {
                 catalogSelect.innerHTML += `<option value="${catalog}">${catalog}</option>`;
             });
@@ -385,7 +385,7 @@ const UCLocationWidget = (function() {
                 }
             }
         } else {
-            catalogSelect.innerHTML = '<option value="">No catalogs available</option>';
+            catalogSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No catalogs available")) + "</option>");
         }
     }
     

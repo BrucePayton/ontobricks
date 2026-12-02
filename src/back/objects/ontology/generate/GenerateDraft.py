@@ -165,8 +165,11 @@ class GenerateEntity:
     # candidates and for existing roots. The ontology model supports only
     # one parent per class — Generate must never propose a second.
     parent: str = ""
+    local_name: str = ""
 
     def __post_init__(self) -> None:
+        if self.local_name and not re.fullmatch(r"[A-Za-z][A-Za-z0-9]*", self.local_name):
+            raise DraftValidationError("Entity local_name must be an ASCII identifier.")
         if not self.id:
             raise DraftValidationError("Entity id is required.")
         if not self.canonical_label or not self.canonical_label.strip():
@@ -195,6 +198,7 @@ class GenerateEntity:
         return {
             "id": self.id,
             "canonical_label": self.canonical_label,
+            "local_name": self.local_name,
             "description": self.description,
             "type_hint": self.type_hint,
             "evidence": [dict(e) for e in self.evidence],
@@ -226,6 +230,7 @@ class GenerateEntity:
         return cls(
             id=str(data.get("id", "") or ""),
             canonical_label=str(data.get("canonical_label", "") or ""),
+            local_name=str(data.get("local_name", "") or ""),
             description=str(data.get("description", "") or ""),
             type_hint=type_hint,
             evidence=[dict(e) for e in (data.get("evidence") or [])],
@@ -248,6 +253,7 @@ class GenerateEntity:
         origin: str = ORIGIN_DETECTED,
         included: bool = True,
         entity_id: Optional[str] = None,
+        local_name: str = "",
     ) -> "GenerateEntity":
         """Build a new (non-locked) candidate — detected by Stage 1 or manual."""
         if origin not in (ORIGIN_DETECTED, ORIGIN_MANUAL):
@@ -256,6 +262,7 @@ class GenerateEntity:
             )
         return cls(
             id=entity_id or new_candidate_id(),
+            local_name=local_name,
             canonical_label=canonical_label,
             description=description,
             type_hint=type_hint,
@@ -431,6 +438,7 @@ class GenerateDraft:
     # "merge never happened" and cause a duplicate merge on resume. See
     # `GenerateWorkflow.run_completion`.
     merge_checkpoint: Dict[str, Any] = field(default_factory=_default_merge_checkpoint)
+    generation_context: Dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if self.draft_revision < 0:
@@ -447,6 +455,7 @@ class GenerateDraft:
                 raise DraftValidationError(
                     f"candidate_entities must not be locked (got {candidate.id!r})."
                 )
+        self.generation_context = copy.deepcopy(self.generation_context or {})
         self.selected_source_config = copy.deepcopy(self.selected_source_config or {})
         self.completion_checkpoints = _normalize_checkpoints(self.completion_checkpoints)
         self.merge_checkpoint = _normalize_merge_checkpoint(self.merge_checkpoint)
@@ -480,6 +489,7 @@ class GenerateDraft:
             "stage": self.stage,
             "source_fingerprint": self.source_fingerprint,
             "selected_source_config": copy.deepcopy(self.selected_source_config),
+            "generation_context": copy.deepcopy(self.generation_context),
             "existing_anchors": [a.to_dict() for a in self.existing_anchors],
             "candidate_entities": [c.to_dict() for c in self.candidate_entities],
             "completion_checkpoints": {
@@ -499,6 +509,7 @@ class GenerateDraft:
             draft_revision=int(data.get("draft_revision", 0) or 0),
             stage=stage,
             source_fingerprint=str(data.get("source_fingerprint", "") or ""),
+            generation_context=copy.deepcopy(data.get("generation_context") or {}),
             selected_source_config=copy.deepcopy(
                 data.get("selected_source_config") or {}
             ),

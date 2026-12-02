@@ -14,6 +14,8 @@ launch a job.
 
 from __future__ import annotations
 
+from tests.units.front._source_helpers import read_ui_source
+
 from pathlib import Path
 from unittest.mock import patch
 
@@ -206,7 +208,7 @@ class TestTheCheapCheckStaysCheap:
 
     def test_the_stats_endpoint_uses_it(self):
         assert (
-            "analytics_job_configured(domain, settings)" in ROUTER.read_text()
+            "analytics_job_configured(domain, settings)" in read_ui_source(ROUTER)
         )
 
 
@@ -228,19 +230,19 @@ class TestTheReasonReachesTheBanner:
     """A reason computed and then dropped on the floor helps nobody."""
 
     def test_the_endpoint_returns_the_field(self):
-        assert '"analytics_job_blocked_reason": job_blocked_reason' in STATS.read_text()
+        assert '"analytics_job_blocked_reason": job_blocked_reason' in read_ui_source(STATS)
 
     def test_the_panel_reads_it(self):
-        assert "data.analytics_job_blocked_reason" in PANEL.read_text()
+        assert "data.analytics_job_blocked_reason" in read_ui_source(PANEL)
 
     def test_the_banner_shows_it_instead_of_the_useless_advice(self):
-        panel = PANEL.read_text()
+        panel = read_ui_source(PANEL)
         assert "_jobBlockedReason" in panel
         assert "but the job cannot run" in panel
 
     def test_the_enable_it_advice_is_conditional_now(self):
         """Only offer 'go and enable it' when it is genuinely not enabled."""
-        panel = PANEL.read_text()
+        panel = read_ui_source(PANEL)
         advice = "or enable <strong>Compute large-graph metrics on Databricks</strong>"
         assert advice in panel
         before = panel.split(advice)[0]
@@ -254,7 +256,7 @@ class TestStatsCacheDoesNotHideTheField:
     """A cache entry predating the field would mask a just-changed setting."""
 
     def test_a_payload_without_the_field_is_treated_as_stale(self):
-        stats = STATS.read_text()
+        stats = read_ui_source(STATS)
         assert '"analytics_job_blocked_reason" in cached' in stats
         assert "has_kind and has_job_reason" in stats
 
@@ -269,7 +271,7 @@ class TestStoredResultsBackwardCompat:
     """
 
     def test_the_read_path_does_not_gate_on_mode(self):
-        router = ROUTER.read_text()
+        router = read_ui_source(ROUTER)
         latest = router.split('@router.get("/metrics/latest")')[1].split("@router.")[0]
         assert "**result," in latest, (
             "the stored result should be spread through untouched"

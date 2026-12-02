@@ -25,7 +25,7 @@
                 </g>
             </g>
         </svg>
-        <span class="ob-spinner-label">Loading mapping data...</span>
+        <span class="ob-spinner-label">{{ _("Loading mapping data...") }}</span>
     </div>
 </div>
 
@@ -34,11 +34,11 @@
 
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div class="me-auto">
-        <h4 class="mb-1"><i class="bi bi-diagram-2 me-2"></i>Mapping Summary</h4>
-        <p class="text-muted mb-0 small">Overview of mappings between ontology and data assets</p>
+        <h4 class="mb-1"><i class="bi bi-diagram-2 me-2"></i>{{ _("Mapping Summary") }}</h4>
+        <p class="text-muted mb-0 small">{{ _("Overview of mappings between ontology and data assets") }}</p>
     </div>
-    <button type="button" class="btn btn-sm btn-outline-danger me-2" id="resetMappingsBtn" title="Delete all entity and relationship mappings">
-        <i class="bi bi-arrow-counterclockwise me-1"></i> Unmap all
+    <button type="button" class="btn btn-sm btn-outline-danger me-2" id="resetMappingsBtn" title="{{ _("Delete all entity and relationship mappings") }}">
+        <i class="bi bi-arrow-counterclockwise me-1"></i> {{ _("Unmap all") }}
     </button>
     <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
             title="{{ _("Open the mappings discussion") }}" onclick="openMappingDiscussion()">
@@ -51,7 +51,7 @@
     <div class="d-flex align-items-center justify-content-between">
         <div>
             <span id="metadataCheckIcon"><i class="bi bi-database me-2"></i></span>
-            <strong>Data Assets:</strong>
+            <strong>{{ _("Data Assets:") }}</strong>
             <span id="metadataCheckStatus">{{ _("Checking...") }}</span>
         </div>
         <a href="/domain/?section=metadata" class="btn btn-sm btn-outline-secondary">
@@ -65,11 +65,11 @@
     <div class="d-flex align-items-center justify-content-between">
         <div>
             <span id="ontologyCheckIcon"><i class="bi bi-diagram-3 me-2"></i></span>
-            <strong>Ontology:</strong>
+            <strong>{{ _("Ontology:") }}</strong>
             <span id="ontologyCheckStatus">{{ _("Checking...") }}</span>
         </div>
         <a href="/ontology/" class="btn btn-sm btn-outline-secondary">
-            <i class="bi bi-diagram-3"></i> Ontology Page
+            <i class="bi bi-diagram-3"></i> {{ _("Ontology Page") }}
         </a>
     </div>
 </div>
@@ -105,9 +105,9 @@
 <!-- Status -->
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div id="mappingStatusMessage" class="text-muted small">
-        <i class="bi bi-info-circle"></i> Load or create entity and relationship to get started.
+        <i class="bi bi-info-circle"></i> {{ _("Load or create entity and relationship to get started.") }}
     </div>
-    <span id="mappingStatusBadge" class="badge bg-secondary">Not Started</span>
+    <span id="mappingStatusBadge" class="badge bg-secondary">{{ _("Not Started") }}</span>
 </div>
 
 <!-- Detail Lists: Entities & Relationships -->
@@ -117,13 +117,13 @@
             <div class="col-md-6">
                 <h6 class="text-muted mb-2"><i class="bi bi-box"></i> {{ _("Entities") }}</h6>
                 <div class="summary-detail-list" id="entityDetailList">
-                    <div class="text-muted small fst-italic">No ontology loaded</div>
+                    <div class="text-muted small fst-italic">{{ _("No ontology loaded") }}</div>
                 </div>
             </div>
             <div class="col-md-6">
                 <h6 class="text-muted mb-2"><i class="bi bi-arrow-left-right"></i> {{ _("Relationships") }}</h6>
                 <div class="summary-detail-list" id="relationshipDetailList">
-                    <div class="text-muted small fst-italic">No ontology loaded</div>
+                    <div class="text-muted small fst-italic">{{ _("No ontology loaded") }}</div>
                 </div>
             </div>
         </div>

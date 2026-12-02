@@ -54,8 +54,8 @@ function renderVersionStatusBadges(status) {
     document.querySelectorAll('.js-version-status-badge').forEach(el => {
         el.className = 'js-version-status-badge badge border ' + cfg.cls;
         el.style.fontSize = el.style.fontSize || '0.65rem';
-        el.innerHTML = '<i class="bi bi-' + cfg.icon + ' me-1"></i>' + cfg.label;
-        el.title = 'Lifecycle status: ' + cfg.label;
+        el.innerHTML = '<i class="bi bi-' + cfg.icon + ' me-1"></i>' + escapeHtml(window.OB.i18n.t(cfg.label));
+        el.title = window.OB.i18n.t('Lifecycle status: {status}', {status: window.OB.i18n.t(cfg.label)});
     });
 }
 window.OB = window.OB || {};

@@ -342,7 +342,7 @@ LIMIT ${limit}`,
         SidebarNav.switchTo("sigmagraph");
         SigmaGraph.loadQueryResults(rows, columns).then((loaded) => {
             if (!loaded && typeof showNotification === "function") {
-                showNotification("Could not display these SPARQL results.", "error");
+                showNotification(window.OB.i18n.t("Could not display these SPARQL results."), "error");
             }
         });
     }

@@ -37,16 +37,16 @@ async function updateMetadataStatus() {
         if (data.success && data.has_metadata && data.metadata?.tables?.length) {
             prereqAlert.className = 'alert alert-success';
             checkIcon.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>';
-            checkStatus.textContent = `${data.metadata.tables.length} table(s) loaded`;
+            checkStatus.textContent = window.OB.i18n.t('{count} table(s) loaded', {count: data.metadata.tables.length});
         } else {
             prereqAlert.className = 'alert alert-warning';
             checkIcon.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>';
-            checkStatus.innerHTML = '<strong>No data assets loaded</strong> — Data assets are required before creating mappings. Please load data assets first.';
+            checkStatus.innerHTML = ("<strong>" + escapeHtml(window.OB.i18n.t("No data assets loaded")) + ("</strong> " + escapeHtml(window.OB.i18n.t("— Data assets are required before creating mappings. Please load data assets first.")) + ""));
         }
     } catch (e) {
         prereqAlert.className = 'alert alert-danger';
         checkIcon.innerHTML = '<i class="bi bi-x-circle-fill me-2"></i>';
-        checkStatus.textContent = 'Error checking data assets status';
+        checkStatus.textContent = window.OB.i18n.t('Error checking data assets status');
     }
 }
 
@@ -68,14 +68,14 @@ function updateTaxonomyStatus() {
         checkIcon.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>';
         const classCount = MappingState.loadedOntology.classes?.length || 0;
         const propCount = filterObjectProperties(MappingState.loadedOntology.properties).length;
-        checkStatus.textContent = `${MappingState.loadedOntology.info?.label || 'Loaded'} (${classCount} classes, ${propCount} relationships)`;
+        checkStatus.textContent = window.OB.i18n.t('{name} ({entities} classes, {relationships} relationships)', {name: MappingState.loadedOntology.info?.label || window.OB.i18n.t('Loaded'), entities: classCount, relationships: propCount});
         
         // Enable menu items
         updateMenuState(true);
     } else {
         prereqAlert.className = 'alert alert-warning';
         checkIcon.innerHTML = '<i class="bi bi-exclamation-triangle me-2"></i>';
-        checkStatus.textContent = 'No ontology loaded - Please load an ontology first';
+        checkStatus.textContent = window.OB.i18n.t('No ontology loaded - Please load an ontology first');
         
         // Disable menu items
         updateMenuState(false);
@@ -173,9 +173,9 @@ function updateMappingCompletionStatus() {
         _drawMappingGauge('gaugeMapEntities', null);
         _drawMappingGauge('gaugeMapAttributes', null);
         _drawMappingGauge('gaugeMapRelationships', null);
-        statusBadge.textContent = 'No Ontology';
+        statusBadge.textContent = window.OB.i18n.t('No Ontology');
         statusBadge.className = 'badge bg-secondary';
-        statusMessage.innerHTML = '<i class="bi bi-exclamation-triangle text-warning"></i> Please load an ontology first from the Ontology page.';
+        statusMessage.innerHTML = ("<i class=\"bi bi-exclamation-triangle text-warning\"></i> " + escapeHtml(window.OB.i18n.t("Please load an ontology first from the Ontology page.")) + "");
         renderSummaryDetailLists({}, []);
         return;
     }
@@ -280,26 +280,26 @@ function updateMappingCompletionStatus() {
     const isValidated = MappingState.mappingValidated && isComplete;
     
     if (isValidated) {
-        statusBadge.textContent = 'Valid';
+        statusBadge.textContent = window.OB.i18n.t('Valid');
         statusBadge.className = 'badge bg-success';
-        statusMessage.innerHTML = '<i class="bi bi-check-circle text-success"></i> All mappings complete. R2RML is ready.';
+        statusMessage.innerHTML = ("<i class=\"bi bi-check-circle text-success\"></i> " + escapeHtml(window.OB.i18n.t("All mappings complete. R2RML is ready.")) + "");
     } else if (isComplete) {
-        statusBadge.textContent = 'Complete';
+        statusBadge.textContent = window.OB.i18n.t('Complete');
         statusBadge.className = 'badge bg-success';
-        statusMessage.innerHTML = '<i class="bi bi-check-circle text-success"></i> All entities, relationships, and attributes are mapped.';
+        statusMessage.innerHTML = ("<i class=\"bi bi-check-circle text-success\"></i> " + escapeHtml(window.OB.i18n.t("All entities, relationships, and attributes are mapped.")) + "");
     } else if (mappedItems > 0) {
-        statusBadge.textContent = 'In Progress';
+        statusBadge.textContent = window.OB.i18n.t('In Progress');
         statusBadge.className = 'badge bg-info';
         
         const missing = [];
         if (mappedClasses < totalClasses) missing.push(`${totalClasses - mappedClasses} entities`);
         if (mappedProperties < totalProperties) missing.push(`${totalProperties - mappedProperties} relationships`);
         if (mappedAttributes < totalAttributes) missing.push(`${totalAttributes - mappedAttributes} attributes`);
-        statusMessage.innerHTML = `<i class="bi bi-hourglass-split text-info"></i> Mapping in progress. Still need: ${missing.join(', ')}.`;
+        statusMessage.innerHTML = `<i class="bi bi-hourglass-split text-info"></i> ${escapeHtml(window.OB.i18n.t("Mapping in progress. Still need:"))} ${missing.join(', ')}.`;
     } else {
-        statusBadge.textContent = 'Not Started';
+        statusBadge.textContent = window.OB.i18n.t('Not Started');
         statusBadge.className = 'badge bg-secondary';
-        statusMessage.innerHTML = '<i class="bi bi-info-circle"></i> No mappings yet. Go to Entities to start mapping classes to tables.';
+        statusMessage.innerHTML = ("<i class=\"bi bi-info-circle\"></i> " + escapeHtml(window.OB.i18n.t("No mappings yet. Go to Entities to start mapping classes to tables.")) + "");
     }
 }
 
@@ -316,7 +316,7 @@ function renderSummaryDetailLists(mappingByClass, objectProperties, excludedClas
 
     // --- Entity list ---
     if (classes.length === 0) {
-        entityListEl.innerHTML = '<div class="text-muted small fst-italic">No entities defined</div>';
+        entityListEl.innerHTML = ("<div class=\"text-muted small fst-italic\">" + escapeHtml(window.OB.i18n.t("No entities defined")) + "</div>");
     } else {
         const rows = classes.map((cls, idx) => {
             const name = cls.label || cls.name || cls.localName || cls.uri;
@@ -345,10 +345,10 @@ function renderSummaryDetailLists(mappingByClass, objectProperties, excludedClas
 
             const exclBit = exclCount > 0 ? ` <span class="text-warning-emphasis" style="font-size:0.7rem;" title="${exclCount} attr(s) excluded">· ${exclCount} excl.</span>` : '';
             const badge = isExcluded
-                ? '<span class="badge bg-light text-secondary border">excluded</span>'
+                ? ("<span class=\"badge bg-light text-secondary border\">" + escapeHtml(window.OB.i18n.t("excluded")) + "</span>")
                 : isMapped
-                    ? `<span class="badge bg-success-subtle text-success">${attrMapped}/${includedProps.length} attr${exclBit}</span>`
-                    : '<span class="badge bg-secondary-subtle text-secondary">not mapped</span>';
+                    ? `<span class="badge bg-success-subtle text-success">${escapeHtml(window.OB.i18n.t('{mapped}/{total} attributes', {mapped: attrMapped, total: includedProps.length}))}${exclBit}</span>`
+                    : ("<span class=\"badge bg-secondary-subtle text-secondary\">" + escapeHtml(window.OB.i18n.t("not mapped")) + "</span>");
 
             const rowClass = isExcluded ? 'summary-detail-row excluded' : 'summary-detail-row';
             return `<div class="${rowClass}">
@@ -363,7 +363,7 @@ function renderSummaryDetailLists(mappingByClass, objectProperties, excludedClas
 
     // --- Relationship list ---
     if (objectProperties.length === 0) {
-        relListEl.innerHTML = '<div class="text-muted small fst-italic">No relationships defined</div>';
+        relListEl.innerHTML = ("<div class=\"text-muted small fst-italic\">" + escapeHtml(window.OB.i18n.t("No relationships defined")) + "</div>");
     } else {
         const mappedPropUris = new Set(
             (MappingState.config.relationships || []).map(m => m.property)
@@ -375,10 +375,10 @@ function renderSummaryDetailLists(mappingByClass, objectProperties, excludedClas
 
             const isMapped = mappedPropUris.has(prop.uri);
             const badge = isExcluded
-                ? '<span class="badge bg-light text-secondary border">excluded</span>'
+                ? ("<span class=\"badge bg-light text-secondary border\">" + escapeHtml(window.OB.i18n.t("excluded")) + "</span>")
                 : isMapped
-                    ? '<span class="badge bg-success-subtle text-success">mapped</span>'
-                    : '<span class="badge bg-secondary-subtle text-secondary">not mapped</span>';
+                    ? ("<span class=\"badge bg-success-subtle text-success\">" + escapeHtml(window.OB.i18n.t("mapped")) + "</span>")
+                    : ("<span class=\"badge bg-secondary-subtle text-secondary\">" + escapeHtml(window.OB.i18n.t("not mapped")) + "</span>");
 
             const cbId = `excludeRel_${idx}`;
             const checked = isExcluded ? '' : 'checked';
@@ -425,7 +425,7 @@ async function confirmResetMappings() {
             && !window.OB.canEditOntology()) {
         if (typeof showNotification === 'function') {
             showNotification(
-                'Unmap all is unavailable — this version is read-only.',
+                window.OB.i18n.t('Unmap all is unavailable — this version is read-only.'),
                 'warning'
             );
         }
@@ -433,7 +433,7 @@ async function confirmResetMappings() {
     }
     const confirmed = await showConfirmDialog({
         title: 'Unmap All',
-        message: 'This will delete <strong>all entity and relationship mappings</strong>.<br><br>Are you sure you want to continue?',
+        message: ("This will delete <strong>" + escapeHtml(window.OB.i18n.t("all entity and relationship mappings")) + "</strong>.<br><br>" + escapeHtml(window.OB.i18n.t("Are you sure you want to continue?")) + ""),
         confirmText: 'Unmap all',
         confirmClass: 'btn-danger',
         icon: 'exclamation-triangle'
@@ -489,7 +489,7 @@ async function resetAllMappings() {
         
         updateMappingCompletionStatus();
         
-        showNotification('✅ All mappings reset.', 'success');
+        showNotification(window.OB.i18n.t('✅ All mappings reset.'), 'success');
         
     } catch (error) {
         console.error('Error resetting:', error);
@@ -519,10 +519,10 @@ function setupImportExportButtons() {
                 dropdown.style.cssText = 'position: absolute; z-index: 1050;';
                 dropdown.innerHTML = `
                     <a class="dropdown-item" href="#" id="importR2RMLLocal">
-                        <i class="bi bi-hdd"></i> Import from Local File
+                        <i class="bi bi-hdd"></i> ${escapeHtml(window.OB.i18n.t("Import from Local File"))}
                     </a>
                     <a class="dropdown-item" href="#" id="importR2RMLUC">
-                        <i class="bi bi-cloud-download"></i> Import from Unity Catalog
+                        <i class="bi bi-cloud-download"></i> ${escapeHtml(window.OB.i18n.t("Import from Unity Catalog"))}
                     </a>
                 `;
                 this.parentElement.appendChild(dropdown);
@@ -571,10 +571,10 @@ function setupImportExportButtons() {
                 dropdown.style.cssText = 'position: absolute; z-index: 1050;';
                 dropdown.innerHTML = `
                     <a class="dropdown-item" href="#" id="exportR2RMLLocal">
-                        <i class="bi bi-hdd"></i> Export to Local File
+                        <i class="bi bi-hdd"></i> ${escapeHtml(window.OB.i18n.t("Export to Local File"))}
                     </a>
                     <a class="dropdown-item" href="#" id="exportR2RMLUC">
-                        <i class="bi bi-cloud-upload"></i> Export to Unity Catalog
+                        <i class="bi bi-cloud-upload"></i> ${escapeHtml(window.OB.i18n.t("Export to Unity Catalog"))}
                     </a>
                 `;
                 this.parentElement.appendChild(dropdown);
@@ -619,7 +619,7 @@ function setupImportExportButtons() {
             if (!file) return;
             
             try {
-                showNotification('Importing R2RML file...', 'info', 2000);
+                showNotification(window.OB.i18n.t('Importing R2RML file...'), 'info', 2000);
                 const content = await file.text();
                 await parseAndLoadR2RML(content, file.name);
             } catch (error) {
@@ -718,7 +718,7 @@ async function getR2RMLContent() {
     
     // Generate R2RML from backend
     try {
-        showNotification('Generating R2RML...', 'info', 2000);
+        showNotification(window.OB.i18n.t('Generating R2RML...'), 'info', 2000);
         const response = await fetch('/mapping/generate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -745,7 +745,7 @@ async function exportR2RMLToLocal() {
     const r2rmlContent = await getR2RMLContent();
     
     if (!r2rmlContent) {
-        showNotification('No R2RML content to export. Configure entity mappings first.', 'warning');
+        showNotification(window.OB.i18n.t('No R2RML content to export. Configure entity mappings first.'), 'warning');
         return;
     }
     
@@ -771,7 +771,7 @@ async function exportR2RMLToUC() {
     const r2rmlContent = await getR2RMLContent();
     
     if (!r2rmlContent) {
-        showNotification('No R2RML content to export. Configure entity mappings first.', 'warning');
+        showNotification(window.OB.i18n.t('No R2RML content to export. Configure entity mappings first.'), 'warning');
         return;
     }
     

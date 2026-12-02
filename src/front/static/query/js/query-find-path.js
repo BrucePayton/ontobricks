@@ -184,7 +184,7 @@ var ExplorerFindPath = (function () {
         if (side.hidden) side.hidden.value = node.id;
         if (side.input) {
             side.input.value = '';
-            side.input.placeholder = 'Search loaded entities…';
+            side.input.placeholder = window.OB.i18n.t('Search loaded entities…');
         }
         _hideSuggest(which);
         if (side.picked) {
@@ -194,7 +194,7 @@ var ExplorerFindPath = (function () {
                 _esc(node.label) +
                 (node.type ? ' <span class="sg-find-path-suggest-type d-inline">(' + _esc(node.type) + ')</span>' : '') +
                 '</span>' +
-                '<button type="button" class="btn-close" data-find-path-clear="' + which + '" aria-label="Clear"></button>';
+                '<button type="button" class="btn-close" data-find-path-clear="' + which + ("\" aria-label=\"" + escapeHtml(window.OB.i18n.t("Clear")) + "\"></button>");
         }
     }
 

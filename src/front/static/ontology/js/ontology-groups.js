@@ -88,7 +88,7 @@ var OntologyGroups = (function () {
             var memberBadges = members.map(function (m) {
                 return '<span class="group-member-badge">' + _esc(m) + '</span>';
             }).join('');
-            if (!memberBadges) memberBadges = '<span class="text-muted small">No members</span>';
+            if (!memberBadges) memberBadges = ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No members")) + "</span>");
 
             html += '<div class="col-md-6 col-lg-4">' +
                 '<div class="card group-card h-100" style="--group-color:' + _esc(color) + '">' +
@@ -99,13 +99,13 @@ var OntologyGroups = (function () {
                 (g.icon ? _esc(g.icon) + ' ' : '') + _esc(g.label || g.name) +
                 '</h6>' +
                 '<div class="btn-group btn-group-sm">' +
-                '<button class="btn btn-outline-secondary btn-sm py-0" onclick="OntologyGroups.editGroup(' + idx + ')" title="Edit">' +
+                '<button class="btn btn-outline-secondary btn-sm py-0" onclick="OntologyGroups.editGroup(' + idx + (")\" title=\"" + escapeHtml(window.OB.i18n.t("Edit")) + "\">") +
                 '<i class="bi bi-pencil"></i></button>' +
-                '<button class="btn btn-outline-danger btn-sm py-0" onclick="OntologyGroups.deleteGroup(' + idx + ')" title="Delete">' +
+                '<button class="btn btn-outline-danger btn-sm py-0" onclick="OntologyGroups.deleteGroup(' + idx + (")\" title=\"" + escapeHtml(window.OB.i18n.t("Delete")) + "\">") +
                 '<i class="bi bi-trash"></i></button>' +
                 '</div></div>' +
                 (g.description ? '<p class="text-muted small mb-2">' + _esc(g.description) + '</p>' : '') +
-                '<div class="small"><strong>' + members.length + '</strong> member' + (members.length !== 1 ? 's' : '') + '</div>' +
+                '<div class="small"><strong>' + members.length + ("</strong> " + escapeHtml(window.OB.i18n.t("member")) + "") + (members.length !== 1 ? 's' : '') + '</div>' +
                 '<div class="mt-1">' + memberBadges + '</div>' +
                 '</div></div></div>';
         });
@@ -125,7 +125,7 @@ var OntologyGroups = (function () {
         var selSet = new Set(selected || []);
 
         if (!classes || !classes.length) {
-            container.innerHTML = '<p class="text-muted small m-2">No classes defined in the ontology.</p>';
+            container.innerHTML = ("<p class=\"text-muted small m-2\">" + escapeHtml(window.OB.i18n.t("No classes defined in the ontology.")) + "</p>");
             return;
         }
 
@@ -173,7 +173,7 @@ var OntologyGroups = (function () {
         if (classes.length > 0) {
             buildOtherGroupMap(function (map) { _renderCheckboxes(classes, selected, map); });
         } else {
-            if (container) container.innerHTML = '<p class="text-muted small m-2"><i class="bi bi-hourglass-split"></i> Loading classes...</p>';
+            if (container) container.innerHTML = ("<p class=\"text-muted small m-2\"><i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Loading classes...")) + "</p>");
             _fetchClasses().then(function (fetched) {
                 buildOtherGroupMap(function (map) { _renderCheckboxes(fetched, selected, map); });
             });
@@ -210,7 +210,7 @@ var OntologyGroups = (function () {
             _ensureModalAtBody();
             var el = document.getElementById('groupModal');
             if (!el) { console.error('[Groups] groupModal element not found'); return; }
-            document.getElementById('groupModalTitle').innerHTML = '<i class="bi bi-collection me-2"></i>New Group';
+            document.getElementById('groupModalTitle').innerHTML = ("<i class=\"bi bi-collection me-2\"></i>" + escapeHtml(window.OB.i18n.t("New Group")) + "");
             document.getElementById('groupName').value = '';
             document.getElementById('groupName').disabled = false;
             document.getElementById('groupLabel').value = '';
@@ -235,7 +235,7 @@ var OntologyGroups = (function () {
                     _ensureModalAtBody();
                     var el = document.getElementById('groupModal');
                     if (!el) { console.error('[Groups] groupModal element not found'); return; }
-                    document.getElementById('groupModalTitle').innerHTML = '<i class="bi bi-collection me-2"></i>Edit Group';
+                    document.getElementById('groupModalTitle').innerHTML = ("<i class=\"bi bi-collection me-2\"></i>" + escapeHtml(window.OB.i18n.t("Edit Group")) + "");
                     document.getElementById('groupName').value = g.name || '';
                     document.getElementById('groupName').disabled = true;
                     document.getElementById('groupLabel').value = g.label || '';
@@ -252,7 +252,7 @@ var OntologyGroups = (function () {
         saveGroup: function () {
             var name = document.getElementById('groupName').value.trim();
             if (!name) {
-                showNotification('Group name is required.', 'warning');
+                showNotification(window.OB.i18n.t('Group name is required.'), 'warning');
                 return;
             }
 
@@ -275,7 +275,7 @@ var OntologyGroups = (function () {
                     if (data.success) {
                         bootstrap.Modal.getInstance(document.getElementById('groupModal'))?.hide();
                         _render(data.groups || []);
-                        showNotification('Group "' + name + '" saved successfully.', 'success', 3000);
+                        showNotification(window.OB.i18n.t('Group "') + name + '" saved successfully.', 'success', 3000);
                     } else {
                         showNotification(data.message || 'Save failed.', 'error');
                     }
@@ -303,7 +303,7 @@ var OntologyGroups = (function () {
                     .then(function (data) {
                         if (data.success) {
                             _render(data.groups || []);
-                            showNotification('Group deleted.', 'success', 3000);
+                            showNotification(window.OB.i18n.t('Group deleted.'), 'success', 3000);
                         }
                     })
                     .catch(function (err) {

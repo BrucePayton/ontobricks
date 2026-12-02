@@ -1709,7 +1709,7 @@ function populateVisualFilters() {
     
     // Render entity type chips
     if (Object.keys(entityTypeCounts).length === 0) {
-        entityTypeContainer.innerHTML = '<span class="text-muted small">No entities loaded</span>';
+        entityTypeContainer.innerHTML = ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No entities loaded")) + "</span>");
     } else {
         entityTypeContainer.innerHTML = Object.entries(entityTypeCounts)
             .sort((a, b) => b[1] - a[1])
@@ -1731,7 +1731,7 @@ function populateVisualFilters() {
     
     // Render relationship chips
     if (Object.keys(relTypeCounts).length === 0) {
-        relationshipContainer.innerHTML = '<span class="text-muted small">No relationships loaded</span>';
+        relationshipContainer.innerHTML = ("<span class=\"text-muted small\">" + escapeHtml(window.OB.i18n.t("No relationships loaded")) + "</span>");
     } else {
         relationshipContainer.innerHTML = Object.entries(relTypeCounts)
             .sort((a, b) => b[1] - a[1])

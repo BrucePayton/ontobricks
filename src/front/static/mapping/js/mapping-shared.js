@@ -54,7 +54,7 @@ function injectMappingDiscussButton(modalId, selectionRef) {
         btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn btn-outline-primary btn-sm mapping-discuss-btn ms-auto me-2';
-        btn.title = 'Discuss';
+        btn.title = window.OB.i18n.t('Discuss');
         btn.innerHTML = '<i class="bi bi-chat-dots"></i>';
         const closeBtn = header.querySelector('.btn-close, [data-bs-dismiss="modal"]');
         if (closeBtn) header.insertBefore(btn, closeBtn);
@@ -115,7 +115,7 @@ class SQLWizardBase {
         const displayEl = document.getElementById(this.ids.llmEndpoint + 'Display');
         
         if (displayEl) {
-            displayEl.innerHTML = '<span class="text-muted">Loading...</span>';
+            displayEl.innerHTML = ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("Loading...")) + "</span>");
         }
         
         try {
@@ -127,11 +127,11 @@ class SQLWizardBase {
                 if (displayEl) displayEl.innerHTML = `<i class="bi bi-robot me-1"></i>${data.info.llm_endpoint}`;
             } else {
                 if (hiddenInput) hiddenInput.value = '';
-                if (displayEl) displayEl.innerHTML = '<span class="text-warning"><i class="bi bi-exclamation-triangle me-1"></i>Not configured - set in Domain settings</span>';
+                if (displayEl) displayEl.innerHTML = ("<span class=\"text-warning\"><i class=\"bi bi-exclamation-triangle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Not configured - set in Domain settings")) + "</span>");
             }
         } catch (e) {
             if (hiddenInput) hiddenInput.value = '';
-            if (displayEl) displayEl.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle me-1"></i>Error loading</span>';
+            if (displayEl) displayEl.innerHTML = ("<span class=\"text-danger\"><i class=\"bi bi-x-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Error loading")) + "</span>");
         }
         this.updateGenerateButton();
     }
@@ -141,7 +141,7 @@ class SQLWizardBase {
         const schemaInfoEl = document.getElementById(this.ids.schemaInfo);
         const noMetadataEl = document.getElementById(this.ids.noMetadataWarning);
         
-        if (tableListEl) tableListEl.innerHTML = '<div class="text-muted small p-2">Loading...</div>';
+        if (tableListEl) tableListEl.innerHTML = ("<div class=\"text-muted small p-2\">" + escapeHtml(window.OB.i18n.t("Loading...")) + "</div>");
         if (schemaInfoEl) schemaInfoEl.classList.add('hidden-initial');
         if (noMetadataEl) noMetadataEl.classList.add('hidden-initial');
         
@@ -180,7 +180,7 @@ class SQLWizardBase {
             }
         } catch (e) {
             console.error('[SQLWizard] Error loading metadata:', e);
-            if (tableListEl) tableListEl.innerHTML = '<div class="text-danger small p-2">Error loading data assets</div>';
+            if (tableListEl) tableListEl.innerHTML = ("<div class=\"text-danger small p-2\">" + escapeHtml(window.OB.i18n.t("Error loading data assets")) + "</div>");
         }
         
         this.updateGenerateButton();
@@ -191,7 +191,7 @@ class SQLWizardBase {
         if (!tableListEl) return;
         
         if (tables.length === 0) {
-            tableListEl.innerHTML = '<div class="text-muted small p-2">No tables in data assets</div>';
+            tableListEl.innerHTML = ("<div class=\"text-muted small p-2\">" + escapeHtml(window.OB.i18n.t("No tables in data assets")) + "</div>");
             return;
         }
         
@@ -418,7 +418,7 @@ class SQLWizardBase {
             copyBtn.addEventListener('click', () => {
                 const sql = document.getElementById(this.ids.generatedSql).textContent;
                 navigator.clipboard.writeText(sql).then(() => {
-                    showNotification('SQL copied to clipboard', 'success', 1500);
+                    showNotification(window.OB.i18n.t('SQL copied to clipboard'), 'success', 1500);
                 });
             });
         }

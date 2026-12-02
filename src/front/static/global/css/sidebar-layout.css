@@ -404,6 +404,29 @@ body.full-width-layout {
         height: auto;
     }
 
+    /* A collapsed navigation rail becomes a compact, scrollable row. */
+    .sidebar-nav.collapsed {
+        width: 100%;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+        padding: 0.25rem;
+    }
+
+    .sidebar-nav.collapsed > .nav {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav.collapsed .nav-link,
+    .sidebar-nav.collapsed .sidebar-toggle {
+        width: 42px;
+        min-width: 42px;
+        margin: 0;
+    }
+
     /* Natural flow must beat the desktop `:has()` overflow overrides. Those
        carry ID-level specificity via `:has(#…-section.active)`, so plain
        `.sidebar-content` cannot reach them — the reset replicates each `:has()`

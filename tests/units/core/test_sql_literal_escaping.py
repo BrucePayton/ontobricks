@@ -162,7 +162,7 @@ class TestDecisionTableEngine:
 
     def test_numeric_value_unchanged(self):
         sql = DecisionTableEngine().build_violation_sql(_decision_table("100"), "t", BASE)
-        assert "inp0.object = 100" in sql
+        assert "TRY_CAST(inp0.object AS DOUBLE) = 100" in sql
 
 
 class TestAggregateRuleEngine:

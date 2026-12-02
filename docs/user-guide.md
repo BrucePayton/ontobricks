@@ -4,6 +4,7 @@
 **Contents**
 
 - [Introduction](#introduction)
+- [All-type graph overview and language](#all-type-graph-overview-and-language)
 - [Prerequisites](#prerequisites)
 - [Settings: Lakehouse Health (Registry permissions)](#settings-lakehouse-health-registry-permissions)
 - [Knowledge Store](#knowledge-store)
@@ -30,6 +31,25 @@
 ## Introduction
 
 OntoBricks is a visual tool for designing ontologies, mapping them to Databricks tables, generating R2RML mappings, synchronizing data to a triple store, and exploring your graph viewer visually. This guide walks you through the complete workflow.
+
+## All-type graph overview and language
+
+In **Knowledge Graph → Graph Explorer**, choose **Browse graph** to load instances
+across all types, including disconnected instances. Searching with an empty value
+and **All** selected opens the same overview. The entity limit still applies;
+the coverage message distinguishes a complete graph from a partial load. Type and
+relationship filters retain ontology display labels, including Chinese labels.
+
+The application language controls new ontology display labels and descriptions.
+Technical local names, approved identities, SQL, source quotations and units stay
+stable. Switching the interface language does not rename an approved ontology.
+Review generated relations, attributes and axioms against source evidence before
+mapping: a valid closed entity set does not establish business correctness.
+
+Graph Chat retains selected null fields as unknown and empty relationship lists
+as no returned links. Empty filtered searches require broader verification before
+claiming graph-wide absence, especially when source names use another language.
+Navigation links are retained only when their exact URI appeared in tool evidence.
 
 ## Prerequisites
 
@@ -1861,10 +1881,25 @@ order; unsupported languages fall back to English. Clearing site cookies resets
 the preference. If cookies are blocked, the form reports that it cannot save.
 
 Simplified Chinese covers navigation, settings and connection controls, homepage
-cards and version statuses, review dialogs, and primary ontology, mapping and
-Knowledge Graph controls. Shared date, number and parameterized-message helpers
-also follow the selected locale. Untranslated help articles, some advanced text,
-backend diagnostics and third-party query-editor controls retain English fallback.
+cards and version statuses, review dialogs, and the four workbench stages:
+
+| Stage | Localized interface |
+| --- | --- |
+| Domain | Information, knowledge documents, metadata controls, versions, review and validation |
+| Ontology | Generation wizard, design panels, entity and relationship controls, properties, axioms, data quality, and pitfall categories and explanations |
+| Mapping | Mapping Studio, manual and automatic mapping controls, diagnostics, completion summaries, and import/export controls |
+| Knowledge Graph | Build controls and progress, graph exploration, query and chat controls, inference, cohorts, and analytics controls |
+
+Pitfall results translate the check title and category while retaining the check ID
+(for example, `P4.7`) and original entity/property labels. Selection, API payloads,
+stored ontologies and mapping definitions do not depend on the display language.
+Shared date, number and parameterized-message helpers follow the selected locale;
+build timestamps use this preference rather than the browser's default language.
+Original business descriptions, source quotations, entity and table names, URI,
+SQL/SPARQL/GraphQL, and standard terms such as OWL, RDF and R2RML remain intact.
+Help articles, some advanced dynamic messages, uncatalogued backend diagnostics
+and third-party query-editor controls retain English fallback. Downloaded operational logs retain their original
+content even when their on-screen controls are translated.
 
 The same preference now supplies a bounded system instruction at the central LLM
 request builder. It asks for **new natural-language explanations and descriptions**

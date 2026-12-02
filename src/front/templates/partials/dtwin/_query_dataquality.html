@@ -3,26 +3,26 @@
 <!-- CSS: /static/query/css/query-dataquality.css -->
 <div class="section-header d-flex justify-content-between align-items-center mb-4">
     <div>
-        <h4 class="mb-1"><i class="bi bi-shield-check me-2"></i>Data Quality{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
-        <p class="text-muted mb-0 small">Validate SHACL shapes against the triple store</p>
+        <h4 class="mb-1"><i class="bi bi-shield-check me-2"></i>{{ _("Data Quality") }}{% include "partials/dtwin/_kg_status_indicator.html" %}</h4>
+        <p class="text-muted mb-0 small">{{ _("Validate SHACL shapes against the triple store") }}</p>
     </div>
     <div class="d-flex align-items-center gap-2">
         <div class="d-inline-flex align-items-center gap-1">
-            <label class="form-label small mb-0 text-muted" for="dqViolationLimit" title="Max violations per rule"><i class="bi bi-exclamation-triangle"></i></label>
-            <select class="form-select form-select-sm py-0 dq-compact-select" id="dqViolationLimit" title="Max violations shown per rule (speeds up execution)">
+            <label class="form-label small mb-0 text-muted" for="dqViolationLimit" title="{{ _("Max violations per rule") }}"><i class="bi bi-exclamation-triangle"></i></label>
+            <select class="form-select form-select-sm py-0 dq-compact-select" id="dqViolationLimit" title="{{ _("Max violations shown per rule (speeds up execution)") }}">
                 <option value="5">5</option>
                 <option value="10" selected>10</option>
                 <option value="25">25</option>
                 <option value="50">50</option>
                 <option value="100">100</option>
-                <option value="0">All</option>
+                <option value="0">{{ _("All") }}</option>
             </select>
         </div>
         <button type="button" class="btn btn-sm btn-outline-primary" data-dq-action="run-all-checks" id="runDQChecksBtn">
             <i class="bi bi-play-fill me-1"></i> {{ _("Run") }}
         </button>
         <button type="button" class="btn btn-sm btn-outline-primary onto-discuss-btn"
-                title="Open the Knowledge Graph discussion" onclick="openTwinDiscussion()">
+                title="{{ _("Open the Knowledge Graph discussion") }}" onclick="openTwinDiscussion()">
             <i class="bi bi-chat-dots"></i>
         </button>
     </div>
@@ -36,14 +36,14 @@
                 <button class="nav-link active" id="dq-tab-options" data-bs-toggle="tab"
                         data-bs-target="#dq-pane-options" type="button" role="tab"
                         aria-controls="dq-pane-options" aria-selected="true">
-                    <i class="bi bi-gear me-1"></i>Options
+                    <i class="bi bi-gear me-1"></i>{{ _("Options") }}
                 </button>
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="dq-tab-report" data-bs-toggle="tab"
                         data-bs-target="#dq-pane-report" type="button" role="tab"
                         aria-controls="dq-pane-report" aria-selected="false">
-                    <i class="bi bi-clipboard-data me-1"></i>Report
+                    <i class="bi bi-clipboard-data me-1"></i>{{ _("Report") }}
                 </button>
             </li>
         </ul>
@@ -54,7 +54,7 @@
                 <div class="card-body py-3">
                     <div class="text-center mb-2">
                         <div class="spinner-border spinner-border-sm text-primary me-2" role="status"></div>
-                        <strong id="dqExecProgressStep" class="text-muted">Starting...</strong>
+                        <strong id="dqExecProgressStep" class="text-muted">{{ _("Starting...") }}</strong>
                     </div>
                     <div class="progress dq-progress-md">
                         <div id="dqExecProgressBar" class="progress-bar progress-bar-striped progress-bar-animated dq-progress-bar-start"
@@ -72,13 +72,11 @@
             <div class="tab-pane fade show active p-3" id="dq-pane-options" role="tabpanel" aria-labelledby="dq-tab-options">
                 <!-- Execution target: always the triple-store VIEW, built by every graph engine -->
                 <div class="alert alert-light border small mb-3">
-                    <strong><i class="bi bi-database me-1"></i>Source data</strong>
+                    <strong><i class="bi bi-database me-1"></i>{{ _("Source data") }}</strong>
                     <div class="font-monospace mt-1" id="dqExecTripleStoreTable">{{ _("Loading...") }}</div>
                     <div class="text-muted mt-1">
                         <i class="bi bi-info-circle me-1"></i>
-                        Rules are compiled to SQL and run against this view, which holds the
-                        triples mapped from your source tables. Triples produced by reasoning
-                        are not checked.
+                        {{ _("Rules are compiled to SQL and run against this view, which holds the triples mapped from your source tables. Triples produced by reasoning are not checked.") }}
                     </div>
                 </div>
 
@@ -89,7 +87,7 @@
                     </a>
                     <span class="text-muted small">|</span>
                     <a href="#" class="small text-decoration-none" data-dq-action="toggle-all-dims" data-dq-checked="0">
-                        <i class="bi bi-x-circle me-1"></i>Unselect all
+                        <i class="bi bi-x-circle me-1"></i>{{ _("Unselect all") }}
                     </a>
                 </div>
                 <div class="row g-2">
@@ -98,11 +96,11 @@
                             <input class="form-check-input rt-check" type="checkbox" id="dqDimCompleteness" checked
                                    data-dimension="completeness">
                             <i class="bi bi-check2-all rt-icon text-info"></i>
-                            <span class="rt-title">Completeness</span>
-                            <span class="rt-desc">Required properties present</span>
+                            <span class="rt-title">{{ _("Completeness") }}</span>
+                            <span class="rt-desc">{{ _("Required properties present") }}</span>
                             <button type="button" class="dq-rules-toggle d-none" data-dq-expand="completeness"
                                     onclick="event.preventDefault();event.stopPropagation();DQExecModule._toggleRuleList('completeness')"
-                                    title="Show/hide individual rules">
+                                    title="{{ _("Show/hide individual rules") }}">
                                 <i class="bi bi-chevron-down dq-expand-chevron"></i>
                                 <span class="dq-rules-count"></span>
                             </button>
@@ -114,11 +112,11 @@
                             <input class="form-check-input rt-check" type="checkbox" id="dqDimCardinality" checked
                                    data-dimension="cardinality">
                             <i class="bi bi-123 rt-icon text-primary"></i>
-                            <span class="rt-title">Cardinality</span>
-                            <span class="rt-desc">Min / max value counts</span>
+                            <span class="rt-title">{{ _("Cardinality") }}</span>
+                            <span class="rt-desc">{{ _("Min / max value counts") }}</span>
                             <button type="button" class="dq-rules-toggle d-none" data-dq-expand="cardinality"
                                     onclick="event.preventDefault();event.stopPropagation();DQExecModule._toggleRuleList('cardinality')"
-                                    title="Show/hide individual rules">
+                                    title="{{ _("Show/hide individual rules") }}">
                                 <i class="bi bi-chevron-down dq-expand-chevron"></i>
                                 <span class="dq-rules-count"></span>
                             </button>
@@ -130,11 +128,11 @@
                             <input class="form-check-input rt-check" type="checkbox" id="dqDimUniqueness" checked
                                    data-dimension="uniqueness">
                             <i class="bi bi-fingerprint rt-icon text-warning"></i>
-                            <span class="rt-title">Uniqueness</span>
-                            <span class="rt-desc">No duplicate values</span>
+                            <span class="rt-title">{{ _("Uniqueness") }}</span>
+                            <span class="rt-desc">{{ _("No duplicate values") }}</span>
                             <button type="button" class="dq-rules-toggle d-none" data-dq-expand="uniqueness"
                                     onclick="event.preventDefault();event.stopPropagation();DQExecModule._toggleRuleList('uniqueness')"
-                                    title="Show/hide individual rules">
+                                    title="{{ _("Show/hide individual rules") }}">
                                 <i class="bi bi-chevron-down dq-expand-chevron"></i>
                                 <span class="dq-rules-count"></span>
                             </button>
@@ -146,11 +144,11 @@
                             <input class="form-check-input rt-check" type="checkbox" id="dqDimConsistency" checked
                                    data-dimension="consistency">
                             <i class="bi bi-link-45deg rt-icon text-success"></i>
-                            <span class="rt-title">Consistency</span>
-                            <span class="rt-desc">Cross-property constraints</span>
+                            <span class="rt-title">{{ _("Consistency") }}</span>
+                            <span class="rt-desc">{{ _("Cross-property constraints") }}</span>
                             <button type="button" class="dq-rules-toggle d-none" data-dq-expand="consistency"
                                     onclick="event.preventDefault();event.stopPropagation();DQExecModule._toggleRuleList('consistency')"
-                                    title="Show/hide individual rules">
+                                    title="{{ _("Show/hide individual rules") }}">
                                 <i class="bi bi-chevron-down dq-expand-chevron"></i>
                                 <span class="dq-rules-count"></span>
                             </button>
@@ -162,11 +160,11 @@
                             <input class="form-check-input rt-check" type="checkbox" id="dqDimConformance" checked
                                    data-dimension="conformance">
                             <i class="bi bi-regex rt-icon text-danger"></i>
-                            <span class="rt-title">Conformance</span>
-                            <span class="rt-desc">Pattern &amp; type validation</span>
+                            <span class="rt-title">{{ _("Conformance") }}</span>
+                            <span class="rt-desc">{{ _("Pattern & type validation") }}</span>
                             <button type="button" class="dq-rules-toggle d-none" data-dq-expand="conformance"
                                     onclick="event.preventDefault();event.stopPropagation();DQExecModule._toggleRuleList('conformance')"
-                                    title="Show/hide individual rules">
+                                    title="{{ _("Show/hide individual rules") }}">
                                 <i class="bi bi-chevron-down dq-expand-chevron"></i>
                                 <span class="dq-rules-count"></span>
                             </button>
@@ -178,11 +176,11 @@
                             <input class="form-check-input rt-check" type="checkbox" id="dqDimStructural" checked
                                    data-dimension="structural">
                             <i class="bi bi-diagram-3 rt-icon text-dark"></i>
-                            <span class="rt-title">Structural</span>
-                            <span class="rt-desc">Transitive &amp; reflexive integrity</span>
+                            <span class="rt-title">{{ _("Structural") }}</span>
+                            <span class="rt-desc">{{ _("Transitive & reflexive integrity") }}</span>
                             <button type="button" class="dq-rules-toggle d-none" data-dq-expand="structural"
                                     onclick="event.preventDefault();event.stopPropagation();DQExecModule._toggleRuleList('structural')"
-                                    title="Show/hide individual rules">
+                                    title="{{ _("Show/hide individual rules") }}">
                                 <i class="bi bi-chevron-down dq-expand-chevron"></i>
                                 <span class="dq-rules-count"></span>
                             </button>
@@ -197,21 +195,21 @@
                 <!-- Initial message -->
                 <div id="dqExecInitMessage" class="text-center text-muted py-4">
                     <i class="bi bi-shield-check fs-1 d-block mb-2"></i>
-                    <p>Run data quality checks to validate business rules and constraints against the triple store.</p>
-                    <small>Rules are defined in <strong>Ontology &gt; Data Quality</strong> and <strong>{{ _("Business Rules") }}</strong>.</small>
+                    <p>{{ _("Run data quality checks to validate business rules and constraints against the triple store.") }}</p>
+                    <small>{{ _("Rules are defined in") }} <strong>{{ _("Ontology > Data Quality") }}</strong> {{ _("and") }} <strong>{{ _("Business Rules") }}</strong>.</small>
                 </div>
 
                 <!-- Dimension Gauges -->
                 <div id="dqGaugesArea" class="mb-3 d-none">
                     <div class="row g-2">
-                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeCompleteness" width="150" height="80"></canvas><small class="text-muted">Completeness</small></div></div>
-                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeCardinality" width="150" height="80"></canvas><small class="text-muted">Cardinality</small></div></div>
-                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeUniqueness" width="150" height="80"></canvas><small class="text-muted">Uniqueness</small></div></div>
+                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeCompleteness" width="150" height="80"></canvas><small class="text-muted">{{ _("Completeness") }}</small></div></div>
+                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeCardinality" width="150" height="80"></canvas><small class="text-muted">{{ _("Cardinality") }}</small></div></div>
+                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeUniqueness" width="150" height="80"></canvas><small class="text-muted">{{ _("Uniqueness") }}</small></div></div>
                     </div>
                     <div class="row g-2 mt-1">
-                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeConsistency" width="150" height="80"></canvas><small class="text-muted">Consistency</small></div></div>
-                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeConformance" width="150" height="80"></canvas><small class="text-muted">Conformance</small></div></div>
-                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeStructural" width="150" height="80"></canvas><small class="text-muted">Structural</small></div></div>
+                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeConsistency" width="150" height="80"></canvas><small class="text-muted">{{ _("Consistency") }}</small></div></div>
+                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeConformance" width="150" height="80"></canvas><small class="text-muted">{{ _("Conformance") }}</small></div></div>
+                        <div class="col-4"><div class="dq-gauge-box text-center"><canvas id="gaugeStructural" width="150" height="80"></canvas><small class="text-muted">{{ _("Structural") }}</small></div></div>
                     </div>
                 </div>
 
@@ -223,7 +221,7 @@
                                 <button class="accordion-button collapsed py-2 px-3" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#dqCollapseCompleteness">
                                     <i class="bi bi-check2-all me-2 text-info"></i>
-                                    <span class="fw-semibold small">Completeness</span>
+                                    <span class="fw-semibold small">{{ _("Completeness") }}</span>
                                     <span class="dq-cat-score ms-auto me-2" data-cat-score="completeness"></span>
                                     <span class="badge bg-secondary bg-opacity-50 dq-cat-count" data-cat-count="completeness">0</span>
                                 </button>
@@ -239,7 +237,7 @@
                                 <button class="accordion-button collapsed py-2 px-3" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#dqCollapseCardinality">
                                     <i class="bi bi-123 me-2 text-primary"></i>
-                                    <span class="fw-semibold small">Cardinality</span>
+                                    <span class="fw-semibold small">{{ _("Cardinality") }}</span>
                                     <span class="dq-cat-score ms-auto me-2" data-cat-score="cardinality"></span>
                                     <span class="badge bg-secondary bg-opacity-50 dq-cat-count" data-cat-count="cardinality">0</span>
                                 </button>
@@ -255,7 +253,7 @@
                                 <button class="accordion-button collapsed py-2 px-3" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#dqCollapseUniqueness">
                                     <i class="bi bi-fingerprint me-2 text-warning"></i>
-                                    <span class="fw-semibold small">Uniqueness</span>
+                                    <span class="fw-semibold small">{{ _("Uniqueness") }}</span>
                                     <span class="dq-cat-score ms-auto me-2" data-cat-score="uniqueness"></span>
                                     <span class="badge bg-secondary bg-opacity-50 dq-cat-count" data-cat-count="uniqueness">0</span>
                                 </button>
@@ -271,7 +269,7 @@
                                 <button class="accordion-button collapsed py-2 px-3" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#dqCollapseConsistency">
                                     <i class="bi bi-link-45deg me-2 text-success"></i>
-                                    <span class="fw-semibold small">Consistency</span>
+                                    <span class="fw-semibold small">{{ _("Consistency") }}</span>
                                     <span class="dq-cat-score ms-auto me-2" data-cat-score="consistency"></span>
                                     <span class="badge bg-secondary bg-opacity-50 dq-cat-count" data-cat-count="consistency">0</span>
                                 </button>
@@ -287,7 +285,7 @@
                                 <button class="accordion-button collapsed py-2 px-3" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#dqCollapseConformance">
                                     <i class="bi bi-regex me-2 text-danger"></i>
-                                    <span class="fw-semibold small">Conformance</span>
+                                    <span class="fw-semibold small">{{ _("Conformance") }}</span>
                                     <span class="dq-cat-score ms-auto me-2" data-cat-score="conformance"></span>
                                     <span class="badge bg-secondary bg-opacity-50 dq-cat-count" data-cat-count="conformance">0</span>
                                 </button>
@@ -303,7 +301,7 @@
                                 <button class="accordion-button collapsed py-2 px-3" type="button"
                                         data-bs-toggle="collapse" data-bs-target="#dqCollapseStructural">
                                     <i class="bi bi-diagram-3 me-2 text-dark"></i>
-                                    <span class="fw-semibold small">Structural</span>
+                                    <span class="fw-semibold small">{{ _("Structural") }}</span>
                                     <span class="dq-cat-score ms-auto me-2" data-cat-score="structural"></span>
                                     <span class="badge bg-secondary bg-opacity-50 dq-cat-count" data-cat-count="structural">0</span>
                                 </button>
@@ -320,7 +318,7 @@
                 <!-- SQL Query Viewer -->
                 <div id="dqExecQueryViewer" class="mt-4 d-none">
                     <h6 class="text-secondary mb-2">
-                        <i class="bi bi-code-slash me-1"></i> SQL Query
+                        <i class="bi bi-code-slash me-1"></i> {{ _("SQL Query") }}
                         <button type="button" class="btn btn-sm btn-outline-secondary ms-2" data-dq-action="hide-query-viewer">
                             <i class="bi bi-x"></i>
                         </button>
@@ -338,13 +336,13 @@
         <div class="modal-content">
             <div class="modal-header bg-danger text-white">
                 <h5 class="modal-title" id="dqExecViolationsTitle">
-                    <i class="bi bi-exclamation-triangle me-2"></i>Violations
+                    <i class="bi bi-exclamation-triangle me-2"></i>{{ _("Violations") }}
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-0">
                 <div class="bg-light p-2 border-bottom text-muted small">
-                    <i class="bi bi-list-ul me-1"></i> <span id="dqExecViolationsCount">0 violations</span>
+                    <i class="bi bi-list-ul me-1"></i> <span id="dqExecViolationsCount">{{ _("0 violations") }}</span>
                 </div>
                 <div class="dq-violations-scroll">
                     <table class="table table-sm table-striped table-hover mb-0">

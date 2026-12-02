@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="llmEndpointPickerTitle">
-                    <i class="bi bi-robot me-2"></i>Select an LLM
+                    <i class="bi bi-robot me-2"></i>{{ _("Select an LLM") }}
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                         aria-label="{{ _("Close") }}"></button>
@@ -14,7 +14,7 @@
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-search"></i></span>
                         <input type="search" class="form-control" id="llmEndpointSearch"
-                               placeholder="Search models or endpoints"
+                               placeholder="{{ _("Search models or endpoints") }}"
                                autocomplete="off">
                     </div>
                     <button type="button" class="btn btn-outline-secondary"
@@ -27,22 +27,22 @@
 
                 <section class="llm-picker-group" aria-labelledby="llmGatewayHeading">
                     <h6 id="llmGatewayHeading">
-                        <i class="bi bi-shield-check me-1"></i>AI Gateway
+                        <i class="bi bi-shield-check me-1"></i>{{ _("AI Gateway") }}
                     </h6>
                     <div id="llmGatewayList" class="list-group mb-4"></div>
                 </section>
 
                 <section class="llm-picker-group" aria-labelledby="llmServingHeading">
                     <h6 id="llmServingHeading">
-                        <i class="bi bi-hdd-network me-1"></i>Model Serving
-                        <span class="badge text-bg-secondary ms-1">Legacy</span>
+                        <i class="bi bi-hdd-network me-1"></i>{{ _("Model Serving") }}
+                        <span class="badge text-bg-secondary ms-1">{{ _("Legacy") }}</span>
                     </h6>
                     <div id="llmServingList" class="list-group"></div>
                 </section>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-secondary"
-                        id="llmEndpointClear">No LLM</button>
+                        id="llmEndpointClear">{{ _("No LLM") }}</button>
                 <button type="button" class="btn btn-secondary"
                         data-bs-dismiss="modal">{{ _("Cancel") }}</button>
             </div>

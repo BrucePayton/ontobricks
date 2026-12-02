@@ -36,15 +36,15 @@ const UCFileDialog = {
         
         if (!select) return;
         
-        select.innerHTML = '<option value="">Loading warehouses...</option>';
-        catalogSelect.innerHTML = '<option value="">Select warehouse first...</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading warehouses...")) + "</option>");
+        catalogSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select warehouse first...")) + "</option>");
         catalogSelect.disabled = true;
         
         try {
             const response = await fetch('/settings/warehouses', { credentials: 'same-origin' });
             const data = await response.json();
             
-            select.innerHTML = '<option value="">Select SQL Warehouse...</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select SQL Warehouse...")) + "</option>");
             
             if (data.warehouses && data.warehouses.length > 0) {
                 // Get default warehouse ID
@@ -68,11 +68,11 @@ const UCFileDialog = {
                     await this._onWarehouseChange(select.value);
                 }
             } else {
-                select.innerHTML = '<option value="">No warehouses available</option>';
+                select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No warehouses available")) + "</option>");
             }
         } catch (error) {
             console.error('Error loading warehouses:', error);
-            select.innerHTML = '<option value="">Error loading warehouses</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading warehouses")) + "</option>");
         }
     },
     
@@ -85,11 +85,11 @@ const UCFileDialog = {
         const volumeSelect = document.getElementById('ucFileDialogVolume');
         
         if (!warehouseId) {
-            catalogSelect.innerHTML = '<option value="">Select warehouse first...</option>';
+            catalogSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select warehouse first...")) + "</option>");
             catalogSelect.disabled = true;
-            schemaSelect.innerHTML = '<option value="">Select catalog first...</option>';
+            schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select catalog first...")) + "</option>");
             schemaSelect.disabled = true;
-            volumeSelect.innerHTML = '<option value="">Select schema first...</option>';
+            volumeSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select schema first...")) + "</option>");
             volumeSelect.disabled = true;
             return;
         }
@@ -158,17 +158,17 @@ const UCFileDialog = {
         const schemaSelect = document.getElementById('ucFileDialogSchema');
         const volumeSelect = document.getElementById('ucFileDialogVolume');
         
-        catalogSelect.innerHTML = '<option value="">Select warehouse first...</option>';
+        catalogSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select warehouse first...")) + "</option>");
         catalogSelect.disabled = true;
-        schemaSelect.innerHTML = '<option value="">Select catalog first...</option>';
+        schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select catalog first...")) + "</option>");
         schemaSelect.disabled = true;
-        volumeSelect.innerHTML = '<option value="">Select schema first...</option>';
+        volumeSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select schema first...")) + "</option>");
         volumeSelect.disabled = true;
         
         // Reset files list
         document.getElementById('ucFileDialogFilesList').innerHTML = `
             <div class="text-muted text-center py-3">
-                <i class="bi bi-info-circle"></i> Select a volume to browse files
+                <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Select a volume to browse files"))}
             </div>
         `;
         document.getElementById('ucFileDialogInfo').textContent = '';
@@ -196,7 +196,7 @@ const UCFileDialog = {
             filenameInput.value = this.defaultFilename;
             confirmSaveBtn.classList.remove('hidden-initial');
             confirmSaveBtn.style.display = 'inline-block';
-            loadFilesBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Refresh';
+            loadFilesBtn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Refresh")) + "");
             console.log('[UCFileDialog] Save mode: showing save section and button');
         } else {
             // Hide save section and button
@@ -204,7 +204,7 @@ const UCFileDialog = {
             saveSection.style.display = 'none';
             confirmSaveBtn.classList.add('hidden-initial');
             confirmSaveBtn.style.display = 'none';
-            loadFilesBtn.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Refresh';
+            loadFilesBtn.innerHTML = ("<i class=\"bi bi-arrow-clockwise\"></i> " + escapeHtml(window.OB.i18n.t("Refresh")) + "");
             console.log('[UCFileDialog] Load mode: hiding save section and button');
         }
         
@@ -216,13 +216,13 @@ const UCFileDialog = {
         const select = document.getElementById('ucFileDialogCatalog');
         
         try {
-            select.innerHTML = '<option value="">Loading catalogs...</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading catalogs...")) + "</option>");
             select.disabled = true;
             
             const response = await fetch('/settings/catalogs', { credentials: 'same-origin' });
             const data = await response.json();
             
-            select.innerHTML = '<option value="">Select catalog...</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select catalog...")) + "</option>");
             
             if (data.catalogs && data.catalogs.length > 0) {
                 data.catalogs.forEach(catalog => {
@@ -233,11 +233,11 @@ const UCFileDialog = {
                 });
                 select.disabled = false;
             } else {
-                select.innerHTML = '<option value="">No catalogs found</option>';
+                select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No catalogs found")) + "</option>");
             }
         } catch (error) {
             console.error('Error loading catalogs:', error);
-            select.innerHTML = '<option value="">Error loading catalogs</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading catalogs")) + "</option>");
         }
     },
     
@@ -246,16 +246,16 @@ const UCFileDialog = {
         const volumeSelect = document.getElementById('ucFileDialogVolume');
         
         // Reset schema and volume
-        schemaSelect.innerHTML = '<option value="">Loading schemas...</option>';
+        schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading schemas...")) + "</option>");
         schemaSelect.disabled = true;
-        volumeSelect.innerHTML = '<option value="">Select schema first...</option>';
+        volumeSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select schema first...")) + "</option>");
         volumeSelect.disabled = true;
         
         try {
             const response = await fetch(`/settings/schemas/${catalog}`, { credentials: 'same-origin' });
             const data = await response.json();
             
-            schemaSelect.innerHTML = '<option value="">Select schema...</option>';
+            schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select schema...")) + "</option>");
             
             if (data.schemas && data.schemas.length > 0) {
                 data.schemas.forEach(schema => {
@@ -266,11 +266,11 @@ const UCFileDialog = {
                 });
                 schemaSelect.disabled = false;
             } else {
-                schemaSelect.innerHTML = '<option value="">No schemas found</option>';
+                schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No schemas found")) + "</option>");
             }
         } catch (error) {
             console.error('Error loading schemas:', error);
-            schemaSelect.innerHTML = '<option value="">Error loading schemas</option>';
+            schemaSelect.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading schemas")) + "</option>");
         }
     },
     
@@ -278,7 +278,7 @@ const UCFileDialog = {
         const select = document.getElementById('ucFileDialogVolume');
         const loadFilesBtn = document.getElementById('ucFileDialogLoadFiles');
         
-        select.innerHTML = '<option value="">Loading volumes...</option>';
+        select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Loading volumes...")) + "</option>");
         select.disabled = true;
         loadFilesBtn.disabled = true;
         
@@ -286,7 +286,7 @@ const UCFileDialog = {
             const response = await fetch(`/settings/volumes/${catalog}/${schema}`, { credentials: 'same-origin' });
             const data = await response.json();
             
-            select.innerHTML = '<option value="">Select volume...</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Select volume...")) + "</option>");
             
             if (data.volumes && data.volumes.length > 0) {
                 data.volumes.forEach(volume => {
@@ -297,11 +297,11 @@ const UCFileDialog = {
                 });
                 select.disabled = false;
             } else {
-                select.innerHTML = '<option value="">No volumes found</option>';
+                select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("No volumes found")) + "</option>");
             }
         } catch (error) {
             console.error('Error loading volumes:', error);
-            select.innerHTML = '<option value="">Error loading volumes</option>';
+            select.innerHTML = ("<option value=\"\">" + escapeHtml(window.OB.i18n.t("Error loading volumes")) + "</option>");
         }
     },
     
@@ -323,7 +323,7 @@ const UCFileDialog = {
             // Reset files list
             document.getElementById('ucFileDialogFilesList').innerHTML = `
                 <div class="text-muted text-center py-3">
-                    <i class="bi bi-info-circle"></i> Select a volume to browse files
+                    <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Select a volume to browse files"))}
                 </div>
             `;
             document.getElementById('ucFileDialogInfo').textContent = '';
@@ -345,14 +345,14 @@ const UCFileDialog = {
         if (!catalog || !schema || !volume) {
             container.innerHTML = `
                 <div class="text-muted text-center py-3">
-                    <i class="bi bi-info-circle"></i> Please select catalog, schema, and volume first
+                    <i class="bi bi-info-circle"></i> ${escapeHtml(window.OB.i18n.t("Please select catalog, schema, and volume first"))}
                 </div>
             `;
             info.textContent = '';
             return;
         }
         
-        container.innerHTML = '<div class="text-center py-3"><i class="bi bi-hourglass-split"></i> Loading files...</div>';
+        container.innerHTML = ("<div class=\"text-center py-3\"><i class=\"bi bi-hourglass-split\"></i> " + escapeHtml(window.OB.i18n.t("Loading files...")) + "</div>");
         info.textContent = '';
         
         try {
@@ -393,14 +393,14 @@ const UCFileDialog = {
                             if (this.mode === 'load') {
                                 actionButton = `
                                     <button class="btn btn-sm btn-primary" onclick="UCFileDialog.selectFile('${catalog}', '${schema}', '${volume}', '${file.name}', '${file.path}')">
-                                        <i class="bi bi-check-circle"></i> Select
+                                        <i class="bi bi-check-circle"></i> ${escapeHtml(window.OB.i18n.t("Select"))}
                                     </button>
                                 `;
                             } else {
                                 // In save mode, clicking a file sets the filename
                                 actionButton = `
                                     <button class="btn btn-sm btn-outline-secondary" onclick="UCFileDialog.setFilename('${file.name}')">
-                                        <i class="bi bi-pencil"></i> Use Name
+                                        <i class="bi bi-pencil"></i> ${escapeHtml(window.OB.i18n.t("Use Name"))}
                                     </button>
                                 `;
                             }
@@ -421,15 +421,15 @@ const UCFileDialog = {
                         container.appendChild(card);
                     });
                 } else {
-                    container.innerHTML = `<div class="alert alert-info">No matching files found (looking for ${this.extensions.join(', ')})</div>`;
+                    container.innerHTML = `<div class="alert alert-info">${escapeHtml(window.OB.i18n.t("No matching files found (looking for"))} ${this.extensions.join(', ')})</div>`;
                 }
             } else if (result.success) {
-                container.innerHTML = '<div class="alert alert-info">No files found in this volume</div>';
+                container.innerHTML = ("<div class=\"alert alert-info\">" + escapeHtml(window.OB.i18n.t("No files found in this volume")) + "</div>");
             } else {
-                container.innerHTML = `<div class="alert alert-danger">Error: ${result.message}</div>`;
+                container.innerHTML = `<div class="alert alert-danger">${escapeHtml(window.OB.i18n.t("Error:"))} ${result.message}</div>`;
             }
         } catch (error) {
-            container.innerHTML = `<div class="alert alert-danger">Error loading files: ${error.message}</div>`;
+            container.innerHTML = `<div class="alert alert-danger">${escapeHtml(window.OB.i18n.t("Error loading files:"))} ${error.message}</div>`;
         }
     },
     
@@ -499,14 +499,14 @@ const UCFileDialog = {
         
         if (!catalog || !schema || !volume) {
             if (typeof showNotification === 'function') {
-                showNotification('Please select catalog, schema, and volume', 'warning');
+                showNotification(window.OB.i18n.t('Please select catalog, schema, and volume'), 'warning');
             }
             return;
         }
         
         if (!filename) {
             if (typeof showNotification === 'function') {
-                showNotification('Please enter a filename', 'warning');
+                showNotification(window.OB.i18n.t('Please enter a filename'), 'warning');
             }
             return;
         }

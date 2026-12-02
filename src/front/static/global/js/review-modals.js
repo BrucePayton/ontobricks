@@ -199,7 +199,7 @@
             : '';
         const comment = e.comment
             ? '<div class="review-chat-text">' + esc(e.comment) + '</div>'
-            : '<div class="review-chat-text review-chat-empty">No comment provided</div>';
+            : ("<div class=\"review-chat-text review-chat-empty\">" + escapeHtml(window.OB.i18n.t("No comment provided")) + "</div>");
         return '<div class="review-chat-row">' +
             '<div class="review-chat-avatar">' + esc(initials) + '</div>' +
             '<div class="review-chat-bubble">' +

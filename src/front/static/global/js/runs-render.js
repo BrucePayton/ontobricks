@@ -49,9 +49,9 @@ window.RunsRender = (function () {
 
     function buildStatusBadge(status) {
         const st = (status || '').toLowerCase();
-        if (st === 'success') return '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Success</span>';
-        if (st === 'error') return '<span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Error</span>';
-        if (st === 'cancelled') return '<span class="badge bg-warning text-dark"><i class="bi bi-slash-circle me-1"></i>Cancelled</span>';
+        if (st === 'success') return ("<span class=\"badge bg-success\"><i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Success")) + "</span>");
+        if (st === 'error') return ("<span class=\"badge bg-danger\"><i class=\"bi bi-x-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Error")) + "</span>");
+        if (st === 'cancelled') return ("<span class=\"badge bg-warning text-dark\"><i class=\"bi bi-slash-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Cancelled")) + "</span>");
         return '<span class="badge bg-secondary">' + esc(status || 'unknown') + '</span>';
     }
 
@@ -59,8 +59,8 @@ window.RunsRender = (function () {
     // cancelled. Overloading one helper would grey out every analytics row.
     function analyticsStatusBadge(status) {
         const st = (status || '').toLowerCase();
-        if (st === 'completed') return '<span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Completed</span>';
-        if (st === 'failed') return '<span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i>Failed</span>';
+        if (st === 'completed') return ("<span class=\"badge bg-success\"><i class=\"bi bi-check-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Completed")) + "</span>");
+        if (st === 'failed') return ("<span class=\"badge bg-danger\"><i class=\"bi bi-x-circle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Failed")) + "</span>");
         return '<span class="badge bg-secondary">' + esc(status || 'unknown') + '</span>';
     }
 
@@ -83,7 +83,7 @@ window.RunsRender = (function () {
 
     function analyticsScope(classFilter) {
         const list = classFilter || [];
-        if (!list.length) return '<span class="text-muted">All types</span>';
+        if (!list.length) return ("<span class=\"text-muted\">" + escapeHtml(window.OB.i18n.t("All types")) + "</span>");
         const first = esc(localName(list[0]));
         if (list.length === 1) return first;
         return first + ' <span class="text-muted">+' + (list.length - 1) + '</span>';
@@ -153,7 +153,7 @@ window.RunsRender = (function () {
 
     function statsTable(obj) {
         const keys = Object.keys(obj || {});
-        if (keys.length === 0) return '<p class="text-muted small mb-0">No data.</p>';
+        if (keys.length === 0) return ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("No data.")) + "</p>");
         let rows = '';
         keys.forEach(function (k) {
             const label = k.replace(/_/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
@@ -165,14 +165,14 @@ window.RunsRender = (function () {
 
     function phaseTable(phases) {
         const keys = Object.keys(phases || {});
-        if (keys.length === 0) return '<p class="text-muted small mb-0">No phase timings recorded.</p>';
+        if (keys.length === 0) return ("<p class=\"text-muted small mb-0\">" + escapeHtml(window.OB.i18n.t("No phase timings recorded.")) + "</p>");
         let rows = '';
         keys.forEach(function (k) {
             rows += '<tr><td class="small">' + esc(k) + '</td>'
                 + '<td class="text-end small">' + fmtDuration(phases[k]) + '</td></tr>';
         });
         return '<table class="table table-sm mb-0">'
-            + '<thead class="table-light"><tr><th class="small">Step</th><th class="text-end small">Duration</th></tr></thead>'
+            + (("<thead class=\"table-light\"><tr><th class=\"small\">" + escapeHtml(window.OB.i18n.t("Step")) + "</th><th class=\"text-end small\">") + escapeHtml(window.OB.i18n.t("Duration")) + "</th></tr></thead>")
             + '<tbody>' + rows + '</tbody></table>';
     }
 
@@ -199,7 +199,7 @@ window.RunsRender = (function () {
             html += '<div class="alert alert-danger small mb-3"><i class="bi bi-exclamation-octagon me-1"></i>' + esc(run.error) + '</div>';
         }
 
-        html += '<h6 class="mt-2 mb-2"><i class="bi bi-hdd-stack me-1"></i>Build Output</h6>';
+        html += ("<h6 class=\"mt-2 mb-2\"><i class=\"bi bi-hdd-stack me-1\"></i>" + escapeHtml(window.OB.i18n.t("Build Output")) + "</h6>");
         html += '<div class="row g-2 mb-3">';
         html += kv('Triples', esc((run.triple_count || 0).toLocaleString()));
         html += kv('Entities', esc(run.entity_count || 0));
@@ -211,15 +211,15 @@ window.RunsRender = (function () {
         html += kv('Task ID', '<span class="font-monospace small">' + esc(run.task_id || '—') + '</span>');
         html += '</div>';
 
-        html += '<h6 class="mt-2 mb-2"><i class="bi bi-stopwatch me-1"></i>Phase Timings</h6>';
+        html += ("<h6 class=\"mt-2 mb-2\"><i class=\"bi bi-stopwatch me-1\"></i>" + escapeHtml(window.OB.i18n.t("Phase Timings")) + "</h6>");
         html += phaseTable(run.phase_times);
 
         html += '<div class="row mt-3">';
         html += '<div class="col-md-6">'
-            + '<h6 class="mb-2"><i class="bi bi-bezier2 me-1"></i>Ontology</h6>'
+            + ("<h6 class=\"mb-2\"><i class=\"bi bi-bezier2 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Ontology")) + "</h6>")
             + statsTable(stats.ontology) + '</div>';
         html += '<div class="col-md-6">'
-            + '<h6 class="mb-2"><i class="bi bi-shuffle me-1"></i>Mapping</h6>'
+            + ("<h6 class=\"mb-2\"><i class=\"bi bi-shuffle me-1\"></i>" + escapeHtml(window.OB.i18n.t("Mapping")) + "</h6>")
             + statsTable(stats.mapping) + '</div>';
         html += '</div>';
 
@@ -244,9 +244,9 @@ window.RunsRender = (function () {
                 + esc(run.error) + '</div>';
         }
 
-        html += '<h6 class="mt-2 mb-2"><i class="bi bi-diagram-3 me-1"></i>Scope</h6>';
+        html += ("<h6 class=\"mt-2 mb-2\"><i class=\"bi bi-diagram-3 me-1\"></i>" + escapeHtml(window.OB.i18n.t("Scope")) + "</h6>");
         if (!scope.length) {
-            html += '<p class="text-muted small mb-3">All entity types.</p>';
+            html += ("<p class=\"text-muted small mb-3\">" + escapeHtml(window.OB.i18n.t("All entity types.")) + "</p>");
         } else {
             html += '<ul class="small mb-3">' + scope.map(function (uri) {
                 return '<li><span class="fw-semibold">' + esc(localName(uri)) + '</span> '
@@ -254,7 +254,7 @@ window.RunsRender = (function () {
             }).join('') + '</ul>';
         }
 
-        html += '<h6 class="mt-2 mb-2"><i class="bi bi-bar-chart me-1"></i>Graph</h6>';
+        html += ("<h6 class=\"mt-2 mb-2\"><i class=\"bi bi-bar-chart me-1\"></i>" + escapeHtml(window.OB.i18n.t("Graph")) + "</h6>");
         html += '<div class="row g-2 mb-3">';
         html += kv('Nodes', failed ? dash : num(run.node_count));
         html += kv('Edges', failed ? dash : num(run.edge_count));

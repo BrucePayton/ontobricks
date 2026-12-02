@@ -252,6 +252,9 @@ their preferred supported language. The same preference supplies a language hint
 for new AI explanations and descriptions. Background jobs retain their submission
 language. Existing content, identifiers, source quotations and structured output
 contracts are preserved. See the [language settings guide](docs/user-guide.md#interface-language).
+The Chinese workbench covers Domain, Ontology, Mapping and Knowledge Graph forms,
+design panels, tooltips, dialogs, validation and pitfall results, and build progress.
+Domain values and executable identifiers remain in their original language.
 
 ### Page responsiveness
 
